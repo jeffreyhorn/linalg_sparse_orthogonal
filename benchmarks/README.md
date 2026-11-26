@@ -177,6 +177,15 @@ cmake -S . -B build/cmake
 cmake --build build/cmake --target bench_svd_lowrank_memory
 ```
 
+The packet collector requires the Make-built probe and its adjacent
+`bench_svd_lowrank_memory.build.tsv` sidecar. Every library object depends on a
+shared input receipt containing the Make-expanded compiler, flags, index width,
+and source-snapshot fingerprint. After linking, the sidecar binds that receipt
+to SHA-256 digests of the selected executable and archive. Changing the source
+snapshot or build settings rebuilds the archive before relinking the probe, and
+the collector rejects source, executable, or archive mismatches before starting
+collection. Custom or stale binaries without matching metadata are rejected.
+
 Run one frozen workload with the maintained default or the exact-`off` dense
 compatibility route:
 
@@ -204,14 +213,17 @@ pattern; dense factors and decomposition storage remain visible.
 The bounded packet collector is:
 
 ```sh
-python3 scripts/run_sprint228_memory_packet.py
+python3 scripts/run_sprint228_memory_packet.py \
+  --output build/sprint228-memory-$(date -u +%Y%m%dT%H%M%SZ)
 ```
 
-It rejects a dirty worktree by default, retains raw streams and receipts, caps
-each invocation at 30 seconds and the collection at 15 minutes, and hashes the
-collector, benchmark, build definitions, headers, library sources, binary,
-library, and raw packet. `--allow-dirty-development` is only for explicitly
-provisional development evidence.
+It refuses any existing output directory, rejects a dirty worktree by default,
+retains an immutable copy of the executed binary plus raw streams and receipts,
+validates warmups as well as measured calls, caps each invocation at 30 seconds
+and the complete collection at 15 minutes, and rechecks source, selected
+binary, retained execution binary, and library identities before acceptance.
+`--allow-dirty-development` is only for explicitly provisional development
+evidence.
 
 The Sprint 228 development packet proved the reconstruction-scratch property,
 but its square and wide paired timing cells exceeded the frozen limits. Read
@@ -425,6 +437,11 @@ Per-pair candidate/baseline ratios must satisfy the documented three-job
 dispersion and 1.25 regression rules. All raw bytes and a separate decision
 are retained. A numerical pass needs independent evidence review before
 acceptance; it supports no broad performance or release claim.
+Valid `S225_PAIR_DISPERSION` evidence remains an unstable, non-accepted
+timing result. Ordinary pull-request CI records and uploads that receipt
+without blocking unrelated review; master pushes and independent release
+recomputation still return nonzero. Missing or invalid evidence and measured
+regressions remain blocking for pull requests.
 
 **Historical baseline result: blocked.** The `s225-v1` Day 5 group was rejected for
 runner-class differences and excess dispersion. A later pinned Intel group

@@ -72,8 +72,9 @@ def problems(workflow: dict) -> list[str]:
             or not all(token in gate.get("run", "") for token in (
                 "check_refactor_csc_pair.py", "--bundle-root", "--candidate-commit",
                 "--run-id", "--run-attempt", "--policy s225-v5", "--output",
+                "github.event_name == 'pull_request'", "--unstable-exit-zero",
             ))):
-        issues.append("independent raw decision must fail closed")
+        issues.append("independent raw decision must distinguish PR instability from failures")
     if (decision_upload.get("if") != "always()" or
             decision_upload.get("with", {}).get("if-no-files-found") != "error" or
             "build/sprint225-timing-decision.json" not in decision_upload.get("with", {}).get("path", "")):
@@ -109,6 +110,9 @@ class TimingWorkflowTests(unittest.TestCase):
             ("swallow-decision", lambda w: w["jobs"]["canonical-refactor-csc-timing"]["steps"][-2].update({"continue-on-error": "true"})),
             ("wrong-decision-policy", lambda w: w["jobs"]["canonical-refactor-csc-timing"]["steps"][-2].update({
                 "run": "python3 scripts/check_refactor_csc_pair.py --policy s225-v3 --bundle-root x --candidate-commit x --run-id x --run-attempt x --output x"
+            })),
+            ("block-valid-pr-instability", lambda w: w["jobs"]["canonical-refactor-csc-timing"]["steps"][-2].update({
+                "run": w["jobs"]["canonical-refactor-csc-timing"]["steps"][-2]["run"].replace("--unstable-exit-zero", "")
             })),
             ("freshness-substitute", lambda w: w["jobs"]["canonical-refactor-csc-timing"]["steps"][-2].update({"run": "python3 scripts/check_bench_canonical_freshness.py"})),
         ):

@@ -113,7 +113,7 @@ quality matrix. It did not require the per-cell route to beat the compatibility 
 | Default selector | Unset and exact `on` use per-cell reconstruction; exact `off` uses dense compatibility; every other set value, including empty, returns `SPARSE_ERR_BADARG` before SVD work |
 | Public ABI | No public declaration, structure, enum, typedef, or symbol changed; public-header edits document the existing function |
 | Differential corpus | 42 independent analytical or long-double-factor-oracle route cells across deterministic core, adverse numerical, and seeded fixtures |
-| Focused SVD suite | 136 tests, 19,369 assertions, zero failures or skips at both index widths |
+| Focused SVD suite | 139 tests, 19,429 assertions, zero failures or skips in the final 32-bit review run; the pre-review 136-test suite also passed at both index widths |
 | Partial-SVD corpus | 10 tests, 247 assertions at both index widths |
 | Allocation lifecycle | First-success counts 26 default square, 37 default wide, 23 zero shortcut, and 27 compatibility; all preceding failures cleanly recover |
 | Measured raw packet | 16 warmups plus 80 measured invocations; 290 manifest entries all verify |
@@ -132,6 +132,18 @@ failure contract.”**
 It does not establish sparse-memory SVD end to end, lower whole-call peak RSS, universally sparse
 output, faster execution, portable performance, external-library ranking, release readiness,
 superiority, or state-of-the-art status.
+
+## Post-review Maintainer Acceptance
+
+On 2026-11-30, the maintainer explicitly accepted promotion of the maintained
+default route with the measured memory/performance trade-off. The accepted
+benefit is removal of the additional `m*n` reconstruction accumulator. The
+accepted cost includes the retained square median/max timing ratio of
+1.3923/1.5675 and wide median/max ratio of 1.3771/1.5764, which fail the frozen
+timing gates. This decision does not convert the timing result into a pass:
+`timing_pass=false` and `protocol_accepted=false` remain authoritative, and the
+forbidden speed, whole-call memory, portable-performance, release, superiority,
+and state-of-the-art claims remain forbidden.
 
 ## Daily Evidence
 

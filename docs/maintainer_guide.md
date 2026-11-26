@@ -1945,6 +1945,11 @@ artifacts and recompute the decision with
 --candidate-commit <full-head-sha> --run-id <run-id>
 --run-attempt <attempt> --output <decision.json>`. Compare the recomputed
 receipt with the hosted decision and independently review every raw bundle.
+The pull-request workflow passes `--unstable-exit-zero` so valid but noisy
+hosted evidence does not block unrelated review; its uploaded receipt still
+says `status=unstable` and is not accepted timing evidence. Do not use that
+flag for master-push or release-evidence recomputation. Invalid or missing
+evidence and measured regressions remain blocking in pull requests too.
 The Linux/macOS selected report freshness lanes below remain threshold-free
 and do not establish this timing result. Neither surface supports portable
 speed, cross-platform timing parity, external-library rankings, or broad

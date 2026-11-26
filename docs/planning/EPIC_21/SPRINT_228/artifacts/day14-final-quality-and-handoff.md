@@ -16,6 +16,18 @@ square and wide timing gates and was collected with the development override.
 It therefore cannot support a speed, promotion-level timing, whole-call
 peak-memory, or release claim.
 
+## Maintainer acceptance
+
+On 2026-11-30, the maintainer explicitly accepted the maintained default route
+with the measured memory/performance trade-off. That decision accepts removal
+of the additional `m*n` reconstruction accumulator while retaining the observed
+square median/max ratio of 1.3923/1.5675 and wide median/max ratio of
+1.3771/1.5764, both of which failed the frozen timing gates. The acceptance is
+limited to default-route selection and the narrow reconstruction-scratch claim;
+timing remains failed, `protocol_accepted` remains false, and no speed,
+whole-call memory, portable-performance, release, or superiority claim is
+authorized.
+
 ## Final quality results
 
 The required final chain ran in order on the complete sprint source state:

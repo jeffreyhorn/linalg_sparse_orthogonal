@@ -74,7 +74,8 @@ jobs:
             --candidate-commit "$(git rev-parse HEAD)" \
             --run-id "${{ github.run_id }}" \
             --run-attempt "${{ github.run_attempt }}" \
-            --output build/sprint225-timing-decision.json
+            --output build/sprint225-timing-decision.json \
+            ${{ github.event_name == 'pull_request' && '--unstable-exit-zero' || '' }}
 
       - name: Upload paired timing decision
         if: always()

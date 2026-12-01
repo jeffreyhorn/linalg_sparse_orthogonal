@@ -12,7 +12,7 @@ import subprocess
 import sys
 import zipfile
 from datetime import datetime, timedelta, timezone
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from functools import lru_cache
 from pathlib import Path
 from statistics import median
@@ -26,6 +26,7 @@ from collect_refactor_csc_pair import (
 
 ROOT = Path(__file__).resolve().parents[1]
 RULE = "S225_PAIR_INVALID"
+REGRESSION_LIMIT = Decimal("1.25")
 EXPECTED_ARGV = ["build/bench_refactor_csc", *COMMAND]
 RUNNER_CLASS = (
     "runner_image", "runner_image_version", "os", "architecture",
@@ -352,7 +353,7 @@ def decide(root: Path, candidate_commit: str, checkout: Path,
         if any(Decimal(job["mad_ratio"]) > Decimal("0.10") or
                Decimal(job["p90_ratio"]) > Decimal("1.50") for job in jobs) or spread > Decimal("0.10"):
             reject("paired ratios exceed locked dispersion limits", "S225_PAIR_DISPERSION")
-        if any(value > Decimal("1.25") for value in medians):
+        if any(value > REGRESSION_LIMIT for value in medians):
             reject("a job median candidate/baseline ratio exceeds 1.25", "S225_PAIR_REGRESSION")
         report.update({"status": "pass", "primary_rule": "S225_PAIR_PASS",
                        "detail": "three same-machine paired jobs pass the one-cell timing gate"})
@@ -364,6 +365,29 @@ def decide(root: Path, candidate_commit: str, checkout: Path,
         return report, 1 if exc.rule in ("S225_PAIR_DISPERSION", "S225_PAIR_REGRESSION") else 2
 
 
+def process_exit_code(report: dict[str, object], decision_code: int,
+                      unstable_exit_zero: bool) -> int:
+    """Map an evidence decision to the caller's enforcement policy.
+
+    Pull-request CI may record valid but inconclusive hosted timing without
+    blocking unrelated code review. The decision receipt remains unstable
+    and therefore cannot support a timing claim. Missing or invalid evidence
+    and measured regressions remain blocking everywhere.
+    """
+    if (unstable_exit_zero and decision_code == 1 and
+            report.get("primary_rule") == "S225_PAIR_DISPERSION"):
+        jobs = report.get("jobs")
+        if not isinstance(jobs, list) or len(jobs) != 3:
+            return decision_code
+        try:
+            medians = [Decimal(str(job["median_ratio"])) for job in jobs]
+        except (InvalidOperation, KeyError, TypeError, ValueError):
+            return decision_code
+        if all(value.is_finite() and value <= REGRESSION_LIMIT for value in medians):
+            return 0
+    return decision_code
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bundle-root", type=Path, required=True)
@@ -373,13 +397,22 @@ def main() -> int:
     parser.add_argument("--policy", choices=tuple(HOSTED_COMMANDS), default=POLICY)
     parser.add_argument("--checkout", type=Path, default=ROOT)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument(
+        "--unstable-exit-zero", action="store_true",
+        help=("return success for valid S225_PAIR_DISPERSION evidence while "
+              "retaining the unstable decision receipt"),
+    )
     args = parser.parse_args()
     report, code = decide(args.bundle_root, args.candidate_commit, args.checkout,
                           args.run_id, args.run_attempt, args.policy)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(f"refactor-csc-pair: {report['primary_rule']}: {report['detail']}")
-    return code
+    process_code = process_exit_code(report, code, args.unstable_exit_zero)
+    if process_code == 0 and code != 0:
+        print("refactor-csc-pair: pull-request policy records unstable timing without "
+              "granting a timing pass")
+    return process_code
 
 
 if __name__ == "__main__":

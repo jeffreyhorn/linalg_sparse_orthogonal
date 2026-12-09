@@ -2803,6 +2803,8 @@ static void test_gmres_mf_error_propagation(void) {
     ASSERT_TRUE(err != SPARSE_OK);
 }
 
+#include "test_cg_contract_helpers.h"
+#include "test_cg_scale_mf_helpers.h"
 #include "test_iterative_handle_helpers.h"
 
 static void test_s217_cg_tiny_rhs_not_false_success(void) {
@@ -3098,6 +3100,20 @@ int main(void) {
     RUN_TEST(test_s217_cg_mf_postupdate_convergence_skips_recurrence);
     RUN_TEST(test_s217_matrix_free_entry_validation);
 
+    /* Sprint 229 Day 3: independent assembled-CG contract oracle. */
+    RUN_TEST(test_cg_assembled_contract_oracle);
+    RUN_TEST(test_cg_assembled_contract_oracle_rejects_mutations);
+    RUN_TEST(test_cg_day4_extreme_scale_initial_and_budget_ordering);
+    RUN_TEST(test_cg_day4_postupdate_and_subnormal_ordering);
+    RUN_TEST(test_cg_day4_preconditioner_classification_probe);
+    RUN_TEST(test_cg_day5_shared_option_validation);
+    RUN_TEST(test_cg_day6_assembled_initial_recurrence_classification);
+    RUN_TEST(test_cg_day6_assembled_completed_step_terminals);
+    RUN_TEST(test_cg_day7_mf_initial_recurrence_classification);
+    RUN_TEST(test_cg_day7_mf_completed_step_terminals);
+    RUN_TEST(test_cg_day7_mf_callback_error_propagation);
+    RUN_TEST(test_cg_day7_assembled_mf_differential);
+
     /* CG solver tests */
     RUN_TEST(test_cg_2x2_spd);
     RUN_TEST(test_cg_3x3_tridiag);
@@ -3198,6 +3214,11 @@ int main(void) {
     RUN_TEST(test_minres_public_handle_prepare_reuse_and_growth);
     RUN_TEST(test_iter_handle_owner_allocation_failure_leaves_handle_empty);
     RUN_TEST(test_cg_handle_workspace_allocation_failure_recovers);
+    RUN_TEST(test_cg_day9_prepare_capacity_growth_and_failure_recovery);
+    RUN_TEST(test_cg_day9_reuse_after_all_terminal_classes);
+    RUN_TEST(test_cg_day9_underprepared_growth_and_dimension_alternation);
+    RUN_TEST(test_cg_day10_one_shot_allocation_boundaries_retry_cleanly);
+    RUN_TEST(test_cg_day10_reentrant_callback_and_context_isolation);
     RUN_TEST(test_iter_handle_invalid_prepare_calls_do_not_publish_state);
     RUN_TEST(test_gmres_handle_growth_allocation_failure_preserves_existing_workspace);
     RUN_TEST(test_minres_handle_growth_allocation_failure_preserves_existing_workspace);

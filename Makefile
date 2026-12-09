@@ -203,7 +203,10 @@ TEST_SRCS = $(TESTDIR)/test_sparse_matrix.c \
             $(TESTDIR)/test_reorder_nd.c \
             $(TESTDIR)/test_reorder_amd_qg.c
 TEST_BINS = $(patsubst $(TESTDIR)/%.c,$(BUILDDIR)/%,$(TEST_SRCS))
-CMAKE_FOCUSED_TESTS = test_ldlt_linked_list_allocation_failure_gate
+CMAKE_FOCUSED_TESTS = test_ldlt_linked_list_allocation_failure_gate \
+                      cg_contract_iterative \
+                      cg_contract_block \
+                      cg_contract_threads
 
 # Benchmark sources
 BENCH_SRCS = $(BENCHDIR)/bench_main.c \
@@ -416,6 +419,19 @@ iterative-allocation-failure-gate: $(BUILDDIR)/test_iterative
 	@echo "=== Running iterative allocation-failure regression gate ==="
 	@$(BUILDDIR)/test_iterative
 	@echo "iterative-allocation-failure-gate: passed"
+
+.PHONY: cg-contract-gate
+cg-contract-gate: $(BUILDDIR)/test_iterative \
+                  $(BUILDDIR)/test_block_solvers \
+                  $(BUILDDIR)/test_threads
+	@python3 tests/test_cg_contract_gate_registration.py
+	@echo "=== Running CG contract iterative owner ==="
+	@$(BUILDDIR)/test_iterative
+	@echo "=== Running CG contract block owner ==="
+	@$(BUILDDIR)/test_block_solvers
+	@echo "=== Running CG contract independent-context thread owner ==="
+	@$(BUILDDIR)/test_threads
+	@echo "cg-contract-gate: passed"
 
 .PHONY: matmul-allocation-failure-gate
 matmul-allocation-failure-gate: $(BUILDDIR)/test_matmul

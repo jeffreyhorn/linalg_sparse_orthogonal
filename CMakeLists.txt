@@ -326,6 +326,31 @@ add_sparse_test(test_framework_optin)
 add_sparse_test(test_reorder_nd)
 add_sparse_test(test_reorder_amd_qg)
 
+# Sprint 229 focused CG contract aliases. These intentionally reuse the three
+# maintained owner executables so assertion diagnostics retain the public
+# entry point and fixture names while CI can discover and execute the bounded
+# corpus by label instead of relying on aggregate CTest counts.
+add_test(NAME cg_contract_iterative COMMAND test_iterative)
+add_test(NAME cg_contract_block COMMAND test_block_solvers)
+if(TARGET test_threads)
+    add_test(NAME cg_contract_threads COMMAND test_threads)
+endif()
+set_tests_properties(
+    cg_contract_iterative
+    cg_contract_block
+    PROPERTIES
+        WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+        LABELS "cg_contract;iterative"
+        TIMEOUT 120)
+if(TEST cg_contract_threads)
+    set_tests_properties(
+        cg_contract_threads
+        PROPERTIES
+            WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+            LABELS "cg_contract;threads"
+            TIMEOUT 120)
+endif()
+
 # Benchmarks (not part of ctest).  Several benches use POSIX-only APIs
 # (`clock_gettime(CLOCK_MONOTONIC, ...)`, `<sys/resource.h>` getrusage,
 # `<dirent.h>` directory iteration) that don't have direct MSVC

@@ -9,6 +9,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "test_cg_block_contract_helpers.h"
+
 /* ═══════════════════════════════════════════════════════════════════════
  * Helpers
  * ═══════════════════════════════════════════════════════════════════════ */
@@ -160,19 +162,29 @@ static void test_s217_block_cg_computed_numeric_failure(void) {
     sparse_free(A);
 }
 
-static void test_s217_block_cg_nan_tolerance_not_converged(void) {
+static void test_s229_block_cg_nonfinite_tolerance_badarg(void) {
     SparseMatrix *A = sparse_create(1, 1);
     ASSERT_NOT_NULL(A);
     if (!A)
         return;
     ASSERT_ERR(sparse_insert(A, 0, 0, 1.0), SPARSE_OK);
     double B[] = {1.0}, X[] = {0.0};
-    sparse_iter_opts_t opts = {.max_iter = 0, .tol = NAN};
-    sparse_iter_result_t result = {.converged = 1};
-    ASSERT_ERR(sparse_cg_solve_block(A, B, 1, X, &opts, NULL, NULL, &result),
-               SPARSE_ERR_NOT_CONVERGED);
-    ASSERT_FALSE(result.converged);
-    ASSERT_NEAR(result.residual_norm, 1.0, 0.0);
+    const double invalid_tolerances[] = {NAN, INFINITY, -INFINITY};
+    for (size_t i = 0; i < sizeof(invalid_tolerances) / sizeof(invalid_tolerances[0]); i++) {
+        sparse_iter_opts_t opts = {.max_iter = 0, .tol = invalid_tolerances[i]};
+        cg_day4_block_trace_t preconditioner_trace = {0};
+        sparse_iter_result_t result = {.iterations = 9,
+                                       .residual_norm = 7.0,
+                                       .converged = 1,
+                                       .stagnated = 1,
+                                       .breakdown = 1,
+                                       .residual_history_count = 9};
+        ASSERT_ERR(sparse_cg_solve_block(A, B, 1, X, &opts, cg_day4_block_identity_preconditioner,
+                                         &preconditioner_trace, &result),
+                   SPARSE_ERR_BADARG);
+        ASSERT_EQ(preconditioner_trace.calls, 0);
+        ASSERT_NEAR(X[0], 0.0, 0.0);
+    }
     sparse_free(A);
 }
 
@@ -606,9 +618,20 @@ int main(void) {
     RUN_TEST(test_block_cg_3rhs);
     RUN_TEST(test_s217_block_cg_nonfinite_column);
     RUN_TEST(test_s217_block_cg_computed_numeric_failure);
-    RUN_TEST(test_s217_block_cg_nan_tolerance_not_converged);
+    RUN_TEST(test_s229_block_cg_nonfinite_tolerance_badarg);
     RUN_TEST(test_s217_block_cg_initial_convergence_skips_recurrence);
     RUN_TEST(test_s217_block_cg_postupdate_convergence_skips_recurrence);
+    RUN_TEST(test_cg_day4_block_mixed_initial_and_budget);
+    RUN_TEST(test_cg_day4_block_partial_breakdown_preserves_good_column);
+    RUN_TEST(test_cg_day4_block_frozen_contract_discrepancy_probe);
+    RUN_TEST(test_cg_day4_block_preconditioner_classification_probe);
+    RUN_TEST(test_cg_day5_block_aggregation_oracle_rejects_mutations);
+    RUN_TEST(test_cg_day8_block_observability_and_stagnation);
+    RUN_TEST(test_cg_day8_block_cancellation_retains_completed_state);
+    RUN_TEST(test_cg_day8_block_late_recurrence_classification);
+    RUN_TEST(test_cg_day8_block_matches_independent_scalar_columns);
+    RUN_TEST(test_cg_day8_zero_rhs_count_validation_precedence);
+    RUN_TEST(test_cg_day10_block_allocation_boundaries_retry_cleanly);
     RUN_TEST(test_block_cg_residuals);
     RUN_TEST(test_block_cg_iteration_count);
 

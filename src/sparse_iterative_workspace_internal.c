@@ -82,7 +82,8 @@ sparse_err_t sparse_iter_workspace_prepare_cg(sparse_iter_workspace_t *ws, idx_t
     view->p = view->z + n_size;
     view->Ap = view->p + n_size;
 
-    ws->n_capacity = n;
+    if (n > ws->n_capacity)
+        ws->n_capacity = n;
     return SPARSE_OK;
 }
 

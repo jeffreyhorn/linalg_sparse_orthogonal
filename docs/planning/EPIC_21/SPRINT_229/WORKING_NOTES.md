@@ -6,7 +6,7 @@
 
 **Scope:** Complete one coherent CG status, iteration, residual, callback, history, and reusable-workspace contract across assembled one-shot, reusable-handle, matrix-free, and block entry points.
 
-**Current decision:** Sprint 229 is complete at exact source head `df7c1e77794afd1ab38b6416c2c14a97369213d5`. The final clean local quality sequence passes, the already source-identical ASan/UBSan/TSan and full 32/64-bit CMake evidence remains green, and all six final-head Linux GCC, Apple Clang, and MSVC focused cells discover exactly three aliases and pass 3/3. No fixture, tolerance, ABI, or ownership rule was weakened; conclusions remain CG-specific.
+**Current decision:** Sprint 229 is complete at exact CG source head `df7c1e77794afd1ab38b6416c2c14a97369213d5`. The final clean local quality sequence passes, the already source-identical ASan/UBSan/TSan and full 32/64-bit CMake evidence remains green, and all six final-head Linux GCC, Apple Clang, and MSVC focused cells discover exactly three aliases and pass 3/3. The first complete PR-head run then exposed and locally closed two CI ownership-guard drifts: the Windows validator now expects the 66-test CMake surface, and the selected-Cholesky source mutation is scoped to its own job. No fixture, tolerance, ABI, or ownership rule was weakened; conclusions remain CG-specific.
 
 ## Day-by-day ledger
 
@@ -450,3 +450,10 @@
 - Prepared, underprepared, and grown handles remain reusable after every selected success and failure class.
 - Final local quality, sanitizers, both index widths, and all six hosted compiler cells pass at the accepted source content.
 - Sprint 229 is closed with explicit CG-only limits, reproducible evidence, and rollback guidance.
+
+### PR-head ownership-guard correction
+
+- The first complete PR-head run showed that `scripts/validate_windows_powershell.py` still required the pre-Sprint Windows CTest count of 63 even though the three registered CG aliases correctly raise the reviewed surface to 66.
+- The selected-Cholesky wrong-source mutation replaced the first matching checkout in the entire Windows workflow; the new earlier CG job therefore absorbed the mutation and left the owned Cholesky job unchanged.
+- Updated the Windows validator and its mutation test to 66, and scoped the selected-Cholesky mutation to the selected Cholesky job block.
+- `python3 tests/test_selected_comparison_workflow.py`, `python3 tests/test_validate_windows_powershell.py`, and the local structural `python3 scripts/validate_windows_powershell.py` path pass. Hosted PowerShell remains the authority for the `--require-pwsh` execution path.

@@ -142,3 +142,20 @@ All frozen Sprint 229 acceptance conditions are satisfied at exact source head
 and failure checks, sanitizers, full local quality paths, both index widths, and
 six hosted compiler cells pass without weakening a fixture, tolerance, or
 status-qualified guarantee. Sprint 229 is ready for retrospective preparation.
+
+## Post-closeout PR-head guard correction
+
+The first complete PR-head run found two registration-adjacent ownership guards
+that the focused compiler matrix did not execute. The Windows PowerShell
+validator still pinned the reviewed CTest inventory to 63 instead of 66 after
+the three CG aliases were registered. In addition, the selected-Cholesky
+wrong-source mutation replaced the first matching checkout in the whole Windows
+workflow; the newly earlier CG job consumed that mutation, so the intended
+selected job remained valid.
+
+The closeout updates the validator and its regression to 66 and scopes the
+selected-Cholesky mutation to the selected job block. The selected-comparison
+workflow suite, Windows PowerShell validator suite, and local structural
+validator all pass. These changes affect CI ownership checks only; they do not
+change CG source, public declarations, numerical expectations, fixtures,
+tolerances, focused registration, or the accepted six-job evidence above.

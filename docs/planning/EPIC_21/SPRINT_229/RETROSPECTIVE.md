@@ -23,8 +23,8 @@ reconcile the contract, implementation, test ownership, exact commands, hosted
 results, claim boundary, and rollback condition. The branch began at
 `075a94c1fffa254174a6e8ebe24bd7f5a588befa`. The accepted source snapshot is
 commit `df7c1e77794afd1ab38b6416c2c14a97369213d5` with tree
-`5533847f84c507a970b20c5300e0eabeee603efc`; the final documentation commit
-created after this retrospective is the authoritative identity for the complete
+`5533847f84c507a970b20c5300e0eabeee603efc`; the final closeout commit created
+after PR-head guard correction is the authoritative identity for the complete
 sprint diff.
 
 Completion required one unambiguous initial, completed-step, recurrence,
@@ -90,6 +90,12 @@ improvement, or support beyond the maintained platform boundaries.
    changed the source tree. Day 14 committed the final head and repeated all six
    hosted cells, preserving the exact-head rule rather than weakening it for a
    documentation-only source change.
+9. **The first complete PR-head run exposed two stale ownership guards.** The
+   Windows validator still required the pre-alias CTest count of 63, and a
+   selected-Cholesky mutation changed the first matching checkout in the whole
+   workflow after the new CG job introduced an earlier match. The fixes update
+   the count to 66 and scope the mutation to its owned job; both focused guard
+   suites pass locally before the final push.
 
 ## What Did Not Go Well
 
@@ -145,6 +151,7 @@ improvement, or support beyond the maintained platform boundaries.
 | Allocation and recovery | All three selected one-shot and all three block allocation boundaries failed/retried four times; handle growth failure is atomic and retryable |
 | Public ABI and ownership | No ABI, caller-ownership, matrix-ownership, or default-option-layout change; public header now documents verified behavior |
 | Final quality | Format, strict warning compile, clang-tidy, cppcheck, all direct tests, docs, focused gate, allocation-failure gate, CMake parity, links, and whitespace pass |
+| PR-head guard correction | Windows ownership validator pins the 66-test surface; selected-Cholesky source mutation is job-scoped; both focused Python guard suites pass |
 
 The supported sentence is: **“For the maintained assembled one-shot,
 reusable-handle, matrix-free, and block conjugate-gradient entry points, Sprint

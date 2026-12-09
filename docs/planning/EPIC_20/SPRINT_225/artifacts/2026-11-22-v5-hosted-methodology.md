@@ -40,8 +40,19 @@ ratio `<= 1.25`. Across the three job medians require
 unchanged. The validator requires the exact v5 workload, all 50 ordered
 side trials, matching source/build/fixture and runner class, raw stream
 hashes, valid timestamps and timeouts, and matching executable identities
-across jobs. Missing, invalid, noisy, or regressed evidence fails closed.
-No job or trial may be discarded to obtain a passing result.
+across jobs. Missing, invalid, noisy, or regressed evidence fails closed for
+timing acceptance. No job or trial may be discarded to obtain a passing
+result.
+
+For ordinary pull-request CI, valid evidence classified
+`S225_PAIR_DISPERSION` retains `status=unstable` in the uploaded decision but
+does not fail the otherwise unrelated PR check. This is an execution-policy
+distinction, not a numerical pass: the locked thresholds, raw evidence and
+decision are unchanged, and unstable evidence cannot support timing,
+performance or release wording. Missing or invalid evidence and
+`S225_PAIR_REGRESSION` remain blocking. Master-push and independent
+release-evidence recomputation omit `--unstable-exit-zero`, so all non-pass
+decisions remain nonzero there.
 
 A numerical v5 pass remains subject to independent review of the
 exact-head original artifact ZIPs, digests, source and binary provenance,

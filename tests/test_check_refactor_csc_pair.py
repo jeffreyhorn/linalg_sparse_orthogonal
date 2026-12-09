@@ -244,6 +244,39 @@ class PairDecisionTests(unittest.TestCase):
                 report, code = pair.decide(root, self.commit, ROOT, "1234", "1")
                 self.assertEqual((report["primary_rule"], code), (rule, 1))
 
+    def test_pull_request_exit_policy_only_relaxes_valid_dispersion(self):
+        safe_jobs = [{"median_ratio": value} for value in ("1.10", "1.15", "1.20")]
+        cases = (
+            ({"primary_rule": "S225_PAIR_DISPERSION", "jobs": safe_jobs}, 1, True, 0),
+            ({"primary_rule": "S225_PAIR_DISPERSION", "jobs": safe_jobs}, 1, False, 1),
+            ({"primary_rule": "S225_PAIR_DISPERSION", "jobs": []}, 1, True, 1),
+            ({"primary_rule": "S225_PAIR_DISPERSION", "jobs": [
+                {"median_ratio": "1.10"}, {"median_ratio": "1.20"},
+                {"median_ratio": "1.2500000000000001"},
+            ]}, 1, True, 1),
+            ({"primary_rule": "S225_PAIR_REGRESSION", "jobs": safe_jobs}, 1, True, 1),
+            ({"primary_rule": "S225_PAIR_INVALID"}, 2, True, 2),
+            ({"primary_rule": "S225_PAIR_MISSING"}, 2, True, 2),
+            ({"primary_rule": "S225_PAIR_PASS"}, 0, True, 0),
+        )
+        for report, decision_code, allow_unstable, expected in cases:
+            with self.subTest(rule=report["primary_rule"], allow=allow_unstable):
+                self.assertEqual(
+                    pair.process_exit_code(report, decision_code, allow_unstable), expected
+                )
+
+    def test_pull_request_exit_policy_blocks_combined_dispersion_and_regression(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for replica, value in enumerate(("0.200", "0.250", "0.300"), 1):
+                make_bundle(root, replica, self.commit, [value] * 20, policy="s225-v5")
+            report, code = pair.decide(root, self.commit, ROOT, "1234", "1", "s225-v5")
+            self.assertEqual((report["primary_rule"], code), ("S225_PAIR_DISPERSION", 1))
+            self.assertEqual(
+                [job["median_ratio"] for job in report["jobs"]], ["2", "2.5", "3"]
+            )
+            self.assertEqual(pair.process_exit_code(report, code, True), 1)
+
     def test_mutated_raw_evidence_fails_even_with_rehashed_manifest(self):
         for name, mutate in (
             ("wrong-source", lambda d: self.change_run(d, "candidate_commit", "f" * 40)),

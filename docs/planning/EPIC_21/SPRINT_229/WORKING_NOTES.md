@@ -6,7 +6,7 @@
 
 **Scope:** Complete one coherent CG status, iteration, residual, callback, history, and reusable-workspace contract across assembled one-shot, reusable-handle, matrix-free, and block entry points.
 
-**Current decision:** Day 13 independently audits the six passing hosted cells at candidate `0c665415c6abc4b9ce8396007c4817dc3932c27a`, publishes the frozen CG guarantees in `include/sparse_iterative.h`, and passes the complete local quality, ASan, UBSan, TSan, allocation-failure, 32-bit CMake, and 64-bit CMake surfaces. Because the public header changed after the hosted candidate, Day 14 must rerun all six focused cells at the proposed final source head. No fixture, tolerance, ABI, or ownership rule was weakened.
+**Current decision:** Sprint 229 is complete at exact source head `df7c1e77794afd1ab38b6416c2c14a97369213d5`. The final clean local quality sequence passes, the already source-identical ASan/UBSan/TSan and full 32/64-bit CMake evidence remains green, and all six final-head Linux GCC, Apple Clang, and MSVC focused cells discover exactly three aliases and pass 3/3. No fixture, tolerance, ABI, or ownership rule was weakened; conclusions remain CG-specific.
 
 ## Day-by-day ledger
 
@@ -25,6 +25,7 @@
 | 11 | Froze the three owner executables, added a named Make gate and CTest aliases, proved exact 32/64-bit local discovery/execution, and added exact-head GCC, Apple Clang, and MSVC matrix jobs with explicit compiler, width, timeout, and diagnostics. | [Day 11 focused registration and hosted gates](artifacts/day11-focused-registration-and-hosted-gates.md), `tests/test_cg_contract_gate_registration.py`, `Makefile`, `CMakeLists.txt`, `.github/workflows/{ci,macos-ci,windows-ci}.yml` | Day 12 must execute the hosted matrices and retain exact-head URLs/logs; Day 11 makes no hosted-pass claim. |
 | 12 | Passed local Apple Clang 17/GCC 15 preflight, committed candidate `0c665415`, opened draft PR #254, and accepted six exact-head Linux GCC, hosted Apple Clang, and MSVC 32/64-bit focused cells with exact three-alias discovery and execution. | [Day 12 hosted compiler matrix](artifacts/day12-hosted-compiler-matrix.md), [PR #254](https://github.com/jeffreyhorn/linalg_sparse_orthogonal/pull/254), ignored `build/sprint229-day12/` trees | Day 13 audits source binding and begins full quality closure; any later source/test change requires focused reruns. |
 | 13 | Re-audited all six exact-candidate jobs and log hashes; published status, completed-update, callback/history, final-residual, block-aggregation, and handle-concurrency guarantees; passed full direct, lint, docs, sanitizer, allocation-failure, 32-bit CMake, and 64-bit CMake checks. | [Day 13 hosted audit and quality closure](artifacts/day13-hosted-audit-and-quality-closure.md), `include/sparse_iterative.h` | Day 14 must commit the final source head, rerun all six hosted focused cells because the public header changed, then execute the final clean closure sequence. |
+| 14 | Committed final source head `df7c1e77`, reran and audited all six compiler/width cells, passed the final clean local quality and CMake sequence, reviewed status-qualified assertions, and published limits and rollback guidance. | [Day 14 final verification and handoff](artifacts/day14-final-verification-and-handoff.md), [PR #254](https://github.com/jeffreyhorn/linalg_sparse_orthogonal/pull/254) | None in Sprint 229 scope; prepare the retrospective without extending the result to other Krylov families. |
 
 ## Evidence ledger
 
@@ -50,6 +51,7 @@
 | Test registration | `make cg-contract-gate` executes `test_iterative`, `test_block_solvers`, and `test_threads`; CTest aliases `cg_contract_iterative`, `cg_contract_block`, and `cg_contract_threads` share the exact `cg_contract` label and 120-second timeout | Day 12 retains hosted named-discovery and verbose-execution evidence for all compiler/width lanes. |
 | Public CG documentation | `include/sparse_iterative.h` now states completed-update counting, callback/history ordering, initial and post-update recurrence suppression, final verification, preconditioner classification, block aggregation, matrix-free parity, and independent-handle concurrency | Day 14 confirms generated docs and hosted focused aliases at the proposed final source head. |
 | Hosted source binding | Six Day 12 jobs and retained log digests are audited at candidate `0c665415`; every cell discovered exactly three aliases and passed 3/3 | Public-header changes after the candidate require a six-cell final-head rerun on Day 14. |
+| Final source binding | Source commit `df7c1e77794afd1ab38b6416c2c14a97369213d5`, tree `5533847f84c507a970b20c5300e0eabeee603efc`; six final hosted logs independently show exact SHA, compiler, width, three aliases, and 3/3 pass | Closed; rerun only if CG source, declaration, focused test, registration, or gate changes. |
 | 32-bit focused baseline | Day 10 raises `test_iterative` to 114/1,513 and `test_block_solvers` to 31/580; `test_threads` is 9/165; Day 1's unchanged `test_stagnation` baseline is 47/322 | Preserve during focused registration and hosted work. |
 | 64-bit focused baseline | Isolated 64-bit trees match the 32-bit 114/1,513 iterative, 31/580 block, and 9/165 thread tests/assertions; unchanged stagnation owner retains its prior baseline | Preserve during focused registration and hosted work. |
 
@@ -423,3 +425,28 @@
 - Full local quality and sanitizer closure passes across both supported index widths.
 - Public CG documentation now states the guarantees proved by the independent corpus and does not extend them to other Krylov families.
 - Day 14 has one explicit open condition: commit the final source head and rerun all six hosted focused cells before final acceptance.
+
+## Day 14 verification
+
+### Exact-head hosted closure
+
+- Committed and pushed source head `df7c1e77794afd1ab38b6416c2c14a97369213d5` with tree `5533847f84c507a970b20c5300e0eabeee603efc`.
+- Audited six completed final-head logs: Ubuntu GCC 15.2.0, Apple Clang 21.0.0, and MSVC 19.44.35230.0 at 32- and 64-bit index widths.
+- Every log contains the exact SHA, intended width, all three named aliases, `Total Tests: 3`, and a 3/3 pass result.
+- Retained final run/job URLs and SHA-256 log identities in the [Day 14 closeout packet](artifacts/day14-final-verification-and-handoff.md).
+
+### Final quality sequence
+
+| Command | Outcome |
+| --- | --- |
+| `make clean && make format && make lint && make test && make docs-check && make cg-contract-gate && make iterative-allocation-failure-gate && make quality-review-cmake` | Exit 0 on the committed source tree; strict lint, all direct tests, docs, focused CG, allocation failure, clean CMake parity, and 66/66 CTests passed. |
+| Day 13 `make sanitize`, `make asan`, and `make tsan` | Exit 0 on the identical source tree before commit; every maintained test passed under each sanitizer. |
+| Day 13 full 64-bit CMake build and CTest | Exit 0 on the identical source tree; 66/66 tests passed. |
+| `git diff --check` | Exit 0 after the Day 14 evidence-only documentation update. |
+
+### Completion state
+
+- One-shot, reusable-handle, matrix-free, and block CG satisfy the frozen initial, completed-step, and final-verification rules on the independent corpus.
+- Prepared, underprepared, and grown handles remain reusable after every selected success and failure class.
+- Final local quality, sanitizers, both index widths, and all six hosted compiler cells pass at the accepted source content.
+- Sprint 229 is closed with explicit CG-only limits, reproducible evidence, and rollback guidance.

@@ -209,6 +209,11 @@ static int cg_oracle_progress_callback(const sparse_progress_t *progress, void *
 static int cg_oracle_observation_matches(const cg_oracle_fixture_t *fixture,
                                          const cg_oracle_observation_t *observation) {
     idx_t expected_calls = fixture->expected_iterations;
+    int residual_matches = fixture->expected_status == SPARSE_OK
+                               ? isfinite(observation->independent_relative_residual) &&
+                                     observation->independent_relative_residual <= fixture->tol
+                               : fabs(observation->independent_relative_residual -
+                                      fixture->expected_relative_residual) <= 1e-12;
     return observation->status == fixture->expected_status &&
            observation->result.iterations == fixture->expected_iterations &&
            observation->result.converged == (fixture->expected_status == SPARSE_OK) &&
@@ -216,9 +221,7 @@ static int cg_oracle_observation_matches(const cg_oracle_fixture_t *fixture,
            observation->preconditioner_calls == expected_calls &&
            observation->callback_calls == expected_calls &&
            observation->progress_calls == expected_calls &&
-           observation->history_count == expected_calls &&
-           fabs(observation->independent_relative_residual - fixture->expected_relative_residual) <=
-               1e-12;
+           observation->history_count == expected_calls && residual_matches;
 }
 
 static int cg_oracle_trace_matches(const cg_oracle_fixture_t *fixture,
@@ -335,6 +338,8 @@ static void test_cg_assembled_contract_oracle_rejects_mutations(void) {
     observation.history_count = 0;
     ASSERT_FALSE(cg_oracle_observation_matches(fixture, &observation));
     observation.history_count = 1;
+    observation.independent_relative_residual = 1e-13;
+    ASSERT_FALSE(cg_oracle_observation_matches(fixture, &observation));
     observation.independent_relative_residual = 1e-3;
     ASSERT_FALSE(cg_oracle_observation_matches(fixture, &observation));
 

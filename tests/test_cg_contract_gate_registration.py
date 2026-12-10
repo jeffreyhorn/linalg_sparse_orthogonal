@@ -32,7 +32,7 @@ def main() -> None:
         "$(BUILDDIR)/test_block_solvers",
         "$(BUILDDIR)/test_threads",
         "python3 tests/test_cg_contract_gate_registration.py",
-        "$(BUILDDIR)/test_iterative: $(TESTDIR)/test_iterative.c $(TESTDIR)/test_cg_contract_helpers.h $(TESTDIR)/test_iterative_handle_helpers.h",
+        "$(BUILDDIR)/test_iterative: $(TESTDIR)/test_iterative.c $(TESTDIR)/test_cg_contract_helpers.h $(TESTDIR)/test_cg_scale_mf_helpers.h $(TESTDIR)/test_iterative_handle_helpers.h",
         "$(BUILDDIR)/test_block_solvers: $(TESTDIR)/test_block_solvers.c $(TESTDIR)/test_cg_block_contract_helpers.h",
     ):
         require_contains(makefile, needle, owner=MAKEFILE)

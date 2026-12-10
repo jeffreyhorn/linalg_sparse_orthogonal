@@ -351,14 +351,16 @@ sparse_err_t sparse_solve_cg_with_workspace_internal(const SparseMatrix *A, cons
         /* r_{k+1} = r_k - alpha * Ap */
         vec_axpy(-alpha, Ap, r, n);
 
+        if (!s217_iter_vector_finite(x, n) || !s217_iter_vector_finite(r, n))
+            goto cg_numeric_failure;
+        completed++;
         rnorm = vec_norm2(r, n);
         rel_res = s217_iter_relative_residual(rnorm, bnorm);
-        if (!isfinite(rel_res) || !s217_iter_vector_finite(x, n))
+        if (!isfinite(rel_res))
             goto cg_numeric_failure;
 
         /* Record post-update residual and check stagnation */
         reshist_record(&rh, rel_res);
-        completed++;
         if (rel_res <= o->tol || completed == o->max_iter) {
             break;
         }
@@ -583,13 +585,15 @@ sparse_err_t sparse_solve_cg_mf(sparse_matvec_fn matvec, const void *matvec_ctx,
 
         vec_axpy(alpha, p, x, n);
         vec_axpy(-alpha, Ap, r, n);
+        if (!s217_iter_vector_finite(x, n) || !s217_iter_vector_finite(r, n))
+            goto cg_mf_numeric_failure;
+        completed++;
         rnorm = vec_norm2(r, n);
         rel_res = s217_iter_relative_residual(rnorm, bnorm);
-        if (!isfinite(rel_res) || !s217_iter_vector_finite(x, n))
+        if (!isfinite(rel_res))
             goto cg_mf_numeric_failure;
 
         reshist_record(&rh, rel_res);
-        completed++;
         if (rel_res <= o->tol || completed == o->max_iter) {
             break;
         }

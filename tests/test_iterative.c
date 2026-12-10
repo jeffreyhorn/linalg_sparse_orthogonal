@@ -3105,6 +3105,7 @@ int main(void) {
     RUN_TEST(test_cg_assembled_contract_oracle_rejects_mutations);
     RUN_TEST(test_cg_day4_extreme_scale_initial_and_budget_ordering);
     RUN_TEST(test_cg_day4_postupdate_and_subnormal_ordering);
+    RUN_TEST(test_cg_day4_postupdate_metric_failure_retains_completed_step);
     RUN_TEST(test_cg_day4_preconditioner_classification_probe);
     RUN_TEST(test_cg_day5_shared_option_validation);
     RUN_TEST(test_cg_day6_assembled_initial_recurrence_classification);

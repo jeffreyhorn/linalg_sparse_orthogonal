@@ -16,6 +16,7 @@ typedef enum {
     CG_DAY4_PRECOND_NONFINITE,
     CG_DAY4_PRECOND_LARGE,
     CG_DAY4_PRECOND_STATEFUL,
+    CG_DAY4_PRECOND_UNDERFLOW_RESIDUAL,
     CG_DAY6_PRECOND_ZERO_AFTER_FIRST,
     CG_DAY6_PRECOND_NONFINITE_AFTER_FIRST,
     CG_DAY7_PRECOND_NEGATIVE_AFTER_FIRST,
@@ -66,6 +67,9 @@ static sparse_err_t cg_day4_precondition(const void *ctx, idx_t n, const double 
             break;
         case CG_DAY4_PRECOND_STATEFUL:
             z[i] = (i == 0) ? r[i] : 0x1p1000 * r[i];
+            break;
+        case CG_DAY4_PRECOND_UNDERFLOW_RESIDUAL:
+            z[i] = (i == 0 ? 0x1p-200 : 0x1p-300) * r[i];
             break;
         case CG_DAY6_PRECOND_ZERO_AFTER_FIRST:
             z[i] = state->calls == 1 ? r[i] : 0.0;
@@ -162,6 +166,53 @@ static void test_cg_day4_postupdate_and_subnormal_ordering(void) {
     ASSERT_EQ(positive.calls, 1);
     ASSERT_NEAR(subnormal_x[0], 1.0, 0.0);
     ASSERT_NEAR(subnormal_x[1], 1.0, 0.0);
+}
+
+static void test_cg_day4_postupdate_metric_failure_retains_completed_step(void) {
+    SparseMatrix *A = build_identity(2);
+    ASSERT_NOT_NULL(A);
+    if (!A)
+        return;
+
+    const double b[] = {0x1p600, 0x1p-600};
+    double assembled_x[] = {0.0, 0.0}, mf_x[] = {0.0, 0.0};
+    double assembled_history[] = {-1.0}, mf_history[] = {-1.0};
+    sparse_iter_opts_t assembled_opts = {
+        .max_iter = 2,
+        .tol = 0.0,
+        .residual_history = assembled_history,
+        .residual_history_len = 1,
+    };
+    sparse_iter_opts_t mf_opts = assembled_opts;
+    mf_opts.residual_history = mf_history;
+    cg_day4_preconditioner_t assembled_precond = {
+        .mode = CG_DAY4_PRECOND_UNDERFLOW_RESIDUAL,
+    };
+    cg_day4_preconditioner_t mf_precond = {
+        .mode = CG_DAY4_PRECOND_UNDERFLOW_RESIDUAL,
+    };
+    cg_day4_operator_t identity = {.n = 2, .dense = {1.0, 0.0, 0.0, 1.0}};
+    sparse_iter_result_t assembled_result = {0}, mf_result = {0};
+
+    ASSERT_ERR(sparse_solve_cg(A, b, assembled_x, &assembled_opts, cg_day4_precondition,
+                               &assembled_precond, &assembled_result),
+               SPARSE_ERR_NUMERIC);
+    ASSERT_ERR(sparse_solve_cg_mf(cg_day4_matvec, &identity, 2, b, mf_x, &mf_opts,
+                                  cg_day4_precondition, &mf_precond, &mf_result),
+               SPARSE_ERR_NUMERIC);
+    ASSERT_EQ(assembled_result.iterations, 1);
+    ASSERT_EQ(mf_result.iterations, 1);
+    ASSERT_EQ(assembled_result.residual_history_count, 0);
+    ASSERT_EQ(mf_result.residual_history_count, 0);
+    ASSERT_TRUE(isnan(assembled_result.residual_norm));
+    ASSERT_TRUE(isnan(mf_result.residual_norm));
+    ASSERT_NEAR(assembled_history[0], -1.0, 0.0);
+    ASSERT_NEAR(mf_history[0], -1.0, 0.0);
+    ASSERT_NEAR(assembled_x[0], 0x1p600, 0.0);
+    ASSERT_NEAR(mf_x[0], 0x1p600, 0.0);
+    ASSERT_TRUE(assembled_x[1] > 0.0 && isfinite(assembled_x[1]));
+    ASSERT_TRUE(mf_x[1] > 0.0 && isfinite(mf_x[1]));
+    sparse_free(A);
 }
 
 static void test_cg_day4_preconditioner_classification_probe(void) {

@@ -35,6 +35,14 @@ static sparse_err_t cg_day4_block_identity_preconditioner(const void *ctx, idx_t
     return SPARSE_OK;
 }
 
+static sparse_err_t cg_day4_block_underflow_residual_preconditioner(const void *ctx, idx_t n,
+                                                                    const double *r, double *z) {
+    (void)ctx;
+    for (idx_t i = 0; i < n; i++)
+        z[i] = (i == 0 ? 0x1p-200 : 0x1p-300) * r[i];
+    return SPARSE_OK;
+}
+
 static void cg_day4_block_verbose_callback(const sparse_iter_progress_t *progress, void *ctx) {
     cg_day4_block_trace_t *trace = (cg_day4_block_trace_t *)ctx;
     if (trace->calls < 8) {
@@ -294,6 +302,34 @@ static void test_cg_day4_block_partial_numeric_failure_preserves_productive_step
     ASSERT_NEAR(X[2], 0.0, 0.0);
     ASSERT_NEAR(X[3], 0.0, 0.0);
     ASSERT_NEAR(history[0], -1.0, 0.0);
+    sparse_free(A);
+}
+
+static void test_cg_day4_block_metric_failure_retains_completed_step(void) {
+    SparseMatrix *A = cg_day4_block_diagonal(1.0, 1.0);
+    ASSERT_NOT_NULL(A);
+    if (!A)
+        return;
+    const double B[] = {0x1p600, 0x1p-600};
+    double X[] = {0.0, 0.0};
+    double history[] = {-1.0};
+    sparse_iter_opts_t opts = {
+        .max_iter = 2,
+        .tol = 0.0,
+        .residual_history = history,
+        .residual_history_len = 1,
+    };
+    sparse_iter_result_t result = {0};
+    ASSERT_ERR(sparse_cg_solve_block(A, B, 1, X, &opts,
+                                     cg_day4_block_underflow_residual_preconditioner, NULL,
+                                     &result),
+               SPARSE_ERR_NUMERIC);
+    ASSERT_EQ(result.iterations, 1);
+    ASSERT_EQ(result.residual_history_count, 0);
+    ASSERT_TRUE(isnan(result.residual_norm));
+    ASSERT_NEAR(history[0], -1.0, 0.0);
+    ASSERT_NEAR(X[0], 0x1p600, 0.0);
+    ASSERT_TRUE(X[1] > 0.0 && isfinite(X[1]));
     sparse_free(A);
 }
 

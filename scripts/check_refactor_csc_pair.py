@@ -219,12 +219,11 @@ def check_pair(path: Path, replica: int, candidate_commit: str, checkout: Path,
     for field in RUNNER_CLASS:
         common.required_str(runner.get(field), RULE, f"runner.{field}")
     common.required_str(runner.get("runner_label"), RULE, "runner.runner_label")
-    hosted_class = (
-        runner["runner_image"] == "macos15"
-        and runner["os"].startswith("macOS-15.")
-    )
-    if not ((runner["runner_image"] == "dedicated-macos-intel" if dedicated else
-             hosted_class) and runner["architecture"] == "x86_64"):
+    hosted_class = runner["runner_image"] == "macos15" and runner["os"].startswith("macOS-15.")
+    dedicated_class = (runner["runner_image"] == "dedicated-macos-intel" and
+                       runner["os"].startswith("macOS-"))
+    if not ((dedicated_class if dedicated else hosted_class) and
+            runner["architecture"] == "x86_64"):
         reject("runner is outside the reviewed macOS Intel class")
     if (run.get("argv"), run.get("warmup_pairs"), run.get("measured_pairs"),
         run.get("timeout_seconds_per_side"), run.get("metric"), run.get("metric_units"),

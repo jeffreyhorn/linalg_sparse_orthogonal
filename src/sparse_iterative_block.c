@@ -229,14 +229,16 @@ sparse_err_t sparse_cg_solve_block(const SparseMatrix *A, const double *B, idx_t
             /* R(:,k) -= alpha * AP(:,k) */
             vec_axpy(-alpha, &AP[n * k], &R[n * k], n);
 
-            rnorms[k] = vec_norm2(&R[n * k], n);
-            double rel = s217_iter_relative_residual(rnorms[k], bnorms[k]);
-            if (!isfinite(rel) || !s217_iter_vector_finite(&X[n * k], n))
+            if (!s217_iter_vector_finite(&X[n * k], n) || !s217_iter_vector_finite(&R[n * k], n))
                 goto block_cg_numeric_failure;
             if (!any_updated) {
                 any_updated = 1;
                 completed++;
             }
+            rnorms[k] = vec_norm2(&R[n * k], n);
+            double rel = s217_iter_relative_residual(rnorms[k], bnorms[k]);
+            if (!isfinite(rel))
+                goto block_cg_numeric_failure;
             if (rel <= o->tol) {
                 conv[k] = BLOCK_CG_CONVERGED;
                 vec_zero(&P[n * k], n);

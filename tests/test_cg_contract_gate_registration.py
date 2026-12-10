@@ -10,6 +10,7 @@ CMAKE = ROOT / "CMakeLists.txt"
 ITERATIVE = ROOT / "tests" / "test_iterative.c"
 BLOCK = ROOT / "tests" / "test_block_solvers.c"
 THREADS = ROOT / "tests" / "test_threads.c"
+PUBLIC_HEADER = ROOT / "include" / "sparse_iterative.h"
 WORKFLOWS = (
     ROOT / ".github" / "workflows" / "ci.yml",
     ROOT / ".github" / "workflows" / "macos-ci.yml",
@@ -69,6 +70,15 @@ def main() -> None:
         source = owner.read_text(encoding="utf-8")
         for test_name in test_names:
             require_contains(source, test_name, owner=owner)
+
+    public_header = PUBLIC_HEADER.read_text(encoding="utf-8")
+    for needle in (
+        "Other solvers retain solver-specific callback",
+        "Other solvers retain solver-specific counting semantics.",
+        "The tested\n * concurrent-solve guarantee is CG-specific",
+        "including columns already\n * converged or broken down",
+    ):
+        require_contains(public_header, needle, owner=PUBLIC_HEADER)
 
     for workflow in WORKFLOWS:
         source = workflow.read_text(encoding="utf-8")

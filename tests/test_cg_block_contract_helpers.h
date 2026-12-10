@@ -67,6 +67,7 @@ typedef enum {
     CG_DAY4_BLOCK_PRECOND_NEGATIVE,
     CG_DAY4_BLOCK_PRECOND_NONFINITE,
     CG_DAY4_BLOCK_PRECOND_ZERO_THEN_NONFINITE,
+    CG_DAY8_BLOCK_PRECOND_ZERO_THEN_POSITIVE,
     CG_DAY8_BLOCK_PRECOND_POSITIVE_THEN_ZERO,
     CG_DAY8_BLOCK_PRECOND_POSITIVE_THEN_NEGATIVE,
     CG_DAY8_BLOCK_PRECOND_POSITIVE_THEN_NONFINITE,
@@ -84,6 +85,7 @@ static sparse_err_t cg_day4_block_classifying_preconditioner(const void *ctx, id
     for (idx_t i = 0; i < n; i++) {
         if (state->mode == CG_DAY4_BLOCK_PRECOND_ZERO ||
             (state->mode == CG_DAY4_BLOCK_PRECOND_ZERO_THEN_NONFINITE && state->calls == 1) ||
+            (state->mode == CG_DAY8_BLOCK_PRECOND_ZERO_THEN_POSITIVE && state->calls == 1) ||
             (state->mode == CG_DAY8_BLOCK_PRECOND_POSITIVE_THEN_ZERO && state->calls > 1))
             z[i] = 0.0;
         else if (state->mode == CG_DAY4_BLOCK_PRECOND_NEGATIVE ||
@@ -471,6 +473,38 @@ static void test_cg_day8_block_cancellation_retains_completed_state(void) {
             ASSERT_EQ(preconditioner.calls, 3);
         }
     }
+
+    double X[] = {0.0, 0.0, 0.0, 0.0};
+    double history[] = {-1.0, -1.0};
+    cg_day4_block_preconditioner_t preconditioner = {
+        .mode = CG_DAY8_BLOCK_PRECOND_ZERO_THEN_POSITIVE,
+    };
+    cg_day4_block_trace_t progress = {
+        .phase_matches = 1,
+        .cancel_on_call = 2,
+    };
+    sparse_iter_opts_t opts = {
+        .max_iter = 4,
+        .tol = 0x1p-50,
+        .progress_cb = cg_day4_block_progress_callback,
+        .progress_user = &progress,
+        .residual_history = history,
+        .residual_history_len = 2,
+    };
+    sparse_iter_result_t result = {0};
+    ASSERT_ERR(sparse_cg_solve_block(A, B, 2, X, &opts, cg_day4_block_classifying_preconditioner,
+                                     &preconditioner, &result),
+               SPARSE_ERR_CANCELLED);
+    ASSERT_EQ(result.iterations, 1);
+    ASSERT_EQ(result.residual_history_count, 1);
+    ASSERT_TRUE(result.breakdown);
+    ASSERT_NEAR(result.residual_norm, 1.0, 0.0);
+    ASSERT_NEAR(history[0], 1.0, 0.0);
+    ASSERT_NEAR(X[0], 0.0, 0.0);
+    ASSERT_NEAR(X[2], 2.0 / 3.0, 1e-15);
+    ASSERT_EQ(preconditioner.calls, 3);
+    ASSERT_EQ(progress.calls, 2);
+    ASSERT_TRUE(progress.phase_matches);
     sparse_free(A);
 }
 

@@ -90,20 +90,23 @@ typedef struct {
                                             tracks the last N residual norms and declares stagnation
                                             if max/min in the window differ by less than 1%.
                                             0 = disabled (default). Typical value: 10-20. */
-    sparse_scalar_t *residual_history; /**< Caller-owned array for completed-update residual norms.
-                                            For CG, each completed scalar or shared block update
+    sparse_scalar_t *residual_history; /**< Caller-owned array for solver residual samples. For CG,
+                                            each completed scalar or shared block update
                                             contributes one post-update ||r_k||/||b|| sample; an
                                             initial check or pre-update breakdown contributes none.
-                                            The solver does not allocate, retain, or free the
-                                          buffer. On non-convergence or cancellation, only the first
-                                            result.residual_history_count entries are meaningful.
-                                            NULL = no recording (default). */
+                                            Other solvers retain their solver-specific sampling
+                                            behavior. The solver does not allocate, retain, or free
+                                            the buffer. On non-convergence or cancellation, only the
+                                          first result.residual_history_count entries are
+                                          meaningful. NULL = no recording (default). */
     idx_t residual_history_len;        /**< Capacity of the residual_history array. The solver
                                             writes at most this many entries. */
-    sparse_iter_callback_fn callback;  /**< Verbose callback. If non-NULL, called once before each
-                                            attempted update, with a zero-based iteration equal to
-                                            the number of updates already completed. It replaces
-                                            fprintf(stderr); NULL uses default verbose behavior. */
+    sparse_iter_callback_fn callback;  /**< Verbose callback replacing fprintf(stderr) when
+                                            non-NULL. For CG, it is called once before each attempted
+                                            update, with a zero-based iteration equal to completed
+                                            updates. Other solvers retain solver-specific callback
+                                            cadence and iteration numbering. NULL uses default
+                                            verbose behavior. */
     void *callback_ctx;                /**< Context pointer passed to callback. */
     /** Optional progress / cancellation callback. Invoked at the top of
      *  each solver iteration with
@@ -176,8 +179,10 @@ typedef struct {
  * or no entries were recorded.
  */
 typedef struct {
-    idx_t iterations;              /**< Number of completed updates. For block CG, one is counted
-                                        for a shared step iff at least one column updates X and R. */
+    idx_t iterations;              /**< Solver-reported iteration count. For scalar CG, this is the
+                                        number of completed x/r updates. For block CG, one is counted
+                                        for a shared step iff at least one column updates X and R.
+                                        Other solvers retain solver-specific counting semantics. */
     sparse_scalar_t residual_norm; /**< Final true relative residual on a completed
                                         selected solve; 0 for a successful zero RHS,
                                         NaN on selected computed numeric failures. */
@@ -240,9 +245,11 @@ typedef sparse_err_t (*sparse_precond_fn)(const void *ctx, idx_t n, const sparse
  * repeated-run iterative prepare/growth paths leave either an empty handle or
  * the previously usable handle capacity intact; callers should still treat
  * SPARSE_ERR_ALLOC as a failed prepare/solve and retry only after handling the
- * error. One handle must not be used by concurrent solves. Distinct handles,
- * one-shot solves, and matrix-free calls may execute concurrently when their
- * caller-owned vectors and callback contexts are also distinct.
+ * error. One handle must not be used by concurrent solves. The tested
+ * concurrent-solve guarantee is CG-specific: distinct CG handles, one-shot CG
+ * solves, and matrix-free CG calls may execute concurrently when their
+ * caller-owned vectors and callback contexts are also distinct. This statement
+ * does not extend that guarantee to GMRES or MINRES handles.
  */
 typedef struct {
     void *internal_state; /**< Opaque internal repeated-run workspace owner.
@@ -505,6 +512,9 @@ sparse_err_t sparse_solve_gmres_with_handle(const SparseMatrix *A, const sparse_
  * set if aggregate stagnation stops active columns. Normal exits perform one
  * final shared matrix-vector product, report the maximum true relative
  * residual, and return SPARSE_OK only when every column satisfies tolerance.
+ * On progress cancellation, the reported recurrence residual is the maximum
+ * current relative residual across all columns, including columns already
+ * converged or broken down; no final true-residual verification is implied.
  *
  * @param A           SPD coefficient matrix (not modified).
  * @param B           RHS matrix, n × nrhs column-major.
@@ -515,9 +525,9 @@ sparse_err_t sparse_solve_gmres_with_handle(const SparseMatrix *A, const sparse_
  * @param opts        Solver options (NULL for defaults).
  * @param precond     Preconditioner callback (NULL for none). Applied per-column.
  * @param precond_ctx Context pointer passed to precond.
- * @param result      Output: iterations = max across columns, residual = max
- *                    across columns (may be NULL). Populated after per-column
- *                    solves complete; on hard errors, fields are
+ * @param result      Output: iterations = completed shared updates, residual =
+ *                    max across columns (may be NULL). Populated after
+ *                    per-column solves complete; on hard errors, fields are
  *                    best-effort/unspecified. A computed numeric failure
  *                    sets converged=0 and residual_norm=NaN; X may be
  *                    partially updated.

@@ -161,10 +161,13 @@ sparse_err_t sparse_cg_solve_block(const SparseMatrix *A, const double *B, idx_t
     for (idx_t attempt = 0; attempt < o->max_iter; attempt++) {
         idx_t active_columns = 0;
         double max_preupdate_rel = 0.0;
+        double max_current_rel = 0.0;
         for (idx_t k = 0; k < nrhs; k++) {
+            double rel = s217_iter_relative_residual(rnorms[k], bnorms[k]);
+            if (rel > max_current_rel)
+                max_current_rel = rel;
             if (conv[k] != BLOCK_CG_ACTIVE)
                 continue;
-            double rel = s217_iter_relative_residual(rnorms[k], bnorms[k]);
             if (rel <= o->tol) {
                 conv[k] = BLOCK_CG_CONVERGED;
                 vec_zero(&P[n * k], n);
@@ -185,7 +188,7 @@ sparse_err_t sparse_cg_solve_block(const SparseMatrix *A, const double *B, idx_t
                 .elapsed_s = s29_iter_now_s() - block_cg_phase_start_s,
             };
             if (o->progress_cb(&progress, o->progress_user) != 0) {
-                s229_iter_terminal_result(result, completed, max_preupdate_rel, 0, stagnated,
+                s229_iter_terminal_result(result, completed, max_current_rel, 0, stagnated,
                                           any_breakdown, s229_iter_history_published_count(&rh));
                 sparse_iter_stag_free(&stag);
                 sparse_iter_workspace_free(&workspace);

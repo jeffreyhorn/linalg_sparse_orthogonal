@@ -58,6 +58,7 @@ typedef enum {
     CG_DAY4_BLOCK_PRECOND_ZERO,
     CG_DAY4_BLOCK_PRECOND_NEGATIVE,
     CG_DAY4_BLOCK_PRECOND_NONFINITE,
+    CG_DAY4_BLOCK_PRECOND_ZERO_THEN_NONFINITE,
     CG_DAY8_BLOCK_PRECOND_POSITIVE_THEN_ZERO,
     CG_DAY8_BLOCK_PRECOND_POSITIVE_THEN_NEGATIVE,
     CG_DAY8_BLOCK_PRECOND_POSITIVE_THEN_NONFINITE,
@@ -74,12 +75,14 @@ static sparse_err_t cg_day4_block_classifying_preconditioner(const void *ctx, id
     state->calls++;
     for (idx_t i = 0; i < n; i++) {
         if (state->mode == CG_DAY4_BLOCK_PRECOND_ZERO ||
+            (state->mode == CG_DAY4_BLOCK_PRECOND_ZERO_THEN_NONFINITE && state->calls == 1) ||
             (state->mode == CG_DAY8_BLOCK_PRECOND_POSITIVE_THEN_ZERO && state->calls > 1))
             z[i] = 0.0;
         else if (state->mode == CG_DAY4_BLOCK_PRECOND_NEGATIVE ||
                  (state->mode == CG_DAY8_BLOCK_PRECOND_POSITIVE_THEN_NEGATIVE && state->calls > 1))
             z[i] = -r[i];
         else if (state->mode == CG_DAY4_BLOCK_PRECOND_NONFINITE ||
+                 state->mode == CG_DAY4_BLOCK_PRECOND_ZERO_THEN_NONFINITE ||
                  (state->mode == CG_DAY8_BLOCK_PRECOND_POSITIVE_THEN_NONFINITE && state->calls > 1))
             z[i] = NAN;
         else
@@ -248,6 +251,49 @@ static void test_cg_day4_block_preconditioner_classification_probe(void) {
                SPARSE_ERR_NUMERIC);
     ASSERT_EQ(nonfinite.calls, 1);
     ASSERT_TRUE(isnan(nonfinite_result.residual_norm));
+
+    double mixed_X[] = {0.0, 0.0};
+    cg_day4_block_preconditioner_t mixed = {
+        .mode = CG_DAY4_BLOCK_PRECOND_ZERO_THEN_NONFINITE,
+    };
+    sparse_iter_result_t mixed_result = {0};
+    ASSERT_ERR(sparse_cg_solve_block(A, B, 2, mixed_X, &opts,
+                                     cg_day4_block_classifying_preconditioner, &mixed,
+                                     &mixed_result),
+               SPARSE_ERR_NUMERIC);
+    ASSERT_EQ(mixed.calls, 2);
+    ASSERT_TRUE(mixed_result.breakdown);
+    ASSERT_FALSE(mixed_result.stagnated);
+    ASSERT_EQ(mixed_result.iterations, 0);
+    ASSERT_EQ(mixed_result.residual_history_count, 0);
+    ASSERT_TRUE(isnan(mixed_result.residual_norm));
+    sparse_free(A);
+}
+
+static void test_cg_day4_block_partial_numeric_failure_preserves_productive_step(void) {
+    SparseMatrix *A = cg_day4_block_diagonal(1.0, 0x1p600);
+    ASSERT_NOT_NULL(A);
+    if (!A)
+        return;
+    const double B[] = {1.0, 0.0, 0.0, 0x1p300};
+    double X[] = {0.0, 0.0, 0.0, 0.0};
+    double history[] = {-1.0};
+    sparse_iter_opts_t opts = {
+        .max_iter = 2,
+        .tol = 0x1p-40,
+        .residual_history = history,
+        .residual_history_len = 1,
+    };
+    sparse_iter_result_t result = {0};
+    ASSERT_ERR(sparse_cg_solve_block(A, B, 2, X, &opts, NULL, NULL, &result), SPARSE_ERR_NUMERIC);
+    ASSERT_EQ(result.iterations, 1);
+    ASSERT_EQ(result.residual_history_count, 0);
+    ASSERT_TRUE(isnan(result.residual_norm));
+    ASSERT_NEAR(X[0], 1.0, 0.0);
+    ASSERT_NEAR(X[1], 0.0, 0.0);
+    ASSERT_NEAR(X[2], 0.0, 0.0);
+    ASSERT_NEAR(X[3], 0.0, 0.0);
+    ASSERT_NEAR(history[0], -1.0, 0.0);
     sparse_free(A);
 }
 

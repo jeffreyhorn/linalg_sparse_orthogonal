@@ -401,8 +401,24 @@ static void test_cg_day9_reuse_after_all_terminal_classes(void) {
                SPARSE_ERR_CANCELLED);
     ASSERT_EQ(cancel.calls, 2);
     ASSERT_EQ(cancelled_result.iterations, 1);
+    ASSERT_EQ(cancelled_result.residual_history_count, 1);
     ASSERT_TRUE(isfinite(cancelled_history[0]));
     ASSERT_TRUE(workspace->double_mem == stable_mem);
+
+    double mf_cancelled_x[] = {0.0, 0.0};
+    double mf_cancelled_history[] = {-3.0, -3.0};
+    cg_day9_cancel_trace_t mf_cancel = {.cancel_on_call = 2};
+    sparse_iter_opts_t mf_cancelled_opts = cancelled_opts;
+    mf_cancelled_opts.residual_history = mf_cancelled_history;
+    mf_cancelled_opts.progress_user = &mf_cancel;
+    sparse_iter_result_t mf_cancelled_result = {0};
+    ASSERT_ERR(sparse_solve_cg_mf(sparse_matvec_cb, A, 2, b, mf_cancelled_x, &mf_cancelled_opts,
+                                  NULL, NULL, &mf_cancelled_result),
+               SPARSE_ERR_CANCELLED);
+    ASSERT_EQ(mf_cancel.calls, 2);
+    ASSERT_EQ(mf_cancelled_result.iterations, 1);
+    ASSERT_EQ(mf_cancelled_result.residual_history_count, 1);
+    ASSERT_TRUE(isfinite(mf_cancelled_history[0]));
 
     /* A final known-good run uses fresh result, history, and callback contexts
      * and must reproduce the independent two-step diagonal solution. */

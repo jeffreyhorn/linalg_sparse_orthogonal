@@ -625,6 +625,7 @@ int main(void) {
     RUN_TEST(test_cg_day4_block_partial_breakdown_preserves_good_column);
     RUN_TEST(test_cg_day4_block_frozen_contract_discrepancy_probe);
     RUN_TEST(test_cg_day4_block_preconditioner_classification_probe);
+    RUN_TEST(test_cg_day4_block_partial_numeric_failure_preserves_productive_step);
     RUN_TEST(test_cg_day5_block_aggregation_oracle_rejects_mutations);
     RUN_TEST(test_cg_day8_block_observability_and_stagnation);
     RUN_TEST(test_cg_day8_block_cancellation_retains_completed_state);

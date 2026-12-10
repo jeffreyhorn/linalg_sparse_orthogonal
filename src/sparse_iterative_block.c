@@ -233,7 +233,10 @@ sparse_err_t sparse_cg_solve_block(const SparseMatrix *A, const double *B, idx_t
             double rel = s217_iter_relative_residual(rnorms[k], bnorms[k]);
             if (!isfinite(rel) || !s217_iter_vector_finite(&X[n * k], n))
                 goto block_cg_numeric_failure;
-            any_updated = 1;
+            if (!any_updated) {
+                any_updated = 1;
+                completed++;
+            }
             if (rel <= o->tol) {
                 conv[k] = BLOCK_CG_CONVERGED;
                 vec_zero(&P[n * k], n);
@@ -252,7 +255,6 @@ sparse_err_t sparse_cg_solve_block(const SparseMatrix *A, const double *B, idx_t
                 max_postupdate_rel = rel;
         }
         reshist_record(&rh, max_postupdate_rel);
-        completed++;
         if (completed == o->max_iter)
             break;
 
@@ -348,7 +350,8 @@ sparse_err_t sparse_cg_solve_block(const SparseMatrix *A, const double *B, idx_t
     return all_converged ? SPARSE_OK : SPARSE_ERR_NOT_CONVERGED;
 
 block_cg_numeric_failure:
-    s217_iter_numeric_result(result, completed, s229_iter_history_published_count(&rh));
+    s229_iter_terminal_result(result, completed, NAN, 0, stagnated, any_breakdown,
+                              s229_iter_history_published_count(&rh));
     sparse_iter_stag_free(&stag);
     sparse_iter_workspace_free(&workspace);
     return SPARSE_ERR_NUMERIC;

@@ -321,10 +321,8 @@ sparse_err_t sparse_solve_cg_with_workspace_internal(const SparseMatrix *A, cons
                 .elapsed_s = s29_iter_now_s() - cg_phase_start_s,
             };
             if (o->progress_cb(&pp, o->progress_user) != 0) {
-                if (result) {
-                    result->iterations = completed;
-                    result->residual_norm = rel_res;
-                }
+                s229_iter_terminal_result(result, completed, rel_res, 0, stagnated, breakdown,
+                                          s229_iter_history_published_count(&rh));
                 sparse_iter_stag_free(&stag);
                 return SPARSE_ERR_CANCELLED;
             }
@@ -555,10 +553,8 @@ sparse_err_t sparse_solve_cg_mf(sparse_matvec_fn matvec, const void *matvec_ctx,
                 .elapsed_s = s29_iter_now_s() - cg_mf_phase_start_s,
             };
             if (o->progress_cb(&pp, o->progress_user) != 0) {
-                if (result) {
-                    result->iterations = completed;
-                    result->residual_norm = rel_res;
-                }
+                s229_iter_terminal_result(result, completed, rel_res, 0, stagnated, breakdown,
+                                          s229_iter_history_published_count(&rh));
                 sparse_iter_stag_free(&stag);
                 sparse_iter_workspace_free(&workspace);
                 return SPARSE_ERR_CANCELLED;

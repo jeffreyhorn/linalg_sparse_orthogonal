@@ -64,6 +64,28 @@ static inline void s217_iter_numeric_result(sparse_iter_result_t *result, idx_t 
         result->residual_history_count = history_count;
     }
 }
+
+/* CG-family helpers shared only where the public contracts are identical. */
+static inline int s229_iter_cg_opts_valid(const sparse_iter_opts_t *opts) {
+    return opts->max_iter >= 0 && isfinite(opts->tol) && opts->tol >= 0.0;
+}
+
+static inline idx_t s229_iter_history_published_count(const reshist_t *history) {
+    return history->count < history->len ? history->count : history->len;
+}
+
+static inline void s229_iter_terminal_result(sparse_iter_result_t *result, idx_t iterations,
+                                             double residual_norm, int converged, int stagnated,
+                                             int breakdown, idx_t history_count) {
+    if (result) {
+        result->iterations = iterations;
+        result->residual_norm = residual_norm;
+        result->converged = converged;
+        result->stagnated = stagnated;
+        result->breakdown = breakdown;
+        result->residual_history_count = history_count;
+    }
+}
 sparse_err_t sparse_iter_stag_init(stag_tracker_t *st, idx_t window);
 void sparse_iter_stag_free(stag_tracker_t *st);
 void sparse_iter_stag_record(stag_tracker_t *st, double residual);

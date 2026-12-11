@@ -1,4 +1,5 @@
 #include "sparse_cholesky.h"
+#include "sparse_iterative.h"
 #include "sparse_lu.h"
 #include "sparse_matrix.h"
 #include "sparse_types.h"
@@ -7,6 +8,7 @@
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 /* ═══════════════════════════════════════════════════════════════════════
  * Thread helpers
@@ -670,6 +672,133 @@ static void test_concurrent_insert(void) {
 #endif /* SPARSE_MUTEX */
 
 /* ═══════════════════════════════════════════════════════════════════════
+ * Test: independent reusable and matrix-free CG contexts
+ * ═══════════════════════════════════════════════════════════════════════ */
+
+typedef struct {
+    const SparseMatrix *A;
+    int thread_id;
+    int use_matrix_free;
+    int success;
+    idx_t solves;
+    idx_t verbose_calls;
+    idx_t progress_calls;
+    idx_t preconditioner_calls;
+    idx_t operator_calls;
+} cg_thread_arg_t;
+
+static sparse_err_t cg_thread_identity_preconditioner(const void *ctx, idx_t n, const double *r,
+                                                      double *z) {
+    cg_thread_arg_t *arg = (cg_thread_arg_t *)ctx;
+    arg->preconditioner_calls++;
+    for (idx_t i = 0; i < n; i++)
+        z[i] = r[i];
+    return SPARSE_OK;
+}
+
+static sparse_err_t cg_thread_identity_operator(const void *ctx, idx_t n, const double *x,
+                                                double *y) {
+    cg_thread_arg_t *arg = (cg_thread_arg_t *)ctx;
+    arg->operator_calls++;
+    for (idx_t i = 0; i < n; i++)
+        y[i] = x[i];
+    return SPARSE_OK;
+}
+
+static void cg_thread_verbose_callback(const sparse_iter_progress_t *progress, void *ctx) {
+    cg_thread_arg_t *arg = (cg_thread_arg_t *)ctx;
+    if (!progress || strcmp(progress->solver, "CG") != 0 || progress->iteration != 0 ||
+        progress->residual_norm != 1.0)
+        arg->success = 0;
+    arg->verbose_calls++;
+}
+
+static int cg_thread_progress_callback(const sparse_progress_t *progress, void *ctx) {
+    cg_thread_arg_t *arg = (cg_thread_arg_t *)ctx;
+    if (!progress || strcmp(progress->phase, "cg") != 0 || progress->step != 0 ||
+        progress->total != 2)
+        arg->success = 0;
+    arg->progress_calls++;
+    return 0;
+}
+
+static void *thread_independent_cg_context(void *ctx) {
+    cg_thread_arg_t *arg = (cg_thread_arg_t *)ctx;
+    const idx_t n = 4;
+    sparse_iter_handle_t handle = {0};
+    arg->success = 1;
+    if (!arg->use_matrix_free && sparse_iter_handle_prepare_cg(&handle, n) != SPARSE_OK) {
+        arg->success = 0;
+        return NULL;
+    }
+
+    for (idx_t solve = 0; solve < arg->solves; solve++) {
+        double b[4], x[4] = {0.0};
+        for (idx_t i = 0; i < n; i++)
+            b[i] = (double)(arg->thread_id + 1) * (double)(i + 1) + (double)solve;
+        sparse_iter_opts_t opts = {
+            .max_iter = 2,
+            .tol = 0x1p-40,
+            .callback = cg_thread_verbose_callback,
+            .callback_ctx = arg,
+            .progress_cb = cg_thread_progress_callback,
+            .progress_user = arg,
+        };
+        sparse_iter_result_t result = {0};
+        sparse_err_t status =
+            arg->use_matrix_free
+                ? sparse_solve_cg_mf(cg_thread_identity_operator, arg, n, b, x, &opts,
+                                     cg_thread_identity_preconditioner, arg, &result)
+                : sparse_solve_cg_with_handle(arg->A, b, x, &opts,
+                                              cg_thread_identity_preconditioner, arg, &result,
+                                              &handle);
+        if (status != SPARSE_OK || !result.converged || result.iterations != 1 ||
+            result.residual_norm != 0.0) {
+            arg->success = 0;
+            break;
+        }
+        for (idx_t i = 0; i < n; i++) {
+            if (x[i] != b[i])
+                arg->success = 0;
+        }
+    }
+
+    sparse_iter_handle_free(&handle);
+    return NULL;
+}
+
+static void test_independent_cg_handle_and_matrix_free_threads(void) {
+    SparseMatrix *identity = sparse_create(4, 4);
+    ASSERT_NOT_NULL(identity);
+    if (!identity)
+        return;
+    for (idx_t i = 0; i < 4; i++)
+        ASSERT_ERR(sparse_insert(identity, i, i, 1.0), SPARSE_OK);
+
+    test_thread_t threads[4];
+    cg_thread_arg_t args[4] = {0};
+    for (int thread = 0; thread < 4; thread++) {
+        args[thread].A = identity;
+        args[thread].thread_id = thread;
+        args[thread].use_matrix_free = thread % 2;
+        args[thread].solves = 64;
+        ASSERT_EQ(
+            test_thread_create(&threads[thread], thread_independent_cg_context, &args[thread]), 0);
+    }
+
+    for (int thread = 0; thread < 4; thread++) {
+        ASSERT_EQ(test_thread_join(&threads[thread]), 0);
+        ASSERT_TRUE(args[thread].success);
+        ASSERT_EQ(args[thread].verbose_calls, args[thread].solves);
+        ASSERT_EQ(args[thread].progress_calls, args[thread].solves);
+        ASSERT_EQ(args[thread].preconditioner_calls, args[thread].solves);
+        ASSERT_EQ(args[thread].operator_calls,
+                  args[thread].use_matrix_free ? 3 * args[thread].solves : 0);
+    }
+    sparse_free(identity);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
  * Test runner
  * ═══════════════════════════════════════════════════════════════════════ */
 
@@ -688,6 +817,9 @@ int main(void) {
     /* Concurrent norminf (Sprint 11 Day 6) */
     RUN_TEST(test_concurrent_norminf);
     RUN_TEST(test_concurrent_norminf_and_solve);
+
+    /* Independent CG workspace and callback contexts (Sprint 229 Day 10) */
+    RUN_TEST(test_independent_cg_handle_and_matrix_free_threads);
 
     /* Concurrent insert — only safe with SPARSE_MUTEX (pool/nnz are shared state) */
 #ifdef SPARSE_MUTEX

@@ -101,6 +101,17 @@ class DedicatedEvidenceTests(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertIn("host", report["detail"])
 
+    def test_non_macos_dedicated_host_is_rejected(self) -> None:
+        path = self.root / "sprint225-v4-pair-1234-1-2"
+        run_path = path / "run.json"
+        run = json.loads(run_path.read_text())
+        run["runner"]["os"] = "Linux-6.8.0-x86_64"
+        run_path.write_text(json.dumps(run))
+        rehash(path)
+        report, code = self.decision()
+        self.assertEqual(code, 2)
+        self.assertIn("macOS Intel class", report["detail"])
+
     def test_overlapping_replica_windows_are_rejected(self) -> None:
         path = self.root / "sprint225-v4-pair-1234-1-1"
         run_path = path / "run.json"

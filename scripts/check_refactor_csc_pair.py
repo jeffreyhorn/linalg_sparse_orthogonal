@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recompute the Sprint 225 same-machine timing decision from three raw pairs."""
+"""Recompute the Sprint 225 matched-runner-class decision from raw pairs."""
 
 from __future__ import annotations
 
@@ -31,6 +31,10 @@ EXPECTED_ARGV = ["build/bench_refactor_csc", *COMMAND]
 RUNNER_CLASS = (
     "runner_image", "runner_image_version", "os", "architecture",
     "cpu_model", "compiler_path", "compiler_version",
+)
+MATCHED_RUNNER_CLASS = (
+    "runner_image", "architecture", "cpu_model", "compiler_path",
+    "compiler_version",
 )
 SHA_FIELDS = ("executable_sha256", "library_sha256", "benchmark_source_sha256",
               "makefile_sha256", "fixture_sha256")
@@ -215,9 +219,11 @@ def check_pair(path: Path, replica: int, candidate_commit: str, checkout: Path,
     for field in RUNNER_CLASS:
         common.required_str(runner.get(field), RULE, f"runner.{field}")
     common.required_str(runner.get("runner_label"), RULE, "runner.runner_label")
-    if not ((runner["runner_image"] == "dedicated-macos-intel" if dedicated else
-             runner["runner_image"].lower().startswith("macos")) and
-            runner["os"].lower().startswith("macos") and runner["architecture"] == "x86_64"):
+    hosted_class = runner["runner_image"] == "macos15" and runner["os"].startswith("macOS-15.")
+    dedicated_class = (runner["runner_image"] == "dedicated-macos-intel" and
+                       runner["os"].startswith("macOS-"))
+    if not ((dedicated_class if dedicated else hosted_class) and
+            runner["architecture"] == "x86_64"):
         reject("runner is outside the reviewed macOS Intel class")
     if (run.get("argv"), run.get("warmup_pairs"), run.get("measured_pairs"),
         run.get("timeout_seconds_per_side"), run.get("metric"), run.get("metric_units"),
@@ -337,14 +343,16 @@ def decide(root: Path, candidate_commit: str, checkout: Path,
             jobs.append(result)
         first = jobs[0]
         for job in jobs[1:]:
-            if (job["runner"], job["baseline_build"], job["candidate_build"],
+            if ({field: job["runner"][field] for field in MATCHED_RUNNER_CLASS},
+                job["baseline_build"], job["candidate_build"],
                 job["baseline_executable_sha256"], job["candidate_executable_sha256"],
                 job["run_id"], job["attempt"], job["job_key"]) != (
-                first["runner"], first["baseline_build"], first["candidate_build"],
+                {field: first["runner"][field] for field in MATCHED_RUNNER_CLASS},
+                first["baseline_build"], first["candidate_build"],
                 first["baseline_executable_sha256"], first["candidate_executable_sha256"],
                 first["run_id"], first["attempt"], first["job_key"],
             ):
-                reject("three jobs differ in runner, build, executable, or hosted identity")
+                reject("three jobs differ in runner class, build, executable, or hosted identity")
         medians = [Decimal(job["median_ratio"]) for job in jobs]
         reference = median(medians)
         spread = (max(medians) - min(medians)) / reference
@@ -356,7 +364,7 @@ def decide(root: Path, candidate_commit: str, checkout: Path,
         if any(value > REGRESSION_LIMIT for value in medians):
             reject("a job median candidate/baseline ratio exceeds 1.25", "S225_PAIR_REGRESSION")
         report.update({"status": "pass", "primary_rule": "S225_PAIR_PASS",
-                       "detail": "three same-machine paired jobs pass the one-cell timing gate"})
+                       "detail": "three matched-runner-class paired jobs pass the one-cell timing gate"})
         return report, 0
     except common.EvidenceError as exc:
         report.update({"primary_rule": exc.rule, "detail": exc.detail,

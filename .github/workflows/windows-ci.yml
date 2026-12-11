@@ -36,7 +36,7 @@ jobs:
     # image that actually carries the reviewed MSVC/CMake surface.
     runs-on: windows-2022
     env:
-      EXPECTED_WINDOWS_CTEST_COUNT: "63"
+      EXPECTED_WINDOWS_CTEST_COUNT: "66"
     steps:
       - uses: actions/checkout@v4
 
@@ -72,6 +72,59 @@ jobs:
 
       - name: Run enforced reviewed CMake execution path (ctest)
         run: ctest --test-dir build -C Release --output-on-failure
+        shell: pwsh
+
+  cg-contract:
+    name: Windows MSVC CG contract (idx${{ matrix.index_bits }})
+    runs-on: windows-2022
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        index_bits: [32, 64]
+    env:
+      EXPECTED_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Verify exact-head MSVC CG contract provenance
+        run: |
+          $actual = (git rev-parse HEAD).Trim()
+          if ($actual -ne $env:EXPECTED_SOURCE_SHA) {
+            throw "Expected exact head $env:EXPECTED_SOURCE_SHA, got $actual."
+          }
+        shell: pwsh
+
+      - name: Configure and build focused MSVC CG contract owners
+        run: |
+          cmake -S . -B "build/cg-contract-${{ matrix.index_bits }}" `
+            -G "Visual Studio 17 2022" -A x64 `
+            -DSPARSE_IDX_BITS=${{ matrix.index_bits }}
+          cmake --build "build/cg-contract-${{ matrix.index_bits }}" `
+            --config Release `
+            --target test_iterative test_block_solvers test_threads
+        shell: pwsh
+
+      - name: Prove focused MSVC CG contract discovery
+        run: |
+          $buildDir = "build/cg-contract-${{ matrix.index_bits }}"
+          $discovery = cmake -E chdir $buildDir ctest -C Release -N -L "^cg_contract$"
+          $discovery
+          foreach ($name in @("cg_contract_iterative", "cg_contract_block", "cg_contract_threads")) {
+            if (-not ($discovery | Select-String -SimpleMatch $name)) {
+              throw "Focused CG contract selector did not discover $name."
+            }
+          }
+          $line = $discovery | Select-String "Total Tests:"
+          if (-not $line -or [int]($line.ToString().Split(':')[-1].Trim()) -ne 3) {
+            throw "Expected exactly three focused CG contract tests."
+          }
+        shell: pwsh
+
+      - name: Execute focused MSVC CG contract with fixture diagnostics
+        run: cmake -E chdir "build/cg-contract-${{ matrix.index_bits }}" ctest -C Release -V -L "^cg_contract$" --timeout 120
         shell: pwsh
 
   # Validate ownership of the selected Windows PowerShell workflow material.

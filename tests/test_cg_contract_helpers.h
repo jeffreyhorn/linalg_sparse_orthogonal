@@ -209,6 +209,9 @@ static int cg_oracle_progress_callback(const sparse_progress_t *progress, void *
 static int cg_oracle_observation_matches(const cg_oracle_fixture_t *fixture,
                                          const cg_oracle_observation_t *observation) {
     idx_t expected_calls = fixture->expected_iterations;
+    int reported_residual_matches = isfinite(observation->result.residual_norm) &&
+                                    fabs(observation->result.residual_norm -
+                                         observation->independent_relative_residual) <= 1e-12;
     int residual_matches = fixture->expected_status == SPARSE_OK
                                ? isfinite(observation->independent_relative_residual) &&
                                      observation->independent_relative_residual <= fixture->tol
@@ -221,7 +224,8 @@ static int cg_oracle_observation_matches(const cg_oracle_fixture_t *fixture,
            observation->preconditioner_calls == expected_calls &&
            observation->callback_calls == expected_calls &&
            observation->progress_calls == expected_calls &&
-           observation->history_count == expected_calls && residual_matches;
+           observation->history_count == expected_calls && residual_matches &&
+           reported_residual_matches;
 }
 
 static int cg_oracle_trace_matches(const cg_oracle_fixture_t *fixture,
@@ -281,7 +285,8 @@ static void cg_oracle_check_run(const cg_oracle_fixture_t *fixture, SparseMatrix
     ASSERT_TRUE(cg_oracle_observation_matches(fixture, &observation));
     ASSERT_TRUE(cg_oracle_trace_matches(fixture, &trace));
     ASSERT_TRUE(isfinite(independent_residual));
-    ASSERT_NEAR(result.residual_norm, independent_residual, 1e-12);
+    ASSERT_TRUE(isfinite(result.residual_norm));
+    ASSERT_TRUE(fabs(result.residual_norm - independent_residual) <= 1e-12);
     for (idx_t i = 0; i < fixture->n; i++)
         ASSERT_NEAR(x[i], fixture->expected_x[i], 1e-11);
     for (idx_t i = 0; i < fixture->expected_iterations; i++) {
@@ -344,6 +349,9 @@ static void test_cg_assembled_contract_oracle_rejects_mutations(void) {
     ASSERT_FALSE(cg_oracle_observation_matches(fixture, &observation));
 
     observation.independent_relative_residual = 0.0;
+    observation.result.residual_norm = NAN;
+    ASSERT_FALSE(cg_oracle_observation_matches(fixture, &observation));
+    observation.result.residual_norm = 0.0;
     observation.result.stagnated = 1;
     ASSERT_FALSE(cg_oracle_observation_matches(fixture, &observation));
     observation.result.stagnated = 0;

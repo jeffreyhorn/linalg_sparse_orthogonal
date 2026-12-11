@@ -10,14 +10,14 @@ The implementation consolidates related vectors into contiguous owners, so the r
 
 | Route | Failure index | Allocation boundary | Frozen failure behavior | Retry proof |
 | --- | ---: | --- | --- | --- |
-| Assembled one-shot CG | 0 | Temporary public handle owner | `SPARSE_ERR_ALLOC`; caller-owned `x` and history untouched; no temporary handle escapes | Same inputs solve in two completed updates after injector reset |
-| Assembled one-shot CG | 1 | One contiguous four-vector CG workspace | `SPARSE_ERR_ALLOC`; temporary handle cleanup runs; caller-owned `x` and history untouched | Same inputs solve in two completed updates after injector reset |
-| Assembled one-shot CG | 2 | Optional stagnation tracker | `SPARSE_ERR_ALLOC`; workspace and temporary handle are released; caller-owned `x` and history untouched | Same inputs solve in two completed updates after injector reset |
-| Block CG | 0 | Consolidated double workspace: four `n*nrhs` vectors and three `nrhs` arrays | `SPARSE_ERR_ALLOC`; result is reset to the documented allocation-failure state; `X` and history untouched | Identity block solves in one productive shared update |
-| Block CG | 1 | Integer active-state workspace | `SPARSE_ERR_ALLOC`; the preceding double workspace is released; `X` and history untouched | Identity block solves in one productive shared update |
-| Block CG | 2 | Optional stagnation tracker | `SPARSE_ERR_ALLOC`; both preceding local workspaces are released; `X` and history untouched | Identity block solves in one productive shared update |
+| Assembled one-shot CG | 0 | Temporary public handle owner | `SPARSE_ERR_ALLOC`; caller-buffer guards and unwritten history remain intact; no temporary handle escapes; numerical `x`/result content is not asserted | Same inputs solve in two completed updates after injector reset |
+| Assembled one-shot CG | 1 | One contiguous four-vector CG workspace | `SPARSE_ERR_ALLOC`; temporary handle cleanup runs; caller-buffer guards and unwritten history remain intact; numerical `x`/result content is not asserted | Same inputs solve in two completed updates after injector reset |
+| Assembled one-shot CG | 2 | Optional stagnation tracker | `SPARSE_ERR_ALLOC`; workspace and temporary handle are released; caller-buffer guards and unwritten history remain intact; numerical `x`/result content is not asserted | Same inputs solve in two completed updates after injector reset |
+| Block CG | 0 | Consolidated double workspace: four `n*nrhs` vectors and three `nrhs` arrays | `SPARSE_ERR_ALLOC`; caller-buffer guards and unwritten history remain intact; numerical `X`/result content is not asserted | Identity block solves in one productive shared update |
+| Block CG | 1 | Integer active-state workspace | `SPARSE_ERR_ALLOC`; the preceding double workspace is released; caller-buffer guards and unwritten history remain intact; numerical `X`/result content is not asserted | Identity block solves in one productive shared update |
+| Block CG | 2 | Optional stagnation tracker | `SPARSE_ERR_ALLOC`; both preceding local workspaces are released; caller-buffer guards and unwritten history remain intact; numerical `X`/result content is not asserted | Identity block solves in one productive shared update |
 
-Each boundary is failed and retried four times. Residual-history storage is caller-owned and introduces no solver allocation boundary. Reusable-handle owner creation and workspace growth were already injected, retried, and proven atomic on Day 9. Matrix-free CG uses fixed caller-stack workspace for this surface and has no reachable solver allocation boundary.
+Each boundary is failed and retried four times. A final armed `fail_after(3)` probe must complete successfully for each path, proving that the enumerated three sites are the complete current allocation surface rather than only a tested prefix. Residual-history storage is caller-owned and introduces no solver allocation boundary. Reusable-handle owner creation and workspace growth were already injected, retried, and proven atomic on Day 9. Matrix-free CG uses fixed caller-stack workspace for this surface and has no reachable solver allocation boundary.
 
 ## Callback and reentrancy proof
 

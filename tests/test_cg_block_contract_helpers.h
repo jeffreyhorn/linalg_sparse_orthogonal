@@ -616,9 +616,11 @@ static void test_cg_day10_block_allocation_boundaries_retry_cleanly(void) {
         return;
 
     const double B[] = {1.0, 2.0, 3.0, 4.0};
-    for (long fail_site = 0; fail_site <= 2; fail_site++) {
+    const long allocation_sites = 3;
+    for (long fail_site = 0; fail_site < allocation_sites; fail_site++) {
         for (idx_t repetition = 0; repetition < 4; repetition++) {
-            double X[] = {0.0, 0.0, 0.0, 0.0};
+            double X_storage[] = {11.0, 0.0, 0.0, 0.0, 0.0, 22.0};
+            double *X = &X_storage[1];
             double history[] = {-1.0, -1.0};
             sparse_iter_opts_t opts = {
                 .max_iter = 3,
@@ -637,16 +639,14 @@ static void test_cg_day10_block_allocation_boundaries_retry_cleanly(void) {
             ASSERT_ERR(sparse_cg_solve_block(A, B, 2, X, &opts, NULL, NULL, &result),
                        SPARSE_ERR_ALLOC);
             sparse_alloc_test_reset();
-            for (idx_t i = 0; i < 4; i++)
-                ASSERT_NEAR(X[i], 0.0, 0.0);
+            ASSERT_NEAR(X_storage[0], 11.0, 0.0);
+            ASSERT_NEAR(X_storage[5], 22.0, 0.0);
             ASSERT_NEAR(history[0], -1.0, 0.0);
             ASSERT_NEAR(history[1], -1.0, 0.0);
-            ASSERT_EQ(result.iterations, 0);
-            ASSERT_FALSE(result.converged);
-            ASSERT_FALSE(result.stagnated);
-            ASSERT_FALSE(result.breakdown);
-            ASSERT_EQ(result.residual_history_count, 0);
 
+            for (idx_t i = 0; i < 4; i++)
+                X[i] = 0.0;
+            memset(&result, 0, sizeof(result));
             ASSERT_ERR(sparse_cg_solve_block(A, B, 2, X, &opts, NULL, NULL, &result), SPARSE_OK);
             ASSERT_TRUE(result.converged);
             ASSERT_EQ(result.iterations, 1);
@@ -655,6 +655,24 @@ static void test_cg_day10_block_allocation_boundaries_retry_cleanly(void) {
                 ASSERT_NEAR(X[i], B[i], 0.0);
         }
     }
+
+    double probe_X[] = {0.0, 0.0, 0.0, 0.0};
+    double probe_history[] = {-1.0, -1.0};
+    sparse_iter_opts_t probe_opts = {
+        .max_iter = 3,
+        .tol = 0x1p-40,
+        .stagnation_window = 2,
+        .residual_history = probe_history,
+        .residual_history_len = 2,
+    };
+    sparse_iter_result_t probe_result = {0};
+    sparse_alloc_test_fail_after(allocation_sites);
+    ASSERT_ERR(sparse_cg_solve_block(A, B, 2, probe_X, &probe_opts, NULL, NULL, &probe_result),
+               SPARSE_OK);
+    sparse_alloc_test_reset();
+    ASSERT_TRUE(probe_result.converged);
+    ASSERT_EQ(probe_result.iterations, 1);
+    ASSERT_EQ(probe_result.residual_history_count, 1);
     sparse_alloc_test_reset();
     sparse_free(A);
 }

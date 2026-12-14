@@ -211,6 +211,7 @@ sparse_err_t sparse_iter_workspace_prepare_minres(sparse_iter_workspace_t *ws, i
         view->z_tmp = NULL;
     }
 
-    ws->n_capacity = n;
+    if (n > ws->n_capacity)
+        ws->n_capacity = n;
     return SPARSE_OK;
 }

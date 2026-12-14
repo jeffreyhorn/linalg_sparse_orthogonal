@@ -457,12 +457,59 @@ sparse_err_t sparse_gmres_solve_block(const SparseMatrix *A, const double *B, id
                                            solve_block_gmres_column);
 }
 
-static sparse_err_t solve_block_minres_column(const SparseMatrix *A, const double *b, double *x,
-                                              const void *opts, sparse_precond_fn precond,
-                                              const void *precond_ctx,
-                                              sparse_iter_result_t *result) {
-    return sparse_solve_minres(A, b, x, (const sparse_iter_opts_t *)opts, precond, precond_ctx,
-                               result);
+static sparse_err_t solve_block_minres_columns(const SparseMatrix *A, const double *B, idx_t nrhs,
+                                               double *X, idx_t n, const sparse_iter_opts_t *opts,
+                                               sparse_precond_fn precond, const void *precond_ctx,
+                                               sparse_iter_result_t *result) {
+    idx_t max_iters = 0;
+    double max_residual = 0.0;
+    int all_converged = 1;
+    int any_stagnated = 0;
+    int any_breakdown = 0;
+    idx_t history_count = 0;
+
+    for (idx_t k = 0; k < nrhs; k++) {
+        size_t off = (size_t)n * (size_t)k;
+        sparse_iter_opts_t column_opts = *opts;
+        if (opts->residual_history && history_count < opts->residual_history_len) {
+            column_opts.residual_history = &opts->residual_history[history_count];
+            column_opts.residual_history_len = opts->residual_history_len - history_count;
+        } else {
+            column_opts.residual_history = NULL;
+            column_opts.residual_history_len = 0;
+        }
+
+        sparse_iter_result_t column = {0};
+        sparse_err_t err =
+            sparse_solve_minres(A, &B[off], &X[off], &column_opts, precond, precond_ctx, &column);
+        history_count += column.residual_history_count;
+        if (column.iterations > max_iters)
+            max_iters = column.iterations;
+        if (column.stagnated)
+            any_stagnated = 1;
+        if (column.breakdown)
+            any_breakdown = 1;
+
+        if (err == SPARSE_ERR_NUMERIC) {
+            s229_iter_terminal_result(result, max_iters, NAN, 0, any_stagnated, any_breakdown,
+                                      history_count);
+            return err;
+        }
+        if (err != SPARSE_OK && err != SPARSE_ERR_NOT_CONVERGED) {
+            s229_iter_terminal_result(result, max_iters, column.residual_norm, 0, any_stagnated,
+                                      any_breakdown, history_count);
+            return err;
+        }
+
+        if (!column.converged)
+            all_converged = 0;
+        if (column.residual_norm > max_residual)
+            max_residual = column.residual_norm;
+    }
+
+    s229_iter_terminal_result(result, max_iters, max_residual, all_converged, any_stagnated,
+                              any_breakdown, history_count);
+    return all_converged ? SPARSE_OK : SPARSE_ERR_NOT_CONVERGED;
 }
 
 sparse_err_t sparse_minres_solve_block(const SparseMatrix *A, const double *B, idx_t nrhs,
@@ -475,25 +522,35 @@ sparse_err_t sparse_minres_solve_block(const SparseMatrix *A, const double *B, i
         return SPARSE_ERR_NULL;
     if (nrhs < 0)
         return SPARSE_ERR_BADARG;
-    if (nrhs == 0) {
-        s85_iter_result_mark_converged(result);
-        return SPARSE_OK;
-    }
     if (A->rows != A->cols)
         return SPARSE_ERR_SHAPE;
 
     idx_t n = A->rows;
 
+    const sparse_iter_opts_t *o = opts ? opts : s85_iter_cg_defaults();
+    if (o->max_iter < 0 || !isfinite(o->tol) || o->tol < 0.0)
+        return SPARSE_ERR_BADARG;
+
     /* Overflow check for j*n pointer offsets (guard before computing size_t products) */
     if (n > 0 && (size_t)nrhs > SIZE_MAX / (size_t)n)
         return SPARSE_ERR_ALLOC;
+
+    if (nrhs == 0) {
+        s85_iter_result_mark_converged(result);
+        return SPARSE_OK;
+    }
 
     if (n == 0) {
         s85_iter_result_mark_converged(result);
         return SPARSE_OK;
     }
-    return solve_block_independent_columns(A, B, nrhs, X, n, opts, precond, precond_ctx, result,
-                                           solve_block_minres_column);
+    for (idx_t k = 0; k < nrhs; k++) {
+        size_t off = (size_t)n * (size_t)k;
+        if (!s217_iter_vector_finite(&B[off], n) || !s217_iter_vector_finite(&X[off], n))
+            return SPARSE_ERR_BADARG;
+    }
+
+    return solve_block_minres_columns(A, B, nrhs, X, n, o, precond, precond_ctx, result);
 }
 
 static sparse_err_t solve_block_bicgstab_column(const SparseMatrix *A, const double *b, double *x,

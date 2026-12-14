@@ -5,6 +5,12 @@
 #include "sparse_matrix.h"
 #include "sparse_types.h"
 #include "test_framework.h"
+#include "test_minres_breakdown_helpers.h"
+#include "test_minres_contract_helpers.h"
+#include "test_minres_handle_reuse_helpers.h"
+#include "test_minres_initialization_helpers.h"
+#include "test_minres_lifecycle_helpers.h"
+#include "test_minres_recurrence_helpers.h"
 #include "test_solver_helpers.h"
 #include <math.h>
 #include <stdint.h>
@@ -1775,6 +1781,21 @@ static void test_s217_minres_final_numeric_failure_clamps_iterations(void) {
 
 int main(void) {
     TEST_SUITE_BEGIN("test_minres");
+
+    RUN_TEST(test_minres_day3_symmetric_contract_oracle);
+    RUN_TEST(test_minres_day3_oracle_rejects_mutations);
+    RUN_TEST(test_minres_day4_breakdown_and_scale_contract_oracle);
+    RUN_TEST(test_minres_day4_cancellation_contract);
+    RUN_TEST(test_minres_day4_block_contract);
+    RUN_TEST(test_minres_day6_validation_precedence);
+    RUN_TEST(test_minres_day6_initial_terminals_skip_recurrence);
+    RUN_TEST(test_minres_day6_initial_preconditioner_classification);
+    RUN_TEST(test_minres_day7_recurrence_and_final_verification);
+    RUN_TEST(test_minres_day8_handle_reuse_after_terminal_classes);
+    RUN_TEST(test_minres_day10_block_aggregate_matches_independent_columns);
+    RUN_TEST(test_minres_day10_callback_history_and_cancellation_lifecycle);
+    RUN_TEST(test_minres_day10_one_shot_and_block_allocation_sweeps);
+    RUN_TEST(test_minres_day10_nested_distinct_handle_reentrancy);
 
     RUN_TEST(test_s217_minres_tiny_rhs_not_false_success);
     RUN_TEST(test_s217_minres_nonfinite_rhs);

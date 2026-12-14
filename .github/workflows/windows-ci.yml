@@ -36,7 +36,7 @@ jobs:
     # image that actually carries the reviewed MSVC/CMake surface.
     runs-on: windows-2022
     env:
-      EXPECTED_WINDOWS_CTEST_COUNT: "66"
+      EXPECTED_WINDOWS_CTEST_COUNT: "69"
     steps:
       - uses: actions/checkout@v4
 
@@ -125,6 +125,69 @@ jobs:
 
       - name: Execute focused MSVC CG contract with fixture diagnostics
         run: cmake -E chdir "build/cg-contract-${{ matrix.index_bits }}" ctest -C Release -V -L "^cg_contract$" --timeout 120
+        shell: pwsh
+
+  minres-contract:
+    name: Windows MSVC MINRES contract (idx${{ matrix.index_bits }})
+    runs-on: windows-2022
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        index_bits: [32, 64]
+    env:
+      EXPECTED_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Verify exact-head MSVC MINRES contract provenance
+        run: |
+          $actual = (git rev-parse HEAD).Trim()
+          if ($actual -ne $env:EXPECTED_SOURCE_SHA) {
+            throw "Expected exact head $env:EXPECTED_SOURCE_SHA, got $actual."
+          }
+          $compilerOutput = & cl 2>&1
+          $compilerExit = $LASTEXITCODE
+          $compilerOutput | Select-Object -First 2
+          if ($compilerExit -ne 0 -and $compilerExit -ne 2) {
+            throw "Could not query the MSVC compiler identity (exit $compilerExit)."
+          }
+        shell: pwsh
+
+      - name: Validate focused MSVC MINRES contract registration
+        run: python tests/test_minres_contract_gate_registration.py
+        shell: pwsh
+
+      - name: Configure and build focused MSVC MINRES contract owners
+        run: |
+          cmake -S . -B "build/minres-contract-${{ matrix.index_bits }}" `
+            -G "Visual Studio 17 2022" -A x64 `
+            -DSPARSE_IDX_BITS=${{ matrix.index_bits }}
+          cmake --build "build/minres-contract-${{ matrix.index_bits }}" `
+            --config Release `
+            --target test_minres test_iterative test_stagnation
+        shell: pwsh
+
+      - name: Prove focused MSVC MINRES contract discovery
+        run: |
+          $buildDir = "build/minres-contract-${{ matrix.index_bits }}"
+          $discovery = cmake -E chdir $buildDir ctest -C Release -N -L "^minres_contract$"
+          $discovery
+          foreach ($name in @("minres_contract_core", "minres_contract_handles", "minres_contract_observability")) {
+            if (-not ($discovery | Select-String -SimpleMatch $name)) {
+              throw "Focused MINRES contract selector did not discover $name."
+            }
+          }
+          $line = $discovery | Select-String "Total Tests:"
+          if (-not $line -or [int]($line.ToString().Split(':')[-1].Trim()) -ne 3) {
+            throw "Expected exactly three focused MINRES contract tests."
+          }
+        shell: pwsh
+
+      - name: Execute focused MSVC MINRES contract with fixture diagnostics
+        run: cmake -E chdir "build/minres-contract-${{ matrix.index_bits }}" ctest -C Release -V -L "^minres_contract$" --timeout 120
         shell: pwsh
 
   # Validate ownership of the selected Windows PowerShell workflow material.

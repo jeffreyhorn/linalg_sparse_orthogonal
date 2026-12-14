@@ -351,6 +351,23 @@ if(TEST cg_contract_threads)
             TIMEOUT 120)
 endif()
 
+# Sprint 230 focused MINRES contract aliases. The three owners separate the
+# solver oracle/block/allocation corpus, prepared-handle lifecycle, and legacy
+# callback/history/stagnation coverage. MINRES does not advertise CG's
+# independent concurrent-handle guarantee, so test_threads is intentionally
+# absent from this selector.
+add_test(NAME minres_contract_core COMMAND test_minres)
+add_test(NAME minres_contract_handles COMMAND test_iterative)
+add_test(NAME minres_contract_observability COMMAND test_stagnation)
+set_tests_properties(
+    minres_contract_core
+    minres_contract_handles
+    minres_contract_observability
+    PROPERTIES
+        WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+        LABELS "minres_contract;iterative"
+        TIMEOUT 120)
+
 # Benchmarks (not part of ctest).  Several benches use POSIX-only APIs
 # (`clock_gettime(CLOCK_MONOTONIC, ...)`, `<sys/resource.h>` getrusage,
 # `<dirent.h>` directory iteration) that don't have direct MSVC

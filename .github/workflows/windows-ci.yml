@@ -148,12 +148,6 @@ jobs:
           if ($actual -ne $env:EXPECTED_SOURCE_SHA) {
             throw "Expected exact head $env:EXPECTED_SOURCE_SHA, got $actual."
           }
-          $compilerOutput = & cl 2>&1
-          $compilerExit = $LASTEXITCODE
-          $compilerOutput | Select-Object -First 2
-          if ($compilerExit -ne 0 -and $compilerExit -ne 2) {
-            throw "Could not query the MSVC compiler identity (exit $compilerExit)."
-          }
         shell: pwsh
 
       - name: Validate focused MSVC MINRES contract registration

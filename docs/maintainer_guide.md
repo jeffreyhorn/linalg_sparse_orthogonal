@@ -1054,9 +1054,11 @@ Documentation wording rules:
   convergence flags, stagnation flags, residual-history counts, and breakdown
   flags as `sparse_iter_result_t` diagnostics unless a test artifact defines
   an explicit threshold
-- treat `SPARSE_ERR_NOT_CONVERGED` as iteration-budget exhaustion for APIs that
-  document populated approximate-solution/result fields, not as a generic hard
-  failure or singularity diagnostic
+- treat `SPARSE_ERR_NOT_CONVERGED` as a normal algorithmic terminal for APIs
+  that document populated approximate-solution/result fields, not as a generic
+  hard failure or singularity diagnostic; it usually means budget exhaustion,
+  while MINRES also uses it for unresolved preconditioner/Lanczos/QR breakdown
+  and identifies that case with `result.breakdown`
 - use `result.residual_norm` carefully: iterative solvers report solve
   residuals, eigensolvers report Ritz residual summaries, and SVD reconstruction
   residuals are test-computed metrics rather than a public SVD result field

@@ -273,6 +273,9 @@ static void test_minres_day10_one_shot_and_block_allocation_sweeps(void) {
     }
 
     double scalar_probe_x[] = {0.0, 0.0};
+    double scalar_probe_history[] = {-1.0, -1.0};
+    opts.residual_history = scalar_probe_history;
+    opts.residual_history_len = 2;
     sparse_iter_result_t scalar_probe = {0};
     sparse_alloc_test_fail_after(scalar_allocations);
     sparse_err_t scalar_probe_status =

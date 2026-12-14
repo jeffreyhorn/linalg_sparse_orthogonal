@@ -8,13 +8,13 @@
 callback/history, reusable-handle, and block-aggregation behavior as one
 independently verified solver-family contract.
 
-**Current decision:** Day 12 is complete. Exact candidate
-`1c18f6d2086a9a277263b38f848dc6cbafaa1b0a` passed the frozen three-selector
-MINRES contract gate on hosted GCC 15.2.0, Apple Clang 21.0.0, and MSVC
-19.44.35230.0 at both 32- and 64-bit index widths. The accepted matrix follows
-two superseded attempts that exposed and repaired a Windows preflight issue
-and a compiler-dependent residual-oracle expression without relaxing solver
-status, tolerance, or breakdown expectations.
+**Current decision:** Day 14 local implementation and verification are
+complete. The final tree passes strict formatting/lint, direct and CMake suites
+at both index widths, the focused MINRES gate, ASan, UBSan, allocation-failure,
+and documentation checks. The contract audit found no remaining in-scope
+discrepancy. Final merge acceptance remains intentionally conditional on the
+six focused hosted compiler/width cells running against the eventual committed
+exact head; an uncommitted working tree cannot supply that provenance.
 
 ## Day-by-day ledger
 
@@ -32,6 +32,8 @@ status, tolerance, or breakdown expectations.
 | 10 | Matched mixed block aggregates against independent columns; pinned progress/callback ordering and bounded/null/short histories; swept every scalar and two-column block allocation boundary with repeated retries and canaries; and proved nested callback work on distinct reusable handles. Retained the documented no-concurrent-MINRES-claim boundary. | [Day 10 block, observability, allocation, and reentrancy closure](artifacts/day10-block-observability-allocation-and-reentrancy.md), `tests/test_minres_lifecycle_helpers.h` | Day 11 registers named Make/CTest selectors, complete helper prerequisites, and hosted discovery assertions. |
 | 11 | Registered the three-owner MINRES gate under Make and CTest; guarded helper prerequisites and required fixture registration; added exact-head, compiler-identified, bounded 32/64-bit GCC, Apple Clang, and MSVC jobs; and proved named discovery plus verbose execution locally. | [Day 11 focused portability gate](artifacts/day11-focused-portability-gate.md), `tests/test_minres_contract_gate_registration.py`, `CMakeLists.txt`, `.github/workflows/{ci,macos-ci,windows-ci}.yml` | Day 12 executes and retains accepted exact-head hosted compiler-matrix evidence. |
 | 12 | Dispatched the six-cell exact-head matrix, retained compiler/configuration/discovery/execution evidence and log hashes, diagnosed two superseded platform failures, removed a pre-environment MSVC probe, and made the extreme-scale diagonal residual oracle explicitly binary64 and underflow-safe. All six cells pass at one exact candidate. | [Day 12 hosted compiler matrix](artifacts/day12-hosted-compiler-matrix.md), PR #255, `tests/test_minres_breakdown_helpers.h` | Day 13 reviews the complete contract, public guidance, and acceptance evidence without broadening the bounded claims. |
+| 13 | Audited all six hosted cells and log identities; corrected misplaced and incomplete MINRES guidance; passed dual-width direct/CMake suites, strict lint, docs, UBSan, ASan, allocation, and focused thread checks; and repaired an ASan-detected loop-local history-buffer lifetime in the allocation probe. | [Day 13 portability evidence and quality audit](artifacts/day13-portability-evidence-and-quality-audit.md), `include/sparse_iterative.h`, `README.md`, `docs/maintainer_guide.md`, `tests/test_minres_lifecycle_helpers.h` | Day 14 reruns the final quality sequence and six exact-head hosted cells; the unrelated full TSan nested-dissection tail remains supplemental. |
+| 14 | Repeated the complete local closure sequence, audited every status-qualified assertion, and assembled the contract, test, rollback, limitation, and provenance handoff. Both direct and CMake paths pass at 32/64 bits; CTest discovers and passes 69/69 tests per width; ASan and UBSan pass. | [Day 14 final verification and handoff](artifacts/day14-final-verification-and-handoff.md) | After the sprint is committed, run the six named hosted MINRES cells at that exact SHA and retain their URLs/log hashes before merge acceptance. |
 
 ## Current implementation owners
 
@@ -249,6 +251,31 @@ candidates outside the accepted evidence set.
 3. Run the required quality and documentation checks and retain any remaining
    limitations for Day 14 closeout.
 
+All three items are complete. The accepted Day 12 evidence is fully indexed;
+all completed Day 13 checks pass. The full TSan target was stopped only in its
+unrelated nested-dissection tail after all Sprint 230 owners passed. Day 14
+will retain a focused clean TSan run and refresh the exact-head hosted matrix
+because the owner test changed.
+
+## Day 14 implementation queue
+
+1. Repeat formatting, strict lint, full direct tests, CMake/CTest parity, and
+   the focused MINRES gate at both supported index widths.
+2. Repeat ASan, UBSan, allocation-failure, documentation, and focused thread
+   checks after the Day 13 correction.
+3. Audit assertions for invalid input, numeric failure, normal breakdown,
+   cancellation, callback error, successful completion, and block aggregate
+   outcomes against only their documented publication guarantees.
+4. Publish the changed-contract summary, test inventory, commands, limits,
+   rollback notes, and deferred findings.
+5. Bind the six hosted focused cells to the eventual committed exact head.
+
+Items 1 through 4 are complete. Item 5 is a merge-acceptance action that must
+follow the sprint commit: GitHub Actions cannot check out or identify the
+current uncommitted working tree. The Day 14 packet therefore records the
+exact command and evidence requirements without reusing the superseded Day 12
+candidate as final provenance.
+
 ## Baseline commands
 
 ```sh
@@ -275,7 +302,9 @@ assertions per width.
 
 ## Claim boundary
 
-Day 12 establishes the frozen MINRES contract corpus on exact-head hosted GCC,
-Apple Clang, and MSVC at both supported index widths. It does not promote
-unrelated workflow jobs, claim simultaneous use of one reusable MINRES handle,
-or substitute for the Day 13 review and Day 14 final acceptance sweep.
+Day 13 preserves the frozen MINRES contract and audits the Day 12 hosted GCC,
+Apple Clang, and MSVC evidence at both supported index widths. Local quality
+results do not replace the Day 14 exact-head hosted refresh after the owner-test
+fix. This sprint does not promote unrelated workflow jobs, claim simultaneous
+use of one reusable MINRES handle, or extend MINRES semantics to other Krylov
+families.

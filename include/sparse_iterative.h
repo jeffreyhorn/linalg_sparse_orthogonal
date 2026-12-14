@@ -199,7 +199,9 @@ typedef struct {
                                         For CG: p^T*A*p = 0 or r^T*z = 0.
                                         For GMRES: lucky breakdown (Krylov subspace
                                         contains exact solution — converged=1 in this case).
-                                        For MINRES: Lanczos breakdown (beta = 0).
+                                        For MINRES: Lanczos or QR breakdown; final
+                                        true-residual verification decides whether
+                                        the closure is lucky convergence.
                                         For BiCGSTAB: rho=0, omega=0, or r_hat^T*v=0. */
 } sparse_iter_result_t;
 
@@ -340,26 +342,6 @@ sparse_err_t sparse_iter_handle_prepare_minres(sparse_iter_handle_t *handle, idx
  *
  * CG is applicable only to symmetric positive-definite (SPD) matrices.
  * The input x is used as the initial guess (pass a zero vector for no guess).
- * `opts->tol` must be finite and nonnegative. A zero right-hand side is
- * canonicalized to the exact zero solution. An already acceptable initial
- * guess returns with zero completed updates, and a zero iteration budget
- * reports the finite initial true residual without applying the
- * preconditioner or initializing the Lanczos recurrence.
- *
- * `result.iterations` counts finite completed solution updates. The progress
- * callback runs before each attempted update with `phase="minres"` and a
- * zero-based step equal to completed updates. The verbose callback and one
- * recurrence-residual history sample run after each completed update. Initial
- * checks and pre-update breakdowns contribute no history sample. Progress
- * cancellation retains the completed count, latest recurrence residual, and
- * stored history, but does not claim a fresh final true residual.
- *
- * A finite negative preconditioned inner product is invalid preconditioner
- * input (`SPARSE_ERR_BADARG`). A zero or positive-underflowed product is
- * breakdown. Non-finite preconditioner output or a non-finite selected
- * recurrence value is `SPARSE_ERR_NUMERIC`. Normal convergence, exhaustion,
- * stagnation, and Lanczos/QR breakdown finish with true-residual verification;
- * that residual controls convergence, including lucky breakdown.
  *
  * Algorithm: standard preconditioned CG with relative residual convergence
  * test ||r_k|| / ||b|| < tol.
@@ -626,6 +608,26 @@ sparse_err_t sparse_gmres_solve_block(const SparseMatrix *A, const sparse_scalar
  * every iteration.
  *
  * The input x is used as the initial guess (pass a zero vector for no guess).
+ * `opts->tol` must be finite and nonnegative. A zero right-hand side is
+ * canonicalized to the exact zero solution. An already acceptable initial
+ * guess returns with zero completed updates. A zero iteration budget reports
+ * the finite initial true residual without applying the preconditioner or
+ * initializing the Lanczos recurrence.
+ *
+ * `result.iterations` counts finite completed solution updates. The progress
+ * callback runs before each attempted update with `phase="minres"` and a
+ * zero-based step equal to completed updates. The verbose callback and one
+ * recurrence-residual history sample run after each completed update. Initial
+ * checks and pre-update breakdowns contribute no history sample. Progress
+ * cancellation retains the completed count, latest recurrence residual, and
+ * stored history, but does not claim a fresh final true residual.
+ *
+ * A finite negative preconditioned inner product is invalid preconditioner
+ * input (`SPARSE_ERR_BADARG`). A zero or positive-underflowed product is
+ * breakdown. Non-finite preconditioner output or a non-finite selected
+ * recurrence value is `SPARSE_ERR_NUMERIC`. Normal convergence, exhaustion,
+ * stagnation, and Lanczos/QR breakdown finish with true-residual verification;
+ * that residual controls convergence, including lucky breakdown.
  *
  * @note **Symmetry requirement:** A must be symmetric. If A is not
  *       symmetric, the behavior is undefined (the Lanczos recurrence
@@ -720,6 +722,9 @@ sparse_err_t sparse_solve_minres_with_handle(const SparseMatrix *A, const sparse
  * scalar per-column sequences concatenated in column order and globally
  * clamped to the caller's capacity. This is an independent-column adapter; it
  * does not use block Lanczos recurrences or block MINRES iteration semantics.
+ * Progress and verbose callbacks retain scalar MINRES cadence within each
+ * visited column; cancellation or another hard error stops before later
+ * columns and does not claim a fresh aggregate true residual.
  *
  * @note **Symmetry requirement:** A must be symmetric. For non-symmetric
  *       systems, use sparse_gmres_solve_block() instead.

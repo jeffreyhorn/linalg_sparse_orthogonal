@@ -41,9 +41,12 @@ prepared reusable handle unless noted otherwise.
 | Overflowed recurrence product | Identity with RHS `0x1p600` and identity preconditioner | Initial true residual remains finite but `r^Tz` overflows; `NUMERIC`, zero updates, NaN residual |
 | Final verification failure | Callback replaces a matrix diagonal with NaN after the only update | `NUMERIC`, one completed update, NaN residual; covered in both scalar routes |
 
-The true residual checks use long-double arithmetic directly over the frozen
-diagonal coefficients and vectors. They do not call production SpMV or infer
-correctness from the production status or breakdown flag.
+The true residual checks evaluate the frozen diagonal coefficients and vectors
+without calling production SpMV or inferring correctness from production
+status. Each product is explicitly rounded to binary64 before subtraction,
+then the numerator and denominator use independent scaled sum-of-squares
+accumulation. This matches the public binary64 residual model without relying
+on nonportable `long double` width or expression-contraction behavior.
 
 The `0x1p-1010` scale is deliberate. The rotation denominator remains above
 the library's absolute floor, while the next Lanczos norm is below it. That
@@ -66,9 +69,9 @@ The block probe freezes these independent expectations:
    middle column stop before any later-column work.
 
 All block matrices and RHS vectors are frozen constants. Per-column residuals
-are evaluated independently in long double. Callback and preconditioner call
-counts identify forbidden later-column execution without depending on an ABI
-column identifier.
+use the same independent, explicitly rounded binary64 diagonal oracle and
+scaled norm. Callback and preconditioner call counts identify forbidden
+later-column execution without depending on an ABI column identifier.
 
 ## Pre-repair discrepancy ledger
 

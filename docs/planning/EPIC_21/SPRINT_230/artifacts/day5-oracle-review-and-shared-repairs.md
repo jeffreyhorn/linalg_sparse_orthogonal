@@ -27,8 +27,10 @@ The review checked the following properties directly in
 - expected status, completed updates, flags, preconditioner calls, callback
   calls, and history counts are fixture constants rather than solver-derived
   values;
-- true residuals are accumulated independently in `long double` from frozen
-  coefficients; and
+- Day 3 general dense true residuals are accumulated independently in
+  `long double`, while Day 4 extreme-scale diagonal residuals force binary64
+  product rounding and use an independent scaled norm so MSVC, GCC, and Apple
+  Clang evaluate the same public residual model; and
 - every residual comparison rejects NaN and infinity before applying its
   absolute-plus-relative bound.
 

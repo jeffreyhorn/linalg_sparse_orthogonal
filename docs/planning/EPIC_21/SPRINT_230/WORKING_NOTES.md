@@ -8,11 +8,13 @@
 callback/history, reusable-handle, and block-aggregation behavior as one
 independently verified solver-family contract.
 
-**Current decision:** Day 11 is complete. MINRES conformance now has a named
-Make gate and three named CTest selectors, explicit helper ownership, and
-bounded exact-head 32/64-bit GCC, Apple Clang, and MSVC workflow paths. Local
-Make and CMake executions pass; hosted exact-head execution remains Day 12
-evidence rather than a Day 11 claim.
+**Current decision:** Day 12 is complete. Exact candidate
+`1c18f6d2086a9a277263b38f848dc6cbafaa1b0a` passed the frozen three-selector
+MINRES contract gate on hosted GCC 15.2.0, Apple Clang 21.0.0, and MSVC
+19.44.35230.0 at both 32- and 64-bit index widths. The accepted matrix follows
+two superseded attempts that exposed and repaired a Windows preflight issue
+and a compiler-dependent residual-oracle expression without relaxing solver
+status, tolerance, or breakdown expectations.
 
 ## Day-by-day ledger
 
@@ -29,6 +31,7 @@ evidence rather than a Day 11 claim.
 | 9 | Closed zero/explicit preparation, exact and smaller reuse, underprepared first use, growth, alternating dimensions, owner/slab failure injection, failed-growth atomicity, retry, and idempotent cleanup. Repaired shrinking `n_capacity` metadata and strengthened every Day 8 terminal with retained owner/slab assertions. | [Day 9 handle preparation, growth, and reuse](artifacts/day9-handle-preparation-growth-and-reuse.md), `src/sparse_iterative_workspace_internal.c`, `tests/test_iterative_handle_helpers.h`, `tests/test_minres_handle_reuse_helpers.h` | Day 10 closes mixed block, callback, history, complete allocation, and permitted reentrancy lifecycles. |
 | 10 | Matched mixed block aggregates against independent columns; pinned progress/callback ordering and bounded/null/short histories; swept every scalar and two-column block allocation boundary with repeated retries and canaries; and proved nested callback work on distinct reusable handles. Retained the documented no-concurrent-MINRES-claim boundary. | [Day 10 block, observability, allocation, and reentrancy closure](artifacts/day10-block-observability-allocation-and-reentrancy.md), `tests/test_minres_lifecycle_helpers.h` | Day 11 registers named Make/CTest selectors, complete helper prerequisites, and hosted discovery assertions. |
 | 11 | Registered the three-owner MINRES gate under Make and CTest; guarded helper prerequisites and required fixture registration; added exact-head, compiler-identified, bounded 32/64-bit GCC, Apple Clang, and MSVC jobs; and proved named discovery plus verbose execution locally. | [Day 11 focused portability gate](artifacts/day11-focused-portability-gate.md), `tests/test_minres_contract_gate_registration.py`, `CMakeLists.txt`, `.github/workflows/{ci,macos-ci,windows-ci}.yml` | Day 12 executes and retains accepted exact-head hosted compiler-matrix evidence. |
+| 12 | Dispatched the six-cell exact-head matrix, retained compiler/configuration/discovery/execution evidence and log hashes, diagnosed two superseded platform failures, removed a pre-environment MSVC probe, and made the extreme-scale diagonal residual oracle explicitly binary64 and underflow-safe. All six cells pass at one exact candidate. | [Day 12 hosted compiler matrix](artifacts/day12-hosted-compiler-matrix.md), PR #255, `tests/test_minres_breakdown_helpers.h` | Day 13 reviews the complete contract, public guidance, and acceptance evidence without broadening the bounded claims. |
 
 ## Current implementation owners
 
@@ -231,6 +234,21 @@ jobs are registered and bounded, but their exact-head results belong to Day
 4. Apply only evidence-backed portability corrections and rerun affected jobs.
 5. Separate superseded attempts from the accepted exact-head evidence set.
 
+All five items are complete. Candidate
+`1c18f6d2086a9a277263b38f848dc6cbafaa1b0a` passed all six hosted cells. The
+retained packet binds each compiler identity, exact-head job URL, three-test
+inventory, verbose execution, and job-log digest, and keeps the two diagnostic
+candidates outside the accepted evidence set.
+
+## Day 13 implementation queue
+
+1. Audit the complete frozen contract against implementation, public headers,
+   owner tests, and the accepted Day 12 evidence.
+2. Reconcile status-qualified output language and examples without extending
+   MINRES guarantees to CG, GMRES, or BiCGSTAB.
+3. Run the required quality and documentation checks and retain any remaining
+   limitations for Day 14 closeout.
+
 ## Baseline commands
 
 ```sh
@@ -257,7 +275,7 @@ assertions per width.
 
 ## Claim boundary
 
-Day 11 closes focused Make/CMake registration, helper dependency ownership,
-named discovery, bounded execution, and hosted-path design. It does not claim
-simultaneous MINRES handle safety, sanitizer acceptance, or successful hosted
-GCC/Apple Clang/MSVC execution; Day 12 owns those exact-head results.
+Day 12 establishes the frozen MINRES contract corpus on exact-head hosted GCC,
+Apple Clang, and MSVC at both supported index widths. It does not promote
+unrelated workflow jobs, claim simultaneous use of one reusable MINRES handle,
+or substitute for the Day 13 review and Day 14 final acceptance sweep.

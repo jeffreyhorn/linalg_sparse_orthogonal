@@ -457,6 +457,21 @@ sparse_err_t sparse_gmres_solve_block(const SparseMatrix *A, const double *B, id
                                            solve_block_gmres_column);
 }
 
+typedef struct {
+    sparse_precond_fn callback;
+    const void *context;
+    sparse_err_t failure;
+} minres_block_precond_state_t;
+
+static sparse_err_t minres_block_preconditioner(const void *ctx, idx_t n, const double *r,
+                                                double *z) {
+    minres_block_precond_state_t *state = (minres_block_precond_state_t *)ctx;
+    sparse_err_t err = state->callback(state->context, n, r, z);
+    if (err != SPARSE_OK)
+        state->failure = err;
+    return err;
+}
+
 static sparse_err_t solve_block_minres_columns(const SparseMatrix *A, const double *B, idx_t nrhs,
                                                double *X, idx_t n, const sparse_iter_opts_t *opts,
                                                sparse_precond_fn precond, const void *precond_ctx,
@@ -480,8 +495,11 @@ static sparse_err_t solve_block_minres_columns(const SparseMatrix *A, const doub
         }
 
         sparse_iter_result_t column = {0};
-        sparse_err_t err =
-            sparse_solve_minres(A, &B[off], &X[off], &column_opts, precond, precond_ctx, &column);
+        minres_block_precond_state_t precond_state = {
+            .callback = precond, .context = precond_ctx, .failure = SPARSE_OK};
+        sparse_err_t err = sparse_solve_minres(A, &B[off], &X[off], &column_opts,
+                                               precond ? minres_block_preconditioner : NULL,
+                                               precond ? &precond_state : NULL, &column);
         history_count += column.residual_history_count;
         if (column.iterations > max_iters)
             max_iters = column.iterations;
@@ -495,7 +513,8 @@ static sparse_err_t solve_block_minres_columns(const SparseMatrix *A, const doub
                                       history_count);
             return err;
         }
-        if (err != SPARSE_OK && err != SPARSE_ERR_NOT_CONVERGED) {
+        if (precond_state.failure != SPARSE_OK ||
+            (err != SPARSE_OK && err != SPARSE_ERR_NOT_CONVERGED)) {
             s229_iter_terminal_result(result, max_iters, column.residual_norm, 0, any_stagnated,
                                       any_breakdown, history_count);
             return err;
@@ -533,6 +552,9 @@ sparse_err_t sparse_minres_solve_block(const SparseMatrix *A, const double *B, i
 
     /* Overflow check for j*n pointer offsets (guard before computing size_t products) */
     if (n > 0 && (size_t)nrhs > SIZE_MAX / (size_t)n)
+        return SPARSE_ERR_ALLOC;
+    size_t element_count = (size_t)n * (size_t)nrhs;
+    if (element_count > SIZE_MAX / sizeof(*B))
         return SPARSE_ERR_ALLOC;
 
     if (nrhs == 0) {

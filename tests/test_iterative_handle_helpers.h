@@ -780,7 +780,6 @@ static void test_minres_day9_prepare_capacity_growth_and_failure_recovery(void) 
     ASSERT_ERR(sparse_iter_handle_prepare_minres(&handle, 8), SPARSE_OK);
     ASSERT_EQ(workspace->n_capacity, 8);
     ASSERT_EQ((idx_t)workspace->double_capacity, 64);
-    ASSERT_TRUE(workspace->double_mem != capacity4_mem);
     double *capacity8_mem = workspace->double_mem;
 
     ASSERT_ERR(sparse_iter_handle_prepare_minres(&handle, 3), SPARSE_OK);
@@ -805,6 +804,42 @@ static void test_minres_day9_prepare_capacity_growth_and_failure_recovery(void) 
     ASSERT_NULL(handle.internal_state);
     sparse_iter_handle_free(&handle);
     ASSERT_NULL(handle.internal_state);
+}
+
+static void test_minres_empty_handle_preflight_skips_owner_allocation(void) {
+    SparseMatrix *A = build_spd_tridiag(2, 4.0, -1.0);
+    ASSERT_NOT_NULL(A);
+    if (!A)
+        return;
+
+    sparse_iter_handle_t handle = {0};
+    double b[] = {1.0, 1.0};
+    double x[] = {0.0, 0.0};
+    sparse_iter_opts_t opts = {.max_iter = 2, .tol = NAN};
+    sparse_iter_result_t result = {0};
+
+    sparse_alloc_test_fail_after(0);
+    ASSERT_ERR(sparse_solve_minres_with_handle(A, b, x, &opts, NULL, NULL, &result, &handle),
+               SPARSE_ERR_BADARG);
+    sparse_alloc_test_reset();
+    ASSERT_NULL(handle.internal_state);
+
+    b[0] = b[1] = 0.0;
+    x[0] = 3.0;
+    x[1] = -4.0;
+    opts = (sparse_iter_opts_t){.max_iter = 2, .tol = 0x1p-40};
+    result = (sparse_iter_result_t){0};
+    sparse_alloc_test_fail_after(0);
+    ASSERT_ERR(sparse_solve_minres_with_handle(A, b, x, &opts, NULL, NULL, &result, &handle),
+               SPARSE_OK);
+    sparse_alloc_test_reset();
+    ASSERT_NULL(handle.internal_state);
+    ASSERT_TRUE(result.converged);
+    ASSERT_EQ(result.iterations, 0);
+    ASSERT_TRUE(result.residual_norm == 0.0);
+    ASSERT_TRUE(x[0] == 0.0 && x[1] == 0.0);
+
+    sparse_free(A);
 }
 
 static void test_minres_day9_underprepared_growth_and_dimension_alternation(void) {

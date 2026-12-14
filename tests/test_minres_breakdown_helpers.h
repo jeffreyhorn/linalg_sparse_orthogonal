@@ -13,6 +13,7 @@ typedef enum {
     MINRES_DAY4_PRECOND_INF,
     MINRES_DAY4_PRECOND_NUMERIC_MIDDLE,
     MINRES_DAY4_PRECOND_ERROR_MIDDLE,
+    MINRES_DAY4_PRECOND_NOT_CONVERGED_MIDDLE,
 } minres_day4_precond_mode_t;
 
 typedef struct {
@@ -40,6 +41,8 @@ static sparse_err_t minres_day4_preconditioner(const void *ctx, idx_t n, const d
     state->calls++;
     if (state->mode == MINRES_DAY4_PRECOND_ERROR_MIDDLE && state->calls == 3)
         return SPARSE_ERR_IO;
+    if (state->mode == MINRES_DAY4_PRECOND_NOT_CONVERGED_MIDDLE && state->calls == 3)
+        return SPARSE_ERR_NOT_CONVERGED;
     for (idx_t i = 0; i < n; i++) {
         switch (state->mode) {
         case MINRES_DAY4_PRECOND_ZERO:
@@ -62,6 +65,7 @@ static sparse_err_t minres_day4_preconditioner(const void *ctx, idx_t n, const d
             break;
         case MINRES_DAY4_PRECOND_IDENTITY:
         case MINRES_DAY4_PRECOND_ERROR_MIDDLE:
+        case MINRES_DAY4_PRECOND_NOT_CONVERGED_MIDDLE:
             z[i] = r[i];
             break;
         }
@@ -126,6 +130,8 @@ static double minres_day4_diagonal_residual(idx_t n, const double *diagonal, con
          * precision and may make different contraction choices. */
         volatile double product = diagonal[i] * x[i];
         double residual = b[i] - product;
+        if (!isfinite(residual) || !isfinite(b[i]))
+            return NAN;
         double residual_abs = fabs(residual);
         double rhs_abs = fabs(b[i]);
         if (residual_abs != 0.0) {
@@ -282,6 +288,21 @@ static void minres_day4_check_breakdown_and_scale_route(int use_handle,
     ASSERT_TRUE(result.breakdown);
     ASSERT_TRUE(isfinite(true_res) && true_res <= opts.tol);
     ASSERT_NEAR(result.residual_norm, true_res, 0x1p-50);
+
+    x2[0] = x2[1] = 0.0;
+    minres_day4_corrupt_ctx_t breakdown_corrupt = {.A = A, .insert_status = SPARSE_OK};
+    opts = (sparse_iter_opts_t){.max_iter = 3,
+                                .tol = 0.0,
+                                .callback = minres_day4_corrupt_matrix,
+                                .callback_ctx = &breakdown_corrupt};
+    ASSERT_ERR(minres_day4_solve(use_handle, A, equal_b, x2, &opts, NULL, NULL, &result, handle),
+               SPARSE_ERR_NUMERIC);
+    ASSERT_EQ(breakdown_corrupt.calls, 1);
+    ASSERT_ERR(breakdown_corrupt.insert_status, SPARSE_OK);
+    ASSERT_EQ(result.iterations, 1);
+    ASSERT_FALSE(result.converged);
+    ASSERT_TRUE(result.breakdown);
+    ASSERT_TRUE(isnan(result.residual_norm));
     sparse_free(A);
 
     const double singular[] = {closure_scale, 0.0};
@@ -330,6 +351,13 @@ static void test_minres_day4_breakdown_and_scale_contract_oracle(void) {
     REQUIRE_OK(sparse_iter_handle_prepare_minres(&handle, MINRES_DAY4_MAX_N));
     minres_day4_check_breakdown_and_scale_route(0, NULL);
     minres_day4_check_breakdown_and_scale_route(1, &handle);
+    const double diagonal[] = {1.0, 2.0};
+    const double finite_b[] = {1.0, 1.0};
+    const double nan_b[] = {NAN, 1.0};
+    const double nan_x[] = {NAN, 0.0};
+    const double finite_x[] = {0.0, 0.0};
+    ASSERT_TRUE(isnan(minres_day4_diagonal_residual(2, diagonal, finite_b, nan_x)));
+    ASSERT_TRUE(isnan(minres_day4_diagonal_residual(2, diagonal, nan_b, finite_x)));
     sparse_iter_handle_free(&handle);
 }
 
@@ -461,6 +489,23 @@ static void test_minres_day4_block_contract(void) {
                SPARSE_ERR_IO);
     ASSERT_EQ(precond.calls, 3);
     ASSERT_TRUE(active_X[4] == 0.0 && active_X[5] == 0.0);
+
+    memset(active_X, 0, sizeof(active_X));
+    precond = (minres_day4_precond_ctx_t){.mode = MINRES_DAY4_PRECOND_NOT_CONVERGED_MIDDLE};
+    ASSERT_ERR(sparse_minres_solve_block(A, active_B, 3, active_X, &opts,
+                                         minres_day4_preconditioner, &precond, &result),
+               SPARSE_ERR_NOT_CONVERGED);
+    ASSERT_EQ(precond.calls, 3);
+    ASSERT_TRUE(active_X[4] == 0.0 && active_X[5] == 0.0);
+
+#if SPARSE_IDX_BITS == 64
+    double impossible_B[] = {0.0};
+    double impossible_X[] = {0.0};
+    idx_t impossible_nrhs = (idx_t)(SIZE_MAX / (2U * sizeof(double)) + 1U);
+    ASSERT_ERR(sparse_minres_solve_block(A, impossible_B, impossible_nrhs, impossible_X, &opts,
+                                         NULL, NULL, &result),
+               SPARSE_ERR_ALLOC);
+#endif
 
     memset(active_X, 0, sizeof(active_X));
     trace = (minres_day4_trace_t){.cancel_step = -1, .cancel_call = 2};

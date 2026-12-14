@@ -9,6 +9,22 @@ typedef struct {
     sparse_err_t insert_status;
 } minres_day7_trace_t;
 
+typedef struct {
+    idx_t calls;
+} minres_day7_masking_precond_t;
+
+static sparse_err_t minres_day7_masking_preconditioner(const void *ctx, idx_t n, const double *r,
+                                                       double *z) {
+    minres_day7_masking_precond_t *state = (minres_day7_masking_precond_t *)ctx;
+    (void)r;
+    state->calls++;
+    if (state->calls > 1)
+        return SPARSE_ERR_IO;
+    for (idx_t i = 0; i < n; i++)
+        z[i] = i == 0 ? 1.0 : 0.0;
+    return SPARSE_OK;
+}
+
 static void minres_day7_verbose(const sparse_iter_progress_t *progress, void *ctx) {
     minres_day7_trace_t *trace = (minres_day7_trace_t *)ctx;
     (void)progress;
@@ -143,6 +159,26 @@ static void minres_day7_check_route(int use_handle, sparse_iter_handle_t *handle
     ASSERT_NEAR(x[1], 0.6, 16.0 * DBL_EPSILON);
     ASSERT_EQ(trace.progress_calls, 1);
     ASSERT_EQ(trace.verbose_calls, 1);
+    sparse_free(A);
+
+    const double recurrence_overflow_values[] = {DBL_MAX, 0.0, -DBL_MAX, 0.0};
+    A = minres_day7_dense(2, recurrence_overflow_values);
+    ASSERT_NOT_NULL(A);
+    if (!A)
+        return;
+    x[0] = x[1] = 0.0;
+    minres_day7_masking_precond_t masking_precond = {0};
+    opts = (sparse_iter_opts_t){.max_iter = 2, .tol = 0.0};
+    sparse_err_t recurrence_status =
+        use_handle
+            ? sparse_solve_minres_with_handle(A, b, x, &opts, minres_day7_masking_preconditioner,
+                                              &masking_precond, &result, handle)
+            : sparse_solve_minres(A, b, x, &opts, minres_day7_masking_preconditioner,
+                                  &masking_precond, &result);
+    ASSERT_ERR(recurrence_status, SPARSE_ERR_NUMERIC);
+    ASSERT_EQ(masking_precond.calls, 1);
+    ASSERT_EQ(result.iterations, 0);
+    ASSERT_TRUE(isnan(result.residual_norm));
     sparse_free(A);
 
     const double zero_values[] = {0.0};

@@ -141,9 +141,9 @@ maintained hosted cells.
 | Public MINRES surfaces | Assembled one-shot, prepared reusable-handle, and independent-column block MINRES |
 | Frozen oracle schema | 31 contract rows plus analytical, power-of-two, rank, residual, trace, cancellation, block, allocation, and lifecycle authorities |
 | Focused CTest owners | `minres_contract_core`, `minres_contract_handles`, and `minres_contract_observability` |
-| Focused inventory | 227 tests and 3,892 assertions per width: MINRES 63/1,908; iterative handle 117/1,662; observability 47/322 |
+| Focused inventory | Final review head: 228 tests per width. The 32-bit run has 3,929 assertions (MINRES 63/1,937; iterative handle 118/1,670; observability 47/322); the 64-bit run has one additional byte-overflow assertion, for 3,930 total |
 | Broader focused lifecycle inventory | Five owner binaries, 261 tests and 4,470 assertions at both widths after Day 10 |
-| Accepted repairs | Seven Day 4 discrepancies converted to positive conformance assertions; later initialization, recurrence, and capacity findings also closed |
+| Accepted repairs | Seven Day 4 discrepancies converted to positive conformance assertions; later initialization, recurrence, capacity, and PR-review findings also closed |
 | Block allocation boundary | Four reachable allocations, failure indices 0-3 repeated with immediate retry, armed success at index 4 |
 | Scalar allocation boundary | Two reachable allocations, both repeatedly failed/retried, armed success at index 2 |
 | Full CMake surface | 69 discovered and 69/69 passed independently at 32 and 64 bits |

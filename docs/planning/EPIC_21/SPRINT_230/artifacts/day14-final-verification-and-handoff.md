@@ -71,6 +71,12 @@ Isolated build trees were used for width and CMake parity checks.
 | `make docs-check` | PASS |
 | focused thread/MINRES sanitizer scope | PASS; Sprint-owned owners, with no race report |
 
+The PR-review head reran the focused gate after strengthening overflow,
+callback-origin, preflight, terminal-flag, oracle, and registration coverage.
+Both widths pass 228 tests. The 32-bit run publishes 3,929 assertions; the
+64-bit run publishes 3,930 because it also executes the index-width-specific
+block byte-size overflow regression.
+
 CTest's focused inventory is
 `minres_contract_core`, `minres_contract_handles`, and
 `minres_contract_observability`. The full CTest inventory contains 69 tests:

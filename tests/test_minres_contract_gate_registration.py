@@ -37,12 +37,13 @@ def main() -> None:
     ):
         require_contains(makefile, needle, owner=MAKEFILE)
 
-    for name in (
-        "minres_contract_core",
-        "minres_contract_handles",
-        "minres_contract_observability",
-    ):
-        require_contains(cmake, f"NAME {name}", owner=CMAKE)
+    expected_aliases = {
+        "minres_contract_core": "test_minres",
+        "minres_contract_handles": "test_iterative",
+        "minres_contract_observability": "test_stagnation",
+    }
+    for name, executable in expected_aliases.items():
+        require_contains(cmake, f"add_test(NAME {name} COMMAND {executable})", owner=CMAKE)
     require_contains(cmake, 'LABELS "minres_contract;', owner=CMAKE)
     require_contains(cmake, "TIMEOUT 120", owner=CMAKE)
 
@@ -61,6 +62,7 @@ def main() -> None:
             "RUN_TEST(test_minres_public_handle_prepare_reuse_and_growth);",
             "RUN_TEST(test_minres_day9_prepare_capacity_growth_and_failure_recovery);",
             "RUN_TEST(test_minres_day9_underprepared_growth_and_dimension_alternation);",
+            "RUN_TEST(test_minres_empty_handle_preflight_skips_owner_allocation);",
         ),
         STAGNATION: (
             "RUN_TEST(test_minres_stagnation_detected);",

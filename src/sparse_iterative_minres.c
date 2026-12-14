@@ -9,17 +9,13 @@ static const sparse_iter_opts_t minres_defaults = {
     .verbose = 0,
 };
 
-sparse_err_t sparse_solve_minres_with_workspace_internal(const SparseMatrix *A, const double *b,
-                                                         double *x, const sparse_iter_opts_t *opts,
-                                                         sparse_precond_fn precond,
-                                                         const void *precond_ctx,
-                                                         sparse_iter_result_t *result,
-                                                         sparse_iter_workspace_t *workspace) {
+static sparse_err_t minres_preflight(const SparseMatrix *A, const double *b, double *x,
+                                     const sparse_iter_opts_t *opts, sparse_iter_result_t *result,
+                                     double *bnorm_out, int *terminal_out) {
     s85_iter_result_reset(result);
+    *terminal_out = 0;
 
     if (!A || !b || !x)
-        return SPARSE_ERR_NULL;
-    if (!workspace)
         return SPARSE_ERR_NULL;
     if (A->rows != A->cols)
         return SPARSE_ERR_SHAPE;
@@ -29,28 +25,51 @@ sparse_err_t sparse_solve_minres_with_workspace_internal(const SparseMatrix *A, 
         return SPARSE_ERR_BADARG;
 
     idx_t n = A->rows;
-
     if (n == 0) {
-        if (result)
-            result->converged = 1;
+        s85_iter_result_mark_converged(result);
+        *bnorm_out = 0.0;
+        *terminal_out = 1;
         return SPARSE_OK;
     }
     if (!s217_iter_vector_finite(b, n) || !s217_iter_vector_finite(x, n))
         return SPARSE_ERR_BADARG;
 
     double bnorm = vec_norm2(b, n);
+    *bnorm_out = bnorm;
     if (bnorm == 0.0) {
         vec_zero(x, n);
-        if (result) {
-            result->converged = 1;
+        s85_iter_result_mark_converged(result);
+        if (result)
             result->residual_norm = 0.0;
-        }
+        *terminal_out = 1;
         return SPARSE_OK;
     }
     if (!isfinite(bnorm)) {
         s217_iter_numeric_result(result, 0, 0);
         return SPARSE_ERR_NUMERIC;
     }
+    return SPARSE_OK;
+}
+
+sparse_err_t sparse_solve_minres_with_workspace_internal(const SparseMatrix *A, const double *b,
+                                                         double *x, const sparse_iter_opts_t *opts,
+                                                         sparse_precond_fn precond,
+                                                         const void *precond_ctx,
+                                                         sparse_iter_result_t *result,
+                                                         sparse_iter_workspace_t *workspace) {
+    if (!workspace) {
+        s85_iter_result_reset(result);
+        return SPARSE_ERR_NULL;
+    }
+
+    double bnorm = 0.0;
+    int terminal = 0;
+    sparse_err_t preflight = minres_preflight(A, b, x, opts, result, &bnorm, &terminal);
+    if (preflight != SPARSE_OK || terminal)
+        return preflight;
+
+    const sparse_iter_opts_t *o = opts ? opts : &minres_defaults;
+    idx_t n = A->rows;
 
     sparse_minres_workspace_view_t minres_ws;
     if (sparse_iter_workspace_prepare_minres(workspace, n, precond != NULL, &minres_ws) !=
@@ -176,6 +195,8 @@ sparse_err_t sparse_solve_minres_with_workspace_internal(const SparseMatrix *A, 
 
         for (idx_t i = 0; i < n; i++)
             w[i] = w[i] - alpha * v[i] - beta_old * v_old[i];
+        if (!s217_iter_vector_finite(w, n))
+            goto minres_numeric_failure;
 
         double beta_new;
         if (precond) {
@@ -321,7 +342,8 @@ sparse_err_t sparse_solve_minres_with_workspace_internal(const SparseMatrix *A, 
     return converged ? SPARSE_OK : SPARSE_ERR_NOT_CONVERGED;
 
 minres_numeric_failure:
-    s217_iter_numeric_result(result, completed_updates, s229_iter_history_published_count(&rh));
+    s229_iter_terminal_result(result, completed_updates, NAN, 0, stagnated, breakdown,
+                              s229_iter_history_published_count(&rh));
     sparse_iter_stag_free(&stag);
     return SPARSE_ERR_NUMERIC;
 }
@@ -342,6 +364,15 @@ sparse_err_t sparse_solve_minres_with_handle(const SparseMatrix *A, const double
                                              sparse_precond_fn precond, const void *precond_ctx,
                                              sparse_iter_result_t *result,
                                              sparse_iter_handle_t *handle) {
+    if (!handle)
+        return SPARSE_ERR_NULL;
+
+    double bnorm = 0.0;
+    int terminal = 0;
+    sparse_err_t preflight = minres_preflight(A, b, x, opts, result, &bnorm, &terminal);
+    if (preflight != SPARSE_OK || terminal)
+        return preflight;
+
     sparse_iter_workspace_t *workspace = NULL;
     sparse_err_t err = s49_iter_handle_ensure(handle, &workspace);
     if (err != SPARSE_OK)

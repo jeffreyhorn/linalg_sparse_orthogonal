@@ -115,14 +115,43 @@ static sparse_err_t minres_day4_solve(int use_handle, const SparseMatrix *A, con
 
 static double minres_day4_diagonal_residual(idx_t n, const double *diagonal, const double *b,
                                             const double *x) {
-    long double rr = 0.0L;
-    long double bb = 0.0L;
+    double residual_scale = 0.0;
+    double residual_ssq = 1.0;
+    double rhs_scale = 0.0;
+    double rhs_ssq = 1.0;
     for (idx_t i = 0; i < n; i++) {
-        long double residual = (long double)b[i] - (long double)diagonal[i] * (long double)x[i];
-        rr += residual * residual;
-        bb += (long double)b[i] * (long double)b[i];
+        /* Force the product to binary64 before subtraction.  A single
+         * long-double expression is not a portable oracle: MSVC aliases
+         * long double to double, while GCC and Apple Clang retain extended
+         * precision and may make different contraction choices. */
+        volatile double product = diagonal[i] * x[i];
+        double residual = b[i] - product;
+        double residual_abs = fabs(residual);
+        double rhs_abs = fabs(b[i]);
+        if (residual_abs != 0.0) {
+            if (residual_scale < residual_abs) {
+                double ratio = residual_scale / residual_abs;
+                residual_ssq = 1.0 + residual_ssq * ratio * ratio;
+                residual_scale = residual_abs;
+            } else {
+                double ratio = residual_abs / residual_scale;
+                residual_ssq += ratio * ratio;
+            }
+        }
+        if (rhs_abs != 0.0) {
+            if (rhs_scale < rhs_abs) {
+                double ratio = rhs_scale / rhs_abs;
+                rhs_ssq = 1.0 + rhs_ssq * ratio * ratio;
+                rhs_scale = rhs_abs;
+            } else {
+                double ratio = rhs_abs / rhs_scale;
+                rhs_ssq += ratio * ratio;
+            }
+        }
     }
-    return bb == 0.0L ? (rr == 0.0L ? 0.0 : INFINITY) : (double)sqrtl(rr / bb);
+    double residual_norm = residual_scale == 0.0 ? 0.0 : residual_scale * sqrt(residual_ssq);
+    double rhs_norm = rhs_scale == 0.0 ? 0.0 : rhs_scale * sqrt(rhs_ssq);
+    return rhs_norm == 0.0 ? (residual_norm == 0.0 ? 0.0 : INFINITY) : residual_norm / rhs_norm;
 }
 
 static int minres_day4_close(double actual, double expected, double abs_tol, double rel_tol) {

@@ -89,6 +89,47 @@ jobs:
       - name: Run enforced reviewed CMake parity path
         run: make quality-review-cmake
 
+  cg-contract:
+    name: Linux GCC CG contract (idx${{ matrix.index_bits }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        index_bits: [32, 64]
+    env:
+      EXPECTED_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Verify exact-head GCC CG contract provenance
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
+          gcc --version
+
+      - name: Configure and build focused GCC CG contract owners
+        run: |
+          cmake -S . -B "build/cg-contract-${{ matrix.index_bits }}" \
+            -DCMAKE_C_COMPILER=gcc \
+            -DSPARSE_IDX_BITS=${{ matrix.index_bits }}
+          cmake --build "build/cg-contract-${{ matrix.index_bits }}" --parallel 2 \
+            --target test_iterative test_block_solvers test_threads
+
+      - name: Prove focused GCC CG contract discovery
+        run: |
+          discovery="$(cmake -E chdir "build/cg-contract-${{ matrix.index_bits }}" \
+            ctest -N -L '^cg_contract$')"
+          printf '%s\n' "$discovery"
+          for name in cg_contract_iterative cg_contract_block cg_contract_threads; do
+            printf '%s\n' "$discovery" | grep -F "$name"
+          done
+          test "$(printf '%s\n' "$discovery" | sed -n 's/.*Total Tests: *//p')" = 3
+
+      - name: Execute focused GCC CG contract with fixture diagnostics
+        run: cmake -E chdir "build/cg-contract-${{ matrix.index_bits }}" ctest -V -L '^cg_contract$' --timeout 120
+
   selected-index-width-64:
     name: Linux selected 64-bit index functional lane
     runs-on: ubuntu-latest

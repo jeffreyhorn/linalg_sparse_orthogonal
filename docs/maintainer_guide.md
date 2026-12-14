@@ -1950,6 +1950,11 @@ hosted evidence does not block unrelated review; its uploaded receipt still
 says `status=unstable` and is not accepted timing evidence. Do not use that
 flag for master-push or release-evidence recomputation. Invalid or missing
 evidence and measured regressions remain blocking in pull requests too.
+The three independent jobs must match the reviewed `macos-15-intel` class,
+CPU model, architecture, compiler, build receipts, executable hashes, and
+hosted run identity. Exact OS patch and runner-image-version strings remain
+required provenance in every bundle but may differ during a hosted image
+rollout; they are not themselves the stable cross-job class key.
 The Linux/macOS selected report freshness lanes below remain threshold-free
 and do not establish this timing result. Neither surface supports portable
 speed, cross-platform timing parity, external-library rankings, or broad

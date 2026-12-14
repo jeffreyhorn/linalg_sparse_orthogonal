@@ -25,16 +25,16 @@ sparse_err_t sparse_cg_solve_block(const SparseMatrix *A, const double *B, idx_t
         return SPARSE_ERR_NULL;
     if (nrhs < 0)
         return SPARSE_ERR_BADARG;
-    if (nrhs == 0) {
-        s85_iter_result_mark_converged(result);
-        return SPARSE_OK;
-    }
     if (sparse_rows(A) != sparse_cols(A))
         return SPARSE_ERR_SHAPE;
 
     const sparse_iter_opts_t *o = opts ? opts : s85_iter_cg_defaults();
-    if (o->max_iter < 0 || o->tol < 0.0)
+    if (!s229_iter_cg_opts_valid(o))
         return SPARSE_ERR_BADARG;
+    if (nrhs == 0) {
+        s85_iter_result_mark_converged(result);
+        return SPARSE_OK;
+    }
 
     idx_t n = sparse_rows(A);
     if (n == 0) {
@@ -72,12 +72,28 @@ sparse_err_t sparse_cg_solve_block(const SparseMatrix *A, const double *B, idx_t
     int *conv = block_ws.conv;
     double *rnorms = block_ws.rnorms;
 
+    enum {
+        BLOCK_CG_ACTIVE = 0,
+        BLOCK_CG_CONVERGED = 1,
+        BLOCK_CG_BROKEN = 2,
+    };
+    stag_tracker_t stag = {0};
+    if (sparse_iter_stag_init(&stag, o->stagnation_window) != SPARSE_OK) {
+        sparse_iter_workspace_free(&workspace);
+        return SPARSE_ERR_ALLOC;
+    }
+    reshist_t rh = reshist_make(o->residual_history, o->residual_history_len);
+    idx_t completed = 0;
+    int any_breakdown = 0;
+    int stagnated = 0;
+
     /* Compute ||B(:,k)|| for each column */
     for (idx_t k = 0; k < nrhs; k++) {
         size_t off = n_size * (size_t)k;
         bnorms[k] = vec_norm2(&B[off], n);
         if (!isfinite(bnorms[k])) {
             s217_iter_numeric_result(result, 0, 0);
+            sparse_iter_stag_free(&stag);
             sparse_iter_workspace_free(&workspace);
             return SPARSE_ERR_NUMERIC;
         }
@@ -91,6 +107,7 @@ sparse_err_t sparse_cg_solve_block(const SparseMatrix *A, const double *B, idx_t
     {
         sparse_err_t mv_err = sparse_matvec_block(A, X, nrhs, AP);
         if (mv_err != SPARSE_OK) {
+            sparse_iter_stag_free(&stag);
             sparse_iter_workspace_free(&workspace);
             return mv_err;
         }
@@ -99,7 +116,6 @@ sparse_err_t sparse_cg_solve_block(const SparseMatrix *A, const double *B, idx_t
         for (idx_t i = 0; i < n; i++)
             R[i + n * k] = B[i + n * k] - AP[i + n * k];
 
-    idx_t max_iter_done = 0;
     int all_converged = 0;
     for (idx_t k = 0; k < nrhs; k++) {
         rnorms[k] = vec_norm2(&R[n * k], n);
@@ -107,7 +123,7 @@ sparse_err_t sparse_cg_solve_block(const SparseMatrix *A, const double *B, idx_t
         if (!isfinite(rel))
             goto block_cg_numeric_failure;
         if (rel <= o->tol) {
-            conv[k] = 1;
+            conv[k] = BLOCK_CG_CONVERGED;
             vec_zero(&P[n * k], n);
             continue;
         }
@@ -118,6 +134,7 @@ sparse_err_t sparse_cg_solve_block(const SparseMatrix *A, const double *B, idx_t
         if (precond) {
             sparse_err_t perr = precond(precond_ctx, n, &R[n * k], &Z[n * k]); // NOLINT
             if (perr != SPARSE_OK) {
+                sparse_iter_stag_free(&stag);
                 sparse_iter_workspace_free(&workspace);
                 return perr;
             }
@@ -128,41 +145,83 @@ sparse_err_t sparse_cg_solve_block(const SparseMatrix *A, const double *B, idx_t
         rz[k] = vec_dot(&R[n * k], &Z[n * k], n);
         if (!isfinite(rz[k]))
             goto block_cg_numeric_failure;
+        if (rz[k] < 0.0) {
+            sparse_iter_stag_free(&stag);
+            sparse_iter_workspace_free(&workspace);
+            return SPARSE_ERR_BADARG;
+        }
+        if (rz[k] <= sparse_rel_tol(0, DROP_TOL)) {
+            conv[k] = BLOCK_CG_BROKEN;
+            any_breakdown = 1;
+            vec_zero(&P[n * k], n);
+        }
     }
 
-    for (idx_t iter = 0; iter < o->max_iter; iter++) {
-        /* Check convergence for all columns */
-        all_converged = 1;
+    double block_cg_phase_start_s = o->progress_cb ? s29_iter_now_s() : 0.0;
+    for (idx_t attempt = 0; attempt < o->max_iter; attempt++) {
+        idx_t active_columns = 0;
+        double max_preupdate_rel = 0.0;
+        double max_current_rel = 0.0;
         for (idx_t k = 0; k < nrhs; k++) {
-            if (!conv[k] && s217_iter_relative_residual(rnorms[k], bnorms[k]) <= o->tol)
-                conv[k] = 1;
-            if (!conv[k])
-                all_converged = 0;
+            double rel = s217_iter_relative_residual(rnorms[k], bnorms[k]);
+            if (rel > max_current_rel)
+                max_current_rel = rel;
+            if (conv[k] != BLOCK_CG_ACTIVE)
+                continue;
+            if (rel <= o->tol) {
+                conv[k] = BLOCK_CG_CONVERGED;
+                vec_zero(&P[n * k], n);
+                continue;
+            }
+            active_columns++;
+            if (rel > max_preupdate_rel)
+                max_preupdate_rel = rel;
         }
-        if (all_converged)
+        if (active_columns == 0)
             break;
 
-        max_iter_done = iter + 1;
+        if (o->progress_cb) {
+            sparse_progress_t progress = {
+                .phase = "cg",
+                .step = completed,
+                .total = o->max_iter,
+                .elapsed_s = s29_iter_now_s() - block_cg_phase_start_s,
+            };
+            if (o->progress_cb(&progress, o->progress_user) != 0) {
+                s229_iter_terminal_result(result, completed, max_current_rel, 0, stagnated,
+                                          any_breakdown, s229_iter_history_published_count(&rh));
+                sparse_iter_stag_free(&stag);
+                sparse_iter_workspace_free(&workspace);
+                return SPARSE_ERR_CANCELLED;
+            }
+        }
+        iter_report(o->callback, o->callback_ctx, o->verbose, "CG", completed, max_preupdate_rel);
 
         /* AP = A*P (shared SpMV for all columns) */
         {
             sparse_err_t mv_err = sparse_matvec_block(A, P, nrhs, AP);
             if (mv_err != SPARSE_OK) {
+                sparse_iter_stag_free(&stag);
                 sparse_iter_workspace_free(&workspace);
                 return mv_err;
             }
         }
 
+        int any_updated = 0;
         for (idx_t k = 0; k < nrhs; k++) {
-            if (conv[k])
+            if (conv[k] != BLOCK_CG_ACTIVE)
                 continue;
 
             /* alpha = rz / (P^T * AP) */
             double pAp = vec_dot(&P[n * k], &AP[n * k], n);
             if (!isfinite(pAp))
                 goto block_cg_numeric_failure;
-            if (pAp == 0.0)
-                continue; /* breakdown for this column */
+            if (pAp <= sparse_rel_tol(0, DROP_TOL)) {
+                conv[k] = BLOCK_CG_BROKEN;
+                any_breakdown = 1;
+                vec_zero(&P[n * k], n);
+                continue;
+            }
             double alpha = rz[k] / pAp;
             if (!isfinite(alpha))
                 goto block_cg_numeric_failure;
@@ -173,21 +232,59 @@ sparse_err_t sparse_cg_solve_block(const SparseMatrix *A, const double *B, idx_t
             /* R(:,k) -= alpha * AP(:,k) */
             vec_axpy(-alpha, &AP[n * k], &R[n * k], n);
 
+            if (!s217_iter_vector_finite(&X[n * k], n) || !s217_iter_vector_finite(&R[n * k], n))
+                goto block_cg_numeric_failure;
+            if (!any_updated) {
+                any_updated = 1;
+                completed++;
+            }
             rnorms[k] = vec_norm2(&R[n * k], n);
             double rel = s217_iter_relative_residual(rnorms[k], bnorms[k]);
-            if (!isfinite(rel) || !s217_iter_vector_finite(&X[n * k], n))
+            if (!isfinite(rel))
                 goto block_cg_numeric_failure;
-            if (rel <= o->tol || iter + 1 == o->max_iter) {
-                if (rel <= o->tol)
-                    conv[k] = 1;
+            if (rel <= o->tol) {
+                conv[k] = BLOCK_CG_CONVERGED;
                 vec_zero(&P[n * k], n);
-                continue;
             }
+        }
 
+        if (!any_updated)
+            break;
+
+        double max_postupdate_rel = 0.0;
+        for (idx_t k = 0; k < nrhs; k++) {
+            double rel = s217_iter_relative_residual(rnorms[k], bnorms[k]);
+            if (!isfinite(rel))
+                goto block_cg_numeric_failure;
+            if (rel > max_postupdate_rel)
+                max_postupdate_rel = rel;
+        }
+        reshist_record(&rh, max_postupdate_rel);
+        if (completed == o->max_iter)
+            break;
+
+        active_columns = 0;
+        for (idx_t k = 0; k < nrhs; k++) {
+            if (conv[k] == BLOCK_CG_ACTIVE)
+                active_columns++;
+        }
+        if (active_columns == 0)
+            break;
+
+        sparse_iter_stag_record(&stag, max_postupdate_rel);
+        if (sparse_iter_stag_check(&stag)) {
+            stagnated = 1;
+            break;
+        }
+
+        for (idx_t k = 0; k < nrhs; k++) {
+            if (conv[k] != BLOCK_CG_ACTIVE)
+                continue;
             /* Z(:,k) = M^{-1} * R(:,k) */
             if (precond) {
                 sparse_err_t perr = precond(precond_ctx, n, &R[n * k], &Z[n * k]);
                 if (perr != SPARSE_OK) {
+                    sparse_iter_stag_free(&stag);
                     sparse_iter_workspace_free(&workspace);
                     return perr;
                 }
@@ -199,7 +296,18 @@ sparse_err_t sparse_cg_solve_block(const SparseMatrix *A, const double *B, idx_t
             double rz_new = vec_dot(&R[n * k], &Z[n * k], n);
             if (!isfinite(rz_new))
                 goto block_cg_numeric_failure;
-            double beta = (rz[k] != 0.0) ? rz_new / rz[k] : 0.0;
+            if (rz_new < 0.0) {
+                sparse_iter_stag_free(&stag);
+                sparse_iter_workspace_free(&workspace);
+                return SPARSE_ERR_BADARG;
+            }
+            if (rz_new <= sparse_rel_tol(0, DROP_TOL)) {
+                conv[k] = BLOCK_CG_BROKEN;
+                any_breakdown = 1;
+                vec_zero(&P[n * k], n);
+                continue;
+            }
+            double beta = rz_new / rz[k];
             if (!isfinite(beta))
                 goto block_cg_numeric_failure;
 
@@ -216,6 +324,7 @@ sparse_err_t sparse_cg_solve_block(const SparseMatrix *A, const double *B, idx_t
         goto block_cg_numeric_failure;
     sparse_err_t final_mv_err = sparse_matvec_block(A, X, nrhs, AP);
     if (final_mv_err != SPARSE_OK) {
+        sparse_iter_stag_free(&stag);
         sparse_iter_workspace_free(&workspace);
         return final_mv_err;
     }
@@ -231,24 +340,24 @@ sparse_err_t sparse_cg_solve_block(const SparseMatrix *A, const double *B, idx_t
             all_converged = 0;
     }
 
-    if (result) {
-        result->iterations = max_iter_done;
-        /* Report max residual across columns */
-        double max_res = 0.0;
-        for (idx_t k = 0; k < nrhs; k++) {
-            double rel = s217_iter_relative_residual(rnorms[k], bnorms[k]);
-            if (rel > max_res)
-                max_res = rel;
-        }
-        result->residual_norm = max_res;
-        result->converged = all_converged;
+    /* Report the maximum true relative residual across columns. */
+    double max_res = 0.0;
+    for (idx_t k = 0; k < nrhs; k++) {
+        double rel = s217_iter_relative_residual(rnorms[k], bnorms[k]);
+        if (rel > max_res)
+            max_res = rel;
     }
+    s229_iter_terminal_result(result, completed, max_res, all_converged, stagnated, any_breakdown,
+                              s229_iter_history_published_count(&rh));
 
+    sparse_iter_stag_free(&stag);
     sparse_iter_workspace_free(&workspace);
     return all_converged ? SPARSE_OK : SPARSE_ERR_NOT_CONVERGED;
 
 block_cg_numeric_failure:
-    s217_iter_numeric_result(result, max_iter_done, 0);
+    s229_iter_terminal_result(result, completed, NAN, 0, stagnated, any_breakdown,
+                              s229_iter_history_published_count(&rh));
+    sparse_iter_stag_free(&stag);
     sparse_iter_workspace_free(&workspace);
     return SPARSE_ERR_NUMERIC;
 }

@@ -673,12 +673,20 @@ def test_windows_selected_cholesky_missing_timeout_fails_clearly() -> None:
 
 def test_windows_selected_cholesky_wrong_source_checkout_fails_clearly() -> None:
     text = read_text(WINDOWS_WORKFLOW)
+    job = job_block(text, "selected-comparison-freshness", label="windows")
     for required in (
         "SPARSE_SELECTED_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}",
         "SPARSE_SELECTED_SOURCE_BRANCH: ${{ github.head_ref || github.ref_name }}",
         "ref: ${{ github.event.pull_request.head.sha || github.sha }}",
     ):
-        drifted = text.replace(required, required.replace("github.event.pull_request.head.sha", "github.sha").replace("github.head_ref", "github.ref_name"), 1)
+        drifted_job = job.replace(
+            required,
+            required.replace("github.event.pull_request.head.sha", "github.sha").replace(
+                "github.head_ref", "github.ref_name"
+            ),
+            1,
+        )
+        drifted = text.replace(job, drifted_job, 1)
         assert_raises_with(
             lambda: assert_windows_selected_cholesky_lane(drifted),
             f"windows selected cholesky missing {required!r}",

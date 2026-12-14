@@ -294,14 +294,34 @@ class PairDecisionTests(unittest.TestCase):
                 report, code = pair.decide(root, self.commit, ROOT, "1234", "1")
                 self.assertEqual((report["primary_rule"], code), ("S225_PAIR_INVALID", 2))
 
-    def test_missing_replica_and_runner_mismatch_fail(self):
+    def test_hosted_patch_rollover_within_runner_class_is_accepted(self):
+        self.change_run(
+            self.directories[1], "runner_image_version", "20261207.0896.2",
+            nested="runner",
+        )
+        self.change_run(
+            self.directories[1], "os", "macOS-15.8.3-x86_64-i386-64bit-Mach-O",
+            nested="runner",
+        )
+        rehash(self.directories[1])
+        self.assertEqual(self.decide()[1], 0)
+
+    def test_missing_replica_and_runner_class_mismatch_fail(self):
         self.assertEqual(self.decide()[1], 0)
         directory = self.directories[2]
         shutil.rmtree(directory)
         self.assertEqual(self.decide()[0]["primary_rule"], "S225_PAIR_MISSING")
         make_bundle(self.root, 3, self.commit)
-        self.change_run(self.directories[1], "runner_image_version", "different", nested="runner")
+        self.change_run(self.directories[1], "cpu_model", "different", nested="runner")
         rehash(self.directories[1])
+        self.assertEqual(self.decide()[0]["primary_rule"], "S225_PAIR_INVALID")
+
+    def test_runner_outside_locked_macos_15_intel_class_fails(self):
+        self.change_run(
+            self.directories[0], "os", "macOS-14.7.1-x86_64-i386-64bit-Mach-O",
+            nested="runner",
+        )
+        rehash(self.directories[0])
         self.assertEqual(self.decide()[0]["primary_rule"], "S225_PAIR_INVALID")
 
     def test_changed_committed_benchmark_harness_is_rejected(self):

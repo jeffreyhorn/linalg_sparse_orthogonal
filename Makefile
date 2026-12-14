@@ -203,7 +203,10 @@ TEST_SRCS = $(TESTDIR)/test_sparse_matrix.c \
             $(TESTDIR)/test_reorder_nd.c \
             $(TESTDIR)/test_reorder_amd_qg.c
 TEST_BINS = $(patsubst $(TESTDIR)/%.c,$(BUILDDIR)/%,$(TEST_SRCS))
-CMAKE_FOCUSED_TESTS = test_ldlt_linked_list_allocation_failure_gate
+CMAKE_FOCUSED_TESTS = test_ldlt_linked_list_allocation_failure_gate \
+                      cg_contract_iterative \
+                      cg_contract_block \
+                      cg_contract_threads
 
 # Benchmark sources
 BENCH_SRCS = $(BENCHDIR)/bench_main.c \
@@ -336,6 +339,12 @@ $(BUILDDIR)/test_svd: $(TESTDIR)/test_svd.c $(TESTDIR)/test_svd_helpers.h $(TEST
 $(BUILDDIR)/test_ldlt_csc: $(TESTDIR)/test_ldlt_csc.c $(TESTDIR)/test_ldlt_csc_fixtures.h $(TESTDIR)/test_ldlt_csc_native_parity_helpers.h $(TESTDIR)/test_ldlt_csc_oracle_helpers.h $(TESTDIR)/test_ldlt_csc_supernode_helpers.h $(LIB) | $(BUILDDIR)
 	$(CC) $(SPARSE_CFLAGS) $(INCLUDE) -I$(TESTDIR) -I$(SRCDIR) $< -L$(BUILDDIR) -lsparse_lu_ortho $(LDFLAGS) -o $@
 
+$(BUILDDIR)/test_iterative: $(TESTDIR)/test_iterative.c $(TESTDIR)/test_cg_contract_helpers.h $(TESTDIR)/test_cg_scale_mf_helpers.h $(TESTDIR)/test_iterative_handle_helpers.h $(LIB) | $(BUILDDIR)
+	$(CC) $(SPARSE_CFLAGS) $(INCLUDE) -I$(TESTDIR) -I$(SRCDIR) $< -L$(BUILDDIR) -lsparse_lu_ortho $(LDFLAGS) -o $@
+
+$(BUILDDIR)/test_block_solvers: $(TESTDIR)/test_block_solvers.c $(TESTDIR)/test_cg_block_contract_helpers.h $(LIB) | $(BUILDDIR)
+	$(CC) $(SPARSE_CFLAGS) $(INCLUDE) -I$(TESTDIR) -I$(SRCDIR) $< -L$(BUILDDIR) -lsparse_lu_ortho $(LDFLAGS) -o $@
+
 $(BUILDDIR)/test_cholmod_pilot_csc: scripts/cholmod_pilot_csc.h
 
 # Test executables (any .c in tests/)
@@ -416,6 +425,19 @@ iterative-allocation-failure-gate: $(BUILDDIR)/test_iterative
 	@echo "=== Running iterative allocation-failure regression gate ==="
 	@$(BUILDDIR)/test_iterative
 	@echo "iterative-allocation-failure-gate: passed"
+
+.PHONY: cg-contract-gate
+cg-contract-gate: $(BUILDDIR)/test_iterative \
+                  $(BUILDDIR)/test_block_solvers \
+                  $(BUILDDIR)/test_threads
+	@python3 tests/test_cg_contract_gate_registration.py
+	@echo "=== Running CG contract iterative owner ==="
+	@$(BUILDDIR)/test_iterative
+	@echo "=== Running CG contract block owner ==="
+	@$(BUILDDIR)/test_block_solvers
+	@echo "=== Running CG contract independent-context thread owner ==="
+	@$(BUILDDIR)/test_threads
+	@echo "cg-contract-gate: passed"
 
 .PHONY: matmul-allocation-failure-gate
 matmul-allocation-failure-gate: $(BUILDDIR)/test_matmul

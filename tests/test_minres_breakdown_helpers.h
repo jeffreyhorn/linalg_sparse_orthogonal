@@ -287,12 +287,12 @@ static void minres_day4_check_breakdown_and_scale_route(int use_handle,
     ASSERT_TRUE(result.converged);
     ASSERT_TRUE(result.breakdown);
     ASSERT_TRUE(isfinite(true_res) && true_res <= opts.tol);
-    ASSERT_NEAR(result.residual_norm, true_res, 0x1p-50);
+    ASSERT_TRUE(minres_day4_close(result.residual_norm, true_res, 0x1p-50, 0.0));
 
     x2[0] = x2[1] = 0.0;
     minres_day4_corrupt_ctx_t breakdown_corrupt = {.A = A, .insert_status = SPARSE_OK};
     opts = (sparse_iter_opts_t){.max_iter = 3,
-                                .tol = 0.0,
+                                .tol = 0x1.008p-47,
                                 .callback = minres_day4_corrupt_matrix,
                                 .callback_ctx = &breakdown_corrupt};
     ASSERT_ERR(minres_day4_solve(use_handle, A, equal_b, x2, &opts, NULL, NULL, &result, handle),
@@ -320,7 +320,7 @@ static void minres_day4_check_breakdown_and_scale_route(int use_handle,
     ASSERT_FALSE(result.converged);
     ASSERT_TRUE(result.breakdown);
     ASSERT_TRUE(isfinite(true_res) && true_res > opts.tol);
-    ASSERT_NEAR(result.residual_norm, true_res, 0x1p-60);
+    ASSERT_TRUE(minres_day4_close(result.residual_norm, true_res, 0x1p-60, 0.0));
     sparse_free(A);
 
     const double final_numeric_diagonal[] = {1.0, 2.0};

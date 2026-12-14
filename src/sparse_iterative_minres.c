@@ -51,23 +51,11 @@ static sparse_err_t minres_preflight(const SparseMatrix *A, const double *b, dou
     return SPARSE_OK;
 }
 
-sparse_err_t sparse_solve_minres_with_workspace_internal(const SparseMatrix *A, const double *b,
-                                                         double *x, const sparse_iter_opts_t *opts,
-                                                         sparse_precond_fn precond,
-                                                         const void *precond_ctx,
-                                                         sparse_iter_result_t *result,
-                                                         sparse_iter_workspace_t *workspace) {
-    if (!workspace) {
-        s85_iter_result_reset(result);
-        return SPARSE_ERR_NULL;
-    }
-
-    double bnorm = 0.0;
-    int terminal = 0;
-    sparse_err_t preflight = minres_preflight(A, b, x, opts, result, &bnorm, &terminal);
-    if (preflight != SPARSE_OK || terminal)
-        return preflight;
-
+static sparse_err_t minres_solve_prevalidated(const SparseMatrix *A, const double *b, double *x,
+                                              const sparse_iter_opts_t *opts,
+                                              sparse_precond_fn precond, const void *precond_ctx,
+                                              sparse_iter_result_t *result,
+                                              sparse_iter_workspace_t *workspace, double bnorm) {
     const sparse_iter_opts_t *o = opts ? opts : &minres_defaults;
     idx_t n = A->rows;
 
@@ -267,8 +255,11 @@ sparse_err_t sparse_solve_minres_with_workspace_internal(const SparseMatrix *A, 
             for (idx_t i = 0; i < n; i++)
                 d2[i] -= b[i];
             double verified_res = s217_iter_relative_residual(vec_norm2(d2, n), bnorm);
-            if (!isfinite(verified_res))
+            if (!isfinite(verified_res)) {
+                if (beta_new <= sparse_rel_tol(0, DROP_TOL))
+                    breakdown = 1;
                 goto minres_numeric_failure;
+            }
             if (verified_res <= o->tol) {
                 true_res_cached = verified_res;
                 break;
@@ -348,6 +339,26 @@ minres_numeric_failure:
     return SPARSE_ERR_NUMERIC;
 }
 
+sparse_err_t sparse_solve_minres_with_workspace_internal(const SparseMatrix *A, const double *b,
+                                                         double *x, const sparse_iter_opts_t *opts,
+                                                         sparse_precond_fn precond,
+                                                         const void *precond_ctx,
+                                                         sparse_iter_result_t *result,
+                                                         sparse_iter_workspace_t *workspace) {
+    if (!workspace) {
+        s85_iter_result_reset(result);
+        return SPARSE_ERR_NULL;
+    }
+
+    double bnorm = 0.0;
+    int terminal = 0;
+    sparse_err_t preflight = minres_preflight(A, b, x, opts, result, &bnorm, &terminal);
+    if (preflight != SPARSE_OK || terminal)
+        return preflight;
+
+    return minres_solve_prevalidated(A, b, x, opts, precond, precond_ctx, result, workspace, bnorm);
+}
+
 sparse_err_t sparse_solve_minres(const SparseMatrix *A, const double *b, double *x,
                                  const sparse_iter_opts_t *opts, sparse_precond_fn precond,
                                  const void *precond_ctx, sparse_iter_result_t *result) {
@@ -377,6 +388,5 @@ sparse_err_t sparse_solve_minres_with_handle(const SparseMatrix *A, const double
     sparse_err_t err = s49_iter_handle_ensure(handle, &workspace);
     if (err != SPARSE_OK)
         return err;
-    return sparse_solve_minres_with_workspace_internal(A, b, x, opts, precond, precond_ctx, result,
-                                                       workspace);
+    return minres_solve_prevalidated(A, b, x, opts, precond, precond_ctx, result, workspace, bnorm);
 }

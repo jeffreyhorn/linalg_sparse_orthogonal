@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Guard Sprint 230 focused MINRES contract registration and hosted selectors."""
 
+import re
 from pathlib import Path
 
 
@@ -20,6 +21,17 @@ WORKFLOWS = (
 def require_contains(text: str, needle: str, *, owner: Path) -> None:
     if needle not in text:
         raise AssertionError(f"{owner.relative_to(ROOT)} missing: {needle}")
+
+
+def require_job(source: str, name: str, *, owner: Path) -> str:
+    pattern = re.compile(
+        rf"^  {re.escape(name)}:\n.*?(?=^  [A-Za-z0-9_-]+:\n|\Z)",
+        re.MULTILINE | re.DOTALL,
+    )
+    match = pattern.search(source)
+    if not match:
+        raise AssertionError(f"{owner.relative_to(ROOT)} missing job: {name}")
+    return match.group(0)
 
 
 def main() -> None:
@@ -78,6 +90,7 @@ def main() -> None:
 
     for workflow in WORKFLOWS:
         source = workflow.read_text(encoding="utf-8")
+        minres_job = require_job(source, "minres-contract", owner=workflow)
         for needle in (
             "MINRES contract",
             "EXPECTED_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}",
@@ -87,7 +100,13 @@ def main() -> None:
             "test_minres_contract_gate_registration.py",
             "--timeout 120",
         ):
-            require_contains(source, needle, owner=workflow)
+            require_contains(minres_job, needle, owner=workflow)
+        sha_comparison = (
+            "$actual -ne $env:EXPECTED_SOURCE_SHA"
+            if workflow.name == "windows-ci.yml"
+            else 'test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"'
+        )
+        require_contains(minres_job, sha_comparison, owner=workflow)
 
     print("minres-contract-gate-registration: passed")
 

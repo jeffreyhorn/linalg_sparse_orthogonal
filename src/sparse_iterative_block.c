@@ -550,12 +550,16 @@ sparse_err_t sparse_minres_solve_block(const SparseMatrix *A, const double *B, i
     if (o->max_iter < 0 || !isfinite(o->tol) || o->tol < 0.0)
         return SPARSE_ERR_BADARG;
 
-    /* Overflow check for j*n pointer offsets (guard before computing size_t products) */
-    if (n > 0 && (size_t)nrhs > SIZE_MAX / (size_t)n)
+    /* Validate every conversion and product before scanning B/X or forming offsets. */
+    size_t n_size = 0;
+    size_t nrhs_size = 0;
+    size_t element_count = 0;
+    size_t byte_count = 0;
+    if (sparse_idx_to_size_checked(n, &n_size) || sparse_idx_to_size_checked(nrhs, &nrhs_size) ||
+        sparse_size_mul_overflow(n_size, nrhs_size, &element_count) ||
+        sparse_count_bytes_overflow(element_count, sizeof(*B), &byte_count))
         return SPARSE_ERR_ALLOC;
-    size_t element_count = (size_t)n * (size_t)nrhs;
-    if (element_count > SIZE_MAX / sizeof(*B))
-        return SPARSE_ERR_ALLOC;
+    (void)byte_count;
 
     if (nrhs == 0) {
         s85_iter_result_mark_converged(result);
@@ -567,7 +571,7 @@ sparse_err_t sparse_minres_solve_block(const SparseMatrix *A, const double *B, i
         return SPARSE_OK;
     }
     for (idx_t k = 0; k < nrhs; k++) {
-        size_t off = (size_t)n * (size_t)k;
+        size_t off = n_size * (size_t)k;
         if (!s217_iter_vector_finite(&B[off], n) || !s217_iter_vector_finite(&X[off], n))
             return SPARSE_ERR_BADARG;
     }

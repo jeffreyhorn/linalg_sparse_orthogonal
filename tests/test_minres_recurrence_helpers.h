@@ -161,7 +161,7 @@ static void minres_day7_check_route(int use_handle, sparse_iter_handle_t *handle
     ASSERT_EQ(trace.verbose_calls, 1);
     sparse_free(A);
 
-    const double recurrence_overflow_values[] = {DBL_MAX, 0.0, -DBL_MAX, 0.0};
+    const double recurrence_overflow_values[] = {DBL_MAX, -DBL_MAX, -DBL_MAX, 0.0};
     A = minres_day7_dense(2, recurrence_overflow_values);
     ASSERT_NOT_NULL(A);
     if (!A)

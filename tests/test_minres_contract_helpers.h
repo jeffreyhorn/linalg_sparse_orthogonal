@@ -275,11 +275,17 @@ static int minres_oracle_close(double actual, double expected, double abs_tol, d
 
 static int minres_oracle_observation_matches(const minres_oracle_fixture_t *fixture,
                                              const minres_oracle_observation_t *observation) {
-    int residual_qualifies =
+    int independent_residual_qualifies =
         fixture->expected_status == SPARSE_OK
             ? isfinite(observation->independent_relative_residual) &&
                   observation->independent_relative_residual <= fixture->tol
             : minres_oracle_close(observation->independent_relative_residual,
+                                  fixture->expected_relative_residual, 1e-13, 1e-12);
+    int reported_residual_qualifies =
+        fixture->expected_status == SPARSE_OK
+            ? isfinite(observation->result.residual_norm) &&
+                  observation->result.residual_norm <= fixture->tol
+            : minres_oracle_close(observation->result.residual_norm,
                                   fixture->expected_relative_residual, 1e-13, 1e-12);
     return observation->status == fixture->expected_status &&
            observation->result.iterations == fixture->expected_iterations &&
@@ -289,7 +295,8 @@ static int minres_oracle_observation_matches(const minres_oracle_fixture_t *fixt
            observation->preconditioner_calls == fixture->expected_preconditioner_calls &&
            observation->callback_calls == fixture->expected_iterations &&
            observation->progress_calls == fixture->expected_iterations &&
-           observation->history_count == fixture->expected_iterations && residual_qualifies &&
+           observation->history_count == fixture->expected_iterations &&
+           independent_residual_qualifies && reported_residual_qualifies &&
            minres_oracle_close(observation->result.residual_norm,
                                observation->independent_relative_residual, 1e-13, 1e-11);
 }
@@ -425,6 +432,8 @@ static void test_minres_day3_oracle_rejects_mutations(void) {
     observation.independent_relative_residual = NAN;
     ASSERT_FALSE(minres_oracle_observation_matches(fixture, &observation));
     observation.independent_relative_residual = 0.0;
+    observation.result.residual_norm = 5e-14;
+    ASSERT_FALSE(minres_oracle_observation_matches(fixture, &observation));
     observation.result.residual_norm = NAN;
     ASSERT_FALSE(minres_oracle_observation_matches(fixture, &observation));
 

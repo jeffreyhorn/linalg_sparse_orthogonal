@@ -132,6 +132,15 @@ static void test_minres_day10_block_aggregate_matches_independent_columns(void) 
     ASSERT_TRUE(block_X[2] == 1.0 && block_X[3] == 1.0);
     ASSERT_TRUE(block.residual_norm > opts.tol);
 
+    memcpy(block_X, initial_X, sizeof(block_X));
+    opts = (sparse_iter_opts_t){.max_iter = 3, .tol = 0x1p-50, .stagnation_window = 1};
+    ASSERT_ERR(sparse_minres_solve_block(A, B, nrhs, block_X, &opts, NULL, NULL, &block),
+               SPARSE_ERR_NOT_CONVERGED);
+    ASSERT_EQ(block.iterations, 1);
+    ASSERT_FALSE(block.converged);
+    ASSERT_TRUE(block.stagnated);
+    ASSERT_NEAR(block.residual_norm, sqrt(0.1), 16.0 * DBL_EPSILON);
+
     sparse_free(A);
 }
 

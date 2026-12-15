@@ -109,6 +109,7 @@ static void test_minres_day10_block_aggregate_matches_independent_columns(void) 
         sparse_err_t status =
             sparse_solve_minres(A, &B[2 * k], &scalar_X[2 * k], &opts, NULL, NULL, &column);
         ASSERT_TRUE(status == SPARSE_OK || status == SPARSE_ERR_NOT_CONVERGED);
+        ASSERT_TRUE(isfinite(column.residual_norm));
         if (column.iterations > expected_iterations)
             expected_iterations = column.iterations;
         if (column.residual_norm > expected_residual)

@@ -153,13 +153,18 @@ static clock_t tf_suite_start;
             TF_FAIL_("ASSERT_NEQ(%s, %s): both are %lld", #a, #b, va_);                            \
     } while (0)
 
+static inline int tf_values_near(double actual, double expected, double tolerance) {
+    return isfinite(actual) && isfinite(expected) && isfinite(tolerance) && tolerance >= 0.0 &&
+           fabs(actual - expected) <= tolerance;
+}
+
 #define ASSERT_NEAR(a, b, tol)                                                                     \
     do {                                                                                           \
         tf_asserts++;                                                                              \
         double va_ = (double)(a);                                                                  \
         double vb_ = (double)(b);                                                                  \
         double vt_ = (double)(tol);                                                                \
-        if (fabs(va_ - vb_) > vt_)                                                                 \
+        if (!tf_values_near(va_, vb_, vt_))                                                        \
             TF_FAIL_("ASSERT_NEAR(%s, %s, %s): |%.15g - %.15g| = "                                 \
                      "%.3e > %.3e",                                                                \
                      #a, #b, #tol, va_, vb_, fabs(va_ - vb_), vt_);                                \

@@ -906,7 +906,12 @@ Iterative solver calls report convergence diagnostics through
 For APIs that document it, `result` and the approximate solution `x` are
 populated on both `SPARSE_OK` and `SPARSE_ERR_NOT_CONVERGED`.
 Treat `SPARSE_ERR_NOT_CONVERGED` as iteration-budget exhaustion, not as a
-singularity or invalid-input result.
+singularity or invalid-input result, except where a solver documents a normal
+unresolved-breakdown terminal. MINRES uses that same status when a zero or
+underflowed initial preconditioned product, Lanczos closure, or QR closure
+fails final true-residual verification; inspect `result.breakdown` to
+distinguish that case from ordinary budget exhaustion.
+
 - `sparse_minres_solve_block(A, B, nrhs, X, &opts, precond, ctx, &result)` — Block MINRES for multiple RHS
 - `sparse_solve_bicgstab(A, b, x, &opts, precond, ctx, &result)` — BiCGSTAB for general nonsymmetric systems
 - `sparse_bicgstab_solve_block(A, B, nrhs, X, &opts, precond, ctx, &result)` — Block BiCGSTAB for multiple RHS
@@ -915,6 +920,15 @@ singularity or invalid-input result.
 The public repeated-run iterative handle support remains intentionally bounded
 to `CG`, `GMRES`, and `MINRES`; `BiCGSTAB` and block iterative workflows
 remain one-shot compatibility surfaces.
+
+For MINRES specifically, `iterations` counts completed finite solution
+updates. A verbose callback and one recurrence-residual history sample follow
+each completed update, while progress/cancellation runs before an attempted
+update. Normal terminals publish a freshly verified true relative residual;
+cancellation retains the latest recurrence diagnostic instead. Block MINRES
+solves columns independently in order, concatenates per-column history within
+the global capacity, reports maximum iterations/residual, OR-reduces breakdown
+and stagnation, and stops before later columns on a hard error.
 
 **ILU(0) / ILUT preconditioners:**
 - `sparse_ilu_factor(A, &ilu)` — ILU(0) factorization (no fill-in beyond A's pattern)

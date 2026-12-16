@@ -18,6 +18,15 @@ static void test_run_test_executes_normally(void) {
     ASSERT_EQ(executed_default, 1);
 }
 
+static void test_near_helper_rejects_nonfinite_values(void) {
+    ASSERT_TRUE(tf_values_near(1.0, 1.0 + 0x1p-52, 0x1p-51));
+    ASSERT_FALSE(tf_values_near(NAN, 0.0, 1.0));
+    ASSERT_FALSE(tf_values_near(0.0, NAN, 1.0));
+    ASSERT_FALSE(tf_values_near(INFINITY, INFINITY, 1.0));
+    ASSERT_FALSE(tf_values_near(0.0, 0.0, NAN));
+    ASSERT_FALSE(tf_values_near(0.0, 0.0, -1.0));
+}
+
 static void test_skip_macro_marks_current_test_skipped(void) {
     executed_skip_body++;
     SKIP_TEST("intentional self-check skip");
@@ -58,6 +67,7 @@ int main(void) {
     TEST_SUITE_BEGIN("test_framework_optin");
 
     RUN_TEST(test_run_test_executes_normally);
+    RUN_TEST(test_near_helper_rejects_nonfinite_values);
     RUN_TEST(test_skip_macro_marks_current_test_skipped);
     RUN_TEST(test_skip_accounting_records_body_skip);
 

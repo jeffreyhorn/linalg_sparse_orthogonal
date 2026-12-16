@@ -40,9 +40,10 @@
  * `result.breakdown` records Krylov breakdown conditions such as zero CG
  * denominators, GMRES lucky breakdown, MINRES Lanczos/QR breakdown, and
  * BiCGSTAB rho/omega/t-vector breakdown. GMRES lucky breakdown is reported as
- * both `breakdown=1` and `converged=1`; other breakdown paths report
- * `breakdown=1` with `converged=0`. Threshold checks use
- * `sparse_rel_tol(0, DROP_TOL)`.
+ * both `breakdown=1` and `converged=1`. MINRES separately verifies the true
+ * residual after Lanczos/QR closure, so its breakdown may be either converged
+ * (lucky closure) or not converged. CG and BiCGSTAB breakdowns do not claim
+ * convergence. Threshold checks use `sparse_rel_tol(0, DROP_TOL)`.
  */
 
 /**
@@ -182,7 +183,10 @@ typedef struct {
     idx_t iterations;              /**< Solver-reported iteration count. For scalar CG, this is the
                                         number of completed x/r updates. For block CG, one is counted
                                         for a shared step iff at least one column updates X and R.
-                                        Other solvers retain solver-specific counting semantics. */
+                                        For scalar MINRES, this is the number of finite completed
+                                        solution updates; block MINRES reports the maximum scalar
+                                        count across visited columns. Other solvers retain their
+                                        solver-specific counting semantics. */
     sparse_scalar_t residual_norm; /**< Final true relative residual on a completed
                                         selected solve; 0 for a successful zero RHS,
                                         NaN on selected computed numeric failures. */
@@ -195,7 +199,9 @@ typedef struct {
                                         For CG: p^T*A*p = 0 or r^T*z = 0.
                                         For GMRES: lucky breakdown (Krylov subspace
                                         contains exact solution — converged=1 in this case).
-                                        For MINRES: Lanczos breakdown (beta = 0).
+                                        For MINRES: Lanczos or QR breakdown; final
+                                        true-residual verification decides whether
+                                        the closure is lucky convergence.
                                         For BiCGSTAB: rho=0, omega=0, or r_hat^T*v=0. */
 } sparse_iter_result_t;
 
@@ -602,6 +608,26 @@ sparse_err_t sparse_gmres_solve_block(const SparseMatrix *A, const sparse_scalar
  * every iteration.
  *
  * The input x is used as the initial guess (pass a zero vector for no guess).
+ * `opts->tol` must be finite and nonnegative. A zero right-hand side is
+ * canonicalized to the exact zero solution. An already acceptable initial
+ * guess returns with zero completed updates. A zero iteration budget reports
+ * the finite initial true residual without applying the preconditioner or
+ * initializing the Lanczos recurrence.
+ *
+ * `result.iterations` counts finite completed solution updates. The progress
+ * callback runs before each attempted update with `phase="minres"` and a
+ * zero-based step equal to completed updates. The verbose callback and one
+ * recurrence-residual history sample run after each completed update. Initial
+ * checks and pre-update breakdowns contribute no history sample. Progress
+ * cancellation retains the completed count, latest recurrence residual, and
+ * stored history, but does not claim a fresh final true residual.
+ *
+ * A finite negative preconditioned inner product is invalid preconditioner
+ * input (`SPARSE_ERR_BADARG`). A zero or positive-underflowed product is
+ * breakdown. Non-finite preconditioner output or a non-finite selected
+ * recurrence value is `SPARSE_ERR_NUMERIC`. Normal convergence, exhaustion,
+ * stagnation, and Lanczos/QR breakdown finish with true-residual verification;
+ * that residual controls convergence, including lucky breakdown.
  *
  * @note **Symmetry requirement:** A must be symmetric. If A is not
  *       symmetric, the behavior is undefined (the Lanczos recurrence
@@ -633,12 +659,14 @@ sparse_err_t sparse_gmres_solve_block(const SparseMatrix *A, const sparse_scalar
  *         (including underflow to zero); the latter sets result->breakdown=1.
  * @return SPARSE_ERR_NULL if A, b, or x is NULL.
  * @return SPARSE_ERR_SHAPE if A is not square.
- * @return SPARSE_ERR_BADARG if opts has negative max_iter or tol, nonempty b
- *         or the initial x contains NaN or infinity, or a provided
+ * @return SPARSE_ERR_BADARG if opts has negative max_iter, or tol is negative
+ *         or non-finite, nonempty b or the initial x contains NaN or infinity,
+ *         or a provided
  *         preconditioner yields a negative inner product (r^T M^{-1} r < 0).
  * @return SPARSE_ERR_ALLOC if workspace allocation fails.
  * @return SPARSE_ERR_NUMERIC for a computed invalid norm, ratio, or selected
  *         recurrence value; result does not claim convergence.
+ * @return SPARSE_ERR_CANCELLED if progress_cb requests cancellation.
  *
  * @par Thread safety: Read-only on A. Safe to call concurrently on the same matrix
  *               with different b/x vectors.
@@ -681,8 +709,22 @@ sparse_err_t sparse_solve_minres_with_handle(const SparseMatrix *A, const sparse
 /**
  * @brief Solve A*X = B for multiple RHS using per-column MINRES.
  *
- * Runs MINRES independently for each column and aggregates convergence
- * reporting across columns. Each column converges independently.
+ * Runs native scalar MINRES independently for each column in column order.
+ * All caller-supplied B and initial-X entries are validated before column zero
+ * can mutate X. Normal SPARSE_OK and SPARSE_ERR_NOT_CONVERGED outcomes continue
+ * to later columns; numeric, cancellation, preconditioner, and other hard
+ * errors fail fast and leave later columns unvisited.
+ *
+ * On a normal aggregate return, `iterations` is the maximum completed scalar
+ * update count, `residual_norm` is the maximum final true relative residual,
+ * and breakdown/stagnation flags are OR-reduced across columns. The result is
+ * converged only when every column converged. Residual-history samples are the
+ * scalar per-column sequences concatenated in column order and globally
+ * clamped to the caller's capacity. This is an independent-column adapter; it
+ * does not use block Lanczos recurrences or block MINRES iteration semantics.
+ * Progress and verbose callbacks retain scalar MINRES cadence within each
+ * visited column; cancellation or another hard error stops before later
+ * columns and does not claim a fresh aggregate true residual.
  *
  * @note **Symmetry requirement:** A must be symmetric. For non-symmetric
  *       systems, use sparse_gmres_solve_block() instead.
@@ -699,16 +741,17 @@ sparse_err_t sparse_solve_minres_with_handle(const SparseMatrix *A, const sparse
  * @param opts        Solver options (NULL for defaults).
  * @param precond     Preconditioner callback (NULL for none). Must be SPD if provided.
  * @param precond_ctx Context pointer passed to precond.
- * @param result      Output: iterations = max across columns, residual = max
- *                    across columns (may be NULL). Populated after per-column
- *                    solves complete; on hard errors, fields are
- *                    best-effort/unspecified.
+ * @param result      Output aggregate described above (may be NULL). On hard
+ *                    errors, visited-column state is best-effort and later
+ *                    columns are not processed.
  * @return SPARSE_OK if all columns converged.
  * @return SPARSE_ERR_NULL if A, B, or X is NULL.
  * @return SPARSE_ERR_BADARG if @p nrhs is negative or opts has invalid values.
  * @return SPARSE_ERR_SHAPE if A is not square.
  * @return SPARSE_ERR_ALLOC if workspace allocation fails or n*nrhs overflows.
  * @return SPARSE_ERR_NOT_CONVERGED if any column did not converge.
+ * @return SPARSE_ERR_NUMERIC, SPARSE_ERR_CANCELLED, or a propagated
+ *         preconditioner error from the first failing column.
  */
 sparse_err_t sparse_minres_solve_block(const SparseMatrix *A, const sparse_scalar_t *B, idx_t nrhs,
                                        sparse_scalar_t *X, const sparse_iter_opts_t *opts,

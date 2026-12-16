@@ -9,55 +9,55 @@ static const sparse_iter_opts_t minres_defaults = {
     .verbose = 0,
 };
 
-sparse_err_t sparse_solve_minres_with_workspace_internal(const SparseMatrix *A, const double *b,
-                                                         double *x, const sparse_iter_opts_t *opts,
-                                                         sparse_precond_fn precond,
-                                                         const void *precond_ctx,
-                                                         sparse_iter_result_t *result,
-                                                         sparse_iter_workspace_t *workspace) {
-    if (result) {
-        result->iterations = 0;
-        result->residual_norm = 0.0;
-        result->converged = 0;
-        result->stagnated = 0;
-        result->residual_history_count = 0;
-        result->breakdown = 0;
-    }
+static sparse_err_t minres_preflight(const SparseMatrix *A, const double *b, double *x,
+                                     const sparse_iter_opts_t *opts, sparse_iter_result_t *result,
+                                     double *bnorm_out, int *terminal_out) {
+    s85_iter_result_reset(result);
+    *terminal_out = 0;
 
     if (!A || !b || !x)
-        return SPARSE_ERR_NULL;
-    if (!workspace)
         return SPARSE_ERR_NULL;
     if (A->rows != A->cols)
         return SPARSE_ERR_SHAPE;
 
     const sparse_iter_opts_t *o = opts ? opts : &minres_defaults;
-    if (o->max_iter < 0 || o->tol < 0.0)
+    if (o->max_iter < 0 || !isfinite(o->tol) || o->tol < 0.0)
         return SPARSE_ERR_BADARG;
 
     idx_t n = A->rows;
-
     if (n == 0) {
-        if (result)
-            result->converged = 1;
+        s85_iter_result_mark_converged(result);
+        *bnorm_out = 0.0;
+        *terminal_out = 1;
         return SPARSE_OK;
     }
     if (!s217_iter_vector_finite(b, n) || !s217_iter_vector_finite(x, n))
         return SPARSE_ERR_BADARG;
 
     double bnorm = vec_norm2(b, n);
+    *bnorm_out = bnorm;
     if (bnorm == 0.0) {
         vec_zero(x, n);
-        if (result) {
-            result->converged = 1;
+        s85_iter_result_mark_converged(result);
+        if (result)
             result->residual_norm = 0.0;
-        }
+        *terminal_out = 1;
         return SPARSE_OK;
     }
     if (!isfinite(bnorm)) {
         s217_iter_numeric_result(result, 0, 0);
         return SPARSE_ERR_NUMERIC;
     }
+    return SPARSE_OK;
+}
+
+static sparse_err_t minres_solve_prevalidated(const SparseMatrix *A, const double *b, double *x,
+                                              const sparse_iter_opts_t *opts,
+                                              sparse_precond_fn precond, const void *precond_ctx,
+                                              sparse_iter_result_t *result,
+                                              sparse_iter_workspace_t *workspace, double bnorm) {
+    const sparse_iter_opts_t *o = opts ? opts : &minres_defaults;
+    idx_t n = A->rows;
 
     sparse_minres_workspace_view_t minres_ws;
     if (sparse_iter_workspace_prepare_minres(workspace, n, precond != NULL, &minres_ws) !=
@@ -77,6 +77,7 @@ sparse_err_t sparse_solve_minres_with_workspace_internal(const SparseMatrix *A, 
         return SPARSE_ERR_ALLOC;
 
     idx_t iter = 0;
+    idx_t completed_updates = 0;
     int converged = 0;
     int stagnated = 0;
     int breakdown = 0;
@@ -89,6 +90,7 @@ sparse_err_t sparse_solve_minres_with_workspace_internal(const SparseMatrix *A, 
 
     double r0norm = vec_norm2(v, n);
     double r0rel = s217_iter_relative_residual(r0norm, bnorm);
+    double latest_residual = r0rel;
     if (!isfinite(r0rel))
         goto minres_numeric_failure;
     if (r0rel <= o->tol) {
@@ -113,6 +115,8 @@ sparse_err_t sparse_solve_minres_with_workspace_internal(const SparseMatrix *A, 
             sparse_iter_stag_free(&stag);
             return perr;
         }
+        if (!s217_iter_vector_finite(z, n))
+            goto minres_numeric_failure;
         beta = vec_dot(v, z, n);
         if (!isfinite(beta))
             goto minres_numeric_failure;
@@ -161,8 +165,8 @@ sparse_err_t sparse_solve_minres_with_workspace_internal(const SparseMatrix *A, 
                 .elapsed_s = s29_iter_now_s() - minres_phase_start_s,
             };
             if (o->progress_cb(&pp, o->progress_user) != 0) {
-                if (result)
-                    result->iterations = iter - 1;
+                s229_iter_terminal_result(result, completed_updates, latest_residual, 0, stagnated,
+                                          breakdown, s229_iter_history_published_count(&rh));
                 sparse_iter_stag_free(&stag);
                 return SPARSE_ERR_CANCELLED;
             }
@@ -179,6 +183,8 @@ sparse_err_t sparse_solve_minres_with_workspace_internal(const SparseMatrix *A, 
 
         for (idx_t i = 0; i < n; i++)
             w[i] = w[i] - alpha * v[i] - beta_old * v_old[i];
+        if (!s217_iter_vector_finite(w, n))
+            goto minres_numeric_failure;
 
         double beta_new;
         if (precond) {
@@ -187,6 +193,8 @@ sparse_err_t sparse_solve_minres_with_workspace_internal(const SparseMatrix *A, 
                 sparse_iter_stag_free(&stag);
                 return perr;
             }
+            if (!s217_iter_vector_finite(z_tmp, n))
+                goto minres_numeric_failure;
             double inner = vec_dot(w, z_tmp, n);
             if (!isfinite(inner))
                 goto minres_numeric_failure;
@@ -211,7 +219,6 @@ sparse_err_t sparse_solve_minres_with_workspace_internal(const SparseMatrix *A, 
 
         if (gamma < sparse_rel_tol(0, DROP_TOL)) {
             breakdown = 1;
-            iter--;
             break;
         }
 
@@ -233,10 +240,12 @@ sparse_err_t sparse_solve_minres_with_workspace_internal(const SparseMatrix *A, 
             x[i] += phi * d0[i];
         if (!s217_iter_vector_finite(x, n))
             goto minres_numeric_failure;
+        completed_updates++;
 
         double relres = s217_iter_relative_residual(fabs(phi_bar), bnorm);
         if (!isfinite(relres))
             goto minres_numeric_failure;
+        latest_residual = relres;
 
         iter_report(o->callback, o->callback_ctx, o->verbose, "MINRES", iter - 1, relres);
         reshist_record(&rh, relres);
@@ -246,8 +255,11 @@ sparse_err_t sparse_solve_minres_with_workspace_internal(const SparseMatrix *A, 
             for (idx_t i = 0; i < n; i++)
                 d2[i] -= b[i];
             double verified_res = s217_iter_relative_residual(vec_norm2(d2, n), bnorm);
-            if (!isfinite(verified_res))
+            if (!isfinite(verified_res)) {
+                if (beta_new <= sparse_rel_tol(0, DROP_TOL))
+                    breakdown = 1;
                 goto minres_numeric_failure;
+            }
             if (verified_res <= o->tol) {
                 true_res_cached = verified_res;
                 break;
@@ -259,6 +271,14 @@ sparse_err_t sparse_solve_minres_with_workspace_internal(const SparseMatrix *A, 
             stagnated = 1;
             break;
         }
+
+        if (beta_new <= sparse_rel_tol(0, DROP_TOL)) {
+            breakdown = 1;
+            break;
+        }
+
+        if (completed_updates >= o->max_iter)
+            break;
 
         cs_old = cs;
         sn_old = sn;
@@ -272,19 +292,14 @@ sparse_err_t sparse_solve_minres_with_workspace_internal(const SparseMatrix *A, 
             d0 = tmp;
         }
 
-        if (beta_new > sparse_rel_tol(0, DROP_TOL)) {
-            double inv_beta = 1.0 / beta_new;
-            for (idx_t i = 0; i < n; i++) {
-                v_old[i] = v[i];
-                v[i] = w[i] * inv_beta;
-            }
-            if (precond) {
-                for (idx_t i = 0; i < n; i++)
-                    z[i] = z_tmp[i] * inv_beta;
-            }
-        } else {
-            breakdown = 1;
-            break;
+        double inv_beta = 1.0 / beta_new;
+        for (idx_t i = 0; i < n; i++) {
+            v_old[i] = v[i];
+            v[i] = w[i] * inv_beta;
+        }
+        if (precond) {
+            for (idx_t i = 0; i < n; i++)
+                z[i] = z_tmp[i] * inv_beta;
         }
 
         beta_old = beta_new;
@@ -306,22 +321,42 @@ sparse_err_t sparse_solve_minres_with_workspace_internal(const SparseMatrix *A, 
     converged = (true_res <= o->tol);
 
     if (result) {
-        result->iterations = iter > o->max_iter ? o->max_iter : iter;
+        result->iterations = completed_updates;
         result->residual_norm = true_res;
         result->converged = converged;
         result->stagnated = stagnated;
         result->breakdown = breakdown;
-        result->residual_history_count = rh.count < rh.len ? rh.count : rh.len;
+        result->residual_history_count = s229_iter_history_published_count(&rh);
     }
 
     sparse_iter_stag_free(&stag);
     return converged ? SPARSE_OK : SPARSE_ERR_NOT_CONVERGED;
 
 minres_numeric_failure:
-    s217_iter_numeric_result(result, iter > o->max_iter ? o->max_iter : iter,
-                             rh.count < rh.len ? rh.count : rh.len);
+    s229_iter_terminal_result(result, completed_updates, NAN, 0, stagnated, breakdown,
+                              s229_iter_history_published_count(&rh));
     sparse_iter_stag_free(&stag);
     return SPARSE_ERR_NUMERIC;
+}
+
+sparse_err_t sparse_solve_minres_with_workspace_internal(const SparseMatrix *A, const double *b,
+                                                         double *x, const sparse_iter_opts_t *opts,
+                                                         sparse_precond_fn precond,
+                                                         const void *precond_ctx,
+                                                         sparse_iter_result_t *result,
+                                                         sparse_iter_workspace_t *workspace) {
+    if (!workspace) {
+        s85_iter_result_reset(result);
+        return SPARSE_ERR_NULL;
+    }
+
+    double bnorm = 0.0;
+    int terminal = 0;
+    sparse_err_t preflight = minres_preflight(A, b, x, opts, result, &bnorm, &terminal);
+    if (preflight != SPARSE_OK || terminal)
+        return preflight;
+
+    return minres_solve_prevalidated(A, b, x, opts, precond, precond_ctx, result, workspace, bnorm);
 }
 
 sparse_err_t sparse_solve_minres(const SparseMatrix *A, const double *b, double *x,
@@ -340,10 +375,18 @@ sparse_err_t sparse_solve_minres_with_handle(const SparseMatrix *A, const double
                                              sparse_precond_fn precond, const void *precond_ctx,
                                              sparse_iter_result_t *result,
                                              sparse_iter_handle_t *handle) {
+    if (!handle)
+        return SPARSE_ERR_NULL;
+
+    double bnorm = 0.0;
+    int terminal = 0;
+    sparse_err_t preflight = minres_preflight(A, b, x, opts, result, &bnorm, &terminal);
+    if (preflight != SPARSE_OK || terminal)
+        return preflight;
+
     sparse_iter_workspace_t *workspace = NULL;
     sparse_err_t err = s49_iter_handle_ensure(handle, &workspace);
     if (err != SPARSE_OK)
         return err;
-    return sparse_solve_minres_with_workspace_internal(A, b, x, opts, precond, precond_ctx, result,
-                                                       workspace);
+    return minres_solve_prevalidated(A, b, x, opts, precond, precond_ctx, result, workspace, bnorm);
 }

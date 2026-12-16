@@ -3223,6 +3223,9 @@ int main(void) {
     RUN_TEST(test_iter_handle_invalid_prepare_calls_do_not_publish_state);
     RUN_TEST(test_gmres_handle_growth_allocation_failure_preserves_existing_workspace);
     RUN_TEST(test_minres_handle_growth_allocation_failure_preserves_existing_workspace);
+    RUN_TEST(test_minres_day9_prepare_capacity_growth_and_failure_recovery);
+    RUN_TEST(test_minres_day9_underprepared_growth_and_dimension_alternation);
+    RUN_TEST(test_minres_empty_handle_preflight_skips_owner_allocation);
 
     /* Matrix-free CG (Sprint 8 Day 2) */
     RUN_TEST(test_cg_mf_basic);

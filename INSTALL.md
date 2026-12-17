@@ -296,12 +296,26 @@ python3 scripts/check_static_install_contract.py "$prefix" \
 # Use --mode cmake for a CMake-installed prefix.
 ```
 
+For the connected Matrix Market → CSC → Cholesky computation, use the
+[selected route guide](docs/index_width_route.md). It includes both-width
+Make/CMake installation, external consumer staging, Windows Release commands,
+ownership rules and expected mismatch diagnostics. This computation is
+separate from the generic LU smoke example above.
+
 | Claim | Evidence and boundary |
 | --- | --- |
 | Separate 32/64 builds agree with their generated headers and archives | [Day 5 parity](docs/planning/EPIC_20/SPRINT_219/artifacts/day5-build-system-parity.md); one width per build tree. |
 | Unix static installs and consumers reject mismatched header, metadata, or archive | [Day 9 CMake matrix](docs/planning/EPIC_20/SPRINT_219/artifacts/day9-cmake-consumer-matrix.md) and [Day 10 pkg-config matrix](docs/planning/EPIC_20/SPRINT_219/artifacts/day10-pkgconfig-mixed-prefix-matrix.md); maintained consumers perform the pre-use check. |
-| 64-bit algorithms | [Day 11 selected lane](docs/planning/EPIC_20/SPRINT_219/artifacts/day11-selected-64-bit-lane.md) passed locally for selected cases only. [Day 12 hosted jobs](docs/planning/EPIC_20/SPRINT_219/artifacts/day12-hosted-64-bit-registration.md) are registered but not yet green on this branch. No universal 64-bit coverage claim. |
-| Windows package | Reviewed CMake install route at the default 32-bit width only; no Windows `pkg-config` execution or selected 64-bit hosted claim. |
+| Selected 64-bit input-to-solve route | [Sprint 231 final receipts](docs/planning/EPIC_21/SPRINT_231/artifacts/day14-final-verification-and-handoff.md) verify Matrix Market input → public CSC → reconstruction → forced, no-reorder CSC Cholesky → solve, at both widths on named Linux/GCC, macOS/Apple Clang and Windows/MSVC jobs. Moderate fixtures and bounded rejection tests do not establish universal 64-bit algorithm coverage or practical matrices beyond 32-bit capacity. |
+| Windows package | The same source-bound Sprint 231 receipts cover static CMake installed consumers at both widths, LLP64 checks and width/archive/configuration rejection. No Windows Makefile or `pkg-config` execution parity is claimed; `sparse.pc` is metadata-only inspection. |
+
+Those observations identify tested source
+`13020130b0a7fb0a9741c9148ce157f1ecbae070`; they close only the named route,
+not later changed source revisions, independent human review or release approval. The
+[standalone installed route consumer](tests/installed_idx_route_consumer/README.md)
+documents the executable proof and its fresh-prefix commands. The generic
+installed smoke example above is a width-checked LU example; it does not replace
+the connected CSC Cholesky route proof.
 
 This is a static-only package. Mixing widths, cross-version ABI compatibility,
 shared-library packaging, dynamic ABI, and runtime-loader support are not

@@ -174,6 +174,12 @@ The one-shot and prepared, underprepared and repeatedly reused handle paths sati
 
 The named route works with real 64-bit types and rejects unrepresentable metadata safely; no all-algorithm or arbitrary huge-matrix claim follows.
 
+**Scoped closeout:** [Sprint 231 Day 14](SPRINT_231/artifacts/day14-final-verification-and-handoff.md)
+records technical closure of 231.1–231.6 and R21-05 on tested candidate
+`13020130b0a7fb0a9741c9148ce157f1ecbae070`, with named Linux/macOS/Windows
+both-width receipts and explicit sanitizer/capacity/package limits. This is not
+merge/release approval or acceptance of a later changed runtime source.
+
 ### Total Estimate
 
 140 hours.

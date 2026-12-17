@@ -1,0 +1,39 @@
+case_id	widths	owner	witness	qualification
+route-sparse-general	32,64	test_idx_width_functional	sparse-general S231_CASE	Full connected route; exact CSC signature and independent numerical bounds
+route-sparse-lower	32,64	test_idx_width_functional	symmetric-lower S231_CASE	Eight physical records expand to twelve entries
+route-sparse-upper	32,64	test_idx_width_functional	symmetric-upper S231_CASE	Eight physical records expand to twelve entries
+route-integer	32,64	test_idx_width_functional	integer-general S231_CASE	Exactly representable selected integer values only
+route-pattern	32,64	test_idx_width_functional	pattern-diagonal S231_CASE	Selected symmetric diagonal pattern fixture
+route-duplicates	32,64	test_idx_width_functional	duplicate S231_CASE	Last physical record wins
+route-final-zero	32,64	test_idx_width_functional	final-zero S231_CASE	Last zero removes the coordinate; twelve final entries
+route-dense	32,64	test_idx_width_functional	dense-4 S231_CASE	Sixteen entries; maintained built-in dispatch/cutoff
+route-moderate	32,64	test_idx_width_functional	banded-64 S231_CASE	190 entries; no practical huge-matrix claim
+route-zero-rhs	32,64	test_idx_width_functional	zero-rhs S231_CASE	Finite absolute-plus-relative numerical acceptance
+parse-missing-file	32,64	test_sparse_io	test_load_nonexistent_file;test_load_errno_enoent;test_errno_cleared_on_success	Missing path removed first; NULL/error/errno and subsequent valid load
+parse-malformed	32,64	test_sparse_io	test_s231_mm_malformed_metadata	Files bounded to 4 KiB; NULL output and valid retry
+parse-truncated	32,64	test_sparse_io	test_s231_mm_malformed_metadata	Includes six scanner EOF/partial-token regressions from Day 11
+parse-negative	32,64	test_sparse_io	test_s231_mm_malformed_metadata	Negative dimensions/counts and NULL output
+parse-zero-dimension	32,64	test_sparse_io	test_s231_mm_malformed_metadata	PARSE rather than allocation classification
+parse-bad-coordinate	32,64	test_sparse_io	test_s231_mm_malformed_metadata	Zero/negative/out-of-shape coordinates
+parse-symmetric-shape	32,64	test_sparse_io	test_s231_mm_malformed_metadata	Rectangular symmetric input rejects before construction
+parse-index-overrange	32,64	test_sparse_io	test_s231_mm_index_text_boundaries	Configured IDX_MAX+1 and 100-digit tokens; hook remains armed
+parse-32bit-boundary-reject	32	test_sparse_io	test_s231_mm_index_text_boundaries	2147483648 is outside idx32; no huge allocation
+parse-32bit-boundary-accept	64	test_sparse_io	test_s231_mm_index_text_boundaries	In-range token stopped by bounded allocation failure; not a huge successful load
+metadata-boundary-inrange	32,64	test_sparse_io	test_s231_mm_index_text_boundaries	Range acceptance distinguished from byte guard or first checked allocation failure
+metadata-byte-overflow	32,64	test_sparse_io	test_s231_mm_size_arithmetic;test_s231_mm_index_text_boundaries	idx64 has public impossible-byte cases; idx32 limits use pure size helpers where API count cannot express the byte boundary
+metadata-expansion-overflow	32,64	test_sparse_io	test_s231_mm_size_arithmetic	INT64_MAX symmetric count is ALLOC at idx64 and PARSE at idx32; size multiplication helper covers unrepresentable expansion arithmetic at both widths
+csc-invalid-structure	32,64	test_csr	test_csc_diagnostic_constructor_rejects_bad_inputs;test_s231_csc_invalid_pointer_and_rows	Small fully backed arrays; BADARG; input arrays unchanged
+csc-impossible-storage	64	test_csr	test_s231_csc_storage_bounds	Byte impossibility proved before tiny synthetic buffers can be read
+csc-pointer-length	32,64	test_csr;test_chol_csc	test_s231_csc_storage_bounds;test_s231_chol_storage_bounds	idx64 early byte rejection; idx32 representable storage stopped at small checked shell allocation
+route-allocation-recovery	32,64	test_sparse_io;test_csr;test_chol_csc	test_s231_mm_allocation_recovery;test_s231_csc_partial_allocation_cleanup;test_s231_factor_failure_and_solve_retry	Day 14 closes nonempty load budgets 0-8 with success at 9 for general and symmetric fixtures; export/reconstruction/factor hook sweeps remain bounded; raw allocators excluded
+solve-allocation-retry	32,64	test_chol_csc	test_s231_factor_failure_and_solve_retry	Completed factor survives checked workspace failure; same-factor retry solves
+factor-indefinite	32,64	test_idx_width_functional	indefinite S231_CASE	NOT_SPD; solve not attempted
+factor-zero	32,64	test_idx_width_functional	zero S231_CASE	Load/CSC succeeds; NOT_SPD; no numerical result
+factor-asymmetric	32,64	test_idx_width_functional	nonsymmetric S231_CASE	Finite square control; NOT_SPD; no numerical result
+factor-rectangular	32,64	test_idx_width_functional	rectangular S231_CASE	SHAPE; solve not attempted
+solve-unfactored	32,64	test_idx_width_functional	test_s231_connected_csc_cholesky_route;test_s231_route_rejects_bypass_and_corruption	Day 14 checks BADARG on the reconstructed matrix before factorization; hard-error x is not numerical evidence
+oracle-corruption	32,64	test_idx_width_functional;test_csr	test_s231_independent_oracle_seed;test_s231_route_rejects_bypass_and_corruption;test_s231_corpus_oracle_corruption	Wrong vector/status/CSC/backend/width and NaN/Inf reject; no production self-oracle
+installed-positive	32,64	test_installed_idx_route.py;test_windows_idx_route.py	Complete source-bound installed manifests and observation logs	Unix Make/pkg-config and CMake/imported target; native Windows CMake only; supplemental moved-prefix CMake proof
+installed-opposite-width	32,64	test_installed_idx_route.py;test_windows_idx_route.py	opposite-compile;opposite-cmake-compile	Intended header diagnostic; CMake-specific control applies to Unix CMake packages
+installed-mixed-archive	32,64	test_installed_idx_route.py;test_windows_idx_route.py	mixed-archive-preuse	Runtime width rejection before index-bearing API use
+installed-missing-archive	32,64	test_installed_idx_route.py;test_windows_idx_route.py	missing-archive-validator;missing-archive-link	Intended exact library diagnostic; headers and fixture cannot mask link rejection

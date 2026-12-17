@@ -424,12 +424,19 @@
 
 ## Sprint Completion Checklist
 
-- [ ] 231.1: Connected route, index conversions, allocation sizes, and owners inventoried.
-- [ ] 231.2: Invalid/unrepresentable metadata rejects safely under bounded resource use; selected failure paths recover.
-- [ ] 231.3: Moderate real 64-bit route and 32-bit controls pass independent structural and numerical checks.
-- [ ] 231.4: Clean-prefix static consumers pass supported Make/CMake matrices; opposite-width negatives fail as expected.
-- [ ] 231.5: Named hosted Linux/macOS lanes and maintained Windows subset have source-bound evidence and explicit exclusions.
-- [ ] 231.6: Required C quality, reviewed CMake parity, sanitizer checks, and width documentation audit complete.
-- [ ] R21-05 closure is limited to the named route and supported installed/platform surfaces.
+- [x] 231.1: Connected route, index conversions, allocation sizes, and owners inventoried.
+- [x] 231.2: Invalid/unrepresentable metadata rejects safely under bounded resource use; selected failure paths recover.
+- [x] 231.3: Moderate real 64-bit route and 32-bit controls pass independent structural and numerical checks.
+- [x] 231.4: Clean-prefix static consumers pass supported Make/CMake matrices; opposite-width negatives fail as expected.
+- [x] 231.5: Named hosted Linux/macOS lanes and maintained Windows subset have source-bound evidence and explicit exclusions.
+- [x] 231.6: Required C quality, reviewed CMake parity, sanitizer checks, and width documentation audit complete.
+- [x] R21-05 closure is limited to the named route and supported installed/platform surfaces.
+
+Closed on tested code/test candidate `13020130b0a7fb0a9741c9148ce157f1ecbae070`;
+see the [Day 14 verification/handoff](artifacts/day14-final-verification-and-handoff.md)
+and [acceptance matrix](artifacts/day14-final-acceptance.json). Local Apple leak
+detection is unavailable and explicitly excluded. This is scoped technical
+closure, not independent human review, merge/release approval or acceptance of
+a later changed source revision.
 
 **Total estimate:** 140 hours across 14 days; maximum daily estimate: 10 hours.

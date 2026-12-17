@@ -1074,7 +1074,9 @@ The library is safe for concurrent use under the following contract:
   coverage, not universal algorithm coverage. Downstream callers must use
   matching headers, metadata, and archive and check the linked archive width
   before index-bearing calls. See [Index Width Contract](INSTALL.md#index-width-contract)
-  for build, install, and consumer commands.
+  for build, install, and consumer commands, and the
+  [selected Matrix Market/CSC Cholesky route](docs/index_width_route.md) for
+  the tested public call sequence and platform boundaries.
 - **In-place factorization.** `sparse_lu_factor` and `sparse_cholesky_factor` overwrite the matrix; always work on a copy if you need the original. (The CSR path via `lu_csr_factor_solve` does not modify the input.)
 - **Factored-state validation.** Solve functions check an internal `factored` flag and return `SPARSE_ERR_BADARG` if the matrix has not been factored. Modifying a factored matrix (insert/remove) clears the flag. For externally-constructed factors (e.g., imported from CSR), call `sparse_mark_factored()` before solving.
 - **Scalar support is still real-only.** The current dense-scalar public seam

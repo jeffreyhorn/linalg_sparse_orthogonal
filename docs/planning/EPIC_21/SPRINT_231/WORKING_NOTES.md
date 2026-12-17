@@ -6,6 +6,18 @@ Use [PLAN.md](PLAN.md) and the Sprint 231 section of [Epic 21](../PROJECT_PLAN.m
 
 Record source identity and distinguish local execution, source inspection, and hosted evidence. Preserve existing package compatibility and public ABI. Do not mark later days or R21-05 complete from component-only tests.
 
+## Current sprint status
+
+All 14 planned days and items 231.1–231.6 are complete in the selected scope.
+R21-05 is technically closed on candidate
+`13020130b0a7fb0a9741c9148ce157f1ecbae070`; see the
+[Day 14 final packet](artifacts/day14-final-verification-and-handoff.md).
+Earlier daily results below remain historical, including their then-open
+requirements. The [retrospective](RETROSPECTIVE.md) now accompanies the closeout
+packet. PR #256 is the single Sprint 231 review vehicle; its publication head
+needs its own CI. Independent human review and merge/release approval remain
+separate actions.
+
 ## Day 1 — Inventory the Input-to-Solve Route
 
 **Date:** 2026-12-16
@@ -404,3 +416,139 @@ Fresh CMake Release builds at 32 and 64 bits on Darwin x86_64 / Apple Clang 17.0
 - [x] Local, superseded, unavailable and out-of-scope surfaces are kept separate from accepted named hosted observations.
 
 **Next:** Day 12 verifies the maintained native Windows route/installed subset, including idx64. Days 13–14 complete quality/final-source reconciliation and Sprint/R21-05 closure. Draft PR #256 and these Day 11 observations do not establish merge/release readiness or huge-matrix capacity.
+
+## Day 12 — Verify the Maintained Windows Subset
+
+**Date:** 2026-12-16 (hosted completion on 2026-12-17 UTC)
+
+**Status:** Complete for native MSVC/CMake at both widths and same-source selected-platform reconciliation. Final sprint acceptance remains open.
+
+**Accepted source:** `7b8ff8c5c0325ef5db6c7eab0a53afca1032d401`. Published two checkpoint commits to obtain actual hosted Windows observations; [PR #256](https://github.com/jeffreyhorn/linalg_sparse_orthogonal/pull/256) remains a draft. Day 12 audit/report additions remain local pending the later sprint closeout.
+
+### Work completed and repairs
+
+- Added a native Windows driver and exact-head `windows-2022` selected job that build/run the functional, parser, CSC and factor owners at idx32 and idx64. Required actual type/header/archive widths and Release definitions; preserved existing CTest names/counts.
+- Exercised the standalone CMake installed static consumer and five qualified package negatives at each width: opposite compile width, missing archive validator/link, missing configuration and mixed archive before index use. Both installed packages recover exactly and solve again.
+- Required LLP64 probes (`long` 4 bytes, `size_t` 8), temporary directories and fixture paths containing spaces, canonical source bytes and retained failure receipts. Windows sparse.pc remains metadata-only; no Windows Make/pkg-config execution claim.
+- First native run failed a harness diagnostic qualification: the deliberately missing archive emitted LNK1181. Added that filename-qualified native diagnostic and regression controls. Also registered the exact owned route artifact in the PowerShell guard, preserving rejection of broad uploads and report-freshness bypasses.
+- Refreshed Windows, Linux and macOS selected jobs on the repaired source. Downloaded their ZIPs, metadata and logs, verified hashes/provenance, and independently inspected numerical and package receipts.
+
+### Evidence and verification
+
+- [Windows subset and platform reconciliation](artifacts/day12-windows-subset-and-platform-reconciliation.md), [platform matrix](artifacts/day12-platform-reconciliation.json), [Windows audit program](artifacts/day12-audit-windows-receipts.py), and [Windows](artifacts/day12-windows-hosted-audit.json), [Linux](artifacts/day12-linux-hosted-audit.json), [macOS](artifacts/day12-macos-hosted-audit.json) audit receipts.
+- Windows run `49953098882`, selected job `153969583071`, artifact `17069594236`: all 17 cases and 11 named bounds groups per width, two installed widths and 10 package rejections pass. Native MSVC 19.44.35230.0 / VS 2022 x64 Release, CMake 3.31.6, actual LLP64 confirmed.
+- Native PowerShell ownership job `153969582964` passes parsing all 12 owned snippets. Local tooling remains unavailable; no local native pass is inferred from transport controls.
+- Same-source Linux job `153969583242` and macOS job `153969583365` pass. Each retains six installed observations, 24 package rejections and two cache recoveries plus both-width functional/bounds coverage.
+- Downloaded ZIP digests match authenticated GitHub metadata. All source/fixture inventories match Git blobs; 245 Windows receipts and 268 receipts per Unix host inspected. Raw copies remain in ignored `build/sprint231-day12-hosted/7b8ff8c5/`.
+- Independent decimal recomputation accepts all printed positive functional vectors. Three-way structures/statuses agree; largest solution delta `1.7053025658242404e-12` (macOS/Windows `nos4`) is within the frozen bound. Five rehashed semantic audit mutations reject.
+- Seven native-harness groups pass normally and under `-O`; registration and PowerShell guard controls pass. Six workflow suites/local-only guard pass with 168 policy inputs and 15 uploads. Local both-width CMake install/test-project hook checks pass. No production C/header, C test or consumer C changed since Day 11's full C quality run.
+- Binary bytes are absent from compact receipts; recorded hashes are inventory evidence. Installed consumers check vectors internally but print metrics only. Receipt inspection is not independent human approval or practical huge-matrix proof.
+
+### Day 12 completion criteria
+
+- [x] Both native Windows widths execute the claimed connected numerical and portable rejection owners on the named source.
+- [x] Installed static CMake consumers and width/archive/configuration negatives pass with exact recovery.
+- [x] Windows LLP64, spaced paths, source line endings and temporary-file lifetime assumptions are exercised.
+- [x] Linux/macOS/Windows evidence is reconciled at one source; superseded failures and unsupported packaging/capacity surfaces remain explicit.
+- [x] Source changes requiring affected hosted evidence refresh are identified.
+
+**Next:** Day 13 completes quality/sanitizer checks; Day 14 reconciles the final source and closes the sprint. These selected jobs do not establish full-PR, merge/release or final R21-05 acceptance.
+
+## Day 13 — Complete Quality and Sanitizer Verification
+
+**Date:** 2026-12-16
+
+**Status:** Complete for full local quality/parity, supported both-width ASan/UBSan execution and documentation reconciliation. Leak detection is explicitly unavailable; final source/sprint acceptance remains Day 14.
+
+**Tested code/build source:** `7b8ff8c5c0325ef5db6c7eab0a53afca1032d401`. No C, public header, C test, consumer C or build wiring changed today. All 238 tracked C/header/build/version inputs match that revision. Day 12 reports remain preserved; Day 13 documentation and evidence additions are also uncommitted.
+
+### Work completed
+
+- Ran the complete `make format && make lint && make test` chain in a fresh normal idx32 Make tree: strict production compilation, clang-tidy, cppcheck across 113 C files and all 62 runtime owners pass. Formatting introduced no C/header drift.
+- Ran the reviewed CMake configure/clean-build/discovery/execution path in an isolated tree: all 69 tests pass. Independently checked exact name parity against 62 Make owners plus seven focused selectors; all four route owners retain 120-second timeouts.
+- Built and executed the functional, I/O, CSR/CSC and CSC Cholesky owners under combined ASan+UBSan at both widths. All 11 required bounds/recovery groups run, including parser/count arithmetic, malformed CSC, partial allocation cleanup, growth failure and solve retry.
+- Retained actual compiler flags, generated/cache identities, linked ASan runtime, raw output and source fingerprints. Both instrumented width runs use distinct temporary directories; no normal Make tree was rebuilt with sanitizer flags.
+- After sanitizer execution, ran the normal idx32 selected owners and a fresh non-instrumented Release idx64 selected build. All pass with no sanitizer flags in normal compile commands/build stamp. Independent decimal numerical checks and width/instrumentation comparisons pass.
+- Audited public width/loader wording, package examples, registration and evidence links. Corrected stale `INSTALL.md` statements that limited Windows proof to idx32 and described the earlier hosted width registration as not green. The replacement names the tested Sprint 231 source and exact maintained route/platform scope; generic LU smoke remains distinct from the CSC Cholesky proof.
+
+### Evidence and verification
+
+- [Quality, sanitizer and documentation report](artifacts/day13-quality-sanitizer-and-documentation.md) and [machine-readable verification matrix](artifacts/day13-quality-sanitizer-matrix.json).
+- Local host: Darwin x86_64, Apple Clang 17.0.0, CMake 4.4.4, Make 3.81; clang-format/clang-tidy 22.1.5 and cppcheck 2.20.0. Normal Make uses `-O2`; reviewed CMake keeps its default build type; focused normal idx64 uses Release.
+- ASan+UBSan uses Debug plus `-O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all`, halt-on-error settings and the built-in dense backend. Four owners, 160 framework groups, zero failed/skipped groups per width; 37,872 idx32 and 37,888 idx64 assertions. No detected invalid access or undefined behavior.
+- Each width executes 13 positive and four qualified factor/shape cases. All printed positive solutions pass independent 70-digit decimal residual/forward checks; normal/sanitized maximum solution delta is zero at each width. Canonical structures/statuses and width-pair comparisons agree.
+- An explicit `detect_leaks=1` capability probe aborts before owner execution with `AddressSanitizer: detect_leaks is not supported on this platform.` The supported runs use `detect_leaks=0`; no leak-detector, full sanitized suite, Linux/Windows sanitizer or all-allocator claim is made.
+- Full Make execution has four reported framework skips outside the selected route: three intentional framework skip/default-opt-in controls and one guarded ND environment-weight case whose fixture did not distinguish the policies. All 62 owners execute; no selected route group is omitted. These skips remain visible in the matrix.
+- Registration, source-list, installed/native harness controls, corpus comparator, static-package deferral and Windows documentation claim guards pass. No runtime defect required a code repair or affected hosted rerun today.
+- Raw evidence remains in ignored `build/sprint231-day13-evidence/`; source-controlled matrix retains receipt/source hashes and actual selected compile commands. Full-quality log SHA-256: `79b6c8cd1d5e93ccb17bc1fe55ea6829a012bb17f1caccdb72834a6b465740f2`. CMake parity log SHA-256: `04e83432020b86dec080a786a9b5e7db6cda2653e42f3fba78abc5b07c156888`.
+
+### Day 13 completion criteria
+
+- [x] Full required local C quality and reviewed CMake parity pass.
+- [x] Both-width selected supported ASan/UBSan runs pass; unavailable leak detection and untested configurations are explicit.
+- [x] Normal and instrumented build/temporary contexts remain isolated; normal selected execution passes after instrumentation.
+- [x] Exact registration/name parity, all selected bounds owners and public/package documentation are reconciled against observed behavior.
+- [x] No code/build-input drift requires new hosted observations; the documentation correction passes relevant guards.
+
+**Next:** Day 14 completes the final-source six-item acceptance matrix and reproducible handoff, then decides R21-05 closure. Draft PR #256 stays a draft. Day 13 does not claim universal idx64 algorithms, practical huge-matrix capacity, performance, merge approval or release readiness.
+
+## Day 14 — Close R21-05 and Publish the Handoff
+
+**Date:** 2026-12-16 (final hosted observations on 2026-12-17 UTC)
+
+**Status:** Complete. R21-05 and items 231.1–231.6 are technically closed for the selected `s231-route-v1` computation and supported installed/platform surfaces. No independent human review, merge/release approval or later changed-source acceptance is claimed.
+
+**Accepted code/test candidate:** `13020130b0a7fb0a9741c9148ce157f1ecbae070`. The six late regression/gate files were committed and pushed to refresh the existing draft PR's hosted proof. All other Day 12–14 closeout documentation/evidence additions remain uncommitted. Local final execution preceded that checkpoint commit; retained prepublication hashes match its published inputs exactly.
+
+### Work completed and late findings
+
+- Reconciled all six Epic items and all 38 frozen case IDs/width sets against actual owners, fixtures, error classes, recovery, installed matrices, named jobs and quality evidence. Preserved the historical Day 2 `planned` matrix and added a separate final case mapping.
+- Found missing direct nonempty-loader allocation sweep coverage. Added `test_s231_mm_allocation_recovery` to the maintained I/O owner: general and symmetric fixtures fail checked budgets 0–8 with NULL outputs and consumed hook, succeed at 9, and load correctly after every reset/retry against independent entries. The loop is bounded; raw allocators and huge allocations remain excluded.
+- Added the frozen solve-before-factor BADARG witness on the actual reconstructed matrix in the connected route helper. No hard-error solution buffer is treated as numerical evidence. No production implementation, ABI or tolerance repair was required.
+- Required the new loader group in Unix and native Windows gates/registration checks. Required named bounds/recovery groups increase from 11 to 12, I/O groups from 29 to 30; CTest owner names/counts and workflow inventories stay unchanged.
+- Reran final full C quality, reviewed CMake parity, both-width ASan+UBSan and selected native Make idx64 execution after the final test edits. Superseded earlier Day 14 runs are retained under non-`final-*` filenames and do not substitute for the final source.
+- Proved the connected CMake consumers at both widths after moving installed prefixes: original paths absent, moved archive named by actual link command, finite numerical acceptance and exact restoration of installed inventories. This is CMake target relocation, not automatic pkg-config relocation.
+- Published checkpoint `13020130`, then downloaded and audited three refreshed source-bound hosted artifacts plus native PowerShell metadata/logs. Source, clean tree, run/attempt, ZIP digest, safe members, widths, compile flags, required groups and package matrices agree.
+- Added the public route guide with precise ownership/status sequence, both-width install/staging commands, Windows Release commands, mismatch diagnostics and exclusions. Updated README/INSTALL, the plan checklist, Epic closeout record and R21-05 status. Prepared Sprint 232 ownership/compatibility and retrospective inputs.
+
+### Final verification and evidence
+
+- [Final verification/handoff](artifacts/day14-final-verification-and-handoff.md), [acceptance matrix](artifacts/day14-final-acceptance.json), [38-case mapping](artifacts/day14-case-reconciliation.tsv), [reproducible verifier](artifacts/day14-verify-final-packet.py), [handoff/retrospective inputs](artifacts/day14-sprint232-handoff-and-retrospective-input.md), and [public route guide](../../../index_width_route.md).
+- Final `make format && make lint && make test` passes on the final test bytes: strict production compilation, clang-tidy, cppcheck across 113 C files and all 62 default Make owners. Four full-suite framework skips outside the route remain explicit; all selected groups execute without failures/skips.
+- Final reviewed CMake configure/clean-build/discovery/execution path passes 69/69 entries, preserving 62 Make owners plus seven focused selectors. Fresh native Make idx64 selected owners pass as well; no full idx64 suite claim.
+- Final ASan+UBSan runs pass four owners / 161 groups at each width, with 38,766 idx32 and 38,782 idx64 assertions, including both late witnesses. Independent decimal checks accept all printed positive solutions. Apple leak detection remains unsupported and disabled; no LSan, all-allocator or full sanitized-suite claim.
+- Final Linux run `49959344796`, job `153990447707`, artifact `17074095539`; ZIP digest `b5b946010a1713df9d57ef637bf72fd21aafb08b3d26ee2308004d30ec27b5dd`.
+- Final macOS run `49959344797`, job `153990446967`, artifact `17071789308`; ZIP digest `8cbf29cbb1e3c1ef23226ff521932b45f5295e30e86de9d4762b24606ba442d9`.
+- Final Windows run `49959344805`, job `153990446879`, artifact `17072972948`; ZIP digest `634bda472f446c3c7a0a01859b4432b42ae95eef262e0f61ab6c5122a34e0d07`. Native PowerShell ownership job `153990446697` passes all 12 snippets.
+- All three hosts pass both widths, 17 functional cases and 12 required named bounds groups, including both loader sweep fixtures. Each Unix host passes six installed observations, 24 package rejections and two cache recoveries; Windows passes its two CMake widths and ten package rejections, with LLP64 `long=4`, `size_t=8`.
+- Source-controlled final audits retain all 268 Linux, 268 macOS and 245 Windows receipt hashes. The final matrix verifies 246 code/build/gate inputs against the candidate. Three-way structures/statuses agree; largest solution delta `1.7053025658242404e-12` is within the frozen bound. A superseded-source control rejects attempted old-source acceptance after late edits.
+- Documentation generation/coverage (18 public headers), six workflow suites, local-only guard, support/static-package/Windows claim boundaries, registration and harness controls pass. Raw local receipts remain in ignored `build/sprint231-day14-evidence/`; hosted downloads in `build/sprint231-day14-hosted/13020130/`.
+
+### Day 14 completion criteria
+
+- [x] Every selected Epic item and all 38 frozen requirements have explicit, qualified positive/negative witnesses.
+- [x] Genuine 64-bit execution, configured/header/archive identity and supported installed/platform observations pass on the final test candidate.
+- [x] Late missing coverage received maintained regressions, full local checks and refreshed three-platform receipts.
+- [x] Full required quality/parity, supported sanitizer checks and documentation reconciliation pass with explicit exclusions.
+- [x] Final capability guide, reproducible evidence packet and Sprint 232/retrospective inputs are prepared.
+- [x] R21-05 closes only for the named route; no selected-scope implementation/evidence blocker remains on this candidate.
+
+**Handoff:** Prepare the retrospective and remaining documentation commit when requested. Any later runtime/build/fixture/oracle/consumer edits require relevant refreshed observations. The draft PR and this scoped closure do not establish practical huge-matrix capacity, universal 64-bit algorithms, Windows Make/pkg-config execution parity, shared ABI, performance, independent human review or release readiness.
+
+## Retrospective and Publication
+
+Prepared [RETROSPECTIVE.md](RETROSPECTIVE.md) from the fourteen daily artifacts,
+working notes and final acceptance packet, following the preceding sprint
+retrospective format. It accounts for all six items and 140 planned hours,
+records implementation/portability/coverage lessons and final metrics, and
+preserves the Sprint 232 handoff and capability limits. Planned hours are not
+represented as measured labor.
+
+This closeout publishes the retained Day 12–14 audits/reports, public route guide,
+support/plan updates and retrospective. Runtime/build/gate inputs remain identical
+to audited candidate `13020130b0a7fb0a9741c9148ce157f1ecbae070`; the final
+verifier and relevant documentation guards are checked again before publication.
+The existing checkpoint PR #256 is updated with the detailed complete-sprint
+description rather than creating a duplicate. Earlier candidate jobs remain
+valid source-bound evidence, not a claim that the new publication SHA has
+already passed CI. Normal PR-head CI and independent review precede merge.

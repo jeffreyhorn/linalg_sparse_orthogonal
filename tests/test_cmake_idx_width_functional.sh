@@ -1,10 +1,28 @@
 #!/usr/bin/env bash
-# Build and run the selected index-width functional lane in a fresh 64-bit tree.
+# Build the selected 64-bit lane plus a fresh 32-bit parity control.
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 TMP_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/sparse-functional-64.XXXXXX")"
-trap 'rm -rf "$TMP_ROOT"' EXIT
+retain_and_cleanup() {
+    local status=$?
+    if [ -n "${S231_FUNCTIONAL_EVIDENCE_DIR:-}" ]; then
+        mkdir -p "$S231_FUNCTIONAL_EVIDENCE_DIR"
+        for file in "$TMP_ROOT"/*.log; do
+            if [ -f "$file" ]; then cp "$file" "$S231_FUNCTIONAL_EVIDENCE_DIR/"; fi
+        done
+        for name in build control-32; do
+            for file in CMakeCache.txt compile_commands.json; do
+                if [ -f "$TMP_ROOT/$name/$file" ]; then
+                    cp "$TMP_ROOT/$name/$file" "$S231_FUNCTIONAL_EVIDENCE_DIR/$name-$file"
+                fi
+            done
+        done
+    fi
+    rm -rf "$TMP_ROOT"
+    return "$status"
+}
+trap retain_and_cleanup EXIT
 build="$TMP_ROOT/build"
 log="$TMP_ROOT/build.log"
 ctest_log="$TMP_ROOT/ctest.log"
@@ -43,13 +61,13 @@ then
     exit 1
 fi
 
-if ! ctest --test-dir "$build" -N -R '^test_idx_width_functional$' \
+if ! cmake -E chdir "$build" ctest -N -R '^test_idx_width_functional$' \
     >"$ctest_log" 2>&1 || \
     ! grep -Fq 'test_idx_width_functional' "$ctest_log"; then
     cat "$ctest_log"
     exit 1
 fi
-if ! ctest --test-dir "$build" -V -R '^test_idx_width_functional$' \
+if ! TMPDIR="$TMP_ROOT" cmake -E chdir "$build" ctest -V -R '^test_idx_width_functional$' \
     >"$ctest_log" 2>&1; then
     cat "$ctest_log"
     exit 1
@@ -62,13 +80,38 @@ if ! grep -Fq 'index width: typedef=64 header=64 archive=64' "$ctest_log"; then
 fi
 for case in test_width_identity test_matrix_insert_and_lu \
     test_matrix_market_roundtrip test_csr_csc_roundtrip \
-    test_index_text_boundary; do
+    test_index_text_boundary test_s231_independent_oracle_seed \
+    test_s231_connected_csc_cholesky_route \
+    test_s231_route_rejects_bypass_and_corruption test_s231_route_positive_corpus \
+    test_s231_route_non_spd_and_shape_corpus test_s231_corpus_oracle_corruption; do
     if ! grep -Fq "[PASS] $case" "$ctest_log"; then
         echo "missing selected case: $case" >&2
         cat "$ctest_log"
         exit 1
     fi
 done
+
+python3 "$ROOT_DIR/tests/test_idx_route_parity.py"
+control_build="$TMP_ROOT/control-32"
+control_log="$TMP_ROOT/control-32.log"
+if ! cmake -S "$ROOT_DIR" -B "$control_build" -DSPARSE_IDX_BITS=32 \
+    -DCMAKE_EXPORT_COMPILE_COMMANDS=ON >"$control_log" 2>&1 || \
+    ! cmake --build "$control_build" --target test_idx_width_functional --parallel 4 \
+        >>"$control_log" 2>&1; then
+    tail -40 "$control_log"
+    exit 1
+fi
+if ! grep -Fxq 'SPARSE_IDX_BITS:STRING=32' "$control_build/CMakeCache.txt" || \
+    ! grep -Fxq '#define SPARSE_BUILT_IDX_BITS 32' "$control_build/include/sparse_version.h"; then
+    echo '32-bit control cache or header identity missing' >&2
+    exit 1
+fi
+if ! TMPDIR="$TMP_ROOT" cmake -E chdir "$control_build" ctest -V \
+    -R '^test_idx_width_functional$' >"$TMP_ROOT/ctest-32.log" 2>&1; then
+    cat "$TMP_ROOT/ctest-32.log"
+    exit 1
+fi
+python3 "$ROOT_DIR/scripts/compare_idx_route_results.py" "$TMP_ROOT/ctest-32.log" "$ctest_log"
 
 echo '64-bit CMake cache, generated header, library and test compile flags: PASS'
 grep -E 'index width:|\[PASS\] test_|100% tests passed' "$ctest_log"

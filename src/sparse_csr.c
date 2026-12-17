@@ -1,4 +1,5 @@
 #include "sparse_csr.h"
+#include "sparse_alloc_internal.h"
 #include "sparse_matrix_internal.h"
 
 #include <stdlib.h>
@@ -172,18 +173,28 @@ sparse_err_t sparse_to_csc(const SparseMatrix *mat, SparseCsc **csc_out) {
     idx_t nc = mat->cols;
     idx_t nz = mat->nnz;
 
-    SparseCsc *csc = malloc(sizeof(SparseCsc));
-    if (!csc)
+    size_t columns = 0, pointer_count = 0, bytes = 0;
+    if (m < 0 || nc < 0 || nz < 0)
+        return SPARSE_ERR_BADARG;
+    if (sparse_idx_to_size_checked(nc, &columns) ||
+        sparse_size_add_overflow(columns, 1, &pointer_count) ||
+        sparse_count_bytes_overflow(pointer_count, sizeof(idx_t), &bytes) ||
+        sparse_idx_count_bytes_overflow(nz, sizeof(idx_t), &bytes) ||
+        sparse_idx_count_bytes_overflow(nz, sizeof(double), &bytes))
+        return SPARSE_ERR_ALLOC;
+
+    SparseCsc *csc = NULL;
+    if (sparse_calloc_array(1, sizeof(*csc), (void **)&csc) != SPARSE_OK)
         return SPARSE_ERR_ALLOC;
 
     csc->rows = m;
     csc->cols = nc;
     csc->nnz = nz;
-    csc->col_ptr = malloc((size_t)(nc + 1) * sizeof(idx_t));
-    csc->row_idx = malloc((size_t)(nz > 0 ? nz : 1) * sizeof(idx_t));
-    csc->values = malloc((size_t)(nz > 0 ? nz : 1) * sizeof(double));
-
-    if (!csc->col_ptr || !csc->row_idx || !csc->values) {
+    if (sparse_malloc_array(pointer_count, sizeof(idx_t), (void **)&csc->col_ptr) != SPARSE_OK ||
+        sparse_malloc_idx_array(nz > 0 ? nz : 1, sizeof(idx_t), (void **)&csc->row_idx) !=
+            SPARSE_OK ||
+        sparse_malloc_idx_array(nz > 0 ? nz : 1, sizeof(double), (void **)&csc->values) !=
+            SPARSE_OK) {
         sparse_csc_free(csc);
         return SPARSE_ERR_ALLOC;
     }
@@ -194,6 +205,10 @@ sparse_err_t sparse_to_csc(const SparseMatrix *mat, SparseCsc **csc_out) {
         csc->col_ptr[j] = pos;
         Node *node = mat->col_headers[j];
         while (node) {
+            if (pos >= nz || node->row < 0 || node->row >= m) {
+                sparse_csc_free(csc);
+                return SPARSE_ERR_BADARG;
+            }
             csc->row_idx[pos] = node->row; // NOLINT(clang-analyzer-security.ArrayBound)
             csc->values[pos] = node->value;
             pos++;
@@ -201,6 +216,10 @@ sparse_err_t sparse_to_csc(const SparseMatrix *mat, SparseCsc **csc_out) {
         }
     }
     csc->col_ptr[nc] = pos;
+    if (pos != nz) {
+        sparse_csc_free(csc);
+        return SPARSE_ERR_BADARG;
+    }
 
     *csc_out = csc;
     return SPARSE_OK;
@@ -221,14 +240,25 @@ static sparse_err_t sparse_validate_csc(const SparseCsc *csc) {
     idx_t m = csc->rows;
     idx_t nc = csc->cols;
 
+    /* Prove storage sizes before inspecting caller arrays. The caller still
+     * owns the obligation to supply the declared, representable lengths. */
+    size_t columns = 0, pointer_count = 0, bytes = 0;
+    if (sparse_idx_to_size_checked(nc, &columns) ||
+        sparse_size_add_overflow(columns, 1, &pointer_count) ||
+        sparse_count_bytes_overflow(pointer_count, sizeof(idx_t), &bytes) ||
+        sparse_idx_count_bytes_overflow(csc->nnz, sizeof(idx_t), &bytes) ||
+        sparse_idx_count_bytes_overflow(csc->nnz, sizeof(double), &bytes) ||
+        sparse_idx_count_bytes_overflow(m, sizeof(Node *), &bytes) ||
+        sparse_idx_count_bytes_overflow(m, sizeof(idx_t), &bytes) ||
+        sparse_idx_count_bytes_overflow(nc, sizeof(Node *), &bytes))
+        return SPARSE_ERR_ALLOC;
+
     if (csc->col_ptr[0] != 0)
         return SPARSE_ERR_BADARG;
 
     /* Validate: col_ptr must be monotonically non-decreasing and in [0, nnz] */
-    for (idx_t j = 0; j <= nc; j++) {
-        if (csc->col_ptr[j] < 0 || csc->col_ptr[j] > csc->nnz)
-            return SPARSE_ERR_BADARG;
-        if (j > 0 && csc->col_ptr[j] < csc->col_ptr[j - 1])
+    for (idx_t j = 0; j < nc; j++) {
+        if (csc->col_ptr[j + 1] < csc->col_ptr[j] || csc->col_ptr[j + 1] > csc->nnz)
             return SPARSE_ERR_BADARG;
     }
     if (csc->col_ptr[nc] != csc->nnz)
@@ -242,8 +272,9 @@ static sparse_err_t sparse_validate_csc(const SparseCsc *csc) {
 
     /* Validate: row_idx within each column must be strictly increasing (no duplicates) */
     for (idx_t j = 0; j < nc; j++) {
-        for (idx_t k = csc->col_ptr[j] + 1; k < csc->col_ptr[j + 1]; k++) {
-            if (csc->row_idx[k] <= csc->row_idx[k - 1])
+        idx_t start = csc->col_ptr[j];
+        for (idx_t k = start; k < csc->col_ptr[j + 1]; k++) {
+            if (k > start && csc->row_idx[k] <= csc->row_idx[k - 1])
                 return SPARSE_ERR_BADARG;
         }
     }

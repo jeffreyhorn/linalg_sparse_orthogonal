@@ -1,0 +1,180 @@
+#ifndef TEST_MM_METADATA_HELPERS_H
+#define TEST_MM_METADATA_HELPERS_H
+
+#include "sparse_alloc_internal.h"
+#include "sparse_matrix_internal.h"
+#include <stdint.h>
+
+/* All metadata files are bounded. Injection blocks the first checked
+ * allocation for enormous but representable dimensions/counts. */
+static void s231_check_mm(const char *name, const char *text, sparse_err_t expected, int inject,
+                          int expect_hook_consumed) {
+    const char *path = tf_tmp("s231_metadata.mtx");
+    ASSERT_TRUE(strlen(text) <= 4096);
+    if (strlen(text) > 4096)
+        return;
+    FILE *fp = fopen(path, "w");
+    ASSERT_NOT_NULL(fp);
+    if (!fp)
+        return;
+    int wrote = fputs(text, fp);
+    int closed = fclose(fp);
+    ASSERT_TRUE(wrote >= 0);
+    ASSERT_EQ(closed, 0);
+    if (wrote < 0 || closed != 0)
+        return;
+
+    /* A real pre-existing object tests that the API clears its output. */
+    SparseMatrix *sentinel = sparse_create(1, 1);
+    ASSERT_NOT_NULL(sentinel);
+    if (!sentinel)
+        return;
+    SparseMatrix *out = sentinel;
+    if (inject)
+        sparse_alloc_test_fail_after(0);
+    sparse_err_t actual = sparse_load_mm(&out, path);
+    void *probe = NULL;
+    int consumed = -1;
+    if (inject) {
+        /* The hook resets after firing. A successful one-byte probe means
+         * the loader already consumed it; a failure means it remained armed. */
+        consumed = sparse_malloc_array(1, 1, &probe) == SPARSE_OK;
+        free(probe);
+    }
+    sparse_alloc_test_reset();
+    printf("    s231 %s: bits=%d status=%d expected=%d hook=%d\n", name, SPARSE_IDX_BITS,
+           (int)actual, (int)expected, consumed);
+    ASSERT_ERR(actual, expected);
+    ASSERT_NULL(out);
+    if (inject)
+        ASSERT_EQ(consumed, expect_hook_consumed);
+    if (out != sentinel)
+        sparse_free(out);
+    sparse_free(sentinel);
+    ASSERT_EQ(remove(path), 0);
+
+    /* Valid retry checks cleanup and that failure injection cannot leak. */
+    fp = fopen(path, "w");
+    ASSERT_NOT_NULL(fp);
+    if (!fp)
+        return;
+    wrote = fputs("%%MatrixMarket matrix coordinate real general\n+01 +01 +01\n+01 +01 2\n", fp);
+    closed = fclose(fp);
+    ASSERT_TRUE(wrote >= 0);
+    ASSERT_EQ(closed, 0);
+    out = NULL;
+    ASSERT_ERR(sparse_load_mm(&out, path), SPARSE_OK);
+    ASSERT_NOT_NULL(out);
+    if (out) {
+        ASSERT_EQ(sparse_rows(out), 1);
+        ASSERT_EQ(sparse_nnz(out), 1);
+        ASSERT_NEAR(sparse_get_phys(out, 0, 0), 2.0, 0.0);
+    }
+    sparse_free(out);
+    ASSERT_EQ(remove(path), 0);
+}
+
+static void test_s231_mm_malformed_metadata(void) {
+    static const char *const bodies[] = {
+        "x 1 0\n",        "1 x 0\n",        "1 1 x\n",        "1 1\n",           "-1 1 0\n",
+        "1 -1 0\n",       "1 1 -1\n",       "0 1 0\n",        "1 0 0\n",         "1 1 1\n",
+        "1 1 1\n1 1\n",   "1 1 1\n0 1 2\n", "1 1 1\n1 0 2\n", "1 1 1\n-1 1 2\n", "1 1 1\n1 -1 2\n",
+        "1 1 1\n2 1 2\n", "1 1 1\n1 2 2\n", "1z 1 0\n",       "1 1 1\n1z 1 2\n",
+    };
+    for (size_t i = 0; i < sizeof(bodies) / sizeof(bodies[0]); i++) {
+        char text[256];
+        int length = snprintf(text, sizeof(text),
+                              "%%%%MatrixMarket matrix coordinate real general\n%s", bodies[i]);
+        ASSERT_TRUE(length > 0 && (size_t)length < sizeof(text));
+        s231_check_mm(bodies[i], text, SPARSE_ERR_PARSE, 0, 0);
+    }
+    s231_check_mm("rectangular-symmetric",
+                  "%%MatrixMarket matrix coordinate real symmetric\n2 3 0\n", SPARSE_ERR_PARSE, 0,
+                  0);
+    s231_check_mm("header-only", "%%MatrixMarket matrix coordinate real general\n",
+                  SPARSE_ERR_PARSE, 0, 0);
+    s231_check_mm("comments-without-dimensions",
+                  "%%MatrixMarket matrix coordinate real general\n% comment\n", SPARSE_ERR_PARSE, 0,
+                  0);
+    char long_coordinate[130];
+    memset(long_coordinate, '0', 128);
+    long_coordinate[128] = '1';
+    long_coordinate[129] = '\0';
+    char text[512];
+    int length = snprintf(text, sizeof(text),
+                          "%%%%MatrixMarket matrix coordinate real general\n1 1 1\n%s 1 2\n",
+                          long_coordinate);
+    ASSERT_TRUE(length > 0 && (size_t)length < sizeof(text));
+    s231_check_mm("overlong-coordinate-token", text, SPARSE_ERR_PARSE, 0, 0);
+}
+
+static void test_s231_mm_index_text_boundaries(void) {
+    const char *tokens[] = {
+        "2147483647",
+        "2147483648",
+        "9223372036854775807",
+        "9223372036854775808",
+        ("99999999999999999999999999999999999999999999999999"
+         "99999999999999999999999999999999999999999999999999"),
+    };
+    const uintmax_t magnitudes[] = {INT32_MAX, UINT64_C(2147483648), INT64_MAX};
+    for (size_t i = 0; i < sizeof(tokens) / sizeof(tokens[0]); i++) {
+        int fits = i == 0 || (SPARSE_IDX_BITS == 64 && i <= 2);
+        for (int field = 0; field < 3; field++) {
+            char text[512];
+            /* Count zero avoids triplets for dimension cases. Huge counts
+             * hit either checked byte overflow or the armed allocation. */
+            int length = snprintf(text, sizeof(text),
+                                  "%%%%MatrixMarket matrix coordinate real general\n%s %s %s\n",
+                                  field == 0 ? tokens[i] : "1", field == 1 ? tokens[i] : "1",
+                                  field == 2 ? tokens[i] : "0");
+            ASSERT_TRUE(length > 0 && (size_t)length < sizeof(text));
+            int hook = fits;
+            if (fits && field != 1) {
+                size_t bytes = 0;
+                hook = !sparse_idx_count_bytes_overflow(
+                    (idx_t)magnitudes[i], field == 0 ? sizeof(Node *) : sizeof(SparseBuildEntry),
+                    &bytes);
+            }
+            s231_check_mm(tokens[i], text, fits ? SPARSE_ERR_ALLOC : SPARSE_ERR_PARSE, 1, hook);
+        }
+        /* Coordinate cases allocate only one triplet and a 1x1 matrix. */
+        for (int field = 0; field < 2; field++) {
+            char text[512];
+            int length =
+                snprintf(text, sizeof(text),
+                         "%%%%MatrixMarket matrix coordinate real general\n1 1 1\n%s %s 2\n",
+                         field == 0 ? tokens[i] : "1", field == 1 ? tokens[i] : "1");
+            ASSERT_TRUE(length > 0 && (size_t)length < sizeof(text));
+            s231_check_mm(tokens[i], text, SPARSE_ERR_PARSE, 0, 0);
+        }
+    }
+}
+
+static void test_s231_mm_size_arithmetic(void) {
+    size_t result = 0;
+    ASSERT_TRUE(sparse_size_add_overflow(SIZE_MAX, 1, &result));
+    ASSERT_FALSE(sparse_size_add_overflow(SIZE_MAX - 1, 1, &result));
+    ASSERT_TRUE(result == SIZE_MAX);
+    ASSERT_TRUE(sparse_size_mul_overflow(SIZE_MAX / 2 + 1, 2, &result));
+    ASSERT_TRUE(
+        sparse_count_bytes_overflow(SIZE_MAX / sizeof(double) + 1, sizeof(double), &result));
+    ASSERT_TRUE(sparse_count_bytes_overflow(SIZE_MAX / sizeof(idx_t) + 1, sizeof(idx_t), &result));
+    ASSERT_FALSE(sparse_size_mul_overflow(8, 2, &result));
+    ASSERT_EQ(result, 16);
+    idx_t index = 0;
+    if ((uintmax_t)SIZE_MAX >= (uintmax_t)IDX_MAX) {
+        ASSERT_FALSE(sparse_size_to_idx_checked((size_t)IDX_MAX, &index));
+        ASSERT_EQ(index, IDX_MAX);
+    }
+    if ((uintmax_t)SIZE_MAX > (uintmax_t)IDX_MAX) {
+        size_t beyond = (size_t)IDX_MAX;
+        ASSERT_FALSE(sparse_size_add_overflow(beyond, 1, &beyond));
+        ASSERT_TRUE(sparse_size_to_idx_checked(beyond, &index));
+    }
+    s231_check_mm("symmetric-expanded-byte-overflow",
+                  "%%MatrixMarket matrix coordinate real symmetric\n1 1 9223372036854775807\n",
+                  SPARSE_IDX_BITS == 64 ? SPARSE_ERR_ALLOC : SPARSE_ERR_PARSE, 1, 0);
+}
+
+#endif

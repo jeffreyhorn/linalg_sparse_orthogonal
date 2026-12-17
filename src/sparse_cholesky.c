@@ -5,6 +5,7 @@
 #endif
 
 #include "sparse_cholesky.h"
+#include "sparse_alloc_internal.h"
 #include "sparse_analysis.h"
 #include "sparse_chol_csc_internal.h"
 #include "sparse_matrix_internal.h"
@@ -528,11 +529,12 @@ sparse_err_t sparse_cholesky_solve(const SparseMatrix *mat, const double *b, dou
     idx_t n = mat->rows;
     const idx_t *rperm = mat->reorder_perm;
 
-    double *y = malloc((size_t)n * sizeof(double));
+    double *y = NULL;
+    if (sparse_malloc_idx_array(n, sizeof(double), (void **)&y) != SPARSE_OK)
+        return SPARSE_ERR_ALLOC;
     double *b_perm = NULL;
     if (rperm) {
-        b_perm = malloc((size_t)n * sizeof(double));
-        if (!b_perm) {
+        if (sparse_malloc_idx_array(n, sizeof(double), (void **)&b_perm) != SPARSE_OK) {
             free(y);
             return SPARSE_ERR_ALLOC;
         }

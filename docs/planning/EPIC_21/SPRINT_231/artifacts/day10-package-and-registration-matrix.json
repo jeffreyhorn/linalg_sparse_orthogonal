@@ -1,0 +1,507 @@
+{
+  "scope": "s231-route-v1 Day 10 installed positive and package negative matrix",
+  "producers": [
+    "make",
+    "cmake"
+  ],
+  "package_checks": [
+    {
+      "producer": "make",
+      "width": 32,
+      "check": "opposite-compile"
+    },
+    {
+      "producer": "make",
+      "width": 32,
+      "check": "missing-archive-validator"
+    },
+    {
+      "producer": "make",
+      "width": 32,
+      "check": "missing-archive-link"
+    },
+    {
+      "producer": "make",
+      "width": 32,
+      "check": "missing-pkgconfig"
+    },
+    {
+      "producer": "make",
+      "width": 64,
+      "check": "opposite-compile"
+    },
+    {
+      "producer": "make",
+      "width": 64,
+      "check": "missing-archive-validator"
+    },
+    {
+      "producer": "make",
+      "width": 64,
+      "check": "missing-archive-link"
+    },
+    {
+      "producer": "make",
+      "width": 64,
+      "check": "missing-pkgconfig"
+    },
+    {
+      "producer": "cmake",
+      "width": 32,
+      "check": "opposite-compile"
+    },
+    {
+      "producer": "cmake",
+      "width": 32,
+      "check": "opposite-cmake-compile"
+    },
+    {
+      "producer": "cmake",
+      "width": 32,
+      "check": "missing-cmake-config"
+    },
+    {
+      "producer": "cmake",
+      "width": 32,
+      "check": "missing-archive-validator"
+    },
+    {
+      "producer": "cmake",
+      "width": 32,
+      "check": "missing-archive-link"
+    },
+    {
+      "producer": "cmake",
+      "width": 32,
+      "check": "missing-pkgconfig"
+    },
+    {
+      "producer": "cmake",
+      "width": 64,
+      "check": "opposite-compile"
+    },
+    {
+      "producer": "cmake",
+      "width": 64,
+      "check": "opposite-cmake-compile"
+    },
+    {
+      "producer": "cmake",
+      "width": 64,
+      "check": "missing-cmake-config"
+    },
+    {
+      "producer": "cmake",
+      "width": 64,
+      "check": "missing-archive-validator"
+    },
+    {
+      "producer": "cmake",
+      "width": 64,
+      "check": "missing-archive-link"
+    },
+    {
+      "producer": "cmake",
+      "width": 64,
+      "check": "missing-pkgconfig"
+    },
+    {
+      "producer": "make",
+      "width": 32,
+      "check": "mixed-archive-preuse"
+    },
+    {
+      "producer": "make",
+      "width": 64,
+      "check": "mixed-archive-preuse"
+    },
+    {
+      "producer": "cmake",
+      "width": 32,
+      "check": "mixed-archive-preuse"
+    },
+    {
+      "producer": "cmake",
+      "width": 32,
+      "check": "cache-rebind-recovery"
+    },
+    {
+      "producer": "cmake",
+      "width": 64,
+      "check": "mixed-archive-preuse"
+    },
+    {
+      "producer": "cmake",
+      "width": 64,
+      "check": "cache-rebind-recovery"
+    }
+  ],
+  "source_head": "0c537c86642c69936241ae70c84055b84a1ee591",
+  "source_status": " M .github/workflows/ci.yml\n M .github/workflows/macos-ci.yml\n M .github/workflows/windows-ci.yml\n M CMakeLists.txt\n M Makefile\n M include/sparse_csr.h\n M include/sparse_matrix.h\n M src/sparse_chol_csc.c\n M src/sparse_cholesky.c\n M src/sparse_csr.c\n M src/sparse_matrix_io.c\n M tests/test_api_docs_workflow_policy_inputs.py\n M tests/test_api_docs_workflow_reader.py\n M tests/test_chol_csc.c\n M tests/test_cmake_idx_width_functional.sh\n M tests/test_csr.c\n M tests/test_idx_width_functional.c\n M tests/test_sparse_io.c\n?? docs/planning/EPIC_21/SPRINT_231/\n?? scripts/compare_idx_route_results.py\n?? tests/data/s231_route/\n?? tests/data/s231_spd_sparse_4.mtx\n?? tests/installed_idx_route_consumer/\n?? tests/test_chol_csc_bounds_helpers.h\n?? tests/test_csc_bounds_helpers.h\n?? tests/test_idx_route_corpus_helpers.h\n?? tests/test_idx_route_gate_registration.py\n?? tests/test_idx_route_helpers.h\n?? tests/test_idx_route_oracle_helpers.h\n?? tests/test_idx_route_parity.py\n?? tests/test_installed_idx_route.py\n?? tests/test_installed_idx_route_harness.py\n?? tests/test_mm_metadata_helpers.h\n",
+  "platform": "macOS-15.7.9-x86_64-i386-64bit-Mach-O",
+  "compiler": "/usr/bin/cc",
+  "fixture_sha256": "4cd5f831d6973cd4914a0cde8ec87ad2a6d9b847b2894021c3f470859e05569a",
+  "version": "2.2.0",
+  "records": [
+    {
+      "producer": "make",
+      "consumer": "pkgconfig",
+      "width": 32,
+      "archive_sha256": "a8641b1f2aa3e54e3b6509bc52e05c3152463841273b12d1865c7bf5ecec9dd6",
+      "header_sha256": "849d4acbd12131aec3f712299f5345fb6de8aac333fd769196f103dbc0f3e13d",
+      "executable_sha256": "49efce76acfcc4168bd3272e4d1fae2b463f912533e6b21ccf9bfe793fe5f0e5",
+      "numerical": {
+        "width": "32",
+        "header": "32",
+        "archive": "32",
+        "version": "2.2.0",
+        "csc": "1",
+        "residual": 3.9968028886505635e-15,
+        "forward": 8.881784197001252e-16,
+        "backward": 9.294890438722241e-17
+      },
+      "run_log_sha256": "c89d7b2a382ae1f00bee67a4b8d8d9b5a4a5db735df9bf6f75b2ef7d01b1617a",
+      "observation": "S231_INSTALLED width=32 header=32 archive=32 version=2.2.0 csc=1 residual=3.99680288865056355e-15 forward=8.88178419700125232e-16 backward=9.29489043872224080e-17"
+    },
+    {
+      "producer": "make",
+      "consumer": "pkgconfig",
+      "width": 64,
+      "archive_sha256": "ae9a5c5df921bc3ff881f86cec14396b6c83d11d7fdcdbb3050b024cb059a48f",
+      "header_sha256": "390dbd4e44bde2c22f846ff9e13a10ebb99ca5b74ba85864668206bd3a938ae4",
+      "executable_sha256": "619821cf1bd1598fd5cf1bd2236ccf5eff34732ae43b939f05b876872b8bcfb1",
+      "numerical": {
+        "width": "64",
+        "header": "64",
+        "archive": "64",
+        "version": "2.2.0",
+        "csc": "1",
+        "residual": 3.9968028886505635e-15,
+        "forward": 8.881784197001252e-16,
+        "backward": 9.294890438722241e-17
+      },
+      "run_log_sha256": "bed562e6a9d210d45accab276dc2372ea5c3a2ae530639a2c2d47b5000926d58",
+      "observation": "S231_INSTALLED width=64 header=64 archive=64 version=2.2.0 csc=1 residual=3.99680288865056355e-15 forward=8.88178419700125232e-16 backward=9.29489043872224080e-17"
+    },
+    {
+      "producer": "cmake",
+      "consumer": "cmake",
+      "width": 32,
+      "archive_sha256": "ebbea834e75b8413dbdfd45e6a1ba289c4990822cfac11f2ccfa69f947f69560",
+      "header_sha256": "849d4acbd12131aec3f712299f5345fb6de8aac333fd769196f103dbc0f3e13d",
+      "executable_sha256": "f9d637ff42ad7cb903fa2640a7b047c8a80a77fe5bacc8350778900e1c160ad4",
+      "numerical": {
+        "width": "32",
+        "header": "32",
+        "archive": "32",
+        "version": "2.2.0",
+        "csc": "1",
+        "residual": 3.9968028886505635e-15,
+        "forward": 8.881784197001252e-16,
+        "backward": 9.294890438722241e-17
+      },
+      "run_log_sha256": "25f55a6524294b70299db7f94b39b1ea26838eb06620d5ec88e51bbfd5a43eba",
+      "observation": "S231_INSTALLED width=32 header=32 archive=32 version=2.2.0 csc=1 residual=3.99680288865056355e-15 forward=8.88178419700125232e-16 backward=9.29489043872224080e-17"
+    },
+    {
+      "producer": "cmake",
+      "consumer": "pkgconfig",
+      "width": 32,
+      "archive_sha256": "ebbea834e75b8413dbdfd45e6a1ba289c4990822cfac11f2ccfa69f947f69560",
+      "header_sha256": "849d4acbd12131aec3f712299f5345fb6de8aac333fd769196f103dbc0f3e13d",
+      "executable_sha256": "cc2749a574843077cdcc7ea8751510e5ac8de0107e4fc417891daacac461cdd3",
+      "numerical": {
+        "width": "32",
+        "header": "32",
+        "archive": "32",
+        "version": "2.2.0",
+        "csc": "1",
+        "residual": 3.9968028886505635e-15,
+        "forward": 8.881784197001252e-16,
+        "backward": 9.294890438722241e-17
+      },
+      "run_log_sha256": "b5df90df626245145ba288bb18e1064e01570a35dca733962b56cc946d0be187",
+      "observation": "S231_INSTALLED width=32 header=32 archive=32 version=2.2.0 csc=1 residual=3.99680288865056355e-15 forward=8.88178419700125232e-16 backward=9.29489043872224080e-17"
+    },
+    {
+      "producer": "cmake",
+      "consumer": "cmake",
+      "width": 64,
+      "archive_sha256": "1101815963ef0cdb7fae7ff063e09f8c0cb7f7938cdbe40cb7af6164e81bfcb4",
+      "header_sha256": "390dbd4e44bde2c22f846ff9e13a10ebb99ca5b74ba85864668206bd3a938ae4",
+      "executable_sha256": "132fcb3dac334b73b1dec70e9472ddf524015313e91e0dba038f221d93a3d83c",
+      "numerical": {
+        "width": "64",
+        "header": "64",
+        "archive": "64",
+        "version": "2.2.0",
+        "csc": "1",
+        "residual": 3.9968028886505635e-15,
+        "forward": 8.881784197001252e-16,
+        "backward": 9.294890438722241e-17
+      },
+      "run_log_sha256": "30529e8c494624c9c15b095c8d649a94f8a51499a5e2ee9b7585a4b20193fc46",
+      "observation": "S231_INSTALLED width=64 header=64 archive=64 version=2.2.0 csc=1 residual=3.99680288865056355e-15 forward=8.88178419700125232e-16 backward=9.29489043872224080e-17"
+    },
+    {
+      "producer": "cmake",
+      "consumer": "pkgconfig",
+      "width": 64,
+      "archive_sha256": "1101815963ef0cdb7fae7ff063e09f8c0cb7f7938cdbe40cb7af6164e81bfcb4",
+      "header_sha256": "390dbd4e44bde2c22f846ff9e13a10ebb99ca5b74ba85864668206bd3a938ae4",
+      "executable_sha256": "83f67195b52dc2b7065245bf2ce2a7cf9a953f48af78ce514b60d087ca05fde1",
+      "numerical": {
+        "width": "64",
+        "header": "64",
+        "archive": "64",
+        "version": "2.2.0",
+        "csc": "1",
+        "residual": 3.9968028886505635e-15,
+        "forward": 8.881784197001252e-16,
+        "backward": 9.294890438722241e-17
+      },
+      "run_log_sha256": "5e337d169520a75aa501aa685636ddcfde27b46c802a90a2d237583e42e27037",
+      "observation": "S231_INSTALLED width=64 header=64 archive=64 version=2.2.0 csc=1 residual=3.99680288865056355e-15 forward=8.88178419700125232e-16 backward=9.29489043872224080e-17"
+    }
+  ],
+  "source_sha256": {
+    "CMakeLists.txt": "2ad0f8b4d097a946392d6f08bc1266e8817f62031b9585b942563ccd64551bab",
+    "Makefile": "795f6019c70c049b45ca9a81e9afc5729366965480a738bca4f699442bbfa3c0",
+    "include/sparse_analysis.h": "756e137fb057330f205549cebff4c63ffa848a840b1c7f80578d63aa5fdfb067",
+    "include/sparse_bidiag.h": "57d7c3f84eb274142aafab84728240dd441fc6b972743dfb192101feaea501c8",
+    "include/sparse_cholesky.h": "2ae8b2133bb981d1b49dae57b1b3364f666a6c00540c20522f1aa7bbb9b54e60",
+    "include/sparse_csr.h": "eec499acc6e3f4a9540eb91e65ec110fc5dc38e343ac7134d61d676ea043d365",
+    "include/sparse_dense.h": "431e9f33067f23f9f66ad04d9d86b2996994bbd3e9166d7a5ecd966d631730e5",
+    "include/sparse_eigs.h": "68281c439630cc865c20155ecba114aa40a3e937bcf64b77646739db3c03b1aa",
+    "include/sparse_ic.h": "602f1426d979f1bc0aded3ec2c8ea058bef9367eb2e548d8d4d07a6768fc1f27",
+    "include/sparse_ilu.h": "2e9ab8908c4bb553ba87db641406ea2b3928ffa08d5031841ad45dd41a670ffd",
+    "include/sparse_iterative.h": "a701b1674ded1d8071a14fa393ba3d0369f3be620de61038271e3ea42ff1ae77",
+    "include/sparse_ldlt.h": "082fa1db7750cf8628164cf326285c71ca597521ed9fddac7d4124a807fb374c",
+    "include/sparse_lu.h": "8b39050c75246f2e6fa6317626f11a9614518a675224b47c54c0b6e1b2c7edbb",
+    "include/sparse_lu_csr.h": "076ac913800949ef58339fde1c1b3f992255aefe8686d20e1837d6e541a0f943",
+    "include/sparse_matrix.h": "359bb23dcabc1adf66b9370aa504ab96d3cc2d98244bd921c1345d855fc7ac8b",
+    "include/sparse_qr.h": "0f95ac9948ccad8a7f0ca3c7b5b2d09c2a484c509a1de7fa0424d427748a4337",
+    "include/sparse_reorder.h": "8096de4d7c9aa235bf2ccddcf06e433830ff61aacbfd4317c9159954066495af",
+    "include/sparse_svd.h": "8a1d6f0cf68ea627e902b0f51e39bb60e4496ed4d3c125141219d6e60628d800",
+    "include/sparse_types.h": "798254579f8b9f0c377a8530b7ce30150e4586678bd01cf66515e74014f068f2",
+    "include/sparse_vector.h": "8dcf09b435f560e27589654d83031287a6def72d3a80e5e84424967c7f2bc339",
+    "include/sparse_version.h.in": "62820432405c56816af18d250945189f0ca3322425e5d81852e4457165a34e07",
+    "src/sparse_alloc_internal.c": "0ff21775470ffb320e669359d8264763984c9437c84b0f90c0e59675508469d9",
+    "src/sparse_alloc_internal.h": "c70549eb1a190ebf434241deed4f6324be6050daff0ded9eafa165e8a4b24282",
+    "src/sparse_analysis.c": "9e9e2198dd7f29cfd02fef226fc99c14221ceda56f3df984259db21cb576368d",
+    "src/sparse_analysis_internal.h": "885bf0c5b1bbe3e1343d27a71e7ecc79e001e5013a949c12ac1ef59049682027",
+    "src/sparse_bicgstab_internal.h": "e54f8dafdbb942fd1ad29f3e7c587bb4f9be14b116035d97a0cfb25a8e5de20f",
+    "src/sparse_bidiag.c": "92caaf963f50e818ee03232862fa18075381ff5cd1571495c3887c0303861af2",
+    "src/sparse_chol_csc.c": "1b91c1080aeb744cde8ffab022acc920e99e9d5a432e61de15c5d958c932b22d",
+    "src/sparse_chol_csc_internal.h": "aadf067cb71d7eee4ddd692015a44fb462a736254087df46bf8943c7c07e0e94",
+    "src/sparse_chol_csc_supernodal.c": "61356337ed71c96d21db4be9ac12337b5690de06ba40ac72c3157a64e55bdd09",
+    "src/sparse_cholesky.c": "522461bb047a783d3c511307b740435a29560b5be9e81de153971eb0d4635f75",
+    "src/sparse_colamd.c": "6a544f521a9d5ebf70d45a87bd4ad01d05ad1444916437c4f6fb01b444af9617",
+    "src/sparse_colamd_internal.h": "69dea118355b91e2b9bd2f816c486784d4661595a256f9c26402eca4898de334",
+    "src/sparse_csr.c": "00f5aa357656019842da161029bbca3f96896f6e91ee187b6366dc84d8844b29",
+    "src/sparse_dense.c": "12c8ee1879e007cd537c09470d152aa259d2c125ede120a1e03351b9628d10b4",
+    "src/sparse_eigs.c": "2d1976e8c5069d990204de2e58f6323f711c01e7254d0f2d4c8c93f0ed40c9c8",
+    "src/sparse_eigs_dense_internal.c": "251cabd54d19022855eaf02a25a096623aa5be9157bb941f9f6d75404ddbe625",
+    "src/sparse_eigs_internal.h": "ca180bd813b5fc28aca1f1f458a45378de1eb13e38fe646a88ddea8bea85a7e4",
+    "src/sparse_eigs_lobpcg.c": "8246cd4318bf43c29cd7c191a009e04cc085bdadd6a4e806257e3c9210cccf91",
+    "src/sparse_eigs_selection_internal.c": "b79887e8cdb7d2acf8c5bd6044e75cf2ce7e2ad44c92268d1403c88000e10bbd",
+    "src/sparse_eigs_thick_restart.c": "1db72cf9c877f672ddf7c8112b6d89a0994b40f7ddfd96a8be66e6bb82a989cf",
+    "src/sparse_eigs_workspace_internal.c": "451cfd6833eb0c69699bc52864762504f5b25f87db32c3387d22bae2bf19af90",
+    "src/sparse_eigs_workspace_internal.h": "6ed7ede4d2b23fd1bdf7577c9064e2105106b4695baef2c66cb4ec5d8c94bcdd",
+    "src/sparse_errno_internal.h": "ead08c581d05bf53a5ec6b96653e20df0c81f06203f56b4205a89329d1dfd537",
+    "src/sparse_etree.c": "777dddea5407b8baab6270fa378851b88d0d74417cff7d30dc0e19456904f01b",
+    "src/sparse_factor_state_internal.c": "f46b2aa084e09a9b3cc9201efb3dbf67dc64306854949697d6f5934c255db547",
+    "src/sparse_graph.c": "58b2b0beb11c3487b53f9cca4785e5825ef2660d2dc8dbd7d43b24ec23cc6a5b",
+    "src/sparse_graph_bisect.c": "fa0f7fddaccf8e841c04e6d7865cd45d44a3bebe56986286a6c1bb96334db25b",
+    "src/sparse_graph_coarsen.c": "c4b0f622483d8efd94ef518add46d1efa46529cb6a741bfce0cbb52820a5fb1d",
+    "src/sparse_graph_core.c": "311e1bc296a195f7fd71c41a492a4670a50bbaa97ab01de22ab4d73648fc1473",
+    "src/sparse_graph_fm_buckets.h": "f8b696a1ad8e74c217efb18e40b35f16e9b8fc84b1041644228c91ebdb19c286",
+    "src/sparse_graph_internal.h": "8c7d9dd341d4c049c7ee3fd9e31ae892d918dce2704b7f4b9677d68e37e0f2f9",
+    "src/sparse_graph_refine.c": "184a936e2002888a900bee32dd51c0d4b376dea0945f85f0e65b2ad620a0d8aa",
+    "src/sparse_graph_separator.c": "8686d4fa52a6f77a7ba3d94931185f93d564757e4d62210db611f7ddc9dec4c1",
+    "src/sparse_ic.c": "fe5e1023aeb04c5394ec9c449f66d21ca3216f0c5942841a4351c4120d2b6dbd",
+    "src/sparse_ilu.c": "2ae4e23fd80d16dad0763bc2f77aa6f0da0b172eb6937d8d18df8e98affd739b",
+    "src/sparse_iterative.c": "38453b19cc2467bcd3efffb60be561e0b5b9b1643943cc32c111011a40cdaf90",
+    "src/sparse_iterative_block.c": "ae3029aa02707a3b9697536eec0ea59adc625ef2976cc7098f8a3f4726a98ff5",
+    "src/sparse_iterative_internal.h": "e1bf5c02204ebb2306c179c4b4e1caaafb90f145b8b2ddc772e4c6d3391bbc38",
+    "src/sparse_iterative_minres.c": "f77e079a145413972dfc1dad2f7dc102fec9479d5d5bd93965c348fe7ce17087",
+    "src/sparse_iterative_workspace_internal.c": "fac1f69e364aa51fc94118d6ab2ee6952fab1631e85cb7c1940a3b17cc14abc6",
+    "src/sparse_iterative_workspace_internal.h": "5a1e8fd070938af7f5098b0e3b85b18ff127de9e315b090b4d0e51825935fee2",
+    "src/sparse_ldlt.c": "4d3c1b30e569a0c36dc1dae057d29a6a912b03fc494123f40c4f3ff673022b26",
+    "src/sparse_ldlt_csc.c": "f266a43f43a59d02c643772c7789ed184784ae5e58d5899459beed0fd9f54147",
+    "src/sparse_ldlt_csc_internal.h": "578bdd90a6d9a0dd8fe36fbe483909ba0f8a4a3a87cc0034d86c63549d6e2dff",
+    "src/sparse_ldlt_csc_rowadj.c": "7fd754a914a0453e0ef806e3f1c1e523d84cb60051b954259c43b48ddb37326a",
+    "src/sparse_ldlt_csc_supernodal.c": "52edb9aa8bb62257179f233cab97f6d501ef6db755a7924c9572ce942daf68c7",
+    "src/sparse_ldlt_dense.c": "c13e9a17ca1cb53d1ce328d6106833c5488ab3699af807a5a17c3ebf0506ffab",
+    "src/sparse_lu.c": "8241c5ab61fc7eaf5060e6a8b0749f7e086e76fef1c0fc0c9eca8276abda129b",
+    "src/sparse_lu_csr.c": "e1240b1516d70b5967c1fc04c38a434fc407b372b8a1260ee60f911b20fc4b51",
+    "src/sparse_lu_csr_internal.h": "d54118ec1a4b44f12fc381ba0f46b16013db6b4a2438bf0d11d63a4c6e09155f",
+    "src/sparse_lu_csr_struct.c": "37977458a49828d56324d45aaa29ec7bfd078819cac74a06cb053b7b1b5ae093",
+    "src/sparse_matrix.c": "286766ef80ae2101f6cadaeedebdcf7dc566ff8232922ab69ca3c45daea01747",
+    "src/sparse_matrix_build_internal.c": "3d38f3ca3a08ef4cc008963cd3496ab9428e2b7c644c0a0035a1ce52147bbba6",
+    "src/sparse_matrix_internal.h": "0e2c6dd342900c9f4be0e9ea2c766d73ae22a7505a72b8820bb22653a8a8feaf",
+    "src/sparse_matrix_io.c": "69fba6de8bde34f66ba17efeef0731b7c14367738bbacdf13dc3d270286b1b24",
+    "src/sparse_matrix_state_internal.h": "3b96cef862da94becfec039be6281f6da68f0a492fa9302229ab73eef4f43770",
+    "src/sparse_qr.c": "b875ed909cb2eccc2079f730f758a5d492ba4929670481e5975d146715e95112",
+    "src/sparse_qr_householder.c": "852a0ee79aaf71fb98213df12bb8f2adc65089447ef93ad1d528bac225826baa",
+    "src/sparse_qr_internal.h": "d047d37d27b9cbf91d132095a51053abb62e87a26af068abbb1e6fbe778f6646",
+    "src/sparse_reorder.c": "22e26caa88eb08e3ca5b704277e65e7766572e487c964d7b8649fdf62ff90bf4",
+    "src/sparse_reorder_amd_qg.c": "7bc482cd873943b345a8683f15b765f6699b70b884f0bf230b0b1f9cddc7d3bd",
+    "src/sparse_reorder_amd_qg_internal.h": "8a84364212d823c42ca4b39f489282ba7b5faf304a873cc73e6cd8f0778f9acc",
+    "src/sparse_reorder_nd.c": "8eb9909f18cf3c479bb82186498d26a5a038eff989b7e67364fa655703a34086",
+    "src/sparse_reorder_nd_internal.h": "c6f3aac96c8d95717b23d39cbdb3e27d44e0be1b28bf23c733869eec0e612b8d",
+    "src/sparse_svd.c": "6635767940eeb7f6d4013ca56fdc6bb1ef0b4afa67c18b32f66a214133221b60",
+    "src/sparse_svd_internal.h": "01597e66d948f1ec75664b580d550a467efd8f477528324fea4cec5c872c19d7",
+    "src/sparse_svd_partial.c": "1cc13c976d80a88913d89e10b753364d1c23795cf6128f04c783dc5fcb8fb853",
+    "src/sparse_types.c": "6f6e2fc929ebaa1034bce9afe23b215fdf6b3999020dc0a5b9844f9e46029fbc",
+    "src/sparse_vector.c": "30e8bb780589110a59de13eccc9f32a822dc2be413b885e2be783dc4757252e0",
+    "tests/test_installed_idx_route.py": "20088f8d754d8cd254a740532e72241b66af87241b44e7e683903d289e4666c7"
+  },
+  "consumer_sha256": {
+    "CMakeLists.txt": "5abebc29741df9f3507012aaa4aab18457dc90d077ea016c285ef75e6f246b07",
+    "input.mtx": "4cd5f831d6973cd4914a0cde8ec87ad2a6d9b847b2894021c3f470859e05569a",
+    "README.md": "74bbc2acf6dd38f68b3a3832c70d349a6b6f674602ff26dd2d6e934523d9f378",
+    "main.c": "b45503deae83b9600d6597fcc63c821433b050a6eacdb475c83af74aa9ca09d4"
+  },
+  "controls": [
+    "opposite requested width",
+    "changed CSC input value",
+    "wrong dense backend"
+  ],
+  "raw_root": "/private/tmp/s231-day10-final",
+  "raw_evidence_sha256": "92efce04c7d5087bc858c7c2cd322c30349029747538160d82bf67180f5d4ddd",
+  "registration_source_sha256": {
+    ".github/workflows/ci.yml": "0da091e9070139877ce4a8c6ecdc4a7fdf1d00bef4380547fe8253ac09b7c07b",
+    ".github/workflows/macos-ci.yml": "61d985225e47a2645dbb7a0edf10c26c050c1f00550efed14ee4f8e79cf40c58",
+    ".github/workflows/windows-ci.yml": "ce615da89f67a632b14d225442e6058ae3883b3391d12bd6cf336376825d876f",
+    "tests/test_api_docs_workflow_reader.py": "c0427d6ddf956d7c02ab529e47226e52fd6ecf5d761d1036fcfe3d81fa8d0a99",
+    "tests/test_api_docs_workflow_policy_inputs.py": "2338947485aea8129e9f0da0715a19e7e151bcc2152de34d4aacf6077ddd9ed6",
+    "tests/test_idx_route_gate_registration.py": "f5716902423d55c41a9949ab62d7bbf95e6ec28cd9ebc1315a0f1e4cd2d9e736",
+    "tests/test_installed_idx_route_harness.py": "d63d8fa195f4e6386974e4f2a3d923a268a0868c7bdd9f8f047fa64a519d582a",
+    "tests/test_cmake_idx_width_functional.sh": "2445ea8484ccdb3d5bf999b1c9a54bf0cccf7744c727f8b02b5bd331d7238e49"
+  },
+  "retained_receipts_sha256": {
+    "build/sprint231-day10-evidence/final-installed/cmake-32/cmake-final-run.log": "25f55a6524294b70299db7f94b39b1ea26838eb06620d5ec88e51bbfd5a43eba",
+    "build/sprint231-day10-evidence/final-installed/cmake-32/cmake-run.log": "25f55a6524294b70299db7f94b39b1ea26838eb06620d5ec88e51bbfd5a43eba",
+    "build/sprint231-day10-evidence/final-installed/cmake-32/commands.log": "451fc98dc9ed9454be192a65c72dd16b2360744c2a71d9c704df0440e4b53ae4",
+    "build/sprint231-day10-evidence/final-installed/cmake-32/consumer/CMakeCache.txt": "de30597ebea1cff7c599d2f16cb4f8fbf0746a9999a6dac8073fec1618858185",
+    "build/sprint231-day10-evidence/final-installed/cmake-32/consumer/CMakeFiles/installed_route.dir/link.txt": "101ff644aea48135871a842f0e7a3921f0da0c5f26f60fb97910b761ff010ba6",
+    "build/sprint231-day10-evidence/final-installed/cmake-32/consumer/compile_commands.json": "69cbd1070ab7d386a293060cd9e6f349e7b4d8b00358ce09acdfc49bc58c8fa1",
+    "build/sprint231-day10-evidence/final-installed/cmake-32/cross-package.log": "35e38513ed4647a6219cb350188b55c1b5f6774c4dec5a0390876ca427291485",
+    "build/sprint231-day10-evidence/final-installed/cmake-32/discovery.log": "73871ff45de2b2043364583719af6d0923822948df7a13b620584aa115ab225e",
+    "build/sprint231-day10-evidence/final-installed/cmake-32/installed-files.json": "14a6790451d1cc8f13d7d64deb6f123317087d3d3411a99d3f3e2d11841d4db9",
+    "build/sprint231-day10-evidence/final-installed/cmake-32/library/CMakeCache.txt": "4bce894b6947dce9ede1b21d8be5f5548d2baf64b263ff7c91d410808cf93cb1",
+    "build/sprint231-day10-evidence/final-installed/cmake-32/missing-config-consumer/CMakeCache.txt": "76c936f55599bd454a5b55b1796d515777521d7b2f34eb5fc9c3188b99d206dc",
+    "build/sprint231-day10-evidence/final-installed/cmake-32/opposite-consumer/CMakeCache.txt": "274b65e527de7844b06a07fe4d4f3cb9ac9e802e1d971fff08d23d0c80338a94",
+    "build/sprint231-day10-evidence/final-installed/cmake-32/package-negatives.log": "ea9e2439ef3c8d647e279e02ff7433ba4049a52ad47ee991dd06e0a088d1c34d",
+    "build/sprint231-day10-evidence/final-installed/cmake-32/package-recovery.log": "b5df90df626245145ba288bb18e1064e01570a35dca733962b56cc946d0be187",
+    "build/sprint231-day10-evidence/final-installed/cmake-32/pkg-link.log": "97d97a4d60e30232d29e3d72aef367d411e9653ded5b60bf87d8800b971d1014",
+    "build/sprint231-day10-evidence/final-installed/cmake-32/pkgconfig-run.log": "b5df90df626245145ba288bb18e1064e01570a35dca733962b56cc946d0be187",
+    "build/sprint231-day10-evidence/final-installed/cmake-32/rebound-32.log": "25f55a6524294b70299db7f94b39b1ea26838eb06620d5ec88e51bbfd5a43eba",
+    "build/sprint231-day10-evidence/final-installed/cmake-32/rebound-64.log": "003830402fcfb1957785fcc53758948e5653b0ecc0dde3074ef856bee5d98594",
+    "build/sprint231-day10-evidence/final-installed/cmake-32/rejection-controls.log": "f7be8cc203c2f08ae56dd4c199be740c5aa1fbbc66c68dbf6ca578f8ca27d4cb",
+    "build/sprint231-day10-evidence/final-installed/cmake-64/cmake-final-run.log": "30529e8c494624c9c15b095c8d649a94f8a51499a5e2ee9b7585a4b20193fc46",
+    "build/sprint231-day10-evidence/final-installed/cmake-64/cmake-run.log": "30529e8c494624c9c15b095c8d649a94f8a51499a5e2ee9b7585a4b20193fc46",
+    "build/sprint231-day10-evidence/final-installed/cmake-64/commands.log": "77d01275330eeb765ea23957351a119b1583104f4c4ca10311430600d44125bc",
+    "build/sprint231-day10-evidence/final-installed/cmake-64/consumer/CMakeCache.txt": "400f1ae9b3afdd2fc1f11394f92b07e1fee37ce68921bf62e475fb99b25d2210",
+    "build/sprint231-day10-evidence/final-installed/cmake-64/consumer/CMakeFiles/installed_route.dir/link.txt": "d8f492c72269b3fca0f6f3f2808add317ad3b3f9f7d76d8f53b297fda77591c5",
+    "build/sprint231-day10-evidence/final-installed/cmake-64/consumer/compile_commands.json": "00ac560b61ac8fe279e9f20f63bfe10bcca63367b048dd77613d6c2c73698496",
+    "build/sprint231-day10-evidence/final-installed/cmake-64/cross-package.log": "d755537c641affd77cf66c9ec8051d22967ffe62b63132eaadf6fdb8cbb19e55",
+    "build/sprint231-day10-evidence/final-installed/cmake-64/discovery.log": "56a011e5f741d8c0d85fe69d10ac79ef1e0cdf533287ae92f32d9ba437f30f3a",
+    "build/sprint231-day10-evidence/final-installed/cmake-64/installed-files.json": "6fdd2f99895e2a962d85b3b7b76efe11ac3b8d7be4d94bc4d9ff443b83b5341b",
+    "build/sprint231-day10-evidence/final-installed/cmake-64/library/CMakeCache.txt": "5c24660bd5123705e6add9eb04510109f7034a555ca38fc439f813b8970d66a5",
+    "build/sprint231-day10-evidence/final-installed/cmake-64/missing-config-consumer/CMakeCache.txt": "02301a415ca0ee45d451675014897e35fa01904f7fd8e548e5fed535704e6e09",
+    "build/sprint231-day10-evidence/final-installed/cmake-64/opposite-consumer/CMakeCache.txt": "c154a4e1d3c7d429e22b7fc7215c99880a3fa6422c6bb8731cb8eef3bbc86038",
+    "build/sprint231-day10-evidence/final-installed/cmake-64/package-negatives.log": "efbfc113c313162b6bf08bce29ffe7006d3543a864dd10eca1c5216170927c25",
+    "build/sprint231-day10-evidence/final-installed/cmake-64/package-recovery.log": "5e337d169520a75aa501aa685636ddcfde27b46c802a90a2d237583e42e27037",
+    "build/sprint231-day10-evidence/final-installed/cmake-64/pkg-link.log": "f4f0821d38da09ae495ec70dec7335a907a71f18516a7da41140aa64b6cb25cb",
+    "build/sprint231-day10-evidence/final-installed/cmake-64/pkgconfig-run.log": "5e337d169520a75aa501aa685636ddcfde27b46c802a90a2d237583e42e27037",
+    "build/sprint231-day10-evidence/final-installed/cmake-64/rebound-32.log": "89afe5d4cbb370b00ccb2a0ea15183e18b6b01c9f45da37f93268a30d4cfaad8",
+    "build/sprint231-day10-evidence/final-installed/cmake-64/rebound-64.log": "30529e8c494624c9c15b095c8d649a94f8a51499a5e2ee9b7585a4b20193fc46",
+    "build/sprint231-day10-evidence/final-installed/cmake-64/rejection-controls.log": "e3f92122291892d3625fe95858836e7a0726b82e454fc34bf1f15c02032edb75",
+    "build/sprint231-day10-evidence/final-installed/evidence.json": "92efce04c7d5087bc858c7c2cd322c30349029747538160d82bf67180f5d4ddd",
+    "build/sprint231-day10-evidence/final-installed/make-32/commands.log": "ce66a735f25b43cc64faa91090c48285d5321875a4e22483e312831e9fff26ad",
+    "build/sprint231-day10-evidence/final-installed/make-32/cross-package.log": "26633f3240aadb544b7442616b4c2d385e1c53256bf30a06ae3078f3c09930ab",
+    "build/sprint231-day10-evidence/final-installed/make-32/discovery.log": "8056bf6986f5c5cd5e6bc53f62bbacfa51cf5723b44d7d7a7030198622bc2411",
+    "build/sprint231-day10-evidence/final-installed/make-32/installed-files.json": "89ff7154206f77057cbef179d09aad21913185e2d106038b94df311167a0028b",
+    "build/sprint231-day10-evidence/final-installed/make-32/package-negatives.log": "a4d2236db7676eff0f2f225900d5af0d32b524dbbaf970c06c2006f06c778bea",
+    "build/sprint231-day10-evidence/final-installed/make-32/package-recovery.log": "c89d7b2a382ae1f00bee67a4b8d8d9b5a4a5db735df9bf6f75b2ef7d01b1617a",
+    "build/sprint231-day10-evidence/final-installed/make-32/pkg-link.log": "800eb8f7efed5b534a2c9611a468cfef51a33b979710734331b6d2298559341c",
+    "build/sprint231-day10-evidence/final-installed/make-32/pkgconfig-run.log": "c89d7b2a382ae1f00bee67a4b8d8d9b5a4a5db735df9bf6f75b2ef7d01b1617a",
+    "build/sprint231-day10-evidence/final-installed/make-32/rejection-controls.log": "6407177e54743a742cae42caad03a456c52ca9924888358509adc84a5e8a87a3",
+    "build/sprint231-day10-evidence/final-installed/make-64/commands.log": "b59edb4c6c35d6c31585a7d0c4c7987dda08920cda1cf6c409fa4ca2f36f8ec4",
+    "build/sprint231-day10-evidence/final-installed/make-64/cross-package.log": "72df1d1784bead3af4d5243b0df3e3685a901ed021bf7aa692c63d29e7031a04",
+    "build/sprint231-day10-evidence/final-installed/make-64/discovery.log": "8a9823494cd118d26fa29b4563490451eefc5112eb52bfb968c6895e5d0a8b4a",
+    "build/sprint231-day10-evidence/final-installed/make-64/installed-files.json": "3b0a2aae51956bb53d9b616365a286c571860f31bd11881b8beb0b650d6773f0",
+    "build/sprint231-day10-evidence/final-installed/make-64/package-negatives.log": "dd552b081d7ded640e52627442c84005ca5e2002a748ed7920fdf3e1a976ff16",
+    "build/sprint231-day10-evidence/final-installed/make-64/package-recovery.log": "bed562e6a9d210d45accab276dc2372ea5c3a2ae530639a2c2d47b5000926d58",
+    "build/sprint231-day10-evidence/final-installed/make-64/pkg-link.log": "87e53631d79cb6a2957f07ffe8a9e1ee583f1bfff76ff02fc54497a7a7ee6846",
+    "build/sprint231-day10-evidence/final-installed/make-64/pkgconfig-run.log": "bed562e6a9d210d45accab276dc2372ea5c3a2ae530639a2c2d47b5000926d58",
+    "build/sprint231-day10-evidence/final-installed/make-64/rejection-controls.log": "903c0e14ed56ea8121aa96a9d4ef6effa6c5422ae3068ef345920e84b35ed29d",
+    "build/sprint231-day10-evidence/final-installed/tool-identity.log": "1f60623568b9d49ed2e418acee8013adf6072130121cdc2b72d37497df6fd7c0",
+    "build/sprint231-day10-evidence/functional/build-CMakeCache.txt": "965e389aa6bf0bb93229506dc38ad922a7b5fff6fe1f2085b63fa5af378d5fb8",
+    "build/sprint231-day10-evidence/functional/build-compile_commands.json": "e1aeca3229e6308befe3a17fd0d18400e69e44b129d95c5258ecf91dd7b7aa40",
+    "build/sprint231-day10-evidence/functional/build.log": "f892e4c300a54a57a7caa976770a84abbcbf008d0adb8be401181f3f96cf834f",
+    "build/sprint231-day10-evidence/functional/control-32-CMakeCache.txt": "348b34021910b208db174b1b0d9cd9645e511a42546ffac199a6ec9a16bbfd71",
+    "build/sprint231-day10-evidence/functional/control-32-compile_commands.json": "afbcee7211aa4bf0dea739d6c7c60d39e94b254a6e7055de3884ee7a4194a220",
+    "build/sprint231-day10-evidence/functional/control-32.log": "af9651fbb3ba4d4bce1ae38f9b0d44d3dd1b9ef446f0c9ea6b4b39d35361632f",
+    "build/sprint231-day10-evidence/functional/ctest-32.log": "86d8fc8244fcb2c8036e5118a960f2216ba0e15c8fe5e9b5faabb477788ad5d1",
+    "build/sprint231-day10-evidence/functional/ctest.log": "fe08e991bde968f5bca2c08ae16713d00a8b4d501cd64d432e8d077211162bd4",
+    "build/sprint231-day10-evidence/s231-day10-cmake-width.log": "73e3ef17a063a2deac13c80f84868b68fb59a5a9b1ea3d3411e656331c88fd37",
+    "build/sprint231-day10-evidence/s231-day10-ctest-discovery.log": "6319df1e5fdd4ef29f64b66b7da2f56f2c3607fecbb027173d88498528a32c27",
+    "build/sprint231-day10-evidence/s231-day10-discovery-configure.log": "5d431cb26587371a7c5a014c2d533a40b8b25b482a123c39443bfefc76ce34f0",
+    "build/sprint231-day10-evidence/s231-day10-final-installed.log": "9c43bf159a113b62ac65df6f510ab8484a40b6ce63906b542d6ef246a21163ae",
+    "build/sprint231-day10-evidence/s231-day10-functional-retained.log": "17ab001364b2a70b75fff04d355c8a7c56505088af29684ba0301a40f0e331ec",
+    "build/sprint231-day10-evidence/s231-day10-functional.log": "d9d1723bdb7a99c64492ffca3affa57fecb99e5f458a19d913477083cece8353",
+    "build/sprint231-day10-evidence/s231-day10-installed.log": "9c43bf159a113b62ac65df6f510ab8484a40b6ce63906b542d6ef246a21163ae",
+    "build/sprint231-day10-evidence/s231-day10-make-discovery.log": "5594d8b7268b8d39758de42cf6edb160d1678227012430cb8844265a21b541ba",
+    "build/sprint231-day10-evidence/s231-day10-make-width.log": "81f639f4599f85e5b61c120ebbd2f3b70f5faa8be918cf5413ef6349d5e9bac7",
+    "build/sprint231-day10-evidence/s231-day10-selected-discovery.log": "9f160523d007d15feb332d1ad2da32400fa51800789fed2d7b89511d4c52aa2a",
+    "build/sprint231-day10-evidence/s231-day10-selected-runtime.log": "a9d17780afdf634c65eb2f6c3b3a9214846c1071ae8511841baea660bbf645e9",
+    "build/sprint231-day10-evidence/s231-day10-workflows.log": "ca2a558f11daed65a02751335ed2a7dfb5793f9dbb0c1f9841a57bfc2b233b88"
+  },
+  "registration": {
+    "linux": {
+      "job": "selected-index-width-64",
+      "compiler": "gcc",
+      "state": "registered; hosted execution pending"
+    },
+    "macos": {
+      "job": "selected-index-width-64",
+      "compiler": "Apple Clang cc",
+      "state": "registered; hosted execution pending"
+    },
+    "windows": {
+      "job": "build-and-test",
+      "compiler": "MSVC",
+      "width": 32,
+      "state": "registered portable CMake subset; no local native execution"
+    },
+    "workflow_policy_inputs": 163,
+    "artifact_uploads": 14,
+    "ctest_registered": 69,
+    "make_runtime_owners": 62
+  },
+  "verification": {
+    "installed_positive_observations": 6,
+    "package_rejections": 24,
+    "cache_recovery_checks": 2,
+    "make_width_checks_passed": 28,
+    "existing_cmake_install_checks_passed": 20,
+    "fresh_functional_widths_passed": [
+      32,
+      64
+    ],
+    "focused_ctest_owners_passed": 4,
+    "harness_unittest_groups_passed": 7,
+    "optimized_python_unittest_groups_passed": 7,
+    "api_docs_workflow_suites": "pass",
+    "api_docs_local_only_guard": "pass",
+    "powershell_structure": "pass",
+    "powershell_native": {
+      "status": "unavailable",
+      "validator_exit_code": 2,
+      "reason": "pwsh not found on local macOS; not native pass evidence"
+    }
+  }
+}

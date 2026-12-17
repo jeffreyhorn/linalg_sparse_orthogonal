@@ -1,0 +1,39 @@
+case_id	category	widths	stage	fixture_or_trigger	expected_status	required_witness	execution
+route-sparse-general	positive	32,64	complete	spd-sparse-4 real general	SPARSE_OK	CSC exact; reconstructed-only factor; forced CSC; independent solution/residual	planned
+route-sparse-lower	positive	32,64	complete	spd-sparse-4 real symmetric lower	SPARSE_OK	8 records expand to 12 nnz; CSC equals general	planned
+route-sparse-upper	positive	32,64	complete	spd-sparse-4 real symmetric upper	SPARSE_OK	8 records expand to 12 nnz; CSC equals general	planned
+route-integer	positive	32,64	complete	spd-sparse-4 integer general	SPARSE_OK	exact integer fixture values; full route	planned
+route-pattern	positive	32,64	complete	identity-pattern-4 symmetric	SPARSE_OK	diagonal once; default values one; full route	planned
+route-duplicates	semantics	32,64	complete	spd-sparse-4 duplicate (1,2):9 then 1	SPARSE_OK	last record wins; full route	planned
+route-final-zero	semantics	32,64	complete	spd-sparse-4 (1,3):2 then 0	SPARSE_OK	coordinate absent; final nnz 12; full route	planned
+route-dense	positive	32,64	complete	spd-dense-4	SPARSE_OK	16 nnz; maintained supernode cutoff; independent solution/residual	planned
+route-moderate	positive	32,64	complete	spd-tridiagonal-64	SPARSE_OK	190 nnz; formula oracle; both-width comparison	planned
+route-zero-rhs	positive	32,64	complete	spd-sparse-4 with b=0	SPARSE_OK	finite zero solution within absolute-plus-relative bounds	planned
+parse-missing-file	io	32,64	load	guaranteed missing test-owned path	SPARSE_ERR_IO	NULL output; valid retry	planned
+parse-malformed	text	32,64	load	missing or nonnumeric selected token	SPARSE_ERR_PARSE	bounded file; NULL output; no later stage	planned
+parse-truncated	text	32,64	load	missing coordinate/value record	SPARSE_ERR_PARSE	NULL output; cleanup; valid retry	planned
+parse-negative	text	32,64	load	negative dimension or count	SPARSE_ERR_PARSE	NULL output before construction	planned
+parse-zero-dimension	text	32,64	load	zero dimension	SPARSE_ERR_PARSE	repair target; NULL output	planned
+parse-bad-coordinate	text	32,64	load	zero/negative/out-of-shape coordinate	SPARSE_ERR_PARSE	positive metadata; NULL output	planned
+parse-symmetric-shape	text	32,64	load	nonsquare symmetric header	SPARSE_ERR_PARSE	NULL output before allocation	planned
+parse-index-overrange	text	32,64	load	literal selected IDX_MAX+1 or 100-digit token	SPARSE_ERR_PARSE	checked text range; no allocation; no signed test overflow	planned
+parse-32bit-boundary-reject	text	32	load	literal dimension 2147483648	SPARSE_ERR_PARSE	outside 32-bit range; NULL output	planned
+parse-32bit-boundary-accept	allocation	64	load	literal dimension 2147483648; inject first reachable checked allocation	SPARSE_ERR_ALLOC	in-range token; deliberate failure; no huge allocation; retry	planned
+metadata-boundary-inrange	allocation	32,64	load	IDX_MAX text with bounded first-allocation failure	SPARSE_ERR_ALLOC	range accepted; no actual huge storage; site-specific witness	planned
+metadata-byte-overflow	arithmetic	32,64	load_or_helper	positive representable count exceeds byte capacity	SPARSE_ERR_ALLOC	derive applicability from IDX_MAX/SIZE_MAX; reject before allocation	planned
+metadata-expansion-overflow	arithmetic	32,64	load_or_helper	symmetric expansion count or bytes unrepresentable	SPARSE_ERR_ALLOC	public when reachable; helper-only separately labelled	planned
+csc-invalid-structure	structure	32,64	reconstruct	negative metadata/null array/pointer origin-end-order/row bounds-order	SPARSE_ERR_BADARG	adequate small arrays; NULL output; input arrays unchanged	planned
+csc-impossible-storage	arithmetic	64	reconstruct	cols=IDX_MAX on 64-bit size_t; tiny buffer	SPARSE_ERR_ALLOC	size guard before any traversal; no giant allocation	planned
+csc-pointer-length	arithmetic	32,64	export_or_helper	checked dimension+1 then index-array bytes	SPARSE_ERR_ALLOC_IF_UNREPRESENTABLE	no signed overflow; representable cases use helper or bounded hook	planned
+route-allocation-recovery	allocation	32,64	load_convert_factor	fail each actually reachable checked route allocation	SPARSE_ERR_ALLOC	NULL constructor outputs; cleanup; hook reset; fresh-route retry	planned
+solve-allocation-retry	allocation	32,64	solve	workspace failure on a successfully factored matrix	SPARSE_ERR_ALLOC	instrument actual site; same-factor retry solves correctly	planned
+factor-indefinite	numerical-negative	32,64	factor	diag(1,-1)	SPARSE_ERR_NOT_SPD	no solve; free working; retry from fresh matrix	planned
+factor-zero	numerical-negative	32,64	factor	2x2 zero matrix with nnz=0	SPARSE_ERR_NOT_SPD	load/convert succeed; no accepted solution	planned
+factor-asymmetric	numerical-negative	32,64	factor	general [[2,1],[0,2]]	SPARSE_ERR_NOT_SPD	finite square data; no solve	planned
+factor-rectangular	shape	32,64	factor	general 2x3 with (1,1)=1	SPARSE_ERR_SHAPE	load/convert succeed; no solve	planned
+solve-unfactored	state	32,64	solve	fresh reconstructed matrix	SPARSE_ERR_BADARG	no accepted numerical output	planned
+oracle-corruption	oracle	32,64	verify	wrong x/status/CSC; NaN/Inf; missing backend completion	TEST_REJECTS	independent assertions detect each mutation	planned
+installed-positive	package	32,64	complete	same route staged outside repository with matching static package	SPARSE_OK	all widths agree; installed includes/archive only; numerical oracle	planned
+installed-opposite-width	package	32,64	compile	opposite consumer definition	COMPILE_REJECTS	expected width diagnostic	planned
+installed-mixed-archive	package	32,64	preuse	opposite-width archive behind matching headers	PREUSE_REJECTS	rejection before index-bearing calls	planned
+installed-missing-archive	package	32,64	link_or_validate	remove exact installed static archive in test prefix	LINK_OR_VALIDATOR_REJECTS	intended missing-archive diagnostic; no unrelated fixture/header error	planned

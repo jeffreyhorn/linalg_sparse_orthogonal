@@ -27,6 +27,7 @@
  * heuristic growth path for the scalar kernel.
  */
 
+#include "sparse_alloc_internal.h"
 #include "sparse_analysis_internal.h"
 #include "sparse_chol_csc_internal.h"
 #include "sparse_matrix.h"
@@ -63,15 +64,16 @@ sparse_err_t chol_csc_alloc(idx_t n, idx_t initial_nnz, CholCsc **out) {
         cap = 1;
 
     /* Overflow guards for byte counts */
-    if ((size_t)(n + 1) > SIZE_MAX / sizeof(idx_t))
-        return SPARSE_ERR_ALLOC;
-    if ((size_t)cap > SIZE_MAX / sizeof(double))
-        return SPARSE_ERR_ALLOC;
-    if ((size_t)cap > SIZE_MAX / sizeof(idx_t))
+    size_t count = 0, pointer_count = 0, bytes = 0;
+    if (sparse_idx_to_size_checked(n, &count) ||
+        sparse_size_add_overflow(count, 1, &pointer_count) ||
+        sparse_count_bytes_overflow(pointer_count, sizeof(idx_t), &bytes) ||
+        sparse_idx_count_bytes_overflow(cap, sizeof(double), &bytes) ||
+        sparse_idx_count_bytes_overflow(cap, sizeof(idx_t), &bytes))
         return SPARSE_ERR_ALLOC;
 
-    CholCsc *m = calloc(1, sizeof(CholCsc));
-    if (!m)
+    CholCsc *m = NULL;
+    if (sparse_calloc_array(1, sizeof(*m), (void **)&m) != SPARSE_OK)
         return SPARSE_ERR_ALLOC;
 
     m->n = n;
@@ -80,14 +82,12 @@ sparse_err_t chol_csc_alloc(idx_t n, idx_t initial_nnz, CholCsc **out) {
     m->factor_norm = 0.0;
     m->sym_L_preallocated = 0; /* default: heuristic; flipped to 1 by `_with_analysis` */
 
-    m->col_ptr = calloc((size_t)(n + 1), sizeof(idx_t));
     /* calloc row_idx / values so fresh storage is deterministic — tools
      * (clang-tidy, UBSan) can reason about it without flagging paths
      * where a column's slot is touched before being written. */
-    m->row_idx = calloc((size_t)cap, sizeof(idx_t));
-    m->values = calloc((size_t)cap, sizeof(double));
-
-    if (!m->col_ptr || !m->row_idx || !m->values) {
+    if (sparse_calloc_array(pointer_count, sizeof(idx_t), (void **)&m->col_ptr) != SPARSE_OK ||
+        sparse_calloc_idx_array(cap, sizeof(idx_t), (void **)&m->row_idx) != SPARSE_OK ||
+        sparse_calloc_idx_array(cap, sizeof(double), (void **)&m->values) != SPARSE_OK) {
         chol_csc_free(m);
         return SPARSE_ERR_ALLOC;
     }
@@ -116,20 +116,20 @@ sparse_err_t chol_csc_grow(CholCsc *m, idx_t needed) {
     if (new_cap < needed)
         new_cap = needed;
 
-    if ((size_t)new_cap > SIZE_MAX / sizeof(double))
-        return SPARSE_ERR_ALLOC;
-    if ((size_t)new_cap > SIZE_MAX / sizeof(idx_t))
+    size_t bytes = 0;
+    if (sparse_idx_count_bytes_overflow(new_cap, sizeof(double), &bytes) ||
+        sparse_idx_count_bytes_overflow(new_cap, sizeof(idx_t), &bytes))
         return SPARSE_ERR_ALLOC;
 
     /* Transactional growth: allocate and populate both buffers before
      * mutating any field on `m`.  If either allocation fails, `m` is
      * left exactly as the caller passed it — honouring the header
      * contract that "m is unchanged on failure". */
-    idx_t *new_row = calloc((size_t)new_cap, sizeof(idx_t));
-    if (!new_row)
+    idx_t *new_row = NULL;
+    if (sparse_calloc_idx_array(new_cap, sizeof(idx_t), (void **)&new_row) != SPARSE_OK)
         return SPARSE_ERR_ALLOC;
-    double *new_val = calloc((size_t)new_cap, sizeof(double));
-    if (!new_val) {
+    double *new_val = NULL;
+    if (sparse_calloc_idx_array(new_cap, sizeof(double), (void **)&new_val) != SPARSE_OK) {
         free(new_row);
         return SPARSE_ERR_ALLOC;
     }
@@ -449,6 +449,12 @@ sparse_err_t chol_csc_from_sparse_with_analysis(const SparseMatrix *mat,
     if (predicted < 0)
         predicted = 0;
 
+    size_t count = 0, pointer_count = 0, pointer_bytes = 0;
+    if (sparse_idx_to_size_checked(n, &count) ||
+        sparse_size_add_overflow(count, 1, &pointer_count) ||
+        sparse_count_bytes_overflow(pointer_count, sizeof(idx_t), &pointer_bytes))
+        return SPARSE_ERR_ALLOC;
+
     /* Build inverse of analysis->perm for logical → new mapping. */
     idx_t *invperm = NULL;
     if (analysis->perm) {
@@ -474,7 +480,7 @@ sparse_err_t chol_csc_from_sparse_with_analysis(const SparseMatrix *mat,
      * sub-diagonal fill rows).  Values start at 0 (from calloc inside
      * chol_csc_alloc); A's lower-triangle entries are scattered into
      * their matching positions below. */
-    memcpy(csc->col_ptr, analysis->sym_L.col_ptr, (size_t)(n + 1) * sizeof(idx_t));
+    memcpy(csc->col_ptr, analysis->sym_L.col_ptr, pointer_bytes);
     if (predicted > 0)
         memcpy(csc->row_idx, analysis->sym_L.row_idx, (size_t)predicted * sizeof(idx_t));
     csc->nnz = predicted;

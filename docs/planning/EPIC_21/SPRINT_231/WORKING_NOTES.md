@@ -365,3 +365,42 @@ Fresh CMake Release builds at 32 and 64 bits on Darwin x86_64 / Apple Clang 17.0
 - [x] Only affected workflow inventories changed; Make/CTest registration and focused execution were inspected.
 
 **Next:** Day 11 collects exact-source hosted Linux/macOS observations. Day 12 completes the maintained Windows route/package subset and native validation. Registration, local passes and unavailable tooling do not close R21-05 or prove practical matrices beyond 32-bit capacity.
+
+## Day 11 — Collect Linux and macOS Route Evidence
+
+**Date:** 2026-12-16 (hosted completion on 2026-12-17 UTC)
+
+**Status:** Complete for the named Linux/GCC and macOS/Apple Clang surfaces, both widths. Windows and final sprint acceptance remain open.
+
+**Accepted source:** `dca752f7247ccd54e425be2ff051ef67782a4fde` on `sprint-231`. Publishing a checkpoint and opening [draft PR #256](https://github.com/jeffreyhorn/linalg_sparse_orthogonal/pull/256) was necessary because no remote branch/PR/run existed for the uncommitted Days 1–10 work. The PR remains a draft.
+
+### Work completed and repairs
+
+- Published checkpoint `b92bb313` to run the hosted gates. Inspection found missing dedicated malformed/overflow coverage at both widths in the selected jobs, despite passing numerical/package checks.
+- Published `2ff43aa6`: build and execute the parser, CSR/CSC and CSC factor bounds/recovery owners at each width, require all 11 named groups, retain their raw logs and guard the registration. Earlier narrower receipts are retained but not promoted.
+- Both selected jobs passed there, but the broader Linux compile-quality gate exposed a glibc clang-analyzer classification/EOF diagnostic in the scanner.
+- Published `dca752f7` after full local quality passed: explicit empty-token rejection, NUL-bounded whitespace scanning, ASCII decimal digit bounds and six new EOF/truncated-token regressions. No analyzer suppression, valid-input contract change or numerical tolerance relaxation.
+- Re-ran both hosted selected jobs on the repaired SHA; all steps pass. The final Linux reviewed compile-quality job also passes, confirming the earlier analyzer failure is resolved.
+- Downloaded exact artifacts and authenticated job/run metadata/logs. Independently checked ZIP digests, source/fixture hashes, compiler/build flags, actual width identity, complete case/package sets and raw required bounds logs. Added a reproducible receipt audit and corruption/scope controls.
+
+### Hosted evidence and verification
+
+- [Day 11 hosted Linux/macOS report](artifacts/day11-hosted-linux-macos-evidence.md) records the source history, repairs, scope, job URLs, digests, commands and limits.
+- [Platform matrix](artifacts/day11-hosted-platform-matrix.json), [Linux receipt audit](artifacts/day11-linux-hosted-audit.json), [macOS receipt audit](artifacts/day11-macos-hosted-audit.json), and [audit program](artifacts/day11-audit-hosted-receipts.py).
+- Linux: GCC 15.2.0, x86_64/glibc 2.43; run `49947054242`, selected job `153949282630`, artifact `17067623116`. ZIP digest `c99390dbf7864b3ae495f05bac751b39680fbd05492b64239d12aae9bf3c98f1`.
+- macOS: 26.7.3 arm64, Apple Clang 21.0.0; run `49947054286`, selected job `153949284969`, artifact `17067862789`. ZIP digest `4ebeb1844470df9e8ba7087659c2606a68b6821475b015c34b6eef69130d76f0`.
+- Each width on each host passes 13 positive and four qualified factor/shape cases, plus three bounds owners (29/24/96 groups) with all 11 named Sprint 231 guards. Each host passes six installed observations, 24 package rejections, two cache recoveries and the existing requested-width/input/backend controls.
+- Both ZIPs contain 268 inspected receipt files. Source/head/attempt, clean tree, source blobs, fixture identities, compile definitions, actual typedef/header/archive widths, log hashes and package inventories agree. Binaries are omitted from compact receipts; no binary-content verification is inferred from their recorded hashes alone.
+- Independent 70-digit decimal residual/forward checks accept all printed positive functional solutions. Cross-host structures/statuses agree; maximum solution delta is `1.6200374375330284e-12` (`nos4`) at each width, within the frozen bound.
+- Auditor controls reject wrong source, wrong digest, missing package checks, rehashed NaN metrics and the green initial artifact lacking bounds receipts. Raw bundles/metadata/logs remain in ignored `build/sprint231-day11-hosted/`.
+- Full local `make format && make lint && make test` passes after the C change, all 62 runtime owners included; fresh both-width functional/bounds runs pass. Full-quality log SHA-256: `7574d009cd5d0f58ecfd8c398d8d77f3b4f54ac02a513616100c3e15967a123a`.
+- Final Linux reviewed compile-quality job `153949282990` passes. Python compilation and whitespace validation pass. No full-PR or final-source acceptance beyond this checkpoint is asserted.
+
+### Day 11 completion criteria
+
+- [x] Actual hosted Linux and macOS jobs pass the selected functional, rejection and installed surfaces at both widths.
+- [x] Accepted evidence is bound to the repaired source SHA, effective commands, compilers, flags, widths and verified artifact digests.
+- [x] Missing coverage and the analyzer portability issue were repaired and affected hosted evidence refreshed.
+- [x] Local, superseded, unavailable and out-of-scope surfaces are kept separate from accepted named hosted observations.
+
+**Next:** Day 12 verifies the maintained native Windows route/installed subset, including idx64. Days 13–14 complete quality/final-source reconciliation and Sprint/R21-05 closure. Draft PR #256 and these Day 11 observations do not establish merge/release readiness or huge-matrix capacity.

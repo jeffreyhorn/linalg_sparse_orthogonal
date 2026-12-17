@@ -36,7 +36,19 @@ def main():
                 raise AssertionError(f"{filename}: missing gate registration: {expected}")
         if "continue-on-error:" in selected or re.findall(r"^\s+if:\s*(.*)$", selected, re.MULTILINE) != ["always()"]:
             raise AssertionError(f"{filename}: selected route gate can be skipped or softened")
-    windows = job((ROOT / ".github/workflows/windows-ci.yml").read_text(), "build-and-test")
+    windows_workflow = (ROOT / ".github/workflows/windows-ci.yml").read_text()
+    selected_windows = job(windows_workflow, "selected-index-width-route")
+    for expected in ("runs-on: windows-2022", "timeout-minutes: 20",
+                     "git config --global core.autocrlf false",
+                     "ref: ${{ github.event.pull_request.head.sha || github.sha }}",
+                     "EXPECTED_SOURCE_SHA:", "python tests/test_windows_idx_route_harness.py",
+                     'python tests/test_windows_idx_route.py --work-root "$env:RUNNER_TEMP/s231 windows route" --evidence-dir build/sprint231-windows-evidence',
+                     "uses: actions/upload-artifact@v4", "path: build/sprint231-windows-evidence"):
+        if expected not in selected_windows:
+            raise AssertionError(f"missing Windows both-width route registration: {expected}")
+    if "continue-on-error:" in selected_windows or re.findall(r"^\s+if:\s*(.*)$", selected_windows, re.MULTILINE) != ["always()"]:
+        raise AssertionError("Windows selected gate can be skipped or softened")
+    windows = job(windows_workflow, "build-and-test")
     if "-DSPARSE_IDX_BITS=32" not in windows or "ctest --test-dir build -C Release --output-on-failure" not in windows:
         raise AssertionError("missing explicit Windows idx32 CMake execution")
     for name in ("test_idx_width", "test_idx_width_functional", "test_sparse_io", "test_csr", "test_chol_csc"):

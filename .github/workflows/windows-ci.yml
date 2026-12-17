@@ -80,6 +80,42 @@ jobs:
         run: ctest --test-dir build -C Release --output-on-failure
         shell: pwsh
 
+  selected-index-width-route:
+    name: Windows MSVC selected 32/64-bit input-to-solve contract
+    runs-on: windows-2022
+    timeout-minutes: 20
+    env:
+      EXPECTED_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      PYTHONUTF8: "1"
+    steps:
+      - name: Preserve canonical source bytes for Windows receipt hashes
+        run: git config --global core.autocrlf false
+        shell: pwsh
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Verify Windows selected-route registration and harness
+        run: |
+          python tests/test_idx_route_gate_registration.py
+          if ($LASTEXITCODE -ne 0) { throw "Route registration guard failed." }
+          python tests/test_windows_idx_route_harness.py
+          if ($LASTEXITCODE -ne 0) { throw "Windows route harness tests failed." }
+        shell: pwsh
+
+      - name: Execute native MSVC route and installed CMake matrix
+        run: python tests/test_windows_idx_route.py --work-root "$env:RUNNER_TEMP/s231 windows route" --evidence-dir build/sprint231-windows-evidence
+        shell: pwsh
+
+      - name: Retain selected Windows route evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sprint231-windows-route-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/sprint231-windows-evidence
+          retention-days: 14
+
   cg-contract:
     name: Windows MSVC CG contract (idx${{ matrix.index_bits }})
     runs-on: windows-2022

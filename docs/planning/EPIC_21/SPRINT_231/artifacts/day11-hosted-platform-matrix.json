@@ -1,0 +1,402 @@
+{
+  "protocol": "s231-day11-hosted-matrix-v1",
+  "source_sha": "dca752f7247ccd54e425be2ff051ef67782a4fde",
+  "pull_request": "https://github.com/jeffreyhorn/linalg_sparse_orthogonal/pull/256",
+  "platforms": {
+    "linux": {
+      "result": "PASS",
+      "run_id": 49947054242,
+      "run_attempt": 1,
+      "run_url": "https://github.com/jeffreyhorn/linalg_sparse_orthogonal/actions/runs/49947054242",
+      "job_id": 153949282630,
+      "job_url": "https://github.com/jeffreyhorn/linalg_sparse_orthogonal/actions/runs/49947054242/job/153949282630",
+      "job_name": "Linux GCC selected 32/64-bit input-to-solve contract",
+      "artifact_id": 17067623116,
+      "artifact_name": "sprint231-linux-route-49947054242-1",
+      "zip_sha256": "c99390dbf7864b3ae495f05bac751b39680fbd05492b64239d12aae9bf3c98f1",
+      "zip_members": 268,
+      "runner_labels": [
+        "ubuntu-latest"
+      ],
+      "audit_file": "day11-linux-hosted-audit.json",
+      "audit_sha256": "9373f718604ca1483e31ef05105b58cb73f25ec421d569abd90fd861b9da0123",
+      "compiler_version": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+      "positive_corpus_cases_per_width": 13,
+      "numerical_failure_cases_per_width": 4,
+      "bounded_groups_per_width": 11,
+      "installed_observations": 6,
+      "package_rejections": 24,
+      "cache_recoveries": 2,
+      "raw_bounds_owner_group_counts": {
+        "32": [
+          "29",
+          "24",
+          "96"
+        ],
+        "64": [
+          "29",
+          "24",
+          "96"
+        ]
+      },
+      "package_build_flags": {
+        "32": {
+          "make_library_compile": "/usr/bin/gcc -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -O2 -DSPARSE_IDX_BITS=32 -I/home/runner/work/_temp/s231-installed/make-32/library/include -Iinclude -c src/sparse_types.c -o /home/runner/work/_temp/s231-installed/make-32/library/sparse_types.o",
+          "make_pkgconfig_link": "$ /usr/bin/gcc -std=c11 -Wall -Wextra -Werror -I/home/runner/work/_temp/s231-installed/make-32/prefix/include -DSPARSE_PACKAGE_IDX_BITS=32 /home/runner/work/_temp/s231-installed/source/main.c -L/home/runner/work/_temp/s231-installed/make-32/prefix/lib -lsparse_lu_ortho -lm -Wl,-t -o /home/runner/work/_temp/s231-installed/make-32/pkg-route",
+          "cmake_library_cache": {
+            "CMAKE_BUILD_TYPE": "Release",
+            "CMAKE_C_COMPILER": "/usr/bin/gcc",
+            "CMAKE_C_FLAGS": "",
+            "CMAKE_C_FLAGS_RELEASE": "-O3 -DNDEBUG"
+          },
+          "cmake_consumer_compile": "/usr/bin/gcc -DSPARSE_PACKAGE_IDX_BITS=32 -isystem /home/runner/work/_temp/s231-installed/cmake-32/prefix/include -O3 -DNDEBUG -std=c11 -o CMakeFiles/installed_route.dir/main.c.o -c /home/runner/work/_temp/s231-installed/source/main.c"
+        },
+        "64": {
+          "make_library_compile": "/usr/bin/gcc -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -O2 -DSPARSE_IDX_BITS=64 -I/home/runner/work/_temp/s231-installed/make-64/library/include -Iinclude -c src/sparse_types.c -o /home/runner/work/_temp/s231-installed/make-64/library/sparse_types.o",
+          "make_pkgconfig_link": "$ /usr/bin/gcc -std=c11 -Wall -Wextra -Werror -I/home/runner/work/_temp/s231-installed/make-64/prefix/include -DSPARSE_PACKAGE_IDX_BITS=64 /home/runner/work/_temp/s231-installed/source/main.c -L/home/runner/work/_temp/s231-installed/make-64/prefix/lib -lsparse_lu_ortho -lm -Wl,-t -o /home/runner/work/_temp/s231-installed/make-64/pkg-route",
+          "cmake_library_cache": {
+            "CMAKE_BUILD_TYPE": "Release",
+            "CMAKE_C_COMPILER": "/usr/bin/gcc",
+            "CMAKE_C_FLAGS": "",
+            "CMAKE_C_FLAGS_RELEASE": "-O3 -DNDEBUG"
+          },
+          "cmake_consumer_compile": "/usr/bin/gcc -DSPARSE_PACKAGE_IDX_BITS=64 -isystem /home/runner/work/_temp/s231-installed/cmake-64/prefix/include -O3 -DNDEBUG -std=c11 -o CMakeFiles/installed_route.dir/main.c.o -c /home/runner/work/_temp/s231-installed/source/main.c"
+        }
+      },
+      "runner_platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43"
+    },
+    "macos": {
+      "result": "PASS",
+      "run_id": 49947054286,
+      "run_attempt": 1,
+      "run_url": "https://github.com/jeffreyhorn/linalg_sparse_orthogonal/actions/runs/49947054286",
+      "job_id": 153949284969,
+      "job_url": "https://github.com/jeffreyhorn/linalg_sparse_orthogonal/actions/runs/49947054286/job/153949284969",
+      "job_name": "macOS Apple Clang selected 32/64-bit input-to-solve contract",
+      "artifact_id": 17067862789,
+      "artifact_name": "sprint231-macos-route-49947054286-1",
+      "zip_sha256": "4ebeb1844470df9e8ba7087659c2606a68b6821475b015c34b6eef69130d76f0",
+      "zip_members": 268,
+      "runner_labels": [
+        "macos-latest"
+      ],
+      "audit_file": "day11-macos-hosted-audit.json",
+      "audit_sha256": "5c27cad2358ad1b6fa82d7a4653fed77be2a0917c0f00fb85f318ae6c7135fd4",
+      "compiler_version": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+      "positive_corpus_cases_per_width": 13,
+      "numerical_failure_cases_per_width": 4,
+      "bounded_groups_per_width": 11,
+      "installed_observations": 6,
+      "package_rejections": 24,
+      "cache_recoveries": 2,
+      "raw_bounds_owner_group_counts": {
+        "32": [
+          "29",
+          "24",
+          "96"
+        ],
+        "64": [
+          "29",
+          "24",
+          "96"
+        ]
+      },
+      "package_build_flags": {
+        "32": {
+          "make_library_compile": "/usr/bin/cc -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -O2 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk -DSPARSE_IDX_BITS=32 -I/Users/runner/work/_temp/s231-installed/make-32/library/include -Iinclude -c src/sparse_types.c -o /Users/runner/work/_temp/s231-installed/make-32/library/sparse_types.o",
+          "make_pkgconfig_link": "$ /usr/bin/cc -std=c11 -Wall -Wextra -Werror -I/Users/runner/work/_temp/s231-installed/make-32/prefix/include -DSPARSE_PACKAGE_IDX_BITS=32 /Users/runner/work/_temp/s231-installed/source/main.c -L/Users/runner/work/_temp/s231-installed/make-32/prefix/lib -lsparse_lu_ortho -lm -Wl,-t -o /Users/runner/work/_temp/s231-installed/make-32/pkg-route",
+          "cmake_library_cache": {
+            "CMAKE_BUILD_TYPE": "Release",
+            "CMAKE_C_COMPILER": "/usr/bin/cc",
+            "CMAKE_C_FLAGS": "",
+            "CMAKE_C_FLAGS_RELEASE": "-O3 -DNDEBUG"
+          },
+          "cmake_consumer_compile": "/usr/bin/cc -DSPARSE_PACKAGE_IDX_BITS=32 -isystem /Users/runner/work/_temp/s231-installed/cmake-32/prefix/include -O3 -DNDEBUG -std=c11 -arch arm64 -o CMakeFiles/installed_route.dir/main.c.o -c /Users/runner/work/_temp/s231-installed/source/main.c"
+        },
+        "64": {
+          "make_library_compile": "/usr/bin/cc -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -O2 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk -DSPARSE_IDX_BITS=64 -I/Users/runner/work/_temp/s231-installed/make-64/library/include -Iinclude -c src/sparse_types.c -o /Users/runner/work/_temp/s231-installed/make-64/library/sparse_types.o",
+          "make_pkgconfig_link": "$ /usr/bin/cc -std=c11 -Wall -Wextra -Werror -I/Users/runner/work/_temp/s231-installed/make-64/prefix/include -DSPARSE_PACKAGE_IDX_BITS=64 /Users/runner/work/_temp/s231-installed/source/main.c -L/Users/runner/work/_temp/s231-installed/make-64/prefix/lib -lsparse_lu_ortho -lm -Wl,-t -o /Users/runner/work/_temp/s231-installed/make-64/pkg-route",
+          "cmake_library_cache": {
+            "CMAKE_BUILD_TYPE": "Release",
+            "CMAKE_C_COMPILER": "/usr/bin/cc",
+            "CMAKE_C_FLAGS": "",
+            "CMAKE_C_FLAGS_RELEASE": "-O3 -DNDEBUG"
+          },
+          "cmake_consumer_compile": "/usr/bin/cc -DSPARSE_PACKAGE_IDX_BITS=64 -isystem /Users/runner/work/_temp/s231-installed/cmake-64/prefix/include -O3 -DNDEBUG -std=c11 -arch arm64 -o CMakeFiles/installed_route.dir/main.c.o -c /Users/runner/work/_temp/s231-installed/source/main.c"
+        }
+      },
+      "runner_platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O"
+    }
+  },
+  "cross_platform": {
+    "32": {
+      "result": "PASS",
+      "cases": [
+        {
+          "case": "sparse-general",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "acceptance_limit": 3.01e-10
+        },
+        {
+          "case": "symmetric-lower",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "acceptance_limit": 3.01e-10
+        },
+        {
+          "case": "symmetric-upper",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "acceptance_limit": 3.01e-10
+        },
+        {
+          "case": "integer-general",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "acceptance_limit": 3.01e-10
+        },
+        {
+          "case": "pattern-diagonal",
+          "signature": "56e54f044f0bb0e9",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "acceptance_limit": 3.01e-10
+        },
+        {
+          "case": "diagonal-8",
+          "signature": "eec4c82ca7c363cf",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "acceptance_limit": 8.01e-10
+        },
+        {
+          "case": "dense-4",
+          "signature": "913c5a83b52427a1",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "acceptance_limit": 3.01e-10
+        },
+        {
+          "case": "banded-64",
+          "signature": "301be674ea40c9e1",
+          "factor_status": 0,
+          "max_solution_delta": 3.552713678800501e-15,
+          "acceptance_limit": 6.4010000000000005e-09
+        },
+        {
+          "case": "permuted",
+          "signature": "37089ec41ba9ed8d",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "acceptance_limit": 3.01e-10
+        },
+        {
+          "case": "duplicate",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "acceptance_limit": 3.01e-10
+        },
+        {
+          "case": "final-zero",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "acceptance_limit": 3.01e-10
+        },
+        {
+          "case": "zero-rhs",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "acceptance_limit": 1e-12
+        },
+        {
+          "case": "nos4",
+          "signature": "8042a6aaed778ee7",
+          "factor_status": 0,
+          "max_solution_delta": 1.6200374375330284e-12,
+          "acceptance_limit": 1.0001e-08
+        },
+        {
+          "case": "indefinite",
+          "signature": "1f6bdff68a60b805",
+          "factor_status": 12
+        },
+        {
+          "case": "zero",
+          "signature": "f558d7fbdf829325",
+          "factor_status": 12
+        },
+        {
+          "case": "nonsymmetric",
+          "signature": "5fad9f53543830d8",
+          "factor_status": 12
+        },
+        {
+          "case": "rectangular",
+          "signature": "31de85b963412d39",
+          "factor_status": 9
+        }
+      ]
+    },
+    "64": {
+      "result": "PASS",
+      "cases": [
+        {
+          "case": "sparse-general",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "acceptance_limit": 3.01e-10
+        },
+        {
+          "case": "symmetric-lower",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "acceptance_limit": 3.01e-10
+        },
+        {
+          "case": "symmetric-upper",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "acceptance_limit": 3.01e-10
+        },
+        {
+          "case": "integer-general",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "acceptance_limit": 3.01e-10
+        },
+        {
+          "case": "pattern-diagonal",
+          "signature": "56e54f044f0bb0e9",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "acceptance_limit": 3.01e-10
+        },
+        {
+          "case": "diagonal-8",
+          "signature": "eec4c82ca7c363cf",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "acceptance_limit": 8.01e-10
+        },
+        {
+          "case": "dense-4",
+          "signature": "913c5a83b52427a1",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "acceptance_limit": 3.01e-10
+        },
+        {
+          "case": "banded-64",
+          "signature": "301be674ea40c9e1",
+          "factor_status": 0,
+          "max_solution_delta": 3.552713678800501e-15,
+          "acceptance_limit": 6.4010000000000005e-09
+        },
+        {
+          "case": "permuted",
+          "signature": "37089ec41ba9ed8d",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "acceptance_limit": 3.01e-10
+        },
+        {
+          "case": "duplicate",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "acceptance_limit": 3.01e-10
+        },
+        {
+          "case": "final-zero",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "acceptance_limit": 3.01e-10
+        },
+        {
+          "case": "zero-rhs",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "acceptance_limit": 1e-12
+        },
+        {
+          "case": "nos4",
+          "signature": "8042a6aaed778ee7",
+          "factor_status": 0,
+          "max_solution_delta": 1.6200374375330284e-12,
+          "acceptance_limit": 1.0001e-08
+        },
+        {
+          "case": "indefinite",
+          "signature": "1f6bdff68a60b805",
+          "factor_status": 12
+        },
+        {
+          "case": "zero",
+          "signature": "f558d7fbdf829325",
+          "factor_status": 12
+        },
+        {
+          "case": "nonsymmetric",
+          "signature": "5fad9f53543830d8",
+          "factor_status": 12
+        },
+        {
+          "case": "rectangular",
+          "signature": "31de85b963412d39",
+          "factor_status": 9
+        }
+      ]
+    }
+  },
+  "local_quality": {
+    "result": "PASS",
+    "command": "make format && make lint && make test",
+    "runtime_owners": 62,
+    "log_sha256": "7574d009cd5d0f58ecfd8c398d8d77f3b4f54ac02a513616100c3e15967a123a"
+  },
+  "linux_compile_quality": {
+    "state": "PASS",
+    "job_id": 153949282990,
+    "job_url": "https://github.com/jeffreyhorn/linalg_sparse_orthogonal/actions/runs/49947054242/job/153949282990",
+    "run_id": 49947054242,
+    "completed_at": "2026-12-17T01:10:45Z",
+    "log_sha256": "28f420b77ff81a383633ea76c21c87d722b3a2cca9131d9e00ee4b89be6268c0"
+  },
+  "audit_controls": [
+    {
+      "case": "wrong-source",
+      "result": "REJECT",
+      "diagnostic": "wrong run source"
+    },
+    {
+      "case": "wrong-zip-digest",
+      "result": "REJECT",
+      "diagnostic": "downloaded ZIP digest differs from GitHub"
+    },
+    {
+      "case": "missing-negative",
+      "result": "REJECT",
+      "diagnostic": "package check matrix is incomplete or duplicated"
+    },
+    {
+      "case": "nonfinite-installed-metric",
+      "result": "REJECT",
+      "diagnostic": "invalid residual: nan"
+    }
+  ],
+  "limits": "Named jobs and checkpoint source only. Compact receipts omit archive/executable bytes. Windows, final sprint/R21-05 closure, full-PR status, practical huge matrices and performance claims remain outside this evidence."
+}

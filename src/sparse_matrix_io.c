@@ -12,14 +12,16 @@
  * Keep the accumulator representable before every multiply/add. */
 static int sparse_mm_parse_index(const char **cursor, idx_t *out) {
     const unsigned char *p = (const unsigned char *)*cursor;
-    while (isspace(*p))
+    while (*p && isspace(*p))
         p++;
     if (*p == '+')
         p++;
-    if (!isdigit(*p))
+    /* Decimal Matrix Market indices use ASCII digits. Explicit bounds also
+     * keep the terminating NUL out of libc's classification table lookup. */
+    if (*p < '0' || *p > '9')
         return 0;
     uintmax_t value = 0;
-    while (isdigit(*p)) {
+    while (*p >= '0' && *p <= '9') {
         unsigned digit = (unsigned)(*p - '0');
         if (value > ((uintmax_t)IDX_MAX - digit) / 10)
             return 0;
@@ -53,8 +55,10 @@ static sparse_err_t sparse_mm_read_index(FILE *fp, idx_t *out) {
         return SPARSE_ERR_IO;
     }
     token[length] = '\0';
+    if (too_long || length == 0)
+        return SPARSE_ERR_PARSE;
     const char *cursor = token;
-    return !too_long && sparse_mm_parse_index(&cursor, out) ? SPARSE_OK : SPARSE_ERR_PARSE;
+    return sparse_mm_parse_index(&cursor, out) ? SPARSE_OK : SPARSE_ERR_PARSE;
 }
 
 sparse_err_t sparse_save_mm(const SparseMatrix *mat, const char *filename) {

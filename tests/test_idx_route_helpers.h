@@ -85,6 +85,10 @@ static void s231_run_connected_route(int perturb_csc, sparse_chol_backend_t back
     csc = NULL;
     proof->originals_released = 1;
 
+    /* Reconstructed public CSC input is still unfactored. Do not interpret
+     * the hard-error solution buffer as numerical output. */
+    ASSERT_ERR(sparse_cholesky_solve(working, s231_b, proof->x), SPARSE_ERR_BADARG);
+
     sparse_cholesky_opts_t opts = {0};
     opts.reorder = SPARSE_REORDER_NONE;
     opts.backend = backend;

@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from compare_idx_route_results import compare, parse_records
 
 OWNERS = ("test_idx_width_functional", "test_sparse_io", "test_csr", "test_chol_csc")
-BOUNDS = ("mm_malformed_metadata", "mm_index_text_boundaries", "mm_size_arithmetic",
+BOUNDS = ("mm_malformed_metadata", "mm_index_text_boundaries", "mm_size_arithmetic", "mm_allocation_recovery",
           "csc_storage_bounds", "csc_export_count_guards", "csc_invalid_pointer_and_rows",
           "csc_partial_allocation_cleanup", "chol_storage_bounds", "chol_partial_allocation_cleanup",
           "chol_growth_failure_atomicity", "factor_failure_and_solve_retry")

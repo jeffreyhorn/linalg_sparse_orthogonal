@@ -69,10 +69,16 @@ def main():
     for expected in ("--target test_idx_width_functional test_sparse_io test_csr test_chol_csc",
                      "for width in 32 64; do", "ctest-bounds-$width.log",
                      "test_s231_mm_malformed_metadata", "test_s231_mm_index_text_boundaries",
-                     "test_s231_mm_size_arithmetic", "test_s231_csc_storage_bounds",
+                     "test_s231_mm_size_arithmetic", "test_s231_mm_allocation_recovery", "test_s231_csc_storage_bounds",
                      "test_s231_chol_storage_bounds", "test_s231_factor_failure_and_solve_retry"):
         if expected not in script:
             raise AssertionError(f"selected gate omits bounded rejection evidence: {expected}")
+    io = (ROOT / "tests/test_sparse_io.c").read_text()
+    if "RUN_TEST(test_s231_mm_allocation_recovery);" not in io:
+        raise AssertionError("I/O owner omits nonempty load allocation recovery")
+    native = (ROOT / "tests/test_windows_idx_route.py").read_text()
+    if '"mm_allocation_recovery"' not in native:
+        raise AssertionError("native selected gate omits nonempty load allocation recovery")
     print("PASS: Sprint 231 Linux/macOS gates and explicit Windows CMake subset registered")
 
 

@@ -178,4 +178,67 @@ static void test_s231_mm_size_arithmetic(void) {
                   SPARSE_IDX_BITS == 64 ? SPARSE_ERR_ALLOC : SPARSE_ERR_PARSE, 1, 0);
 }
 
+static void s231_check_loaded_fixture(const SparseMatrix *mat) {
+    static const double expected[4][4] = {{6, 1, 0, 2}, {1, 5, -1, 0}, {0, -1, 4, 1}, {2, 0, 1, 7}};
+    ASSERT_NOT_NULL(mat);
+    if (!mat)
+        return;
+    ASSERT_EQ(sparse_rows(mat), 4);
+    ASSERT_EQ(sparse_cols(mat), 4);
+    ASSERT_EQ(sparse_nnz(mat), 12);
+    for (idx_t row = 0; row < 4; row++)
+        for (idx_t col = 0; col < 4; col++) {
+            double value = sparse_get_phys(mat, row, col);
+            ASSERT_TRUE(isfinite(value));
+            ASSERT_NEAR(value, expected[row][col], 0.0);
+        }
+}
+
+static void test_s231_mm_allocation_recovery(void) {
+    static const char *const fixtures[] = {DATA_DIR "/s231_spd_sparse_4.mtx",
+                                           DATA_DIR "/s231_route/symmetric-upper.mtx"};
+    for (size_t fixture = 0; fixture < sizeof(fixtures) / sizeof(fixtures[0]); fixture++) {
+        long successful_budget = -1;
+        for (long budget = 0; budget < 64; budget++) {
+            SparseMatrix *sentinel = sparse_create(1, 1);
+            ASSERT_NOT_NULL(sentinel);
+            if (!sentinel)
+                return;
+            SparseMatrix *out = sentinel;
+            sparse_alloc_test_fail_after(budget);
+            sparse_err_t err = sparse_load_mm(&out, fixtures[fixture]);
+            void *probe = NULL;
+            /* A successful probe means the loader consumed the failure hook.
+             * On the first successful load the hook must still be armed. */
+            sparse_err_t probe_err = sparse_malloc_array(1, 1, &probe);
+            free(probe);
+            sparse_alloc_test_reset();
+            if (err == SPARSE_OK) {
+                successful_budget = budget;
+                ASSERT_ERR(probe_err, SPARSE_ERR_ALLOC);
+                s231_check_loaded_fixture(out);
+            } else {
+                ASSERT_ERR(err, SPARSE_ERR_ALLOC);
+                ASSERT_NULL(out);
+                ASSERT_ERR(probe_err, SPARSE_OK);
+            }
+            if (out != sentinel)
+                sparse_free(out);
+            sparse_free(sentinel);
+
+            /* A fresh load after every failure checks cleanup and file closure;
+             * the expected entries are independent of the loader output. */
+            out = NULL;
+            ASSERT_ERR(sparse_load_mm(&out, fixtures[fixture]), SPARSE_OK);
+            s231_check_loaded_fixture(out);
+            sparse_free(out);
+            if (successful_budget >= 0)
+                break;
+        }
+        ASSERT_TRUE(successful_budget > 0);
+        printf("    s231 load checked-allocation budget before success: fixture=%zu budget=%ld\n",
+               fixture, successful_budget);
+    }
+}
+
 #endif

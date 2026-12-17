@@ -512,6 +512,7 @@ int main(void) {
     RUN_TEST(test_s231_mm_malformed_metadata);
     RUN_TEST(test_s231_mm_index_text_boundaries);
     RUN_TEST(test_s231_mm_size_arithmetic);
+    RUN_TEST(test_s231_mm_allocation_recovery);
 
     TEST_SUITE_END();
 }

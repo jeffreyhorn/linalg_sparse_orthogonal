@@ -123,7 +123,7 @@ for width in 32 64; do
         exit 1
     fi
     for case in test_s231_mm_malformed_metadata test_s231_mm_index_text_boundaries \
-        test_s231_mm_size_arithmetic test_s231_csc_storage_bounds \
+        test_s231_mm_size_arithmetic test_s231_mm_allocation_recovery test_s231_csc_storage_bounds \
         test_s231_csc_export_count_guards test_s231_csc_invalid_pointer_and_rows \
         test_s231_csc_partial_allocation_cleanup test_s231_chol_storage_bounds \
         test_s231_chol_partial_allocation_cleanup test_s231_chol_growth_failure_atomicity \

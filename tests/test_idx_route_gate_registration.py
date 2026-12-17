@@ -53,6 +53,14 @@ def main():
                  "test_s231_corpus_oracle_corruption"):
         if f"RUN_TEST({name});" not in owner:
             raise AssertionError(f"missing selected route case: {name}")
+    script = (ROOT / "tests/test_cmake_idx_width_functional.sh").read_text()
+    for expected in ("--target test_idx_width_functional test_sparse_io test_csr test_chol_csc",
+                     "for width in 32 64; do", "ctest-bounds-$width.log",
+                     "test_s231_mm_malformed_metadata", "test_s231_mm_index_text_boundaries",
+                     "test_s231_mm_size_arithmetic", "test_s231_csc_storage_bounds",
+                     "test_s231_chol_storage_bounds", "test_s231_factor_failure_and_solve_retry"):
+        if expected not in script:
+            raise AssertionError(f"selected gate omits bounded rejection evidence: {expected}")
     print("PASS: Sprint 231 Linux/macOS gates and explicit Windows CMake subset registered")
 
 

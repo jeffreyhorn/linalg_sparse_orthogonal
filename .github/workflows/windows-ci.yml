@@ -113,7 +113,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: sprint231-windows-route-${{ github.run_id }}-${{ github.run_attempt }}
-          path: build/sprint231-windows-evidence
+          if-no-files-found: error
+          path: |
+            build/sprint231-windows-evidence
           retention-days: 14
 
   cg-contract:

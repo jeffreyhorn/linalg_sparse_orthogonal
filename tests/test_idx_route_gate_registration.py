@@ -43,7 +43,7 @@ def main():
                      "ref: ${{ github.event.pull_request.head.sha || github.sha }}",
                      "EXPECTED_SOURCE_SHA:", "python tests/test_windows_idx_route_harness.py",
                      'python tests/test_windows_idx_route.py --work-root "$env:RUNNER_TEMP/s231 windows route" --evidence-dir build/sprint231-windows-evidence',
-                     "uses: actions/upload-artifact@v4", "path: build/sprint231-windows-evidence"):
+                     "uses: actions/upload-artifact@v4", "build/sprint231-windows-evidence", "if-no-files-found: error"):
         if expected not in selected_windows:
             raise AssertionError(f"missing Windows both-width route registration: {expected}")
     if "continue-on-error:" in selected_windows or re.findall(r"^\s+if:\s*(.*)$", selected_windows, re.MULTILINE) != ["always()"]:

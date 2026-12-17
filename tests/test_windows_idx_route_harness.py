@@ -7,10 +7,18 @@ import sys
 import tempfile
 import unittest
 
-from test_windows_idx_route import cache_value, command, release_definitions, require_complete, retain
+from test_windows_idx_route import (cache_value, command, missing_archive_diagnostic,
+                                    release_definitions, require_complete, retain)
 
 
 class WindowsRouteHarnessTests(unittest.TestCase):
+    def test_missing_library_requires_a_qualified_native_diagnostic(self):
+        for code in ("LNK1104", "LNK1181"):
+            self.assertTrue(missing_archive_diagnostic(code + ": cannot open input file 'prefix/sparse_lu_ortho.lib'"))
+        self.assertTrue(missing_archive_diagnostic("sparse_lu_ortho.lib does not exist"))
+        self.assertFalse(missing_archive_diagnostic("C1189 unrelated compiler failure sparse_lu_ortho.lib"))
+        self.assertFalse(missing_archive_diagnostic("LNK1181 cannot open unrelated.lib"))
+
     def test_only_release_x64_definitions_count(self):
         with tempfile.TemporaryDirectory() as temporary:
             path = Path(temporary) / "space project.vcxproj"

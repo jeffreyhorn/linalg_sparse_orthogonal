@@ -130,8 +130,34 @@ def test_extra_windows_upload_artifact_fails_outside_selected_lane() -> None:
     drifted = read_workflow() + "\n      - uses: actions/upload-artifact@v4\n"
     assert_raises_with(
         lambda: validator.validate_workflow_structure(drifted),
-        "must not publish hosted artifacts outside the owned selected comparison freshness lanes",
+        "must not publish hosted artifacts outside the owned selected comparison freshness or route-evidence lanes",
     )
+
+
+def test_route_receipts_cannot_broaden_artifact_ownership() -> None:
+    workflow = read_workflow()
+    block = validator.find_job_block(workflow, validator.WINDOWS_SELECTED_ROUTE_JOB)
+    for replacement in ("build/**", "build/comparison/**", "build/sprint231-windows-evidence\n            build/other"):
+        changed = block.replace("            build/sprint231-windows-evidence", "            " + replacement, 1)
+        assert changed != block
+        assert_raises_with(lambda: validator.validate_workflow_structure(workflow.replace(block, changed, 1)),
+                           "exact receipt directory")
+    changed = block.replace("          if-no-files-found: error\n", "", 1)
+    assert_raises_with(lambda: validator.validate_workflow_structure(workflow.replace(block, changed, 1)),
+                       "if-no-files-found: error")
+    changed = block.replace("    timeout-minutes: 20\n", "    continue-on-error: true\n    timeout-minutes: 20\n", 1)
+    assert_raises_with(lambda: validator.validate_workflow_structure(workflow.replace(block, changed, 1)),
+                       "must not soften failures")
+
+
+def test_route_receipts_do_not_allow_report_freshness_commands() -> None:
+    workflow = read_workflow()
+    block = validator.find_job_block(workflow, validator.WINDOWS_SELECTED_ROUTE_JOB)
+    token = validator.selected_report_freshness_tokens(manifest_rows())[0]
+    changed = block.replace("    steps:\n", f'    steps:\n      - run: echo "{token}"\n', 1)
+    assert changed != block
+    assert_raises_with(lambda: validator.validate_workflow_structure(workflow.replace(block, changed, 1)),
+                       "must not run or upload selected report freshness")
 
 
 def test_selected_cholesky_lane_missing_target_fails_clearly() -> None:
@@ -165,7 +191,9 @@ def test_selected_cholesky_lane_artifact_name_drift_fails_clearly() -> None:
 
 
 def test_selected_cholesky_lane_upload_must_fail_closed() -> None:
-    drifted = read_workflow().replace("if-no-files-found: error\n", "", 1)
+    workflow = read_workflow()
+    block = validator.find_job_block(workflow, validator.WINDOWS_SELECTED_CHOLESKY_JOB)
+    drifted = workflow.replace(block, block.replace("if-no-files-found: error\n", "", 1), 1)
     assert_raises_with(
         lambda: validator.validate_workflow_structure(drifted),
         "if-no-files-found: error",
@@ -173,7 +201,9 @@ def test_selected_cholesky_lane_upload_must_fail_closed() -> None:
 
 
 def test_selected_cholesky_lane_missing_timeout_fails_clearly() -> None:
-    drifted = read_workflow().replace("    timeout-minutes: 20\n", "", 1)
+    workflow = read_workflow()
+    block = validator.find_job_block(workflow, validator.WINDOWS_SELECTED_CHOLESKY_JOB)
+    drifted = workflow.replace(block, block.replace("    timeout-minutes: 20\n", "", 1), 1)
     assert_raises_with(
         lambda: validator.validate_workflow_structure(drifted),
         "must declare timeout-minutes: 20",
@@ -925,7 +955,7 @@ test "$2" = "-NonInteractive" || exit 12
 test "$3" = "-Command" || exit 13
 test -n "$SPARSE_PWSH_SNIPPET" || exit 14
 test -f "$SPARSE_PWSH_SNIPPET" || exit 15
-grep -Eq 'cmake|ctest|sparse_lu_ortho.lib' "$SPARSE_PWSH_SNIPPET" || exit 16
+grep -Eq 'cmake|ctest|sparse_lu_ortho.lib|git config|python tests/' "$SPARSE_PWSH_SNIPPET" || exit 16
 printf '%s\\n' "$SPARSE_PWSH_SNIPPET" >> "$SPARSE_FAKE_PWSH_LOG"
 """
     with tempfile.TemporaryDirectory(prefix="sparse-fake-pwsh-") as tmp:
@@ -993,6 +1023,8 @@ def test_unavailable_output_keeps_non_pass_evidence_wording() -> None:
 
 
 if __name__ == "__main__":
+    test_route_receipts_cannot_broaden_artifact_ownership()
+    test_route_receipts_do_not_allow_report_freshness_commands()
     test_current_windows_workflow_structural_validation()
     test_windows_ctest_count_drift_fails_clearly()
     test_shell_drift_fails_clearly()

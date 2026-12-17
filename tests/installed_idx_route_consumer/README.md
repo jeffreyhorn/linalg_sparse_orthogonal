@@ -33,9 +33,19 @@ input, and backend rejection controls. It uses Unix Makefiles and an executable
 coverage. Linux/GCC and macOS/Apple Clang callers are registered in each workflow's
 `selected-index-width-64` job. They also execute the fresh functional width pair,
 Make stamp/stale-tree checks, and harness/registration guards. Their artifacts
-retain raw logs and source-bound observations. Windows' existing MSVC/CMake
-default-width job explicitly discovers and runs the portable route owners;
-the Unix harness does not imply native Windows Make/pkg-config support.
+retain raw logs and source-bound observations. Windows additionally uses
+`tests/test_windows_idx_route.py` in `selected-index-width-route`: native MSVC,
+Visual Studio 2022/x64, Release, both widths, portable rejection owners and
+installed CMake consumers. The Unix harness does not imply native Windows
+Make/pkg-config support.
+
+The Windows harness uses argument arrays and paths with spaces, serial per-width
+temporary directories, canonical Git line endings, and no reused MSBuild nodes.
+Opt-in CMake ABI probes (`S231_INSPECT_ABI=ON`) check `long` and `size_t` sizes;
+MSVC x64 must report 4 and 8 bytes while the actual index width is checked
+separately. `S231_ARCHIVE_OVERRIDE` is a negative-test hook for the same installed
+headers linked with an opposite-width archive. These are test-project options,
+not library packaging selectors.
 
 For a selected prefix, the standalone CMake discovery command is:
 

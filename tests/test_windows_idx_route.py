@@ -82,6 +82,11 @@ def inventory(prefix):
     return {p.relative_to(prefix).as_posix(): digest(p) for p in sorted(prefix.rglob("*")) if p.is_file()}
 
 
+def missing_archive_diagnostic(output):
+    return "sparse_lu_ortho.lib" in output and any(
+        marker in output for marker in ("LNK1104", "LNK1181", "does not exist"))
+
+
 def require_complete(records, checks):
     require(len(records) == 2 and {r["width"] for r in records} == {32, 64},
             "incomplete/duplicate Windows width matrix")
@@ -196,7 +201,7 @@ def prove(work):
             checks.append({"width": width, "check": "missing-archive-validator"})
             output = command([*build_consumer, "--clean-first"], negatives, cell_env, work,
                              expected=("sparse_lu_ortho.lib",))
-            require("LNK1104" in output or "does not exist" in output, "missing archive failed at unrelated phase")
+            require(missing_archive_diagnostic(output), "missing archive failed at unrelated phase")
             checks.append({"width": width, "check": "missing-archive-link"})
         finally:
             hidden.rename(archive)

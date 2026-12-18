@@ -63,6 +63,40 @@ class RouteParityTests(unittest.TestCase):
         self.assertNotEqual(original, changed)
         self.assertEqual(compare(sample(32), changed)["result"], "PASS")
 
+    def test_oversized_finite_residual_rejects_at_either_width(self):
+        for width in (32, 64):
+            for name, (_, _, _, factor) in CASES.items():
+                if factor:
+                    continue
+                for residual in ("1e-8", "1e200"):
+                    with self.subTest(width=width, case=name, residual=residual):
+                        lines = sample(width).splitlines()
+                        row = next(i for i, line in enumerate(lines)
+                                   if line.startswith(f"S231_CASE\t{name}\t"))
+                        fields = lines[row].split("\t")
+                        fields[13] = residual
+                        lines[row] = "\t".join(fields)
+                        changed = "\n".join(lines)
+                        with self.assertRaises(ValueError):
+                            compare(changed if width == 32 else sample(32),
+                                    changed if width == 64 else sample(64))
+
+    def test_independent_sparse_fixture_residual_scale(self):
+        # The frozen sparse fixture has ||A||inf=10, ||b||inf=13, ||x||inf=3.
+        lines = sample(64).splitlines()
+        row = next(i for i, line in enumerate(lines)
+                   if line.startswith("S231_CASE\tsparse-general\t"))
+        for residual, accepted in (("4.2e-11", True), ("4.4e-11", False)):
+            fields = lines[row].split("\t")
+            fields[13] = residual
+            changed = list(lines)
+            changed[row] = "\t".join(fields)
+            if accepted:
+                self.assertEqual(compare(sample(32), "\n".join(changed))["result"], "PASS")
+            else:
+                with self.assertRaises(ValueError):
+                    compare(sample(32), "\n".join(changed))
+
 
 if __name__ == "__main__":
     unittest.main()

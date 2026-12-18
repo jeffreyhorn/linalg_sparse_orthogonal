@@ -23,6 +23,19 @@ CASES = {
     "rectangular": (2, 3, 1, 9),
 }
 
+# Independent ||A||inf and ||b||inf bounds from the frozen mathematical
+# fixtures, not the reported backward error. Round nos4's decimal reference
+# norms upward to cover coefficient/RHS accumulation differences across hosts.
+REFERENCE_NORMS = {
+    "sparse-general": (10.0, 13.0), "symmetric-lower": (10.0, 13.0),
+    "symmetric-upper": (10.0, 13.0), "integer-general": (10.0, 13.0),
+    "pattern-diagonal": (1.0, 3.0), "diagonal-8": (9.0, 72.0),
+    "dense-4": (11.0, 19.0), "banded-64": (6.0, 193.0),
+    "permuted": (10.0, 13.0), "duplicate": (10.0, 13.0),
+    "final-zero": (10.0, 13.0), "zero-rhs": (10.0, 0.0),
+    "nos4": (0.943108355, 2.500879429),
+}
+
 
 def expected_solution(name):
     rows, _, _, _ = CASES[name]
@@ -80,6 +93,10 @@ def parse_records(text, width):
             actual_error = max(abs(a - b) for a, b in zip(x, reference))
             if backward > 1e-12 or forward > limit or actual_error > limit:
                 raise ValueError(f"idx{width}: numerical bound exceeded in {name}")
+            a_norm, b_norm = REFERENCE_NORMS[name]
+            scale = max(1.0, a_norm * max(map(abs, x)) + b_norm)
+            if not math.isfinite(scale) or residual > 1e-12 * scale:
+                raise ValueError(f"idx{width}: true residual bound exceeded in {name}")
             record.update(x=x, residual=residual, backward=backward, forward=forward)
         records[name] = record
     if set(records) != set(CASES):

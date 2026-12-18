@@ -58,7 +58,8 @@ static sparse_err_t sparse_mm_read_index(FILE *fp, idx_t *out) {
     if (too_long || length == 0)
         return SPARSE_ERR_PARSE;
     const char *cursor = token;
-    return sparse_mm_parse_index(&cursor, out) ? SPARSE_OK : SPARSE_ERR_PARSE;
+    return sparse_mm_parse_index(&cursor, out) && cursor == token + length ? SPARSE_OK
+                                                                           : SPARSE_ERR_PARSE;
 }
 
 sparse_err_t sparse_save_mm(const SparseMatrix *mat, const char *filename) {

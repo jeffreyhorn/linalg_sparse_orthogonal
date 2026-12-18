@@ -7,21 +7,21 @@
 
 /* All metadata files are bounded. Injection blocks the first checked
  * allocation for enormous but representable dimensions/counts. */
-static void s231_check_mm(const char *name, const char *text, sparse_err_t expected, int inject,
-                          int expect_hook_consumed) {
+static void s231_check_mm_bytes(const char *name, const char *text, size_t text_length,
+                                sparse_err_t expected, int inject, int expect_hook_consumed) {
     const char *path = tf_tmp("s231_metadata.mtx");
-    ASSERT_TRUE(strlen(text) <= 4096);
-    if (strlen(text) > 4096)
+    ASSERT_TRUE(text_length <= 4096);
+    if (text_length > 4096)
         return;
-    FILE *fp = fopen(path, "w");
+    FILE *fp = fopen(path, "wb");
     ASSERT_NOT_NULL(fp);
     if (!fp)
         return;
-    int wrote = fputs(text, fp);
+    size_t written = fwrite(text, 1, text_length, fp);
     int closed = fclose(fp);
-    ASSERT_TRUE(wrote >= 0);
+    ASSERT_TRUE(written == text_length);
     ASSERT_EQ(closed, 0);
-    if (wrote < 0 || closed != 0)
+    if (written != text_length || closed != 0)
         return;
 
     /* A real pre-existing object tests that the API clears its output. */
@@ -58,7 +58,8 @@ static void s231_check_mm(const char *name, const char *text, sparse_err_t expec
     ASSERT_NOT_NULL(fp);
     if (!fp)
         return;
-    wrote = fputs("%%MatrixMarket matrix coordinate real general\n+01 +01 +01\n+01 +01 2\n", fp);
+    int wrote =
+        fputs("%%MatrixMarket matrix coordinate real general\n+01 +01 +01\n+01 +01 2\n", fp);
     closed = fclose(fp);
     ASSERT_TRUE(wrote >= 0);
     ASSERT_EQ(closed, 0);
@@ -72,6 +73,11 @@ static void s231_check_mm(const char *name, const char *text, sparse_err_t expec
     }
     sparse_free(out);
     ASSERT_EQ(remove(path), 0);
+}
+
+static void s231_check_mm(const char *name, const char *text, sparse_err_t expected, int inject,
+                          int expect_hook_consumed) {
+    s231_check_mm_bytes(name, text, strlen(text), expected, inject, expect_hook_consumed);
 }
 
 static void test_s231_mm_malformed_metadata(void) {
@@ -107,6 +113,29 @@ static void test_s231_mm_malformed_metadata(void) {
                           long_coordinate);
     ASSERT_TRUE(length > 0 && (size_t)length < sizeof(text));
     s231_check_mm("overlong-coordinate-token", text, SPARSE_ERR_PARSE, 0, 0);
+
+    /* fwrite with explicit lengths preserves NUL and its hidden suffix. */
+    static const struct {
+        const char *record;
+        size_t length;
+    } nul_records[] = {
+        {"1\0junk 1 2\n", sizeof("1\0junk 1 2\n") - 1},
+        {"1 1\0junk 2\n", sizeof("1 1\0junk 2\n") - 1},
+        {"1\0 1 2\n", sizeof("1\0 1 2\n") - 1},
+        {"1 1\0 2\n", sizeof("1 1\0 2\n") - 1},
+        {"\0junk 1 2\n", sizeof("\0junk 1 2\n") - 1},
+        {"1 \0junk 2\n", sizeof("1 \0junk 2\n") - 1},
+    };
+    static const char prefix[] = "%%MatrixMarket matrix coordinate real general\n1 1 1\n";
+    for (size_t i = 0; i < sizeof(nul_records) / sizeof(nul_records[0]); i++) {
+        size_t byte_length = sizeof(prefix) - 1 + nul_records[i].length;
+        ASSERT_TRUE(byte_length <= sizeof(text));
+        if (byte_length > sizeof(text))
+            return;
+        memcpy(text, prefix, sizeof(prefix) - 1);
+        memcpy(text + sizeof(prefix) - 1, nul_records[i].record, nul_records[i].length);
+        s231_check_mm_bytes("embedded-NUL-coordinate", text, byte_length, SPARSE_ERR_PARSE, 0, 0);
+    }
 }
 
 static void test_s231_mm_index_text_boundaries(void) {

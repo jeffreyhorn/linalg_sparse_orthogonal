@@ -18,6 +18,11 @@ packet. PR #256 is the single Sprint 231 review vehicle; its publication head
 needs its own CI. Independent human review and merge/release approval remain
 separate actions.
 
+**PR #256 review follow-up (2026-12-17):** The parser and parity comparator
+repairs described below change tested runtime/evidence inputs. Earlier candidate
+acceptance packets remain historical; they do not certify this later review-fix
+head. Its hosted checks must refresh before merge.
+
 ## Day 1 — Inventory the Input-to-Solve Route
 
 **Date:** 2026-12-16
@@ -552,3 +557,38 @@ The existing checkpoint PR #256 is updated with the detailed complete-sprint
 description rather than creating a duplicate. Earlier candidate jobs remain
 valid source-bound evidence, not a claim that the new publication SHA has
 already passed CI. Normal PR-head CI and independent review precede merge.
+
+## PR #256 Review Follow-up — Residual Bounds and Binary Index Tokens
+
+The paginated review fetch found two inline findings: an unbounded finite
+reported residual in `compare_idx_route_results.py`, and numeric-prefix
+acceptance before an embedded NUL in a coordinate token. Both reproduce with
+the new regressions against the preceding implementation.
+
+- The comparator now bounds reported true residual by
+  `1e-12 * max(1, A_inf*x_inf + b_inf)` using independent frozen fixture norm
+  bounds and the finite printed solution. It does not trust the reported
+  backward error to establish the scale. The decimal `nos4` norms round upward
+  to accommodate binary64 rounding. Mutations of `1e-8` and `1e200` reject for
+  all 13 positive cases at either width, while the independent sparse-fixture
+  boundary and near-zero rounding controls remain accepted as appropriate.
+- Coordinate token parsing now requires the cursor to reach `token + length`.
+  Binary-safe `fwrite` fixtures retain embedded NUL bytes, including hidden
+  suffixes, NUL terminators and leading NULs in each coordinate position. All
+  six reject as PARSE with NULL output and a subsequent successful valid load.
+  Valid leading-plus/zero-padded tokens remain covered by the retry controls.
+
+Evidence is retained in ignored `build/pr256-review-evidence/`. The intentionally
+failing `before-*` logs are reproduction evidence, not accepted quality runs.
+The original Day 11–14 receipts are not rewritten to attribute their passes to
+the repaired source. The review-fix commit and fresh PR CI identify the new head.
+
+Validation passes: `make format && make lint && make test` in the isolated
+normal `build/pr256-review-make` tree (113 cppcheck C files, all 62 runtime
+owners), five parity regression groups, both installed/native harness control
+suites, registration and selected-comparison workflow guards. Fresh focused
+CMake execution passes four owners at each width; ASan+UBSan also passes all
+four at both widths with the existing explicit local leak-detection exclusion.
+The comparator CLI rejects a real captured record with only residual changed
+to `1e200`. Formatting and whitespace checks pass. New-head hosted acceptance
+is pending the required push and subsequent CI, not inferred from older runs.

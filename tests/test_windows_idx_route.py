@@ -100,7 +100,10 @@ def require_complete(records, checks):
 
 def retain(work, destination):
     require(destination != work and work not in destination.parents, "recursive evidence destination")
-    destination.mkdir(parents=True, exist_ok=True)
+    try:
+        destination.mkdir(parents=True, exist_ok=False)
+    except FileExistsError as error:
+        raise RuntimeError("evidence directory must be fresh: " + str(destination)) from error
     for path in work.rglob("*"):
         if not path.is_file():
             continue
@@ -252,6 +255,8 @@ def main():
     parser.add_argument("--work-root", type=Path, required=True)
     parser.add_argument("--evidence-dir", type=Path, required=True)
     args = parser.parse_args()
+    if args.evidence_dir and (args.evidence_dir.exists() or args.evidence_dir.is_symlink()):
+        parser.error("evidence directory must be fresh: " + str(args.evidence_dir))
     work = args.work_root.resolve()
     require(work != ROOT and ROOT not in work.parents, "work root must be outside the checkout")
     work.mkdir(parents=True, exist_ok=False)

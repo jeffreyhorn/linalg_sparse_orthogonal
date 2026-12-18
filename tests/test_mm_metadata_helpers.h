@@ -103,6 +103,18 @@ static void test_s231_mm_malformed_metadata(void) {
     s231_check_mm("comments-without-dimensions",
                   "%%MatrixMarket matrix coordinate real general\n% comment\n", SPARSE_ERR_PARSE, 0,
                   0);
+    static const char nul_metadata[] =
+        "%%MatrixMarket matrix coordinate real general\n1 1 1\0junk\n1 1 2\n";
+    s231_check_mm_bytes("embedded-NUL-metadata", nul_metadata, sizeof(nul_metadata) - 1,
+                        SPARSE_ERR_PARSE, 0, 0);
+    char long_metadata[1200];
+    static const char metadata_prefix[] = "%%MatrixMarket matrix coordinate real general\n1 1 ";
+    memcpy(long_metadata, metadata_prefix, sizeof(metadata_prefix) - 1);
+    memset(long_metadata + sizeof(metadata_prefix) - 1, '0', 1019);
+    static const char overflow_suffix[] = "9223372036854775808\n";
+    memcpy(long_metadata + sizeof(metadata_prefix) - 1 + 1019, overflow_suffix,
+           sizeof(overflow_suffix));
+    s231_check_mm("truncated-metadata-count", long_metadata, SPARSE_ERR_PARSE, 0, 0);
     char long_coordinate[130];
     memset(long_coordinate, '0', 128);
     long_coordinate[128] = '1';

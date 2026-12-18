@@ -62,6 +62,28 @@ static sparse_err_t sparse_mm_read_index(FILE *fp, idx_t *out) {
                                                                            : SPARSE_ERR_PARSE;
 }
 
+/* Consume the complete record even when it exceeds the bounded buffer. Never
+ * let a truncated token or embedded NUL masquerade as valid metadata. */
+static sparse_err_t sparse_mm_read_record(FILE *fp, char *line, size_t capacity, size_t *length) {
+    int invalid = 0;
+    int ch;
+    *length = 0;
+    while ((ch = fgetc(fp)) != EOF && ch != '\n') {
+        if (ch == '\0')
+            invalid = 1;
+        if (*length < capacity - 1)
+            line[(*length)++] = (char)ch;
+        else
+            invalid = 1;
+    }
+    line[*length] = '\0';
+    if (ferror(fp)) {
+        sparse_set_errno_(errno);
+        return SPARSE_ERR_IO;
+    }
+    return invalid || (ch == EOF && *length == 0) ? SPARSE_ERR_PARSE : SPARSE_OK;
+}
+
 sparse_err_t sparse_save_mm(const SparseMatrix *mat, const char *filename) {
     if (!mat || !filename)
         return SPARSE_ERR_NULL;
@@ -135,22 +157,24 @@ sparse_err_t sparse_load_mm(SparseMatrix **mat_out, const char *filename) {
     int is_pattern = (strstr(line, "pattern") != NULL);
 
     /* Skip comment lines */
-    int have_dimensions = 0;
-    while (fgets(line, (int)sizeof(line), fp)) {
-        if (line[0] != '%') {
-            have_dimensions = 1;
-            break;
-        }
-    }
+    size_t record_length = 0;
+    sparse_err_t record_err;
+    do {
+        record_err = sparse_mm_read_record(fp, line, sizeof(line), &record_length);
+    } while (record_err == SPARSE_OK && line[0] == '%');
 
     idx_t m, n, nnz_file;
     const char *cursor = line;
-    if (!have_dimensions || !sparse_mm_parse_index(&cursor, &m) ||
+    if (record_err != SPARSE_OK || !sparse_mm_parse_index(&cursor, &m) ||
         !sparse_mm_parse_index(&cursor, &n) || !sparse_mm_parse_index(&cursor, &nnz_file)) {
-        sparse_err_t err =
-            ferror(fp) ? (sparse_set_errno_(errno), SPARSE_ERR_IO) : SPARSE_ERR_PARSE;
         fclose(fp);
-        return err;
+        return record_err == SPARSE_ERR_IO ? SPARSE_ERR_IO : SPARSE_ERR_PARSE;
+    }
+    while (cursor < line + record_length && isspace((unsigned char)*cursor))
+        cursor++;
+    if (cursor != line + record_length) {
+        fclose(fp);
+        return SPARSE_ERR_PARSE;
     }
     if (m <= 0 || n <= 0 || (is_symmetric && m != n)) {
         fclose(fp);

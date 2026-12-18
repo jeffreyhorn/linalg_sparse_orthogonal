@@ -592,3 +592,32 @@ four at both widths with the existing explicit local leak-detection exclusion.
 The comparator CLI rejects a real captured record with only residual changed
 to `1e200`. Formatting and whitespace checks pass. New-head hosted acceptance
 is pending the required push and subsequent CI, not inferred from older runs.
+
+## PR #256 Second Review Follow-up — Complete Metadata and Fresh Receipts
+
+The metadata reader now consumes a complete bounded record, rejects embedded
+NULs and overlong records, and requires the three index fields to exhaust the
+record apart from trailing whitespace. It cannot accept the numeric prefix of
+a truncated count. Bounded binary fixtures exercise the review's NUL-hidden
+suffix and 1,019-zero overflow count, requiring PARSE, NULL output and a valid
+retry at both index widths.
+
+Both installed-route retention helpers now create their destination exclusively;
+an existing directory is rejected before any receipts are copied. Their CLIs
+also reject reused destinations before creating the work root. Success-then-
+early-failure regressions show that old receipts remain unchanged, while a
+fresh failure destination contains only the new failure log and no success
+manifest. Each harness control suite has eight passing tests.
+
+Focused CMake runs pass all four selected owners at both widths. The I/O owner
+also passes ASan+UBSan at both widths with local leak detection disabled as
+previously documented. Separate temporary directories avoid cross-run fixture
+collisions. Parity, gate registration and selected-comparison workflow guards
+pass. Current logs are retained in ignored `build/pr256-review2-evidence/`;
+historical Day 11–14 source-bound evidence remains historical and new-head
+hosted acceptance requires subsequent CI.
+
+The required `make format && make lint && make test` chain passed in isolated
+`build/pr256-review2-make`: strict compilation, clang-tidy, cppcheck's 113 files,
+and all 62 runtime owners. Both CLI reuse controls reject before work-root
+creation. `git diff --check` passes.

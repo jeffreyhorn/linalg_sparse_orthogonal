@@ -195,7 +195,10 @@ def cross_package_checks(work, stage, fixture, producers, version, compiler, env
 def retain_evidence(work, destination):
     require(destination != work and work not in destination.parents,
             "evidence directory must be outside the temporary work root")
-    destination.mkdir(parents=True, exist_ok=True)
+    try:
+        destination.mkdir(parents=True, exist_ok=False)
+    except FileExistsError as error:
+        raise RuntimeError("evidence directory must be fresh: " + str(destination)) from error
     for path in work.rglob("*"):
         if not path.is_file():
             continue
@@ -374,6 +377,8 @@ def main():
     parser.add_argument("--producer", choices=("all", "make", "cmake"), default="all")
     parser.add_argument("--evidence-dir", type=Path, help="retain compact logs on success or failure")
     args = parser.parse_args()
+    if args.evidence_dir and (args.evidence_dir.exists() or args.evidence_dir.is_symlink()):
+        parser.error("evidence directory must be fresh: " + str(args.evidence_dir))
     producers = ("make", "cmake") if args.producer == "all" else (args.producer,)
     if args.work_root:
         work = args.work_root.resolve()

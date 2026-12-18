@@ -96,6 +96,28 @@ class WindowsRouteHarnessTests(unittest.TestCase):
                 command([sys.executable, "-c", "import sys; print('unrelated'); sys.exit(3)"],
                         log, dict(os.environ), root, expected=("intended failure",))
 
+    def test_success_then_failure_requires_fresh_evidence_directory(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            work = root / "work"
+            work.mkdir()
+            (work / "evidence.json").write_text('{"passed": true}')
+            (work / "success.log").write_text("successful run")
+            target = root / "retained"
+            retain(work, target)
+            before = {p.name: p.read_bytes() for p in target.iterdir()}
+            (work / "evidence.json").unlink()
+            (work / "success.log").unlink()
+            (work / "failure.log").write_text("early failure")
+            with self.assertRaisesRegex(RuntimeError, "fresh"):
+                retain(work, target)
+            self.assertEqual({p.name: p.read_bytes() for p in target.iterdir()}, before)
+            fresh = root / "failure receipts"
+            retain(work, fresh)
+            self.assertEqual((fresh / "failure.log").read_text(), "early failure")
+            self.assertFalse((fresh / "evidence.json").exists())
+            self.assertFalse((fresh / "success.log").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

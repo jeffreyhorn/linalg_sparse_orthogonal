@@ -36,6 +36,8 @@
 #endif
 #define SS_DIR DATA_DIR "/suitesparse"
 
+#include "test_chol_csc_bounds_helpers.h"
+
 /* ═══════════════════════════════════════════════════════════════════════
  * alloc / free smoke tests
  * ═══════════════════════════════════════════════════════════════════════ */
@@ -2417,6 +2419,10 @@ static void run_dispatch_tests(void) {
 
 static void run_alloc_growth_tests(void) {
     RUN_TEST(test_chol_csc_alloc_null_out);
+    RUN_TEST(test_s231_chol_storage_bounds);
+    RUN_TEST(test_s231_chol_partial_allocation_cleanup);
+    RUN_TEST(test_s231_chol_growth_failure_atomicity);
+    RUN_TEST(test_s231_factor_failure_and_solve_retry);
     RUN_TEST(test_chol_csc_alloc_negative_n);
     RUN_TEST(test_chol_csc_alloc_basic);
     RUN_TEST(test_chol_csc_alloc_zero_initial_nnz);

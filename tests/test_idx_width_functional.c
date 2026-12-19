@@ -1,3 +1,8 @@
+#if !defined(_WIN32) && (!defined(_POSIX_C_SOURCE) || _POSIX_C_SOURCE < 200809L)
+// NOLINTNEXTLINE(bugprone-reserved-identifier)
+#define _POSIX_C_SOURCE 200809L
+#endif
+
 #include "sparse_csr.h"
 #include "sparse_lu_csr.h"
 #include "sparse_matrix.h"
@@ -8,6 +13,13 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
+
+#ifndef DATA_DIR
+#define DATA_DIR "tests/data"
+#endif
+
+#include "test_idx_route_corpus_helpers.h"
+#include "test_idx_route_helpers.h"
 
 static SparseMatrix *make_tridiagonal(void) {
     SparseMatrix *mat = sparse_create(3, 3);
@@ -161,5 +173,11 @@ int main(void) {
     RUN_TEST(test_matrix_market_roundtrip);
     RUN_TEST(test_csr_csc_roundtrip);
     RUN_TEST(test_index_text_boundary);
+    RUN_TEST(test_s231_independent_oracle_seed);
+    RUN_TEST(test_s231_connected_csc_cholesky_route);
+    RUN_TEST(test_s231_route_rejects_bypass_and_corruption);
+    RUN_TEST(test_s231_route_positive_corpus);
+    RUN_TEST(test_s231_route_non_spd_and_shape_corpus);
+    RUN_TEST(test_s231_corpus_oracle_corruption);
     TEST_SUITE_END();
 }

@@ -102,7 +102,8 @@ sparse_err_t sparse_from_csr(const SparseCsr *csr, SparseMatrix **mat);
  *                 with sparse_csc_free(). Set to NULL on error.
  * @return SPARSE_OK on success.
  * @return SPARSE_ERR_NULL if mat or csc is NULL.
- * @return SPARSE_ERR_ALLOC if memory allocation fails.
+ * @return SPARSE_ERR_ALLOC if an array size is unrepresentable or allocation fails.
+ * @return SPARSE_ERR_BADARG if internal matrix counts or row indices are inconsistent.
  */
 sparse_err_t sparse_to_csc(const SparseMatrix *mat, SparseCsc **csc);
 
@@ -139,7 +140,9 @@ SparseMatrix *sparse_create_from_csc(const SparseCsc *csc);
  * @return SPARSE_OK on success.
  * @return SPARSE_ERR_NULL if csc or mat is NULL.
  * @return SPARSE_ERR_BADARG if CSC structure is invalid.
- * @return SPARSE_ERR_ALLOC if memory allocation fails.
+ * @return SPARSE_ERR_ALLOC if required array storage is unrepresentable or allocation fails.
+ *         Impossible sizes are rejected before array traversal; callers must still
+ *         supply all declared elements when the sizes are representable.
  */
 sparse_err_t sparse_from_csc(const SparseCsc *csc, SparseMatrix **mat);
 

@@ -330,6 +330,18 @@ $(LIB): $(LIB_OBJS)
 
 # Thread tests need -pthread.  -lm is explicit here because CI may
 # override LDFLAGS (e.g., TSAN builds) without including -lm.
+$(BUILDDIR)/test_sparse_io: $(TESTDIR)/test_sparse_io.c $(TESTDIR)/test_mm_metadata_helpers.h $(LIB) | $(BUILDDIR)
+	$(CC) $(SPARSE_CFLAGS) $(INCLUDE) -I$(TESTDIR) -I$(SRCDIR) $< -L$(BUILDDIR) -lsparse_lu_ortho $(LDFLAGS) -o $@
+
+$(BUILDDIR)/test_idx_width_functional: $(TESTDIR)/test_idx_width_functional.c $(TESTDIR)/test_idx_route_helpers.h $(TESTDIR)/test_idx_route_oracle_helpers.h $(TESTDIR)/test_idx_route_corpus_helpers.h $(LIB) | $(BUILDDIR)
+	$(CC) $(SPARSE_CFLAGS) $(INCLUDE) -I$(TESTDIR) -I$(SRCDIR) $< -L$(BUILDDIR) -lsparse_lu_ortho $(LDFLAGS) -o $@
+
+$(BUILDDIR)/test_csr: $(TESTDIR)/test_csr.c $(TESTDIR)/test_csc_bounds_helpers.h $(TESTDIR)/test_idx_route_oracle_helpers.h $(LIB) | $(BUILDDIR)
+	$(CC) $(SPARSE_CFLAGS) $(INCLUDE) -I$(TESTDIR) -I$(SRCDIR) $< -L$(BUILDDIR) -lsparse_lu_ortho $(LDFLAGS) -o $@
+
+$(BUILDDIR)/test_chol_csc: $(TESTDIR)/test_chol_csc.c $(TESTDIR)/test_chol_csc_bounds_helpers.h $(LIB) | $(BUILDDIR)
+	$(CC) $(SPARSE_CFLAGS) $(INCLUDE) -I$(TESTDIR) -I$(SRCDIR) $< -L$(BUILDDIR) -lsparse_lu_ortho $(LDFLAGS) -o $@
+
 $(BUILDDIR)/test_threads: $(TESTDIR)/test_threads.c $(LIB) | $(BUILDDIR)
 	$(CC) $(SPARSE_CFLAGS) $(INCLUDE) -I$(TESTDIR) -I$(SRCDIR) $< -L$(BUILDDIR) -lsparse_lu_ortho $(LDFLAGS) -lm -pthread -o $@
 

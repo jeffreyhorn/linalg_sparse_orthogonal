@@ -45,7 +45,7 @@ jobs:
       # because it must provide the VS 2022 generator.
 
       - name: Run enforced reviewed CMake configure path (MSVC, x64)
-        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DSPARSE_IDX_BITS=32
         shell: pwsh
 
       - name: Run enforced reviewed CMake build path (Release)
@@ -65,6 +65,12 @@ jobs:
           if ($count -ne [int]$env:EXPECTED_WINDOWS_CTEST_COUNT) {
             throw "Expected $env:EXPECTED_WINDOWS_CTEST_COUNT Windows CTest tests, got $count."
           }
+          foreach ($name in @("test_idx_width", "test_idx_width_functional", "test_sparse_io", "test_csr", "test_chol_csc")) {
+            if (-not ($ctestOutput | Select-String -Pattern ("\b" + [regex]::Escape($name) + "\b"))) {
+              throw "Missing Sprint 231 portable route owner: $name"
+            }
+          }
+          Write-Host "Sprint 231 Windows subset: explicit idx32 MSVC connected route, parser/CSC/factor owners; installed package job remains CMake-only."
           Write-Host "Windows reviewed CMake CTest surface includes promoted portable tests: test_threads, test_sprint4_integration, test_fuzz, test_cholmod_pilot_csc."
           Write-Host "Windows promoted-test proof remains CMake-first: ctest -N count plus full ctest on the hosted MSVC lane."
           Write-Host "Windows reviewed install validation remains CMake install/downstream scoped: sparse.pc is metadata-only inspection; no reviewed Makefile parity and no pkg-config execution parity."
@@ -73,6 +79,44 @@ jobs:
       - name: Run enforced reviewed CMake execution path (ctest)
         run: ctest --test-dir build -C Release --output-on-failure
         shell: pwsh
+
+  selected-index-width-route:
+    name: Windows MSVC selected 32/64-bit input-to-solve contract
+    runs-on: windows-2022
+    timeout-minutes: 20
+    env:
+      EXPECTED_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      PYTHONUTF8: "1"
+    steps:
+      - name: Preserve canonical source bytes for Windows receipt hashes
+        run: git config --global core.autocrlf false
+        shell: pwsh
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Verify Windows selected-route registration and harness
+        run: |
+          python tests/test_idx_route_gate_registration.py
+          if ($LASTEXITCODE -ne 0) { throw "Route registration guard failed." }
+          python tests/test_windows_idx_route_harness.py
+          if ($LASTEXITCODE -ne 0) { throw "Windows route harness tests failed." }
+        shell: pwsh
+
+      - name: Execute native MSVC route and installed CMake matrix
+        run: python tests/test_windows_idx_route.py --work-root "$env:RUNNER_TEMP/s231 windows route" --evidence-dir build/sprint231-windows-evidence
+        shell: pwsh
+
+      - name: Retain selected Windows route evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sprint231-windows-route-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: error
+          path: |
+            build/sprint231-windows-evidence
+          retention-days: 14
 
   cg-contract:
     name: Windows MSVC CG contract (idx${{ matrix.index_bits }})

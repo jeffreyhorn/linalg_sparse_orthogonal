@@ -664,7 +664,10 @@ def test_windows_drift_selected_artifact_fails_clearly() -> None:
 
 def test_windows_selected_cholesky_missing_timeout_fails_clearly() -> None:
     text = read_text(WINDOWS_WORKFLOW)
-    drifted = text.replace("    timeout-minutes: 20\n", "", 1)
+    job = job_block(text, "selected-comparison-freshness", label="windows")
+    drifted_job = job.replace("    timeout-minutes: 20\n", "", 1)
+    assert drifted_job != job, "Cholesky timeout mutation did not change its job"
+    drifted = text.replace(job, drifted_job, 1)
     assert_raises_with(
         lambda: assert_windows_selected_cholesky_lane(drifted),
         "windows selected cholesky missing 'timeout-minutes: 20'",

@@ -1,0 +1,823 @@
+{
+  "protocol": "s231-day12-platform-reconciliation-v1",
+  "result": "PASS",
+  "source_sha": "7b8ff8c5c0325ef5db6c7eab0a53afca1032d401",
+  "scope": "Selected route only; Days 13\u201314 and final-source acceptance pending.",
+  "hosts": {
+    "linux": {
+      "source_sha": "7b8ff8c5c0325ef5db6c7eab0a53afca1032d401",
+      "run_id": 49953098926,
+      "run_attempt": 1,
+      "job_id": 153969583242,
+      "job_url": "https://github.com/jeffreyhorn/linalg_sparse_orthogonal/actions/runs/49953098926/job/153969583242",
+      "artifact_id": 17070775731,
+      "zip_sha256": "11f4a2b00c4aaef5092157a41f067594050a35877819126bc92e4f0e00332d20",
+      "zip_members": 268
+    },
+    "macos": {
+      "source_sha": "7b8ff8c5c0325ef5db6c7eab0a53afca1032d401",
+      "run_id": 49953098936,
+      "run_attempt": 1,
+      "job_id": 153969583365,
+      "job_url": "https://github.com/jeffreyhorn/linalg_sparse_orthogonal/actions/runs/49953098936/job/153969583365",
+      "artifact_id": 17069084899,
+      "zip_sha256": "4179e6d81d5caf76ef5b2df0b900998d65b2ea5fed44dc114673e45015166cf1",
+      "zip_members": 268
+    },
+    "windows": {
+      "source_sha": "7b8ff8c5c0325ef5db6c7eab0a53afca1032d401",
+      "run_id": 49953098882,
+      "run_attempt": 1,
+      "job_id": 153969583071,
+      "job_url": "https://github.com/jeffreyhorn/linalg_sparse_orthogonal/actions/runs/49953098882/job/153969583071",
+      "artifact_id": 17069594236,
+      "zip_sha256": "6d5ac065ef93a6b0871d3c99f27132b20b78c82278dd7a4d4adc1865317f1e89",
+      "zip_members": 245
+    }
+  },
+  "functional_per_width": {
+    "positive": 13,
+    "factor_or_shape_negative": 4,
+    "named_bounds_groups": 11
+  },
+  "installed_windows": {
+    "positive_widths": [
+      32,
+      64
+    ],
+    "negative_checks": 10,
+    "abi": {
+      "long_bytes": 4,
+      "size_t_bytes": 8
+    },
+    "producer_consumer": "CMake static imported target only",
+    "native_powershell_snippets": 12
+  },
+  "installed_unix_per_host": {
+    "observations": 6,
+    "negative_checks": 24,
+    "cache_recoveries": 2
+  },
+  "cross_platform_comparisons": [
+    {
+      "width": 32,
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "result": "PASS",
+      "cases": [
+        {
+          "case": "sparse-general",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "symmetric-lower",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "symmetric-upper",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "integer-general",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "pattern-diagonal",
+          "signature": "56e54f044f0bb0e9",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "diagonal-8",
+          "signature": "eec4c82ca7c363cf",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 8.01e-10
+        },
+        {
+          "case": "dense-4",
+          "signature": "913c5a83b52427a1",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "banded-64",
+          "signature": "301be674ea40c9e1",
+          "factor_status": 0,
+          "max_solution_delta": 3.552713678800501e-15,
+          "frozen_forward_limit": 6.4010000000000005e-09
+        },
+        {
+          "case": "permuted",
+          "signature": "37089ec41ba9ed8d",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "duplicate",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "final-zero",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "zero-rhs",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 1e-12
+        },
+        {
+          "case": "nos4",
+          "signature": "8042a6aaed778ee7",
+          "factor_status": 0,
+          "max_solution_delta": 1.6200374375330284e-12,
+          "frozen_forward_limit": 1.0001e-08
+        },
+        {
+          "case": "indefinite",
+          "signature": "1f6bdff68a60b805",
+          "factor_status": 12
+        },
+        {
+          "case": "zero",
+          "signature": "f558d7fbdf829325",
+          "factor_status": 12
+        },
+        {
+          "case": "nonsymmetric",
+          "signature": "5fad9f53543830d8",
+          "factor_status": 12
+        },
+        {
+          "case": "rectangular",
+          "signature": "31de85b963412d39",
+          "factor_status": 9
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "result": "PASS",
+      "cases": [
+        {
+          "case": "sparse-general",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "symmetric-lower",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "symmetric-upper",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "integer-general",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "pattern-diagonal",
+          "signature": "56e54f044f0bb0e9",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "diagonal-8",
+          "signature": "eec4c82ca7c363cf",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 8.01e-10
+        },
+        {
+          "case": "dense-4",
+          "signature": "913c5a83b52427a1",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "banded-64",
+          "signature": "301be674ea40c9e1",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 6.4010000000000005e-09
+        },
+        {
+          "case": "permuted",
+          "signature": "37089ec41ba9ed8d",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "duplicate",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "final-zero",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "zero-rhs",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 1e-12
+        },
+        {
+          "case": "nos4",
+          "signature": "8042a6aaed778ee7",
+          "factor_status": 0,
+          "max_solution_delta": 1.8474111129762605e-13,
+          "frozen_forward_limit": 1.0001e-08
+        },
+        {
+          "case": "indefinite",
+          "signature": "1f6bdff68a60b805",
+          "factor_status": 12
+        },
+        {
+          "case": "zero",
+          "signature": "f558d7fbdf829325",
+          "factor_status": 12
+        },
+        {
+          "case": "nonsymmetric",
+          "signature": "5fad9f53543830d8",
+          "factor_status": 12
+        },
+        {
+          "case": "rectangular",
+          "signature": "31de85b963412d39",
+          "factor_status": 9
+        }
+      ]
+    },
+    {
+      "width": 32,
+      "platforms": [
+        "macos",
+        "windows"
+      ],
+      "result": "PASS",
+      "cases": [
+        {
+          "case": "sparse-general",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "symmetric-lower",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "symmetric-upper",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "integer-general",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "pattern-diagonal",
+          "signature": "56e54f044f0bb0e9",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "diagonal-8",
+          "signature": "eec4c82ca7c363cf",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 8.01e-10
+        },
+        {
+          "case": "dense-4",
+          "signature": "913c5a83b52427a1",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "banded-64",
+          "signature": "301be674ea40c9e1",
+          "factor_status": 0,
+          "max_solution_delta": 3.552713678800501e-15,
+          "frozen_forward_limit": 6.4010000000000005e-09
+        },
+        {
+          "case": "permuted",
+          "signature": "37089ec41ba9ed8d",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "duplicate",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "final-zero",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "zero-rhs",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 1e-12
+        },
+        {
+          "case": "nos4",
+          "signature": "8042a6aaed778ee7",
+          "factor_status": 0,
+          "max_solution_delta": 1.7053025658242404e-12,
+          "frozen_forward_limit": 1.0001e-08
+        },
+        {
+          "case": "indefinite",
+          "signature": "1f6bdff68a60b805",
+          "factor_status": 12
+        },
+        {
+          "case": "zero",
+          "signature": "f558d7fbdf829325",
+          "factor_status": 12
+        },
+        {
+          "case": "nonsymmetric",
+          "signature": "5fad9f53543830d8",
+          "factor_status": 12
+        },
+        {
+          "case": "rectangular",
+          "signature": "31de85b963412d39",
+          "factor_status": 9
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "result": "PASS",
+      "cases": [
+        {
+          "case": "sparse-general",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "symmetric-lower",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "symmetric-upper",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "integer-general",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "pattern-diagonal",
+          "signature": "56e54f044f0bb0e9",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "diagonal-8",
+          "signature": "eec4c82ca7c363cf",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 8.01e-10
+        },
+        {
+          "case": "dense-4",
+          "signature": "913c5a83b52427a1",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "banded-64",
+          "signature": "301be674ea40c9e1",
+          "factor_status": 0,
+          "max_solution_delta": 3.552713678800501e-15,
+          "frozen_forward_limit": 6.4010000000000005e-09
+        },
+        {
+          "case": "permuted",
+          "signature": "37089ec41ba9ed8d",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "duplicate",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "final-zero",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "zero-rhs",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 1e-12
+        },
+        {
+          "case": "nos4",
+          "signature": "8042a6aaed778ee7",
+          "factor_status": 0,
+          "max_solution_delta": 1.6200374375330284e-12,
+          "frozen_forward_limit": 1.0001e-08
+        },
+        {
+          "case": "indefinite",
+          "signature": "1f6bdff68a60b805",
+          "factor_status": 12
+        },
+        {
+          "case": "zero",
+          "signature": "f558d7fbdf829325",
+          "factor_status": 12
+        },
+        {
+          "case": "nonsymmetric",
+          "signature": "5fad9f53543830d8",
+          "factor_status": 12
+        },
+        {
+          "case": "rectangular",
+          "signature": "31de85b963412d39",
+          "factor_status": 9
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "result": "PASS",
+      "cases": [
+        {
+          "case": "sparse-general",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "symmetric-lower",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "symmetric-upper",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "integer-general",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "pattern-diagonal",
+          "signature": "56e54f044f0bb0e9",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "diagonal-8",
+          "signature": "eec4c82ca7c363cf",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 8.01e-10
+        },
+        {
+          "case": "dense-4",
+          "signature": "913c5a83b52427a1",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "banded-64",
+          "signature": "301be674ea40c9e1",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 6.4010000000000005e-09
+        },
+        {
+          "case": "permuted",
+          "signature": "37089ec41ba9ed8d",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "duplicate",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "final-zero",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "zero-rhs",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 1e-12
+        },
+        {
+          "case": "nos4",
+          "signature": "8042a6aaed778ee7",
+          "factor_status": 0,
+          "max_solution_delta": 1.8474111129762605e-13,
+          "frozen_forward_limit": 1.0001e-08
+        },
+        {
+          "case": "indefinite",
+          "signature": "1f6bdff68a60b805",
+          "factor_status": 12
+        },
+        {
+          "case": "zero",
+          "signature": "f558d7fbdf829325",
+          "factor_status": 12
+        },
+        {
+          "case": "nonsymmetric",
+          "signature": "5fad9f53543830d8",
+          "factor_status": 12
+        },
+        {
+          "case": "rectangular",
+          "signature": "31de85b963412d39",
+          "factor_status": 9
+        }
+      ]
+    },
+    {
+      "width": 64,
+      "platforms": [
+        "macos",
+        "windows"
+      ],
+      "result": "PASS",
+      "cases": [
+        {
+          "case": "sparse-general",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "symmetric-lower",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "symmetric-upper",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "integer-general",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "pattern-diagonal",
+          "signature": "56e54f044f0bb0e9",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "diagonal-8",
+          "signature": "eec4c82ca7c363cf",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 8.01e-10
+        },
+        {
+          "case": "dense-4",
+          "signature": "913c5a83b52427a1",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "banded-64",
+          "signature": "301be674ea40c9e1",
+          "factor_status": 0,
+          "max_solution_delta": 3.552713678800501e-15,
+          "frozen_forward_limit": 6.4010000000000005e-09
+        },
+        {
+          "case": "permuted",
+          "signature": "37089ec41ba9ed8d",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "duplicate",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "final-zero",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 3.01e-10
+        },
+        {
+          "case": "zero-rhs",
+          "signature": "3aa884b5c803d539",
+          "factor_status": 0,
+          "max_solution_delta": 0.0,
+          "frozen_forward_limit": 1e-12
+        },
+        {
+          "case": "nos4",
+          "signature": "8042a6aaed778ee7",
+          "factor_status": 0,
+          "max_solution_delta": 1.7053025658242404e-12,
+          "frozen_forward_limit": 1.0001e-08
+        },
+        {
+          "case": "indefinite",
+          "signature": "1f6bdff68a60b805",
+          "factor_status": 12
+        },
+        {
+          "case": "zero",
+          "signature": "f558d7fbdf829325",
+          "factor_status": 12
+        },
+        {
+          "case": "nonsymmetric",
+          "signature": "5fad9f53543830d8",
+          "factor_status": 12
+        },
+        {
+          "case": "rectangular",
+          "signature": "31de85b963412d39",
+          "factor_status": 9
+        }
+      ]
+    }
+  ],
+  "c_header_changes_since_day11_accepted_source": [],
+  "audit_controls": [
+    {
+      "mutation": "missing-width-check",
+      "result": "REJECT",
+      "diagnostic": "incomplete/duplicate Windows package checks"
+    },
+    {
+      "mutation": "wrong-abi",
+      "result": "REJECT",
+      "diagnostic": "not x64 LLP64"
+    },
+    {
+      "mutation": "nonfinite-installed-metric",
+      "result": "REJECT",
+      "diagnostic": "installed observation differs"
+    },
+    {
+      "mutation": "missing-bounds-group",
+      "result": "REJECT",
+      "diagnostic": "missing bounds group: mm_size_arithmetic"
+    },
+    {
+      "mutation": "wrong-source",
+      "result": "REJECT",
+      "diagnostic": "wrong/dirty native source"
+    }
+  ],
+  "limits": [
+    "Compact receipts omit executable/archive bytes; binary hashes are inventory evidence.",
+    "Decimal recomputation uses printed functional solutions; installed consumer checks its own vectors.",
+    "No Windows Make or pkg-config execution parity, shared ABI, all-algorithm width audit, practical >32-bit capacity, performance or release claim.",
+    "Production C/headers unchanged from Day 11 quality; later source changes require affected evidence refresh."
+  ]
+}

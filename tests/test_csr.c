@@ -13,6 +13,9 @@
 #endif
 #define SS_DIR DATA_DIR "/suitesparse"
 
+#include "test_csc_bounds_helpers.h"
+#include "test_idx_route_oracle_helpers.h"
+
 /* ═══════════════════════════════════════════════════════════════════════
  * CSR tests
  * ═══════════════════════════════════════════════════════════════════════ */
@@ -699,6 +702,11 @@ int main(void) {
     /* Bounded solver entry proof */
     RUN_TEST(test_compressed_constructed_matrix_enters_lu_solve);
     RUN_TEST(test_csc_constructed_matrix_enters_cholesky_solve);
+    RUN_TEST(test_s231_csc_storage_bounds);
+    RUN_TEST(test_s231_csc_export_count_guards);
+    RUN_TEST(test_s231_csc_invalid_pointer_and_rows);
+    RUN_TEST(test_s231_csc_partial_allocation_cleanup);
+    RUN_TEST(test_s231_independent_oracle_seed);
 
     TEST_SUITE_END();
 }

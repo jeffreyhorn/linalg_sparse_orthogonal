@@ -1,0 +1,6 @@
+%%MatrixMarket matrix coordinate real general
+% Sprint 231 deterministic route corpus: nonsymmetric
+2 2 3
+1 1 2
+1 2 1
+2 2 2

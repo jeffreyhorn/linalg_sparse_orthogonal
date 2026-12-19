@@ -2,6 +2,7 @@
 """Fail-closed checks for Windows MSBuild/configuration and receipt selection."""
 
 from pathlib import Path
+import importlib.util
 import os
 import sys
 import tempfile
@@ -18,6 +19,29 @@ class WindowsRouteHarnessTests(unittest.TestCase):
         self.assertTrue(missing_archive_diagnostic("sparse_lu_ortho.lib does not exist"))
         self.assertFalse(missing_archive_diagnostic("C1189 unrelated compiler failure sparse_lu_ortho.lib"))
         self.assertFalse(missing_archive_diagnostic("LNK1181 cannot open unrelated.lib"))
+
+    def test_hosted_audit_accepts_the_driver_archive_diagnostics(self):
+        path = (Path(__file__).resolve().parents[1] / "docs/planning/EPIC_21/SPRINT_231/artifacts/"
+                "day12-audit-windows-receipts.py")
+        spec = importlib.util.spec_from_file_location("windows_receipt_audit", path)
+        audit = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(audit)
+        required = ("SPARSE_IDX_BITS must match SPARSE_BUILT_IDX_BITS\n"
+                    "missing regular static archive\n"
+                    "Could not find a package configuration file provided by Sparse\n"
+                    "SparseConfig.cmake\n")
+        for output in ("LINK : fatal error LNK1104: cannot open file 'sparse_lu_ortho.lib'",
+                       "LINK : fatal error LNK1181: cannot open input file 'sparse_lu_ortho.lib'",
+                       "CMake Error: sparse_lu_ortho.lib does not exist"):
+            with self.subTest(output=output):
+                self.assertTrue(missing_archive_diagnostic(output))
+                audit.validate_negative_diagnostics(required + output)
+        for output in ("", "LNK1104: cannot open file 'unrelated.lib'",
+                       "C1189: unrelated compiler failure sparse_lu_ortho.lib"):
+            with self.subTest(output=output), self.assertRaises(ValueError):
+                audit.validate_negative_diagnostics(required + output)
+        with self.assertRaisesRegex(ValueError, "SPARSE_IDX_BITS"):
+            audit.validate_negative_diagnostics("LNK1181 sparse_lu_ortho.lib")
 
     def test_only_release_x64_definitions_count(self):
         with tempfile.TemporaryDirectory() as temporary:

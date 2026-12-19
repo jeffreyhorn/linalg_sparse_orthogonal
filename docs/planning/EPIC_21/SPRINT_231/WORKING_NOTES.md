@@ -621,3 +621,32 @@ The required `make format && make lint && make test` chain passed in isolated
 `build/pr256-review2-make`: strict compilation, clang-tidy, cppcheck's 113 files,
 and all 62 runtime owners. Both CLI reuse controls reject before work-root
 creation. `git diff --check` passes.
+
+## PR #256 Third Review Follow-up — Diagnostic Consistency and Upload Ownership
+
+The December 19 review summary identified two additional gaps without creating
+new inline review threads. The four earlier inline findings already have direct
+commit-specific replies.
+
+The Windows receipt audit now delegates archive-link diagnostic acceptance to
+the same classifier as the native driver, accepting qualified LNK1104, LNK1181
+and CMake missing-library diagnostics. It still requires the other independent
+negative witnesses. The hosted-audit regression accepts all three driver forms
+and rejects absent/unrelated failures and missing width-mismatch diagnostics.
+The Windows harness suite now has nine passing tests.
+
+The upload ownership parser now processes a step's first field, so an extra
+`- uses: actions/upload-artifact@v4` cannot disappear from the upload count.
+Regressions exercise all three owned Windows lanes, including quoted action
+references, unsupported versions and unsupported flow mappings. Exactly one
+legitimate upload beginning with `uses:` remains accepted, and its receipt path
+and missing-file policy remain checked against the named artifact.
+
+Validation passes: the complete Windows workflow-validator regression script,
+both installed-route harness suites, selected-route registration and selected
+comparison workflow guards. The actual PowerShell validator also parses all 12
+owned snippets successfully using a temporary official PowerShell 7.7.1 macOS
+x64 distribution whose archive digest matches GitHub's release metadata. This
+is local parse evidence, not native Windows runtime or renewed historical
+bundle acceptance. No C/header files changed in this follow-up. Logs are in
+ignored `build/pr256-review3-evidence/`; whitespace checks pass.

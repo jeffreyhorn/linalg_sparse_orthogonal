@@ -134,6 +134,45 @@ def test_extra_windows_upload_artifact_fails_outside_selected_lane() -> None:
     )
 
 
+def test_inline_upload_steps_cannot_escape_owned_lane_validation() -> None:
+    workflow = read_workflow()
+    for job_id in (validator.WINDOWS_SELECTED_ROUTE_JOB,
+                   validator.WINDOWS_SELECTED_CHOLESKY_JOB, validator.WINDOWS_SELECTED_QR_JOB):
+        block = validator.find_job_block(workflow, job_id)
+        extra = ("\n      - uses: actions/upload-artifact@v4\n"
+                 "        with:\n"
+                 "          name: unrelated-receipt\n"
+                 "          if-no-files-found: error\n"
+                 "          path: |\n"
+                 "            build/unowned.log\n")
+        changed = block + extra
+        assert_raises_with(lambda: validator.validate_workflow_structure(
+            workflow.replace(block, changed, 1)), "exactly one upload-artifact step")
+        for action in ("'actions/upload-artifact@v4'", '"actions/upload-artifact@v4"'):
+            quoted = changed.replace("- uses: actions/upload-artifact@v4", "- uses: " + action)
+            assert_raises_with(lambda: validator.validate_workflow_structure(
+                workflow.replace(block, quoted, 1)), "exactly one upload-artifact step")
+        for action in ("actions/upload-artifact@v3", "actions/upload-artifact@v5"):
+            other_version = changed.replace("- uses: actions/upload-artifact@v4", "- uses: " + action)
+            assert_raises_with(lambda: validator.validate_workflow_structure(
+                workflow.replace(block, other_version, 1)), "must use actions/upload-artifact@v4")
+        flow = block + "\n      - {uses: actions/upload-artifact@v4}\n"
+        assert_raises_with(lambda: validator.validate_workflow_structure(
+            workflow.replace(block, flow, 1)), "upload-artifact steps must use block mappings")
+        # Starting the legitimate upload with uses is equivalent to a named step.
+        lines = block.splitlines(keepends=True)
+        for i, line in enumerate(lines):
+            if line.strip() == "uses: actions/upload-artifact@v4":
+                start = max(j for j in range(i) if lines[j].startswith("      - "))
+                assert lines[start].startswith("      - name:")
+                lines[start] = "      - uses: actions/upload-artifact@v4\n"
+                del lines[i]
+                break
+        else:
+            raise AssertionError("owned upload fixture missing")
+        validator.validate_workflow_structure(workflow.replace(block, "".join(lines), 1))
+
+
 def test_route_receipts_cannot_broaden_artifact_ownership() -> None:
     workflow = read_workflow()
     block = validator.find_job_block(workflow, validator.WINDOWS_SELECTED_ROUTE_JOB)
@@ -1023,6 +1062,7 @@ def test_unavailable_output_keeps_non_pass_evidence_wording() -> None:
 
 
 if __name__ == "__main__":
+    test_inline_upload_steps_cannot_escape_owned_lane_validation()
     test_route_receipts_cannot_broaden_artifact_ownership()
     test_route_receipts_do_not_allow_report_freshness_commands()
     test_current_windows_workflow_structural_validation()

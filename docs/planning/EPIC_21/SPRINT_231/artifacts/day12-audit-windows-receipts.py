@@ -22,9 +22,16 @@ unix = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(unix)
 from compare_idx_route_results import compare, expected_solution, parse_records
 from test_installed_idx_route import observation
-from test_windows_idx_route import OWNERS, require_complete
+from test_windows_idx_route import OWNERS, missing_archive_diagnostic, require_complete
 
 require, sha, source = unix.require, unix.sha, unix.source
+
+
+def validate_negative_diagnostics(negatives):
+    for marker in ("SPARSE_IDX_BITS must match SPARSE_BUILT_IDX_BITS", "missing regular static archive",
+                   "Could not find a package configuration file provided by", "SparseConfig.cmake"):
+        require(marker in negatives, "missing native negative diagnostic: " + marker)
+    require(missing_archive_diagnostic(negatives), "missing native archive-link diagnostic")
 
 
 def release(project):
@@ -131,9 +138,7 @@ def audit(directory, revision):
             if item["factor_status"] == 0:
                 numerical[str(width)][name] = unix.independent_metrics(unix.matrix(contents), item["x"], expected_solution(name))
         negatives = members[cell + "negatives.log"].decode()
-        for marker in ("SPARSE_IDX_BITS must match SPARSE_BUILT_IDX_BITS", "missing regular static archive",
-                       "LNK1181", "Could not find a package configuration file provided by", "SparseConfig.cmake"):
-            require(marker in negatives, "missing native negative diagnostic: " + marker)
+        validate_negative_diagnostics(negatives)
         require("sparse_idx_bits() == requested_bits" in members[cell + "mixed.log"].decode(), "missing mixed guard")
         require("input fixture.mtx" in log.decode() and "s231 windows route" in log.decode(), "spaced path not exercised")
         logs[width] = result

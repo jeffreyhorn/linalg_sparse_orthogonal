@@ -474,13 +474,22 @@ def upload_path_entries(job_block: str, artifact_name: str) -> tuple[str, ...]:
             current_name = ""
             current_fail_closed = False
             current_paths = []
-            continue
+            # A step may start with uses rather than name. Process that first
+            # field too, so an extra unnamed upload cannot evade ownership.
+            line = "        " + line[len("      - "):]
+            if line.strip().startswith("{") and "actions/upload-artifact" in line:
+                raise ValidationError("upload-artifact steps must use block mappings")
         if not in_step:
             continue
-        if line.strip() == "uses: actions/upload-artifact@v4":
-            is_upload = True
-            in_path = False
-            continue
+        key, separator, value = line.strip().partition(":")
+        if separator and key == "uses":
+            action = value.split("#", 1)[0].strip().strip("\"'")
+            if action.split("@", 1)[0] == "actions/upload-artifact":
+                if action != "actions/upload-artifact@v4":
+                    raise ValidationError("upload-artifact steps must use actions/upload-artifact@v4")
+                is_upload = True
+                in_path = False
+                continue
         if is_upload and line.startswith("          name: "):
             current_name = line.split(":", 1)[1].strip()
             continue

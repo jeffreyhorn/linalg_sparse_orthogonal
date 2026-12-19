@@ -16,6 +16,8 @@
 #define DATA_DIR "tests/data"
 #endif
 
+#include "test_mm_metadata_helpers.h"
+
 /* ═══════════════════════════════════════════════════════════════════════
  * Save / Load round-trip tests
  * ═══════════════════════════════════════════════════════════════════════ */
@@ -506,6 +508,11 @@ int main(void) {
     RUN_TEST(test_roundtrip_empty);
     RUN_TEST(test_roundtrip_negative_values);
     RUN_TEST(test_roundtrip_after_permutation);
+
+    RUN_TEST(test_s231_mm_malformed_metadata);
+    RUN_TEST(test_s231_mm_index_text_boundaries);
+    RUN_TEST(test_s231_mm_size_arithmetic);
+    RUN_TEST(test_s231_mm_allocation_recovery);
 
     TEST_SUITE_END();
 }

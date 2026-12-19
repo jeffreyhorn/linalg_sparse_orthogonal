@@ -2,10 +2,87 @@
 #include "sparse_errno_internal.h"
 #include "sparse_matrix_internal.h"
 
+#include <ctype.h>
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+/* Parse a nonnegative index without scanf's out-of-range integer conversion.
+ * Keep the accumulator representable before every multiply/add. */
+static int sparse_mm_parse_index(const char **cursor, idx_t *out) {
+    const unsigned char *p = (const unsigned char *)*cursor;
+    while (*p && isspace(*p))
+        p++;
+    if (*p == '+')
+        p++;
+    /* Decimal Matrix Market indices use ASCII digits. Explicit bounds also
+     * keep the terminating NUL out of libc's classification table lookup. */
+    if (*p < '0' || *p > '9')
+        return 0;
+    uintmax_t value = 0;
+    while (*p >= '0' && *p <= '9') {
+        unsigned digit = (unsigned)(*p - '0');
+        if (value > ((uintmax_t)IDX_MAX - digit) / 10)
+            return 0;
+        value = value * 10 + digit;
+        p++;
+    }
+    if (*p && !isspace(*p))
+        return 0;
+    *out = (idx_t)value;
+    *cursor = (const char *)p;
+    return 1;
+}
+
+static sparse_err_t sparse_mm_read_index(FILE *fp, idx_t *out) {
+    char token[128];
+    size_t length = 0;
+    int too_long = 0;
+    int ch;
+    do {
+        ch = fgetc(fp);
+    } while (ch != EOF && isspace((unsigned char)ch));
+    while (ch != EOF && !isspace((unsigned char)ch)) {
+        if (length < sizeof(token) - 1)
+            token[length++] = (char)ch;
+        else
+            too_long = 1;
+        ch = fgetc(fp);
+    }
+    if (ferror(fp)) {
+        sparse_set_errno_(errno);
+        return SPARSE_ERR_IO;
+    }
+    token[length] = '\0';
+    if (too_long || length == 0)
+        return SPARSE_ERR_PARSE;
+    const char *cursor = token;
+    return sparse_mm_parse_index(&cursor, out) && cursor == token + length ? SPARSE_OK
+                                                                           : SPARSE_ERR_PARSE;
+}
+
+/* Consume the complete record even when it exceeds the bounded buffer. Never
+ * let a truncated token or embedded NUL masquerade as valid metadata. */
+static sparse_err_t sparse_mm_read_record(FILE *fp, char *line, size_t capacity, size_t *length) {
+    int invalid = 0;
+    int ch;
+    *length = 0;
+    while ((ch = fgetc(fp)) != EOF && ch != '\n') {
+        if (ch == '\0')
+            invalid = 1;
+        if (*length < capacity - 1)
+            line[(*length)++] = (char)ch;
+        else
+            invalid = 1;
+    }
+    line[*length] = '\0';
+    if (ferror(fp)) {
+        sparse_set_errno_(errno);
+        return SPARSE_ERR_IO;
+    }
+    return invalid || (ch == EOF && *length == 0) ? SPARSE_ERR_PARSE : SPARSE_OK;
+}
 
 sparse_err_t sparse_save_mm(const SparseMatrix *mat, const char *filename) {
     if (!mat || !filename)
@@ -80,18 +157,26 @@ sparse_err_t sparse_load_mm(SparseMatrix **mat_out, const char *filename) {
     int is_pattern = (strstr(line, "pattern") != NULL);
 
     /* Skip comment lines */
-    while (fgets(line, (int)sizeof(line), fp)) {
-        if (line[0] != '%')
-            break;
-    }
+    size_t record_length = 0;
+    sparse_err_t record_err;
+    do {
+        record_err = sparse_mm_read_record(fp, line, sizeof(line), &record_length);
+    } while (record_err == SPARSE_OK && line[0] == '%');
 
     idx_t m, n, nnz_file;
-    if (sscanf(line, "%" SPARSE_SCNIDX " %" SPARSE_SCNIDX " %" SPARSE_SCNIDX, &m, &n, &nnz_file) !=
-        3) {
+    const char *cursor = line;
+    if (record_err != SPARSE_OK || !sparse_mm_parse_index(&cursor, &m) ||
+        !sparse_mm_parse_index(&cursor, &n) || !sparse_mm_parse_index(&cursor, &nnz_file)) {
+        fclose(fp);
+        return record_err == SPARSE_ERR_IO ? SPARSE_ERR_IO : SPARSE_ERR_PARSE;
+    }
+    while (cursor < line + record_length && isspace((unsigned char)*cursor))
+        cursor++;
+    if (cursor != line + record_length) {
         fclose(fp);
         return SPARSE_ERR_PARSE;
     }
-    if (m < 0 || n < 0 || nnz_file < 0 || (is_symmetric && m != n)) {
+    if (m <= 0 || n <= 0 || (is_symmetric && m != n)) {
         fclose(fp);
         return SPARSE_ERR_PARSE;
     }
@@ -112,16 +197,16 @@ sparse_err_t sparse_load_mm(SparseMatrix **mat_out, const char *filename) {
     for (idx_t k = 0; k < nnz_file; k++) {
         idx_t i, j;
         sparse_scalar_t v = 1.0; /* default for pattern matrices */
-        if (is_pattern) {
-            if (fscanf(fp, "%" SPARSE_SCNIDX " %" SPARSE_SCNIDX, &i, &j) != 2) {
-                sparse_err_t ioerr =
-                    ferror(fp) ? (sparse_set_errno_(errno), SPARSE_ERR_IO) : SPARSE_ERR_PARSE;
-                free(entries);
-                fclose(fp);
-                return ioerr;
-            }
-        } else {
-            if (fscanf(fp, "%" SPARSE_SCNIDX " %" SPARSE_SCNIDX " %lf", &i, &j, &v) != 3) {
+        sparse_err_t index_err = sparse_mm_read_index(fp, &i);
+        if (index_err == SPARSE_OK)
+            index_err = sparse_mm_read_index(fp, &j);
+        if (index_err != SPARSE_OK) {
+            free(entries);
+            fclose(fp);
+            return index_err;
+        }
+        if (!is_pattern) {
+            if (fscanf(fp, "%lf", &v) != 1) {
                 sparse_err_t ioerr =
                     ferror(fp) ? (sparse_set_errno_(errno), SPARSE_ERR_IO) : SPARSE_ERR_PARSE;
                 free(entries);

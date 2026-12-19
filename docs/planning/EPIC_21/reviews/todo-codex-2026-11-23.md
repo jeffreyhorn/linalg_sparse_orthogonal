@@ -52,6 +52,15 @@ Companion to the [code review](review-codex-2026-11-23.md). Steps are in depende
 
 **Done when:** one named 64-bit parse/convert/solve/installed-consumer route has passing positive and negative evidence; other algorithms remain unclaimed.
 
+**Status:** Technically closed in the selected `s231-route-v1` scope on
+`13020130b0a7fb0a9741c9148ce157f1ecbae070`; see the
+[Sprint 231 final verification](../SPRINT_231/artifacts/day14-final-verification-and-handoff.md)
+and [38-case reconciliation](../SPRINT_231/artifacts/day14-case-reconciliation.tsv).
+Both-width hosted Linux/macOS/Windows and supported installed consumers pass.
+The closure excludes practical huge matrices, all-algorithm width coverage and
+unsupported packaging; local leak detection is unavailable. Publication,
+independent human review and merge/release approval are separate actions.
+
 ## 6. Consolidate C and evidence-policy ownership (Sprint 232; R21-06/10)
 
 1. Select one responsibility spanning an oversized C implementation and matching oversized test source. Freeze its public ABI/source behavior and create invariant tests that do not depend on the current internal layout.

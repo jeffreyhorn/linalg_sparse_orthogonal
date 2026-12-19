@@ -1,0 +1,1413 @@
+{
+  "protocol": "s231-final-route-acceptance-v1",
+  "result": "PASS",
+  "source_sha": "13020130b0a7fb0a9741c9148ce157f1ecbae070",
+  "closure": "R21-05 selected route technical acceptance; not merge/release or independent human approval",
+  "epic_items": {
+    "231.1": "CLOSED_SELECTED_SCOPE",
+    "231.2": "CLOSED_SELECTED_SCOPE",
+    "231.3": "CLOSED_SELECTED_SCOPE",
+    "231.4": "CLOSED_SELECTED_SCOPE",
+    "231.5": "CLOSED_SELECTED_SCOPE",
+    "231.6": "CLOSED_SELECTED_SCOPE"
+  },
+  "cases": [
+    {
+      "case_id": "route-sparse-general",
+      "widths": "32,64",
+      "owner": "test_idx_width_functional",
+      "witness": "sparse-general S231_CASE",
+      "qualification": "Full connected route; exact CSC signature and independent numerical bounds"
+    },
+    {
+      "case_id": "route-sparse-lower",
+      "widths": "32,64",
+      "owner": "test_idx_width_functional",
+      "witness": "symmetric-lower S231_CASE",
+      "qualification": "Eight physical records expand to twelve entries"
+    },
+    {
+      "case_id": "route-sparse-upper",
+      "widths": "32,64",
+      "owner": "test_idx_width_functional",
+      "witness": "symmetric-upper S231_CASE",
+      "qualification": "Eight physical records expand to twelve entries"
+    },
+    {
+      "case_id": "route-integer",
+      "widths": "32,64",
+      "owner": "test_idx_width_functional",
+      "witness": "integer-general S231_CASE",
+      "qualification": "Exactly representable selected integer values only"
+    },
+    {
+      "case_id": "route-pattern",
+      "widths": "32,64",
+      "owner": "test_idx_width_functional",
+      "witness": "pattern-diagonal S231_CASE",
+      "qualification": "Selected symmetric diagonal pattern fixture"
+    },
+    {
+      "case_id": "route-duplicates",
+      "widths": "32,64",
+      "owner": "test_idx_width_functional",
+      "witness": "duplicate S231_CASE",
+      "qualification": "Last physical record wins"
+    },
+    {
+      "case_id": "route-final-zero",
+      "widths": "32,64",
+      "owner": "test_idx_width_functional",
+      "witness": "final-zero S231_CASE",
+      "qualification": "Last zero removes the coordinate; twelve final entries"
+    },
+    {
+      "case_id": "route-dense",
+      "widths": "32,64",
+      "owner": "test_idx_width_functional",
+      "witness": "dense-4 S231_CASE",
+      "qualification": "Sixteen entries; maintained built-in dispatch/cutoff"
+    },
+    {
+      "case_id": "route-moderate",
+      "widths": "32,64",
+      "owner": "test_idx_width_functional",
+      "witness": "banded-64 S231_CASE",
+      "qualification": "190 entries; no practical huge-matrix claim"
+    },
+    {
+      "case_id": "route-zero-rhs",
+      "widths": "32,64",
+      "owner": "test_idx_width_functional",
+      "witness": "zero-rhs S231_CASE",
+      "qualification": "Finite absolute-plus-relative numerical acceptance"
+    },
+    {
+      "case_id": "parse-missing-file",
+      "widths": "32,64",
+      "owner": "test_sparse_io",
+      "witness": "test_load_nonexistent_file;test_load_errno_enoent;test_errno_cleared_on_success",
+      "qualification": "Missing path removed first; NULL/error/errno and subsequent valid load"
+    },
+    {
+      "case_id": "parse-malformed",
+      "widths": "32,64",
+      "owner": "test_sparse_io",
+      "witness": "test_s231_mm_malformed_metadata",
+      "qualification": "Files bounded to 4 KiB; NULL output and valid retry"
+    },
+    {
+      "case_id": "parse-truncated",
+      "widths": "32,64",
+      "owner": "test_sparse_io",
+      "witness": "test_s231_mm_malformed_metadata",
+      "qualification": "Includes six scanner EOF/partial-token regressions from Day 11"
+    },
+    {
+      "case_id": "parse-negative",
+      "widths": "32,64",
+      "owner": "test_sparse_io",
+      "witness": "test_s231_mm_malformed_metadata",
+      "qualification": "Negative dimensions/counts and NULL output"
+    },
+    {
+      "case_id": "parse-zero-dimension",
+      "widths": "32,64",
+      "owner": "test_sparse_io",
+      "witness": "test_s231_mm_malformed_metadata",
+      "qualification": "PARSE rather than allocation classification"
+    },
+    {
+      "case_id": "parse-bad-coordinate",
+      "widths": "32,64",
+      "owner": "test_sparse_io",
+      "witness": "test_s231_mm_malformed_metadata",
+      "qualification": "Zero/negative/out-of-shape coordinates"
+    },
+    {
+      "case_id": "parse-symmetric-shape",
+      "widths": "32,64",
+      "owner": "test_sparse_io",
+      "witness": "test_s231_mm_malformed_metadata",
+      "qualification": "Rectangular symmetric input rejects before construction"
+    },
+    {
+      "case_id": "parse-index-overrange",
+      "widths": "32,64",
+      "owner": "test_sparse_io",
+      "witness": "test_s231_mm_index_text_boundaries",
+      "qualification": "Configured IDX_MAX+1 and 100-digit tokens; hook remains armed"
+    },
+    {
+      "case_id": "parse-32bit-boundary-reject",
+      "widths": "32",
+      "owner": "test_sparse_io",
+      "witness": "test_s231_mm_index_text_boundaries",
+      "qualification": "2147483648 is outside idx32; no huge allocation"
+    },
+    {
+      "case_id": "parse-32bit-boundary-accept",
+      "widths": "64",
+      "owner": "test_sparse_io",
+      "witness": "test_s231_mm_index_text_boundaries",
+      "qualification": "In-range token stopped by bounded allocation failure; not a huge successful load"
+    },
+    {
+      "case_id": "metadata-boundary-inrange",
+      "widths": "32,64",
+      "owner": "test_sparse_io",
+      "witness": "test_s231_mm_index_text_boundaries",
+      "qualification": "Range acceptance distinguished from byte guard or first checked allocation failure"
+    },
+    {
+      "case_id": "metadata-byte-overflow",
+      "widths": "32,64",
+      "owner": "test_sparse_io",
+      "witness": "test_s231_mm_size_arithmetic;test_s231_mm_index_text_boundaries",
+      "qualification": "idx64 has public impossible-byte cases; idx32 limits use pure size helpers where API count cannot express the byte boundary"
+    },
+    {
+      "case_id": "metadata-expansion-overflow",
+      "widths": "32,64",
+      "owner": "test_sparse_io",
+      "witness": "test_s231_mm_size_arithmetic",
+      "qualification": "INT64_MAX symmetric count is ALLOC at idx64 and PARSE at idx32; size multiplication helper covers unrepresentable expansion arithmetic at both widths"
+    },
+    {
+      "case_id": "csc-invalid-structure",
+      "widths": "32,64",
+      "owner": "test_csr",
+      "witness": "test_csc_diagnostic_constructor_rejects_bad_inputs;test_s231_csc_invalid_pointer_and_rows",
+      "qualification": "Small fully backed arrays; BADARG; input arrays unchanged"
+    },
+    {
+      "case_id": "csc-impossible-storage",
+      "widths": "64",
+      "owner": "test_csr",
+      "witness": "test_s231_csc_storage_bounds",
+      "qualification": "Byte impossibility proved before tiny synthetic buffers can be read"
+    },
+    {
+      "case_id": "csc-pointer-length",
+      "widths": "32,64",
+      "owner": "test_csr;test_chol_csc",
+      "witness": "test_s231_csc_storage_bounds;test_s231_chol_storage_bounds",
+      "qualification": "idx64 early byte rejection; idx32 representable storage stopped at small checked shell allocation"
+    },
+    {
+      "case_id": "route-allocation-recovery",
+      "widths": "32,64",
+      "owner": "test_sparse_io;test_csr;test_chol_csc",
+      "witness": "test_s231_mm_allocation_recovery;test_s231_csc_partial_allocation_cleanup;test_s231_factor_failure_and_solve_retry",
+      "qualification": "Day 14 closes nonempty load budgets 0-8 with success at 9 for general and symmetric fixtures; export/reconstruction/factor hook sweeps remain bounded; raw allocators excluded"
+    },
+    {
+      "case_id": "solve-allocation-retry",
+      "widths": "32,64",
+      "owner": "test_chol_csc",
+      "witness": "test_s231_factor_failure_and_solve_retry",
+      "qualification": "Completed factor survives checked workspace failure; same-factor retry solves"
+    },
+    {
+      "case_id": "factor-indefinite",
+      "widths": "32,64",
+      "owner": "test_idx_width_functional",
+      "witness": "indefinite S231_CASE",
+      "qualification": "NOT_SPD; solve not attempted"
+    },
+    {
+      "case_id": "factor-zero",
+      "widths": "32,64",
+      "owner": "test_idx_width_functional",
+      "witness": "zero S231_CASE",
+      "qualification": "Load/CSC succeeds; NOT_SPD; no numerical result"
+    },
+    {
+      "case_id": "factor-asymmetric",
+      "widths": "32,64",
+      "owner": "test_idx_width_functional",
+      "witness": "nonsymmetric S231_CASE",
+      "qualification": "Finite square control; NOT_SPD; no numerical result"
+    },
+    {
+      "case_id": "factor-rectangular",
+      "widths": "32,64",
+      "owner": "test_idx_width_functional",
+      "witness": "rectangular S231_CASE",
+      "qualification": "SHAPE; solve not attempted"
+    },
+    {
+      "case_id": "solve-unfactored",
+      "widths": "32,64",
+      "owner": "test_idx_width_functional",
+      "witness": "test_s231_connected_csc_cholesky_route;test_s231_route_rejects_bypass_and_corruption",
+      "qualification": "Day 14 checks BADARG on the reconstructed matrix before factorization; hard-error x is not numerical evidence"
+    },
+    {
+      "case_id": "oracle-corruption",
+      "widths": "32,64",
+      "owner": "test_idx_width_functional;test_csr",
+      "witness": "test_s231_independent_oracle_seed;test_s231_route_rejects_bypass_and_corruption;test_s231_corpus_oracle_corruption",
+      "qualification": "Wrong vector/status/CSC/backend/width and NaN/Inf reject; no production self-oracle"
+    },
+    {
+      "case_id": "installed-positive",
+      "widths": "32,64",
+      "owner": "test_installed_idx_route.py;test_windows_idx_route.py",
+      "witness": "Complete source-bound installed manifests and observation logs",
+      "qualification": "Unix Make/pkg-config and CMake/imported target; native Windows CMake only; supplemental moved-prefix CMake proof"
+    },
+    {
+      "case_id": "installed-opposite-width",
+      "widths": "32,64",
+      "owner": "test_installed_idx_route.py;test_windows_idx_route.py",
+      "witness": "opposite-compile;opposite-cmake-compile",
+      "qualification": "Intended header diagnostic; CMake-specific control applies to Unix CMake packages"
+    },
+    {
+      "case_id": "installed-mixed-archive",
+      "widths": "32,64",
+      "owner": "test_installed_idx_route.py;test_windows_idx_route.py",
+      "witness": "mixed-archive-preuse",
+      "qualification": "Runtime width rejection before index-bearing API use"
+    },
+    {
+      "case_id": "installed-missing-archive",
+      "widths": "32,64",
+      "owner": "test_installed_idx_route.py;test_windows_idx_route.py",
+      "witness": "missing-archive-validator;missing-archive-link",
+      "qualification": "Intended exact library diagnostic; headers and fixture cannot mask link rejection"
+    }
+  ],
+  "build_input_sha256": {
+    ".github/workflows/ci.yml": "0da091e9070139877ce4a8c6ecdc4a7fdf1d00bef4380547fe8253ac09b7c07b",
+    ".github/workflows/macos-ci.yml": "61d985225e47a2645dbb7a0edf10c26c050c1f00550efed14ee4f8e79cf40c58",
+    ".github/workflows/windows-ci.yml": "534918d6d3d0c323121da0385b2ecbcf3105fc158c78a430dee57c6a2500dcda",
+    "CMakeLists.txt": "2ad0f8b4d097a946392d6f08bc1266e8817f62031b9585b942563ccd64551bab",
+    "Makefile": "795f6019c70c049b45ca9a81e9afc5729366965480a738bca4f699442bbfa3c0",
+    "VERSION": "c4a2383a03bdb6739d16a0e24058e4b9c7da4e63d203e0be2f448868cc03c530",
+    "archive/sparse_lu_orthogonal.c": "eac62a4950745a1893a8aac053ff40833da18f1bf0d4a1d1553b0087d1fb80eb",
+    "archive/sparse_lu_orthogonal_complete_pivoring_mm_with_errors.c": "62c881b34ffae16bf86edc191ecaf1b318e1ddd8278ec4dd77bcb80263c9cf9b",
+    "archive/sparse_lu_orthogonal_complete_pivoting_mm_full.c": "09dad08d689ee95bb7791b0021a5ded68dbcde02b7c6f9dc1153451bce2ee0fe",
+    "archive/sparse_lu_orthogonal_complete_pivoting_mm_with_unit_tests.c": "421f6a8673d0c14b3a122bb0e75023039a0a64da371a307127f3e57b73789b44",
+    "archive/sparse_lu_orthogonal_with_pool_nnz_mem_io.c": "c7db7c1f84270b5c6af346f6d7c291e52f95b0676930bff64fb661a4ade85f53",
+    "archive/sparse_lu_orthogonal_with_pool_nnz_mem_io_mm.c": "91163814c272e47ac2403fa5e4c276407f57cdfe8cb5faa7a96ec111c6f4ed7a",
+    "archive/sparse_lu_with_pool_and_nnz.c": "a90bf49051083f5f284b391b152719a437468b0949c5170c7b588bd596eebcd4",
+    "benchmarks/bench_add.c": "623a7f5ba90fb4be37e3b432c154f5f6c38e8bf8dd25c4bae149d999455b8ed8",
+    "benchmarks/bench_amd_qg.c": "d99c8c51d9b0bebb20bc429053b4c827c5ec4c1759f6d93dbead4d8bc9735ec0",
+    "benchmarks/bench_backend_compare_helpers.h": "f15b5c1ee7f0e3da7291a58f3c50c945f915d9c19e712f1d9c685cebf14b6fc9",
+    "benchmarks/bench_bicgstab.c": "2c6ae84b530bb0c822afa649807d853c80a4337a5c68cc9b99d32da175ccea36",
+    "benchmarks/bench_chol_csc.c": "30d12a34cf69cddf1e163ced6f2f170582b6004684f0e8fd364fbb9eccb397a9",
+    "benchmarks/bench_cli_parse_internal.h": "0abc497be0d13e3aaf73519b6b93c33f293deb857544dae129921f81af2ca3db",
+    "benchmarks/bench_colamd.c": "1aa63298b822ad3bda2749fc477aa436622125606b6f1189895da5b4ad9757ab",
+    "benchmarks/bench_convergence.c": "c04858dde9aa354a6798420d5aaf83a66cff228102489dad634bb44c0e3c0dea",
+    "benchmarks/bench_eigs.c": "05114c9f799fcf87f0a59af68d960f9fb93d4fa0293272f958e717fd479c934a",
+    "benchmarks/bench_eigs_reuse.c": "70bc6cb5b17b3441d95eaee00a854742996b64a5377162cd3f26e5b69385a6f0",
+    "benchmarks/bench_fillin.c": "59f9c344df373e503de85d374b0ec3a9c5d7194f72614cdb910e6e10039e8b0d",
+    "benchmarks/bench_iterative_reuse.c": "78520299dbe3d47861348af323913e6e7363c5c2f5238af710d46d3dfc57c86d",
+    "benchmarks/bench_ldlt_csc.c": "a1bdc06ab5b7177cace171713cef953e089bda33e1d05b0228b28f748afca63b",
+    "benchmarks/bench_main.c": "77ebcc9364beb387a1de1abfd5742ebbd18d81d5f82e39edd176e56f13bd8d7a",
+    "benchmarks/bench_matmul.c": "11e2321d73bc662f5ba5b81b9ed05662dd0cd34541fbecb74f12496147508877",
+    "benchmarks/bench_refactor.c": "53e84c802dc6447f32443f251ffcf324496f674c7fa9aeaf68aaaadefb0af982",
+    "benchmarks/bench_refactor_csc.c": "5157411a7d52a854eb1e05db76c0f8ca048a4a0c8cd635760b59bb6e10214f99",
+    "benchmarks/bench_reorder.c": "a1a675c750618ada998fdb1d72babadedce3ed1c5cf6264676dfa9d23a51ca72",
+    "benchmarks/bench_scaling.c": "eac0327a31fdabfb050503b39b7433518db9d6ba8655c8cfd2282fdd01e5f884",
+    "benchmarks/bench_svd.c": "3b3f79824dc4e97f09362096395b5baa6f88b7e35e0c0e3274313583c19bd303",
+    "benchmarks/bench_svd_lowrank_memory.c": "3294375a977779fdc90c4e7d0a6f63db99b86eb756d929be8717ec9c63f51e5a",
+    "cmake/SparseConfig.cmake.in": "fc3898b8e832b8361162e23791caa6d366883f6fb4b5165e91443f7a175f1849",
+    "examples/cmake_example/installed_width_check.h": "b7e08329e0634ead6ba376d513fa432c9ed5039d2d683e93b7c4b77b78be215b",
+    "examples/cmake_example/main.c": "a5588ec2897cfc8fc8077ef853f4c2ecd393e015b4323204ac0bf5ebdc688da4",
+    "examples/example_alloc_helpers.h": "fc973374c3bfa5109bc90ec9d32a629a75ec957d8a211415e8d57d034f26c64c",
+    "examples/example_analysis.c": "af214e649bcc48a8c2eeaca6aa0dd7953c77cc0e2e1027066c0132695d5d0a7d",
+    "examples/example_basic_solve.c": "1e08f1f6ac1fc8773209d5f1e5aef446c0e67946a68ed1902932e034e7f72b09",
+    "examples/example_colamd.c": "1086512d8b6c6efe33dc1041cffec345d6aac380d891aca49afb9845f1236d27",
+    "examples/example_compressed_input.c": "ac54697f56d22dabc7e137658fd80573ac21da63e998070d4d869ce13c66e0a5",
+    "examples/example_condition.c": "10efa8bdb5177bc6b3f99ad602153e197c8d0da913e3b0f6e62064fc630e49de",
+    "examples/example_eigs.c": "ce3fb4dffbcf681707c773c14fc4cbe34f16172a641728bf533c010361aa64b9",
+    "examples/example_ic_minres.c": "b706d7a41984a6967748dea0a1492bd542bb24f34665caf37dd53fdc7bed88d1",
+    "examples/example_iterative.c": "a7e7c5c5c6ddbb42b3f1d32624eb4587bd9f209397f84c15053bcbbda8638fba",
+    "examples/example_ldlt.c": "023a6e3279ab7207eb1cad7a11fe01493719c3f3fce6b1c720652511ec55d284",
+    "examples/example_least_squares.c": "ff2360599dd1019a6e45e720f3236e60aa2e5349fdbc2dfa09b2cd9cca7b3db9",
+    "examples/example_matrix_free.c": "172cc5eed8291590de66ae2ebecc1998753308651b90975c7e191cce813b98d3",
+    "examples/example_matrix_market.c": "218b3658637daa7e79e85aa1228e16bbcd09af80fc24e00dfa518e882e4c533a",
+    "examples/example_minnorm.c": "0c542d915e09710a8bd8eab217ef0c512da462e2c86681a0e39f638fe503aa05",
+    "examples/example_svd_lowrank.c": "5e7e5df589dd7d7c2a655b6da8d5242fe8b7362f74fba2bd8f69ede3dd7e4474",
+    "include/sparse_analysis.h": "756e137fb057330f205549cebff4c63ffa848a840b1c7f80578d63aa5fdfb067",
+    "include/sparse_bidiag.h": "57d7c3f84eb274142aafab84728240dd441fc6b972743dfb192101feaea501c8",
+    "include/sparse_cholesky.h": "2ae8b2133bb981d1b49dae57b1b3364f666a6c00540c20522f1aa7bbb9b54e60",
+    "include/sparse_csr.h": "eec499acc6e3f4a9540eb91e65ec110fc5dc38e343ac7134d61d676ea043d365",
+    "include/sparse_dense.h": "431e9f33067f23f9f66ad04d9d86b2996994bbd3e9166d7a5ecd966d631730e5",
+    "include/sparse_eigs.h": "68281c439630cc865c20155ecba114aa40a3e937bcf64b77646739db3c03b1aa",
+    "include/sparse_ic.h": "602f1426d979f1bc0aded3ec2c8ea058bef9367eb2e548d8d4d07a6768fc1f27",
+    "include/sparse_ilu.h": "2e9ab8908c4bb553ba87db641406ea2b3928ffa08d5031841ad45dd41a670ffd",
+    "include/sparse_iterative.h": "a701b1674ded1d8071a14fa393ba3d0369f3be620de61038271e3ea42ff1ae77",
+    "include/sparse_ldlt.h": "082fa1db7750cf8628164cf326285c71ca597521ed9fddac7d4124a807fb374c",
+    "include/sparse_lu.h": "8b39050c75246f2e6fa6317626f11a9614518a675224b47c54c0b6e1b2c7edbb",
+    "include/sparse_lu_csr.h": "076ac913800949ef58339fde1c1b3f992255aefe8686d20e1837d6e541a0f943",
+    "include/sparse_matrix.h": "359bb23dcabc1adf66b9370aa504ab96d3cc2d98244bd921c1345d855fc7ac8b",
+    "include/sparse_qr.h": "0f95ac9948ccad8a7f0ca3c7b5b2d09c2a484c509a1de7fa0424d427748a4337",
+    "include/sparse_reorder.h": "8096de4d7c9aa235bf2ccddcf06e433830ff61aacbfd4317c9159954066495af",
+    "include/sparse_svd.h": "8a1d6f0cf68ea627e902b0f51e39bb60e4496ed4d3c125141219d6e60628d800",
+    "include/sparse_types.h": "798254579f8b9f0c377a8530b7ce30150e4586678bd01cf66515e74014f068f2",
+    "include/sparse_vector.h": "8dcf09b435f560e27589654d83031287a6def72d3a80e5e84424967c7f2bc339",
+    "include/sparse_version.h.in": "62820432405c56816af18d250945189f0ca3322425e5d81852e4457165a34e07",
+    "scripts/cholmod_pilot.c": "28e736f57087782459ca4afe9c8f00232b279764cdf85c4c6660062ede1fa50a",
+    "scripts/cholmod_pilot_csc.h": "50cd5925b74af82c3049bb76ebd3b59802b9224f0b07dad34301de8308dbe466",
+    "scripts/compare_idx_route_results.py": "ff71ec9ef6716b2a2fa0ba27ec175bfe96f055f4d3fa3c21b0fde1a8cd888777",
+    "src/sparse_alloc_internal.c": "0ff21775470ffb320e669359d8264763984c9437c84b0f90c0e59675508469d9",
+    "src/sparse_alloc_internal.h": "c70549eb1a190ebf434241deed4f6324be6050daff0ded9eafa165e8a4b24282",
+    "src/sparse_analysis.c": "9e9e2198dd7f29cfd02fef226fc99c14221ceda56f3df984259db21cb576368d",
+    "src/sparse_analysis_internal.h": "885bf0c5b1bbe3e1343d27a71e7ecc79e001e5013a949c12ac1ef59049682027",
+    "src/sparse_bicgstab_internal.h": "e54f8dafdbb942fd1ad29f3e7c587bb4f9be14b116035d97a0cfb25a8e5de20f",
+    "src/sparse_bidiag.c": "92caaf963f50e818ee03232862fa18075381ff5cd1571495c3887c0303861af2",
+    "src/sparse_chol_csc.c": "1b91c1080aeb744cde8ffab022acc920e99e9d5a432e61de15c5d958c932b22d",
+    "src/sparse_chol_csc_internal.h": "aadf067cb71d7eee4ddd692015a44fb462a736254087df46bf8943c7c07e0e94",
+    "src/sparse_chol_csc_supernodal.c": "61356337ed71c96d21db4be9ac12337b5690de06ba40ac72c3157a64e55bdd09",
+    "src/sparse_cholesky.c": "522461bb047a783d3c511307b740435a29560b5be9e81de153971eb0d4635f75",
+    "src/sparse_colamd.c": "6a544f521a9d5ebf70d45a87bd4ad01d05ad1444916437c4f6fb01b444af9617",
+    "src/sparse_colamd_internal.h": "69dea118355b91e2b9bd2f816c486784d4661595a256f9c26402eca4898de334",
+    "src/sparse_csr.c": "00f5aa357656019842da161029bbca3f96896f6e91ee187b6366dc84d8844b29",
+    "src/sparse_dense.c": "12c8ee1879e007cd537c09470d152aa259d2c125ede120a1e03351b9628d10b4",
+    "src/sparse_eigs.c": "2d1976e8c5069d990204de2e58f6323f711c01e7254d0f2d4c8c93f0ed40c9c8",
+    "src/sparse_eigs_dense_internal.c": "251cabd54d19022855eaf02a25a096623aa5be9157bb941f9f6d75404ddbe625",
+    "src/sparse_eigs_internal.h": "ca180bd813b5fc28aca1f1f458a45378de1eb13e38fe646a88ddea8bea85a7e4",
+    "src/sparse_eigs_lobpcg.c": "8246cd4318bf43c29cd7c191a009e04cc085bdadd6a4e806257e3c9210cccf91",
+    "src/sparse_eigs_selection_internal.c": "b79887e8cdb7d2acf8c5bd6044e75cf2ce7e2ad44c92268d1403c88000e10bbd",
+    "src/sparse_eigs_thick_restart.c": "1db72cf9c877f672ddf7c8112b6d89a0994b40f7ddfd96a8be66e6bb82a989cf",
+    "src/sparse_eigs_workspace_internal.c": "451cfd6833eb0c69699bc52864762504f5b25f87db32c3387d22bae2bf19af90",
+    "src/sparse_eigs_workspace_internal.h": "6ed7ede4d2b23fd1bdf7577c9064e2105106b4695baef2c66cb4ec5d8c94bcdd",
+    "src/sparse_errno_internal.h": "ead08c581d05bf53a5ec6b96653e20df0c81f06203f56b4205a89329d1dfd537",
+    "src/sparse_etree.c": "777dddea5407b8baab6270fa378851b88d0d74417cff7d30dc0e19456904f01b",
+    "src/sparse_factor_state_internal.c": "f46b2aa084e09a9b3cc9201efb3dbf67dc64306854949697d6f5934c255db547",
+    "src/sparse_graph.c": "58b2b0beb11c3487b53f9cca4785e5825ef2660d2dc8dbd7d43b24ec23cc6a5b",
+    "src/sparse_graph_bisect.c": "fa0f7fddaccf8e841c04e6d7865cd45d44a3bebe56986286a6c1bb96334db25b",
+    "src/sparse_graph_coarsen.c": "c4b0f622483d8efd94ef518add46d1efa46529cb6a741bfce0cbb52820a5fb1d",
+    "src/sparse_graph_core.c": "311e1bc296a195f7fd71c41a492a4670a50bbaa97ab01de22ab4d73648fc1473",
+    "src/sparse_graph_fm_buckets.h": "f8b696a1ad8e74c217efb18e40b35f16e9b8fc84b1041644228c91ebdb19c286",
+    "src/sparse_graph_internal.h": "8c7d9dd341d4c049c7ee3fd9e31ae892d918dce2704b7f4b9677d68e37e0f2f9",
+    "src/sparse_graph_refine.c": "184a936e2002888a900bee32dd51c0d4b376dea0945f85f0e65b2ad620a0d8aa",
+    "src/sparse_graph_separator.c": "8686d4fa52a6f77a7ba3d94931185f93d564757e4d62210db611f7ddc9dec4c1",
+    "src/sparse_ic.c": "fe5e1023aeb04c5394ec9c449f66d21ca3216f0c5942841a4351c4120d2b6dbd",
+    "src/sparse_ilu.c": "2ae4e23fd80d16dad0763bc2f77aa6f0da0b172eb6937d8d18df8e98affd739b",
+    "src/sparse_iterative.c": "38453b19cc2467bcd3efffb60be561e0b5b9b1643943cc32c111011a40cdaf90",
+    "src/sparse_iterative_block.c": "ae3029aa02707a3b9697536eec0ea59adc625ef2976cc7098f8a3f4726a98ff5",
+    "src/sparse_iterative_internal.h": "e1bf5c02204ebb2306c179c4b4e1caaafb90f145b8b2ddc772e4c6d3391bbc38",
+    "src/sparse_iterative_minres.c": "f77e079a145413972dfc1dad2f7dc102fec9479d5d5bd93965c348fe7ce17087",
+    "src/sparse_iterative_workspace_internal.c": "fac1f69e364aa51fc94118d6ab2ee6952fab1631e85cb7c1940a3b17cc14abc6",
+    "src/sparse_iterative_workspace_internal.h": "5a1e8fd070938af7f5098b0e3b85b18ff127de9e315b090b4d0e51825935fee2",
+    "src/sparse_ldlt.c": "4d3c1b30e569a0c36dc1dae057d29a6a912b03fc494123f40c4f3ff673022b26",
+    "src/sparse_ldlt_csc.c": "f266a43f43a59d02c643772c7789ed184784ae5e58d5899459beed0fd9f54147",
+    "src/sparse_ldlt_csc_internal.h": "578bdd90a6d9a0dd8fe36fbe483909ba0f8a4a3a87cc0034d86c63549d6e2dff",
+    "src/sparse_ldlt_csc_rowadj.c": "7fd754a914a0453e0ef806e3f1c1e523d84cb60051b954259c43b48ddb37326a",
+    "src/sparse_ldlt_csc_supernodal.c": "52edb9aa8bb62257179f233cab97f6d501ef6db755a7924c9572ce942daf68c7",
+    "src/sparse_ldlt_dense.c": "c13e9a17ca1cb53d1ce328d6106833c5488ab3699af807a5a17c3ebf0506ffab",
+    "src/sparse_lu.c": "8241c5ab61fc7eaf5060e6a8b0749f7e086e76fef1c0fc0c9eca8276abda129b",
+    "src/sparse_lu_csr.c": "e1240b1516d70b5967c1fc04c38a434fc407b372b8a1260ee60f911b20fc4b51",
+    "src/sparse_lu_csr_internal.h": "d54118ec1a4b44f12fc381ba0f46b16013db6b4a2438bf0d11d63a4c6e09155f",
+    "src/sparse_lu_csr_struct.c": "37977458a49828d56324d45aaa29ec7bfd078819cac74a06cb053b7b1b5ae093",
+    "src/sparse_matrix.c": "286766ef80ae2101f6cadaeedebdcf7dc566ff8232922ab69ca3c45daea01747",
+    "src/sparse_matrix_build_internal.c": "3d38f3ca3a08ef4cc008963cd3496ab9428e2b7c644c0a0035a1ce52147bbba6",
+    "src/sparse_matrix_internal.h": "0e2c6dd342900c9f4be0e9ea2c766d73ae22a7505a72b8820bb22653a8a8feaf",
+    "src/sparse_matrix_io.c": "b237f8d0d4e2c75544671163549d5f3a0550a71abfd3a732cfec6b3e060cf1df",
+    "src/sparse_matrix_state_internal.h": "3b96cef862da94becfec039be6281f6da68f0a492fa9302229ab73eef4f43770",
+    "src/sparse_qr.c": "b875ed909cb2eccc2079f730f758a5d492ba4929670481e5975d146715e95112",
+    "src/sparse_qr_householder.c": "852a0ee79aaf71fb98213df12bb8f2adc65089447ef93ad1d528bac225826baa",
+    "src/sparse_qr_internal.h": "d047d37d27b9cbf91d132095a51053abb62e87a26af068abbb1e6fbe778f6646",
+    "src/sparse_reorder.c": "22e26caa88eb08e3ca5b704277e65e7766572e487c964d7b8649fdf62ff90bf4",
+    "src/sparse_reorder_amd_qg.c": "7bc482cd873943b345a8683f15b765f6699b70b884f0bf230b0b1f9cddc7d3bd",
+    "src/sparse_reorder_amd_qg_internal.h": "8a84364212d823c42ca4b39f489282ba7b5faf304a873cc73e6cd8f0778f9acc",
+    "src/sparse_reorder_nd.c": "8eb9909f18cf3c479bb82186498d26a5a038eff989b7e67364fa655703a34086",
+    "src/sparse_reorder_nd_internal.h": "c6f3aac96c8d95717b23d39cbdb3e27d44e0be1b28bf23c733869eec0e612b8d",
+    "src/sparse_svd.c": "6635767940eeb7f6d4013ca56fdc6bb1ef0b4afa67c18b32f66a214133221b60",
+    "src/sparse_svd_internal.h": "01597e66d948f1ec75664b580d550a467efd8f477528324fea4cec5c872c19d7",
+    "src/sparse_svd_partial.c": "1cc13c976d80a88913d89e10b753364d1c23795cf6128f04c783dc5fcb8fb853",
+    "src/sparse_types.c": "6f6e2fc929ebaa1034bce9afe23b215fdf6b3999020dc0a5b9844f9e46029fbc",
+    "src/sparse_vector.c": "30e8bb780589110a59de13eccc9f32a822dc2be413b885e2be783dc4757252e0",
+    "tests/arithmetic_contract_fixture.h": "c4bb1dbe77527bfb545af5f83e940440c3e26c11b48b3b7756b59d41bf9a1f3b",
+    "tests/installed_idx_route_consumer/main.c": "b45503deae83b9600d6597fcc63c821433b050a6eacdb475c83af74aa9ca09d4",
+    "tests/smoke_test.c": "d1e04262ca1e8effee3edb3ef1f01a04ce568902f325b751b18e9a2353db10e8",
+    "tests/test_bicgstab.c": "ce9048edcbc5c23997a559508ec33f55669d324c43d072d64fe6e39c35103a32",
+    "tests/test_bicgstab_block.c": "6f4223219bfab31a507bdffda5f8fa80367783c96203efa39318111f8f4b5e0b",
+    "tests/test_bidiag.c": "e1ea25627848babf1a08a333636e00105d5f62ed56536f772c2d96a9d68850b5",
+    "tests/test_bidiag_helpers.h": "bd188c0939599ab2b99523f137be1796d604101b0d0e2f56adf12f3e224dfd7a",
+    "tests/test_block_solvers.c": "721df1fcb18f0017876f082e812d109dea04183cc82844febc5f99a7b0519665",
+    "tests/test_cg_block_contract_helpers.h": "11f2df5bc9de01da898964a06b2743ba8fc26635078c402ce74b44d300810414",
+    "tests/test_cg_contract_helpers.h": "ae040854749aa2923c142fe770c9275f36f9b10cd41a8f73f3b22c0f04103c8b",
+    "tests/test_cg_scale_mf_helpers.h": "b283b9cd8593b1c3b74a3297e8511f285c690fddf157397b9574e82750a54102",
+    "tests/test_chol_csc.c": "ef8db4b34c1a12e35483dc6ff755f04fdb3515943478878cb776291224fafa69",
+    "tests/test_chol_csc_bounds_helpers.h": "74792c0f5f251865dba73d8b2a2fe3e0ea117b6bccbcb396c940fd66ffaef1a8",
+    "tests/test_chol_csc_supernodal.c": "f8c8a7f35ae776992895f76f2861d2876f0a13a57819b990777fc5797dd8d2c1",
+    "tests/test_chol_csc_supernodal_helpers.h": "520c64472ebabe5a8e3a43752746bf986451ff1252487a545ea4dafb7a8217b3",
+    "tests/test_cholesky.c": "50ede01211a0ae11336af1a5c27144983435344be458696e2a7d733f3127d48c",
+    "tests/test_cholmod_pilot_csc.c": "0054a8ac9269f5f5144ca1484be3ebc8c508a64ebae2321795ca37ab81df04f4",
+    "tests/test_cmake_idx_width_functional.sh": "0e12667b31db77e435095a2e6fea806b7457dd6308f9a91b35a058c238077567",
+    "tests/test_colamd.c": "b95c59fbbf80ad013d1ac480bd24fa38590be6b9e745200fb24f60ba6241d51a",
+    "tests/test_cross_solver_oracle.c": "bc1d7875407ff1df75952be9d2220f18602976d0f83cc0748e7b9dabdb906e26",
+    "tests/test_csc_bounds_helpers.h": "b0466af5c30bc094938d5ae3154221f1715c3c033a9cd2f7f473a89ed76d6370",
+    "tests/test_csr.c": "8e0921b857104bb42725893f16715ffd48086d0339c68b7c21c53655caedb573",
+    "tests/test_dense.c": "ec802f1e869d5ef796fec9d04c3f992f7efc0db88ffffee6d628d40a83ff699a",
+    "tests/test_direct_csc_dispatch.c": "3144db05c5de2951bb4fe29f3cac2023801e742661871d087c2fe93318fc23d0",
+    "tests/test_direct_csc_regression.c": "1982edb4bc24038f3fc312306bb6dbad7e7c069c3da3b82161ad537c4ff0bbad",
+    "tests/test_direct_solver_helpers.h": "651ce959f465eab44e6d6ccdfba29e2ad7a6f0abd191810cc62ae53e4903425f",
+    "tests/test_edge_cases.c": "f2f64da637818909f3937da8c6935a0986b622856f08a61b05222898c626d3b9",
+    "tests/test_eigs.c": "fc3d9650bba9320dd3f5a676131c63add49baf145d1b49f592298d00d0807228",
+    "tests/test_eigs_lobpcg.c": "a5c98a86514b56f15edc16fbc71aca1e28b137497f62ab95e702777fd9ca675c",
+    "tests/test_eigs_thick_restart.c": "c717002a7e620697a5c7294a06c523f7229f119c162838852efe22b9ad4227ba",
+    "tests/test_etree.c": "51cd87f874ec7ee7a2ee82c2522ffc5e7a3b0866255e9b672dd100de031f4e6e",
+    "tests/test_framework.h": "7b3962ec5f52706d618b6ea678e106a2941a19ecd3a78e2d52f5ccd170774560",
+    "tests/test_framework_optin.c": "f1377cbc07995d3af3108c487387f1c6bebbfc298bb27627e378d670bcb4c1d9",
+    "tests/test_fuzz.c": "8c8f662ba6468082d1485501df3e79018bc888e10b2fb20832486cc1b9826609",
+    "tests/test_graph.c": "7568edaf48e4c73e3cda1274b527f5de66d948b80c7bac09171f612d4a12970c",
+    "tests/test_graph_fixtures.h": "b71c9bb4c2d1c183aead1c537eebcbedc71cdbd22ef0812a73582fe8bd9ac710",
+    "tests/test_graph_fm_buckets.c": "86a6a1217f1a8abb565026311c9853180eaa50d35bbfc1b927a074943ff77908",
+    "tests/test_ic.c": "bc4c19465c08fc484d8f41434cdfe25c524decb797ca613f1f7d7038a09232ea",
+    "tests/test_idx_route_corpus_helpers.h": "1deaf56a69f2916919af8fc66ddba5ea5028cc16c8587ebf916aa6bfbe87e83d",
+    "tests/test_idx_route_gate_registration.py": "2817687b364e7b081e7d1f4987b485c1b28404efb74cb7ccabc485dc8a8c24ed",
+    "tests/test_idx_route_helpers.h": "b64f4fbf6494b23700e4d1b97c2037281a3ebdc2f9f0612da09d2b2f35e248b8",
+    "tests/test_idx_route_oracle_helpers.h": "9addbe084e20c03628d27e407e4d8d0800ba06189b4332280340b8f8e6a8640b",
+    "tests/test_idx_width.c": "5f57e68d29032aab1c4a0955e264e9a4f7b39827dc7ef864b7e84fdad2348699",
+    "tests/test_idx_width_functional.c": "e73d6365d318ce2a8f19f2bb8d2dee8b9330a286ae195f0486c44b2637d8883c",
+    "tests/test_ilu.c": "fdaa5e3d16dede1e3638585dfa101c529dac85d8b403decd2f59c72938af253a",
+    "tests/test_installed_idx_route.py": "20088f8d754d8cd254a740532e72241b66af87241b44e7e683903d289e4666c7",
+    "tests/test_integration.c": "33d93fd825727afd18f29bdceef9c71392b090273e432571afc6cc065eef7789",
+    "tests/test_integration_fixtures.h": "35c96394b985a3f1d11d37bd35c9a1ec810e36fdb92440f56c2930354d03f4d8",
+    "tests/test_iterative.c": "4cef8fbcc6f676f8fbdcc72c8cd2d5521234a13b77e0a01a7945e9d06678a7e8",
+    "tests/test_iterative_handle_helpers.h": "a2470bf6b24faec7323497695d00fde004bf62a14df1a258149936f770a9f9bd",
+    "tests/test_known_matrices.c": "35f5f7866c92382322bdf1af16d025748a299a1a8fde916583c8db62fbd8449b",
+    "tests/test_ldlt.c": "b7a38290c0174fd8db63099ea2f46e1d646d2d3df853570a6ea6ee73bed5a20a",
+    "tests/test_ldlt_backend_dispatch.c": "5c5b8a414292fb55abfbe5bf171faff6974d04b9999556ac8ee6e7e8c65ba30b",
+    "tests/test_ldlt_csc.c": "a2af354ecb67ac273fedfb6de0037aefc8261fb9e9946d8aed3f7f9123b0bab2",
+    "tests/test_ldlt_csc_fixtures.h": "cf13e0cb1a4e85659c5715bf23e5ab10d257d6c3664aeabab7d29c63c716bca6",
+    "tests/test_ldlt_csc_native_parity_helpers.h": "ec4788ab7e2f57baaf3ddb85febe8db2543d27aed3851ef74e64445c627eceda",
+    "tests/test_ldlt_csc_oracle_helpers.h": "4b40f1a4c85b1b053ed23d50f3ac1d890d6f4ecd0317e47a1b0e0d5d361aeb3f",
+    "tests/test_ldlt_csc_supernode_helpers.h": "aa28bfe95a0a1a123b5550b5971aa3f7b58484ca2c7c987669432aba115251da",
+    "tests/test_lu_csr.c": "c3d47581f4c0c3c5823713bca06331910de63079fef2b76e2b16ef0c0d7a0425",
+    "tests/test_matmul.c": "b65b70893cd674d5df35755c82af2af1a24007b37e2772b929c58c2d11d260f0",
+    "tests/test_minres.c": "4a8349424b4c59544ae293188e2048dacb0db64d0930eac9d708da4ecb3c7aa0",
+    "tests/test_minres_breakdown_helpers.h": "f2b679adc96a96fc2ebc7813ba1d4258390eec520e13f6e250cfd89414748f5a",
+    "tests/test_minres_contract_helpers.h": "8a3578e02cf8e4ec63edd791f45c669ba8c84d302799bff0dd94719606497a12",
+    "tests/test_minres_handle_reuse_helpers.h": "e04b35c9ce59f7e5b5daf807bd308bd6cfe0c438d6dd412ff5eea5cb798bfe03",
+    "tests/test_minres_initialization_helpers.h": "cecfb4b27e665013ef81c64569277c7919e860672295b74d9d72a20887756e6f",
+    "tests/test_minres_lifecycle_helpers.h": "4849560a8eccef25cd819551445c2b03ecb7f344295f601cb69c676af526ac06",
+    "tests/test_minres_recurrence_helpers.h": "0dc36b73100d4fcecc195e565eb045acfee90dac8d4be620a8c600c991a919d5",
+    "tests/test_mm_metadata_helpers.h": "ebd70d2a2867967b59d15a4d95121ac23bf69a8980ea3e90260a99243f030162",
+    "tests/test_omp.c": "96b58ec11db5ce339014b7a37dbe06fa2cb69446e94ae50eb2b0ee85279092b5",
+    "tests/test_qr.c": "9db57371974d4939e0798ffe4fa2e020db22df9fb2c16f3a74a730607101d0a3",
+    "tests/test_qr_corpus.c": "03a360bce85fe90b7beb7177e5984201b760ab78016852db2d2a7d0f9928023b",
+    "tests/test_qr_external_ref_helpers.h": "864777d29c6e3c2d4424e6ccca29a80d5c12f7ed1952ef0ae1d95a1bb7f21483",
+    "tests/test_qr_helpers.h": "b3d73e1dde8da9c398f5d34ead80e9c5c323f3fa16f41c8d8d7af482de6828c6",
+    "tests/test_qr_solve.c": "4e87d3b029bf2efcfe6eff19b98f818b4b49dcb5d108089effe813c2cde78530",
+    "tests/test_reorder.c": "577c6e4903180a38dffd5d4f79808e90d0bddb6eee9b01cc0bd7f220557e9507",
+    "tests/test_reorder_amd_qg.c": "7579916e68289a3f70e50d189c5581832761c78a5e3cfe53ac58a250dee5cd75",
+    "tests/test_reorder_nd.c": "393e68b73f768624ed8008804f24281690d1d273778f9745fa4e4be4b2e1d630",
+    "tests/test_solver_helpers.h": "4b5a7b399e6b72f12733b64f46222055dda212c184b3adbb485659d68df7d0e8",
+    "tests/test_sparse_arith.c": "370d8292dc6acd64c649b032b90342f11c9600ef5247ba0b560640eb99389754",
+    "tests/test_sparse_io.c": "f2034e7c51282ce90cd0cf378b4acc7eb308fb8ab678130ad8392ec1cee54333",
+    "tests/test_sparse_lu.c": "56c101aac07537b565b7d41716a5f8d51b01e04a699ce7ce304ee0402857a666",
+    "tests/test_sparse_matrix.c": "f6ef5d1bb0aa76b6c61144f99e956f8bb83d7293ca3403c42be7242246d44b33",
+    "tests/test_sparse_vector.c": "d232206131ef60113927baf1a4947b3daeae739c47e4b9800d627950cdc7939e",
+    "tests/test_sprint10_integration.c": "956e30ccb4ee32e722010caf5db7702163eb808ed54904c251f66fccb7e2d436",
+    "tests/test_sprint11_integration.c": "d234a01a4b132f8b275bf8124d04b6e0ec061a4b056984b5e5aa32e09251c9f6",
+    "tests/test_sprint12_integration.c": "1f1ef37342720620198a2ecbbaaaec132dbe473a7c11e97af02af1b842b813f1",
+    "tests/test_sprint13_integration.c": "fe27069f6713a565449d7f57988cef9ff5b7b752822f5e1985b947f5767c95c5",
+    "tests/test_sprint29_integration.c": "33d4ad44143518a218aca7549d9d810d2870d0b9f646e442e944553661eff5d6",
+    "tests/test_sprint4_integration.c": "1499d0071abd7abf0847a5d140d6bda2b8e7b5e0d90660a6b9c60d636b57b0d4",
+    "tests/test_sprint5_integration.c": "15fc159604476aaf43ba25826454ec158b173dc49901bd57d69f803a02a0523a",
+    "tests/test_sprint6_integration.c": "9cea57abf672166cecf0c388a653b5d2ab9545512e2cddb82c9ded210b89f0b2",
+    "tests/test_sprint8_integration.c": "e6a73e2f69cef498ef977c880a88e83676acf15ec761d3117cb83a5dc76e3d58",
+    "tests/test_stagnation.c": "2e7c271c1af0250c41ed1dab8e4f1f8f6eb48683ceda8f0e695ef3f828b1486f",
+    "tests/test_suitesparse.c": "19026d67ff21a25bb6d282f343efc6f8e4d99e72cc33599888a4c9c5ad92713b",
+    "tests/test_svd.c": "633bdeb04c91f2eb82812802240a3d56731c0bd667bd384a7ca5c090a147663b",
+    "tests/test_svd_helpers.h": "c032d955466b84528ec623e977904065dc8ab5b10fc63b81c6848f1f9f0b4329",
+    "tests/test_svd_partial_corpus.c": "fa476688e347d91e3ce2db0012eebab3a8f4cc90cc77abba59ddb3893571dec2",
+    "tests/test_svd_partial_helpers.h": "35703dbe900b40f8b45284bdb29e5be5f1d61aaa844cd5da0206af05347306ad",
+    "tests/test_svd_partial_shared_helpers.h": "234f1abbc2283b6ed1431742311928b01347c4afe9daaf0dd0a2d559a9fa3f48",
+    "tests/test_svd_selected_helpers.h": "60fdce3b69a5d543af7d03792aff1321d2f0d9977bf59e064a35d0e75b28cb04",
+    "tests/test_thread_helpers.h": "b89a1e813150894b756c42d32c6c1714b360d8dfa63bc8908effc95780d60aa6",
+    "tests/test_threads.c": "0a4c2b053c910f7c19a398c42fc72c63c69958a56fcccf22bffecf23830ca70a",
+    "tests/test_windows_idx_route.py": "3ba9d07f3ea2914ad47844f04d052695a564f8a8eb158ab1465f33daeed20a16"
+  },
+  "hosts": {
+    "linux": {
+      "source_sha": "13020130b0a7fb0a9741c9148ce157f1ecbae070",
+      "run_id": 49959344796,
+      "run_attempt": 1,
+      "job_id": 153990447707,
+      "job_url": "https://github.com/jeffreyhorn/linalg_sparse_orthogonal/actions/runs/49959344796/job/153990447707",
+      "artifact_id": 17074095539,
+      "zip_sha256": "b5b946010a1713df9d57ef637bf72fd21aafb08b3d26ee2308004d30ec27b5dd",
+      "zip_members": 268,
+      "audit": "day14-linux-hosted-audit.json",
+      "audit_sha256": "149a681808e1c1f20267afda55e390220b8206ae1cf5df14a08168dfc160ddef",
+      "required_bounds_groups_per_width": 12
+    },
+    "macos": {
+      "source_sha": "13020130b0a7fb0a9741c9148ce157f1ecbae070",
+      "run_id": 49959344797,
+      "run_attempt": 1,
+      "job_id": 153990446967,
+      "job_url": "https://github.com/jeffreyhorn/linalg_sparse_orthogonal/actions/runs/49959344797/job/153990446967",
+      "artifact_id": 17071789308,
+      "zip_sha256": "8cbf29cbb1e3c1ef23226ff521932b45f5295e30e86de9d4762b24606ba442d9",
+      "zip_members": 268,
+      "audit": "day14-macos-hosted-audit.json",
+      "audit_sha256": "b10e88a3552829a3f150c884ac996c5ad187b957209ac165be7c45587a051871",
+      "required_bounds_groups_per_width": 12
+    },
+    "windows": {
+      "source_sha": "13020130b0a7fb0a9741c9148ce157f1ecbae070",
+      "run_id": 49959344805,
+      "run_attempt": 1,
+      "job_id": 153990446879,
+      "job_url": "https://github.com/jeffreyhorn/linalg_sparse_orthogonal/actions/runs/49959344805/job/153990446879",
+      "artifact_id": 17072972948,
+      "zip_sha256": "634bda472f446c3c7a0a01859b4432b42ae95eef262e0f61ab6c5122a34e0d07",
+      "zip_members": 245,
+      "audit": "day14-windows-hosted-audit.json",
+      "audit_sha256": "69c29dbb8b32c062c4f59b0fc8ee8489935bc0f7b19e8ecb7df1c1d595cdc0c1",
+      "required_bounds_groups_per_width": 12
+    }
+  },
+  "local_execution_identity": {
+    "head_before_publish": "7b8ff8c5c0325ef5db6c7eab0a53afca1032d401",
+    "checkpoint_input_sha256": {
+      "tests/test_mm_metadata_helpers.h": "ebd70d2a2867967b59d15a4d95121ac23bf69a8980ea3e90260a99243f030162",
+      "tests/test_sparse_io.c": "f2034e7c51282ce90cd0cf378b4acc7eb308fb8ab678130ad8392ec1cee54333",
+      "tests/test_idx_route_helpers.h": "b64f4fbf6494b23700e4d1b97c2037281a3ebdc2f9f0612da09d2b2f35e248b8",
+      "tests/test_cmake_idx_width_functional.sh": "0e12667b31db77e435095a2e6fea806b7457dd6308f9a91b35a058c238077567",
+      "tests/test_windows_idx_route.py": "3ba9d07f3ea2914ad47844f04d052695a564f8a8eb158ab1465f33daeed20a16",
+      "tests/test_idx_route_gate_registration.py": "2817687b364e7b081e7d1f4987b485c1b28404efb74cb7ccabc485dc8a8c24ed"
+    }
+  },
+  "cross_platform_comparisons": [
+    {
+      "width": 32,
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "max_solution_delta": 1.6200374375330284e-12
+    },
+    {
+      "width": 32,
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "max_solution_delta": 1.8474111129762605e-13
+    },
+    {
+      "width": 32,
+      "platforms": [
+        "macos",
+        "windows"
+      ],
+      "max_solution_delta": 1.7053025658242404e-12
+    },
+    {
+      "width": 64,
+      "platforms": [
+        "linux",
+        "macos"
+      ],
+      "max_solution_delta": 1.6200374375330284e-12
+    },
+    {
+      "width": 64,
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "max_solution_delta": 1.8474111129762605e-13
+    },
+    {
+      "width": 64,
+      "platforms": [
+        "macos",
+        "windows"
+      ],
+      "max_solution_delta": 1.7053025658242404e-12
+    }
+  ],
+  "local": {
+    "final-quality.log": {
+      "width": 32,
+      "functional_cases": 17,
+      "named_bounds_groups": 12,
+      "sha256": "590d9373bf1a9a56bc1fda17791faf02bd5d27b5592e3b983f3f1f1282ca78e8",
+      "independent_decimal_metrics": {
+        "sparse-general": {
+          "residual_inf": 3.9968028886505635e-15,
+          "scaled_backward": 9.294890438722241e-17,
+          "forward_inf": 8.881784197001252e-16,
+          "scale": 43.0
+        },
+        "symmetric-lower": {
+          "residual_inf": 3.9968028886505635e-15,
+          "scaled_backward": 9.294890438722241e-17,
+          "forward_inf": 8.881784197001252e-16,
+          "scale": 43.0
+        },
+        "symmetric-upper": {
+          "residual_inf": 3.9968028886505635e-15,
+          "scaled_backward": 9.294890438722241e-17,
+          "forward_inf": 8.881784197001252e-16,
+          "scale": 43.0
+        },
+        "integer-general": {
+          "residual_inf": 3.9968028886505635e-15,
+          "scaled_backward": 9.294890438722241e-17,
+          "forward_inf": 8.881784197001252e-16,
+          "scale": 43.0
+        },
+        "pattern-diagonal": {
+          "residual_inf": 0.0,
+          "scaled_backward": 0.0,
+          "forward_inf": 0.0,
+          "scale": 6.0
+        },
+        "diagonal-8": {
+          "residual_inf": 7.105427357601002e-15,
+          "scaled_backward": 4.9343245538895844e-17,
+          "forward_inf": 8.881784197001252e-16,
+          "scale": 144.0
+        },
+        "dense-4": {
+          "residual_inf": 1.7763568394002505e-15,
+          "scaled_backward": 3.416070845000482e-17,
+          "forward_inf": 2.220446049250313e-16,
+          "scale": 52.0
+        },
+        "banded-64": {
+          "residual_inf": 4.263256414560601e-14,
+          "scaled_backward": 7.388659297332065e-17,
+          "forward_inf": 1.4210854715202004e-14,
+          "scale": 577.0
+        },
+        "permuted": {
+          "residual_inf": 1.7763568394002505e-15,
+          "scaled_backward": 4.131062417209885e-17,
+          "forward_inf": 4.440892098500626e-16,
+          "scale": 43.0
+        },
+        "duplicate": {
+          "residual_inf": 3.9968028886505635e-15,
+          "scaled_backward": 9.294890438722241e-17,
+          "forward_inf": 8.881784197001252e-16,
+          "scale": 43.0
+        },
+        "final-zero": {
+          "residual_inf": 3.9968028886505635e-15,
+          "scaled_backward": 9.294890438722241e-17,
+          "forward_inf": 8.881784197001252e-16,
+          "scale": 43.0
+        },
+        "zero-rhs": {
+          "residual_inf": 0.0,
+          "scaled_backward": 0.0,
+          "forward_inf": 0.0,
+          "scale": 1.0
+        },
+        "nos4": {
+          "residual_inf": 1.2893952998638266e-14,
+          "scaled_backward": 1.3318587550635007e-16,
+          "forward_inf": 5.258016244624741e-13,
+          "scale": 96.81171482799994
+        }
+      }
+    },
+    "final-make-64.log": {
+      "width": 64,
+      "functional_cases": 17,
+      "named_bounds_groups": 12,
+      "sha256": "053e081a67af6f99913c002aab7703706fdc56da9006b261a51b8e28e1f45c3e",
+      "independent_decimal_metrics": {
+        "sparse-general": {
+          "residual_inf": 3.9968028886505635e-15,
+          "scaled_backward": 9.294890438722241e-17,
+          "forward_inf": 8.881784197001252e-16,
+          "scale": 43.0
+        },
+        "symmetric-lower": {
+          "residual_inf": 3.9968028886505635e-15,
+          "scaled_backward": 9.294890438722241e-17,
+          "forward_inf": 8.881784197001252e-16,
+          "scale": 43.0
+        },
+        "symmetric-upper": {
+          "residual_inf": 3.9968028886505635e-15,
+          "scaled_backward": 9.294890438722241e-17,
+          "forward_inf": 8.881784197001252e-16,
+          "scale": 43.0
+        },
+        "integer-general": {
+          "residual_inf": 3.9968028886505635e-15,
+          "scaled_backward": 9.294890438722241e-17,
+          "forward_inf": 8.881784197001252e-16,
+          "scale": 43.0
+        },
+        "pattern-diagonal": {
+          "residual_inf": 0.0,
+          "scaled_backward": 0.0,
+          "forward_inf": 0.0,
+          "scale": 6.0
+        },
+        "diagonal-8": {
+          "residual_inf": 7.105427357601002e-15,
+          "scaled_backward": 4.9343245538895844e-17,
+          "forward_inf": 8.881784197001252e-16,
+          "scale": 144.0
+        },
+        "dense-4": {
+          "residual_inf": 1.7763568394002505e-15,
+          "scaled_backward": 3.416070845000482e-17,
+          "forward_inf": 2.220446049250313e-16,
+          "scale": 52.0
+        },
+        "banded-64": {
+          "residual_inf": 4.263256414560601e-14,
+          "scaled_backward": 7.388659297332065e-17,
+          "forward_inf": 1.4210854715202004e-14,
+          "scale": 577.0
+        },
+        "permuted": {
+          "residual_inf": 1.7763568394002505e-15,
+          "scaled_backward": 4.131062417209885e-17,
+          "forward_inf": 4.440892098500626e-16,
+          "scale": 43.0
+        },
+        "duplicate": {
+          "residual_inf": 3.9968028886505635e-15,
+          "scaled_backward": 9.294890438722241e-17,
+          "forward_inf": 8.881784197001252e-16,
+          "scale": 43.0
+        },
+        "final-zero": {
+          "residual_inf": 3.9968028886505635e-15,
+          "scaled_backward": 9.294890438722241e-17,
+          "forward_inf": 8.881784197001252e-16,
+          "scale": 43.0
+        },
+        "zero-rhs": {
+          "residual_inf": 0.0,
+          "scaled_backward": 0.0,
+          "forward_inf": 0.0,
+          "scale": 1.0
+        },
+        "nos4": {
+          "residual_inf": 1.2893952998638266e-14,
+          "scaled_backward": 1.3318587550635007e-16,
+          "forward_inf": 5.258016244624741e-13,
+          "scale": 96.81171482799994
+        }
+      }
+    },
+    "final-sanitize-32.log": {
+      "width": 32,
+      "functional_cases": 17,
+      "named_bounds_groups": 12,
+      "sha256": "8f06b7ffbde6b000355a90ae99b179595ced29d1aef45eb80dc0246c9730d524",
+      "independent_decimal_metrics": {
+        "sparse-general": {
+          "residual_inf": 3.9968028886505635e-15,
+          "scaled_backward": 9.294890438722241e-17,
+          "forward_inf": 8.881784197001252e-16,
+          "scale": 43.0
+        },
+        "symmetric-lower": {
+          "residual_inf": 3.9968028886505635e-15,
+          "scaled_backward": 9.294890438722241e-17,
+          "forward_inf": 8.881784197001252e-16,
+          "scale": 43.0
+        },
+        "symmetric-upper": {
+          "residual_inf": 3.9968028886505635e-15,
+          "scaled_backward": 9.294890438722241e-17,
+          "forward_inf": 8.881784197001252e-16,
+          "scale": 43.0
+        },
+        "integer-general": {
+          "residual_inf": 3.9968028886505635e-15,
+          "scaled_backward": 9.294890438722241e-17,
+          "forward_inf": 8.881784197001252e-16,
+          "scale": 43.0
+        },
+        "pattern-diagonal": {
+          "residual_inf": 0.0,
+          "scaled_backward": 0.0,
+          "forward_inf": 0.0,
+          "scale": 6.0
+        },
+        "diagonal-8": {
+          "residual_inf": 7.105427357601002e-15,
+          "scaled_backward": 4.9343245538895844e-17,
+          "forward_inf": 8.881784197001252e-16,
+          "scale": 144.0
+        },
+        "dense-4": {
+          "residual_inf": 1.7763568394002505e-15,
+          "scaled_backward": 3.416070845000482e-17,
+          "forward_inf": 2.220446049250313e-16,
+          "scale": 52.0
+        },
+        "banded-64": {
+          "residual_inf": 4.263256414560601e-14,
+          "scaled_backward": 7.388659297332065e-17,
+          "forward_inf": 1.4210854715202004e-14,
+          "scale": 577.0
+        },
+        "permuted": {
+          "residual_inf": 1.7763568394002505e-15,
+          "scaled_backward": 4.131062417209885e-17,
+          "forward_inf": 4.440892098500626e-16,
+          "scale": 43.0
+        },
+        "duplicate": {
+          "residual_inf": 3.9968028886505635e-15,
+          "scaled_backward": 9.294890438722241e-17,
+          "forward_inf": 8.881784197001252e-16,
+          "scale": 43.0
+        },
+        "final-zero": {
+          "residual_inf": 3.9968028886505635e-15,
+          "scaled_backward": 9.294890438722241e-17,
+          "forward_inf": 8.881784197001252e-16,
+          "scale": 43.0
+        },
+        "zero-rhs": {
+          "residual_inf": 0.0,
+          "scaled_backward": 0.0,
+          "forward_inf": 0.0,
+          "scale": 1.0
+        },
+        "nos4": {
+          "residual_inf": 1.2893952998638266e-14,
+          "scaled_backward": 1.3318587550635007e-16,
+          "forward_inf": 5.258016244624741e-13,
+          "scale": 96.81171482799994
+        }
+      },
+      "effective_compile_commands": {
+        "sparse_types.c": [
+          "/usr/bin/cc",
+          "-DSPARSE_IDX_BITS=32",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/src",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day13-sanitize-32/include",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/include",
+          "-O1",
+          "-g",
+          "-fno-sanitize-recover=all",
+          "-g",
+          "-std=c11",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Wshadow",
+          "-Wconversion",
+          "-Wdouble-promotion",
+          "-Wformat=2",
+          "-Wno-unused-parameter",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-o",
+          "CMakeFiles/sparse_lu_ortho.dir/src/sparse_types.c.o",
+          "-c",
+          "/Users/jeff/experiments/linalg_sparse_orthogonal/src/sparse_types.c"
+        ],
+        "test_idx_width_functional.c": [
+          "/usr/bin/cc",
+          "-DSPARSE_IDX_BITS=32",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/tests",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/src",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day13-sanitize-32/include",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/include",
+          "-O1",
+          "-g",
+          "-fno-sanitize-recover=all",
+          "-g",
+          "-std=c11",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Wshadow",
+          "-Wconversion",
+          "-Wdouble-promotion",
+          "-Wformat=2",
+          "-Wno-unused-parameter",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-o",
+          "CMakeFiles/test_idx_width_functional.dir/tests/test_idx_width_functional.c.o",
+          "-c",
+          "/Users/jeff/experiments/linalg_sparse_orthogonal/tests/test_idx_width_functional.c"
+        ],
+        "test_sparse_io.c": [
+          "/usr/bin/cc",
+          "-DSPARSE_IDX_BITS=32",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/tests",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/src",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day13-sanitize-32/include",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/include",
+          "-O1",
+          "-g",
+          "-fno-sanitize-recover=all",
+          "-g",
+          "-std=c11",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Wshadow",
+          "-Wconversion",
+          "-Wdouble-promotion",
+          "-Wformat=2",
+          "-Wno-unused-parameter",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-o",
+          "CMakeFiles/test_sparse_io.dir/tests/test_sparse_io.c.o",
+          "-c",
+          "/Users/jeff/experiments/linalg_sparse_orthogonal/tests/test_sparse_io.c"
+        ],
+        "test_csr.c": [
+          "/usr/bin/cc",
+          "-DSPARSE_IDX_BITS=32",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/tests",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/src",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day13-sanitize-32/include",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/include",
+          "-O1",
+          "-g",
+          "-fno-sanitize-recover=all",
+          "-g",
+          "-std=c11",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Wshadow",
+          "-Wconversion",
+          "-Wdouble-promotion",
+          "-Wformat=2",
+          "-Wno-unused-parameter",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-o",
+          "CMakeFiles/test_csr.dir/tests/test_csr.c.o",
+          "-c",
+          "/Users/jeff/experiments/linalg_sparse_orthogonal/tests/test_csr.c"
+        ],
+        "test_chol_csc.c": [
+          "/usr/bin/cc",
+          "-DSPARSE_IDX_BITS=32",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/tests",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/src",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day13-sanitize-32/include",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/include",
+          "-O1",
+          "-g",
+          "-fno-sanitize-recover=all",
+          "-g",
+          "-std=c11",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Wshadow",
+          "-Wconversion",
+          "-Wdouble-promotion",
+          "-Wformat=2",
+          "-Wno-unused-parameter",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-o",
+          "CMakeFiles/test_chol_csc.dir/tests/test_chol_csc.c.o",
+          "-c",
+          "/Users/jeff/experiments/linalg_sparse_orthogonal/tests/test_chol_csc.c"
+        ]
+      }
+    },
+    "final-sanitize-64.log": {
+      "width": 64,
+      "functional_cases": 17,
+      "named_bounds_groups": 12,
+      "sha256": "738ad500be8bb2325d3223247c2ad9c5471786681251054ced02ac85791f751a",
+      "independent_decimal_metrics": {
+        "sparse-general": {
+          "residual_inf": 3.9968028886505635e-15,
+          "scaled_backward": 9.294890438722241e-17,
+          "forward_inf": 8.881784197001252e-16,
+          "scale": 43.0
+        },
+        "symmetric-lower": {
+          "residual_inf": 3.9968028886505635e-15,
+          "scaled_backward": 9.294890438722241e-17,
+          "forward_inf": 8.881784197001252e-16,
+          "scale": 43.0
+        },
+        "symmetric-upper": {
+          "residual_inf": 3.9968028886505635e-15,
+          "scaled_backward": 9.294890438722241e-17,
+          "forward_inf": 8.881784197001252e-16,
+          "scale": 43.0
+        },
+        "integer-general": {
+          "residual_inf": 3.9968028886505635e-15,
+          "scaled_backward": 9.294890438722241e-17,
+          "forward_inf": 8.881784197001252e-16,
+          "scale": 43.0
+        },
+        "pattern-diagonal": {
+          "residual_inf": 0.0,
+          "scaled_backward": 0.0,
+          "forward_inf": 0.0,
+          "scale": 6.0
+        },
+        "diagonal-8": {
+          "residual_inf": 7.105427357601002e-15,
+          "scaled_backward": 4.9343245538895844e-17,
+          "forward_inf": 8.881784197001252e-16,
+          "scale": 144.0
+        },
+        "dense-4": {
+          "residual_inf": 1.7763568394002505e-15,
+          "scaled_backward": 3.416070845000482e-17,
+          "forward_inf": 2.220446049250313e-16,
+          "scale": 52.0
+        },
+        "banded-64": {
+          "residual_inf": 4.263256414560601e-14,
+          "scaled_backward": 7.388659297332065e-17,
+          "forward_inf": 1.4210854715202004e-14,
+          "scale": 577.0
+        },
+        "permuted": {
+          "residual_inf": 1.7763568394002505e-15,
+          "scaled_backward": 4.131062417209885e-17,
+          "forward_inf": 4.440892098500626e-16,
+          "scale": 43.0
+        },
+        "duplicate": {
+          "residual_inf": 3.9968028886505635e-15,
+          "scaled_backward": 9.294890438722241e-17,
+          "forward_inf": 8.881784197001252e-16,
+          "scale": 43.0
+        },
+        "final-zero": {
+          "residual_inf": 3.9968028886505635e-15,
+          "scaled_backward": 9.294890438722241e-17,
+          "forward_inf": 8.881784197001252e-16,
+          "scale": 43.0
+        },
+        "zero-rhs": {
+          "residual_inf": 0.0,
+          "scaled_backward": 0.0,
+          "forward_inf": 0.0,
+          "scale": 1.0
+        },
+        "nos4": {
+          "residual_inf": 1.2893952998638266e-14,
+          "scaled_backward": 1.3318587550635007e-16,
+          "forward_inf": 5.258016244624741e-13,
+          "scale": 96.81171482799994
+        }
+      },
+      "effective_compile_commands": {
+        "sparse_types.c": [
+          "/usr/bin/cc",
+          "-DSPARSE_IDX_BITS=64",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/src",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day13-sanitize-64/include",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/include",
+          "-O1",
+          "-g",
+          "-fno-sanitize-recover=all",
+          "-g",
+          "-std=c11",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Wshadow",
+          "-Wconversion",
+          "-Wdouble-promotion",
+          "-Wformat=2",
+          "-Wno-unused-parameter",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-o",
+          "CMakeFiles/sparse_lu_ortho.dir/src/sparse_types.c.o",
+          "-c",
+          "/Users/jeff/experiments/linalg_sparse_orthogonal/src/sparse_types.c"
+        ],
+        "test_idx_width_functional.c": [
+          "/usr/bin/cc",
+          "-DSPARSE_IDX_BITS=64",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/tests",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/src",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day13-sanitize-64/include",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/include",
+          "-O1",
+          "-g",
+          "-fno-sanitize-recover=all",
+          "-g",
+          "-std=c11",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Wshadow",
+          "-Wconversion",
+          "-Wdouble-promotion",
+          "-Wformat=2",
+          "-Wno-unused-parameter",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-o",
+          "CMakeFiles/test_idx_width_functional.dir/tests/test_idx_width_functional.c.o",
+          "-c",
+          "/Users/jeff/experiments/linalg_sparse_orthogonal/tests/test_idx_width_functional.c"
+        ],
+        "test_sparse_io.c": [
+          "/usr/bin/cc",
+          "-DSPARSE_IDX_BITS=64",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/tests",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/src",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day13-sanitize-64/include",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/include",
+          "-O1",
+          "-g",
+          "-fno-sanitize-recover=all",
+          "-g",
+          "-std=c11",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Wshadow",
+          "-Wconversion",
+          "-Wdouble-promotion",
+          "-Wformat=2",
+          "-Wno-unused-parameter",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-o",
+          "CMakeFiles/test_sparse_io.dir/tests/test_sparse_io.c.o",
+          "-c",
+          "/Users/jeff/experiments/linalg_sparse_orthogonal/tests/test_sparse_io.c"
+        ],
+        "test_csr.c": [
+          "/usr/bin/cc",
+          "-DSPARSE_IDX_BITS=64",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/tests",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/src",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day13-sanitize-64/include",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/include",
+          "-O1",
+          "-g",
+          "-fno-sanitize-recover=all",
+          "-g",
+          "-std=c11",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Wshadow",
+          "-Wconversion",
+          "-Wdouble-promotion",
+          "-Wformat=2",
+          "-Wno-unused-parameter",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-o",
+          "CMakeFiles/test_csr.dir/tests/test_csr.c.o",
+          "-c",
+          "/Users/jeff/experiments/linalg_sparse_orthogonal/tests/test_csr.c"
+        ],
+        "test_chol_csc.c": [
+          "/usr/bin/cc",
+          "-DSPARSE_IDX_BITS=64",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/tests",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/src",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day13-sanitize-64/include",
+          "-I/Users/jeff/experiments/linalg_sparse_orthogonal/include",
+          "-O1",
+          "-g",
+          "-fno-sanitize-recover=all",
+          "-g",
+          "-std=c11",
+          "-Wall",
+          "-Wextra",
+          "-Wpedantic",
+          "-Wshadow",
+          "-Wconversion",
+          "-Wdouble-promotion",
+          "-Wformat=2",
+          "-Wno-unused-parameter",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "-o",
+          "CMakeFiles/test_chol_csc.dir/tests/test_chol_csc.c.o",
+          "-c",
+          "/Users/jeff/experiments/linalg_sparse_orthogonal/tests/test_chol_csc.c"
+        ]
+      }
+    }
+  },
+  "make_owners": [
+    "test_sparse_matrix",
+    "test_idx_width",
+    "test_idx_width_functional",
+    "test_sparse_lu",
+    "test_sparse_io",
+    "test_known_matrices",
+    "test_sparse_vector",
+    "test_edge_cases",
+    "test_integration",
+    "test_sparse_arith",
+    "test_suitesparse",
+    "test_reorder",
+    "test_cholesky",
+    "test_csr",
+    "test_matmul",
+    "test_cholmod_pilot_csc",
+    "test_threads",
+    "test_sprint4_integration",
+    "test_iterative",
+    "test_ilu",
+    "test_omp",
+    "test_sprint5_integration",
+    "test_qr",
+    "test_qr_corpus",
+    "test_qr_solve",
+    "test_sprint6_integration",
+    "test_dense",
+    "test_bidiag",
+    "test_svd",
+    "test_svd_partial_corpus",
+    "test_sprint8_integration",
+    "test_fuzz",
+    "test_lu_csr",
+    "test_block_solvers",
+    "test_sprint10_integration",
+    "test_sprint11_integration",
+    "test_ldlt",
+    "test_sprint12_integration",
+    "test_ic",
+    "test_minres",
+    "test_sprint13_integration",
+    "test_etree",
+    "test_colamd",
+    "test_bicgstab",
+    "test_bicgstab_block",
+    "test_cross_solver_oracle",
+    "test_stagnation",
+    "test_chol_csc",
+    "test_chol_csc_supernodal",
+    "test_ldlt_csc",
+    "test_direct_csc_dispatch",
+    "test_direct_csc_regression",
+    "test_ldlt_backend_dispatch",
+    "test_sprint29_integration",
+    "test_eigs",
+    "test_eigs_thick_restart",
+    "test_eigs_lobpcg",
+    "test_graph",
+    "test_graph_fm_buckets",
+    "test_framework_optin",
+    "test_reorder_nd",
+    "test_reorder_amd_qg"
+  ],
+  "reviewed_ctest_count": 69,
+  "relocation": {
+    "result": "PASS",
+    "scope": "connected CMake imported-target route after prefix move; no pkg-config relocation claim",
+    "records": [
+      {
+        "width": 32,
+        "result": "PASS",
+        "original_prefix_absent_during_execution": true,
+        "relocated_prefix": "/private/tmp/s231-day14-installed/relocated prefix 32",
+        "archive_sha256": "0743cb856dfddb6eaf85d8219c3a12216aa73e2f9e24ffd9a4a3d4b0663aebbc",
+        "numerical": {
+          "width": "32",
+          "header": "32",
+          "archive": "32",
+          "version": "2.2.0",
+          "csc": "1",
+          "residual": 3.9968028886505635e-15,
+          "forward": 8.881784197001252e-16,
+          "backward": 9.294890438722241e-17
+        },
+        "link_command": "/usr/bin/cc -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/installed_route.dir/main.c.o -o installed_route  \"/private/tmp/s231-day14-installed/relocated prefix 32/lib/libsparse_lu_ortho.a\" -lm\n",
+        "run_log_sha256": "6d6c7e627af058301d713ffcfd21c9a9b566627cba1376513697a8c95135850f"
+      },
+      {
+        "width": 64,
+        "result": "PASS",
+        "original_prefix_absent_during_execution": true,
+        "relocated_prefix": "/private/tmp/s231-day14-installed/relocated prefix 64",
+        "archive_sha256": "1cb117976fb565b626ba08447c33c741b774d041129ea7e5fc099f1f46851aa0",
+        "numerical": {
+          "width": "64",
+          "header": "64",
+          "archive": "64",
+          "version": "2.2.0",
+          "csc": "1",
+          "residual": 3.9968028886505635e-15,
+          "forward": 8.881784197001252e-16,
+          "backward": 9.294890438722241e-17
+        },
+        "link_command": "/usr/bin/cc -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/installed_route.dir/main.c.o -o installed_route  \"/private/tmp/s231-day14-installed/relocated prefix 64/lib/libsparse_lu_ortho.a\" -lm\n",
+        "run_log_sha256": "65e94a938bfd93e179052ce53e73151f48a620d065d5e1e4bb83fecfc8ad3f5d"
+      }
+    ]
+  },
+  "leak_detection": "UNAVAILABLE on local Apple runtime; detect_leaks=0, no leak-detector claim",
+  "local_receipt_sha256": {
+    "cmake-parity.log": "47b0f67cd46b552b45f46326331ef49a3e70f5437ed378c90c1cb66b61cbdb77",
+    "docs-check.log": "b0a03b1431b490f2cc288bea93f7ef8fc58a6ecee58550eb034e2498dd330d89",
+    "final-cmake-parity.log": "5a18fafde7ed8d07817d811528b4436047cf844be27fe663b7fedc8a45d1d4b5",
+    "final-make-64.log": "053e081a67af6f99913c002aab7703706fdc56da9006b261a51b8e28e1f45c3e",
+    "final-normal-make-32-config.tsv": "189e1bb4a9361d82d786040fc8421f3ac59146b518f897fc7413a33cc872dd03",
+    "final-normal-make-64-config.tsv": "8e6770b6c78043030b33dcdf102bf004202458e60aa65a69cdc4406bb09ba90d",
+    "final-quality.log": "590d9373bf1a9a56bc1fda17791faf02bd5d27b5592e3b983f3f1f1282ca78e8",
+    "final-registration.log": "cfa3fe37168502addbf6359be15dddd59d12832736a268a62d419ce88d923f41",
+    "final-sanitize-32-cache.txt": "ff71dec9e505f3004ffc0a5998c6e8e560f2a9bcf3b7a3862be7d647e3fd02bc",
+    "final-sanitize-32-compile_commands.json": "a75e6ae57e291e6f1510cf50dfa7ac5309a62ccfcfe9bda6de7451f089b1aac4",
+    "final-sanitize-32-runtime.txt": "7509faba026d6ca0ff55725f7577afdb55d5c66ceb32ca79636b7aed4a69ea8b",
+    "final-sanitize-32.log": "8f06b7ffbde6b000355a90ae99b179595ced29d1aef45eb80dc0246c9730d524",
+    "final-sanitize-64-cache.txt": "5a0627be5c5d5a25b37f11eb652ea95b525be98153a0526019272fedd94121f2",
+    "final-sanitize-64-compile_commands.json": "cab8e70decf3f42fe702122e5988edc7b2719c1caa2f0a30a73139dc73f02daf",
+    "final-sanitize-64-runtime.txt": "0f640e1af64bb042aab78aef41cb56e8b3ee88169145e8e527454315a48e17b4",
+    "final-sanitize-64.log": "738ad500be8bb2325d3223247c2ad9c5471786681251054ced02ac85791f751a",
+    "format-check.log": "357cd244c675a4b1ebce91143838909d3296cd90ec9d195b7d571516d7bbbb9c",
+    "guards.log": "01671889565c536cab11304710312e9fb9d5f264f6779046d4b520ddc1060ecb",
+    "installed.log": "a9584d993345b819aa3abfa13f5e2db035e819429f71f174cf7d742d5c486796",
+    "load-64.log": "4c01ce937ed4322dd50e777f188778be1c9c28038d7ddf1028124c081dd6d317",
+    "local-only.log": "1fef19156ed54caab1d5f788bd4c629f210495e87d2593a55a1ec4388e8a6f8c",
+    "make-64.log": "f4785fff9dddf75d9e72ce73f232ecc1354658c20098d6dc0eb4b9a7a2564bc9",
+    "prepublish-inputs.json": "20de42eafce2e024bd836e99e84fa363c66f32285070384e2c147c7d1eb04672",
+    "quality.log": "cd65be531fe9a89b46c5dbb724cb913c4ecf9ad57b30d2f37295d0f5916f8c37",
+    "relocation-32.log": "6d6c7e627af058301d713ffcfd21c9a9b566627cba1376513697a8c95135850f",
+    "relocation-64.log": "65e94a938bfd93e179052ce53e73151f48a620d065d5e1e4bb83fecfc8ad3f5d",
+    "relocation.json": "a3945ff99cb9493c429cd4fde50dfca9e58bda191df4f2c5a2eeaea50c31fb99",
+    "sanitize-32.log": "71d54e2ca0d5d8ef57ee03841f87e802b39cf584c792e2ec7f154b948a68cba0",
+    "sanitize-64.log": "8aaf17ec47afd7cf76a7bea39063aee4f218bb88f9b605e1e81e2a501d9d6e0d",
+    "static-package.log": "9738701a9cfb33ca373dae346a59fc2e37016d014aff68aecead9ab431d1718b",
+    "superseded-source-control.log": "8676cd49a3cedb604b2ec2af29d60239ddd4d81a59f8d7c52a5c9d6fd7f699a3",
+    "support-docs.log": "62be2a570e20eaf80747515e0322df278a7a4ba6043f4c738c39eb8d9428b2e3",
+    "windows-doc-boundaries.log": "ece021434dda60e44f810b6262d603cb3048aec67dd7201b5931306c7571f671",
+    "workflow-policy.log": "db8fa1eadd9dd7345509b5f39ec734690910428cf29f1834055b9a538f3ddb89"
+  },
+  "limits": [
+    "No full idx64 or full sanitized suite claim.",
+    "No practical matrix beyond 32-bit capacity or all-algorithm width claim.",
+    "No Windows Make/pkg-config execution, shared ABI or performance claim.",
+    "Binaries omitted from hosted compact receipts; independent decimal checks use printed functional vectors.",
+    "Candidate source is pinned above; later runtime/build/fixture/consumer edits require refreshed evidence."
+  ],
+  "reported_framework_skips": [
+    {
+      "owner": "test_framework_optin",
+      "count": 3
+    },
+    {
+      "owner": "test_reorder_nd",
+      "count": 1
+    }
+  ]
+}

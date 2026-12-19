@@ -1,0 +1,205 @@
+{
+  "protocol": "s231-route-parity-v1",
+  "result": "PASS",
+  "positive_cases": 13,
+  "negative_cases": 4,
+  "cases": [
+    {
+      "case": "sparse-general",
+      "nnz": 12,
+      "csc_signature": "3aa884b5c803d539",
+      "factor_status": 0,
+      "max_solution_delta": 0,
+      "residual32": 3.9968028886505635e-15,
+      "residual64": 3.9968028886505635e-15,
+      "backward32": 9.294890438722241e-17,
+      "backward64": 9.294890438722241e-17,
+      "forward32": 8.881784197001252e-16,
+      "forward64": 8.881784197001252e-16
+    },
+    {
+      "case": "symmetric-lower",
+      "nnz": 12,
+      "csc_signature": "3aa884b5c803d539",
+      "factor_status": 0,
+      "max_solution_delta": 0,
+      "residual32": 3.9968028886505635e-15,
+      "residual64": 3.9968028886505635e-15,
+      "backward32": 9.294890438722241e-17,
+      "backward64": 9.294890438722241e-17,
+      "forward32": 8.881784197001252e-16,
+      "forward64": 8.881784197001252e-16
+    },
+    {
+      "case": "symmetric-upper",
+      "nnz": 12,
+      "csc_signature": "3aa884b5c803d539",
+      "factor_status": 0,
+      "max_solution_delta": 0,
+      "residual32": 3.9968028886505635e-15,
+      "residual64": 3.9968028886505635e-15,
+      "backward32": 9.294890438722241e-17,
+      "backward64": 9.294890438722241e-17,
+      "forward32": 8.881784197001252e-16,
+      "forward64": 8.881784197001252e-16
+    },
+    {
+      "case": "integer-general",
+      "nnz": 12,
+      "csc_signature": "3aa884b5c803d539",
+      "factor_status": 0,
+      "max_solution_delta": 0,
+      "residual32": 3.9968028886505635e-15,
+      "residual64": 3.9968028886505635e-15,
+      "backward32": 9.294890438722241e-17,
+      "backward64": 9.294890438722241e-17,
+      "forward32": 8.881784197001252e-16,
+      "forward64": 8.881784197001252e-16
+    },
+    {
+      "case": "pattern-diagonal",
+      "nnz": 4,
+      "csc_signature": "56e54f044f0bb0e9",
+      "factor_status": 0,
+      "max_solution_delta": 0,
+      "residual32": 0,
+      "residual64": 0,
+      "backward32": 0,
+      "backward64": 0,
+      "forward32": 0,
+      "forward64": 0
+    },
+    {
+      "case": "diagonal-8",
+      "nnz": 8,
+      "csc_signature": "eec4c82ca7c363cf",
+      "factor_status": 0,
+      "max_solution_delta": 0,
+      "residual32": 7.105427357601002e-15,
+      "residual64": 7.105427357601002e-15,
+      "backward32": 4.9343245538895844e-17,
+      "backward64": 4.9343245538895844e-17,
+      "forward32": 8.881784197001252e-16,
+      "forward64": 8.881784197001252e-16
+    },
+    {
+      "case": "dense-4",
+      "nnz": 16,
+      "csc_signature": "913c5a83b52427a1",
+      "factor_status": 0,
+      "max_solution_delta": 0,
+      "residual32": 1.7763568394002505e-15,
+      "residual64": 1.7763568394002505e-15,
+      "backward32": 3.416070845000482e-17,
+      "backward64": 3.416070845000482e-17,
+      "forward32": 2.220446049250313e-16,
+      "forward64": 2.220446049250313e-16
+    },
+    {
+      "case": "banded-64",
+      "nnz": 190,
+      "csc_signature": "301be674ea40c9e1",
+      "factor_status": 0,
+      "max_solution_delta": 0,
+      "residual32": 4.263256414560601e-14,
+      "residual64": 4.263256414560601e-14,
+      "backward32": 7.388659297332065e-17,
+      "backward64": 7.388659297332065e-17,
+      "forward32": 1.4210854715202004e-14,
+      "forward64": 1.4210854715202004e-14
+    },
+    {
+      "case": "permuted",
+      "nnz": 12,
+      "csc_signature": "37089ec41ba9ed8d",
+      "factor_status": 0,
+      "max_solution_delta": 0,
+      "residual32": 1.7763568394002505e-15,
+      "residual64": 1.7763568394002505e-15,
+      "backward32": 4.131062417209885e-17,
+      "backward64": 4.131062417209885e-17,
+      "forward32": 4.440892098500626e-16,
+      "forward64": 4.440892098500626e-16
+    },
+    {
+      "case": "duplicate",
+      "nnz": 12,
+      "csc_signature": "3aa884b5c803d539",
+      "factor_status": 0,
+      "max_solution_delta": 0,
+      "residual32": 3.9968028886505635e-15,
+      "residual64": 3.9968028886505635e-15,
+      "backward32": 9.294890438722241e-17,
+      "backward64": 9.294890438722241e-17,
+      "forward32": 8.881784197001252e-16,
+      "forward64": 8.881784197001252e-16
+    },
+    {
+      "case": "final-zero",
+      "nnz": 12,
+      "csc_signature": "3aa884b5c803d539",
+      "factor_status": 0,
+      "max_solution_delta": 0,
+      "residual32": 3.9968028886505635e-15,
+      "residual64": 3.9968028886505635e-15,
+      "backward32": 9.294890438722241e-17,
+      "backward64": 9.294890438722241e-17,
+      "forward32": 8.881784197001252e-16,
+      "forward64": 8.881784197001252e-16
+    },
+    {
+      "case": "zero-rhs",
+      "nnz": 12,
+      "csc_signature": "3aa884b5c803d539",
+      "factor_status": 0,
+      "max_solution_delta": 0,
+      "residual32": 0,
+      "residual64": 0,
+      "backward32": 0,
+      "backward64": 0,
+      "forward32": 0,
+      "forward64": 0
+    },
+    {
+      "case": "nos4",
+      "nnz": 594,
+      "csc_signature": "8042a6aaed778ee7",
+      "factor_status": 0,
+      "max_solution_delta": 0,
+      "residual32": 1.2895934320411584e-14,
+      "residual64": 1.2895934320411584e-14,
+      "backward32": 1.3320634122970637e-16,
+      "backward64": 1.3320634122970637e-16,
+      "forward32": 5.258016244624741e-13,
+      "forward64": 5.258016244624741e-13
+    },
+    {
+      "case": "indefinite",
+      "nnz": 2,
+      "csc_signature": "1f6bdff68a60b805",
+      "factor_status": 12
+    },
+    {
+      "case": "zero",
+      "nnz": 0,
+      "csc_signature": "f558d7fbdf829325",
+      "factor_status": 12
+    },
+    {
+      "case": "nonsymmetric",
+      "nnz": 3,
+      "csc_signature": "5fad9f53543830d8",
+      "factor_status": 12
+    },
+    {
+      "case": "rectangular",
+      "nnz": 1,
+      "csc_signature": "31de85b963412d39",
+      "factor_status": 9
+    }
+  ],
+  "log_sha256": {
+    "32": "c24ffb5d0a5d4a7604cf0ff90fb9df0f34a44cca3b88157872a8a730ad2b8bc4",
+    "64": "4fa717c9caefbe4568711f849b617475f1fd2bf86d303aa2b674fb55e75a2b07"
+  }
+}

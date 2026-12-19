@@ -40,6 +40,8 @@ DEFERRAL_MARKER = "Windows report freshness remains formally deferred"
 WORKFLOW_SELECTED_CHOLESKY_MARKER = "Sprint 190 promotes one bounded selected Cholesky comparison"
 WORKFLOW_SELECTED_QR_MARKER = "Sprint 209 adds one bounded selected QR incompatible"
 WINDOWS_RUNNER = "windows-2022"
+WINDOWS_SELECTED_ROUTE_JOB = "selected-index-width-route"
+WINDOWS_SELECTED_ROUTE_ARTIFACT = "sprint231-windows-route-${{ github.run_id }}-${{ github.run_attempt }}"
 EXPECTED_WINDOWS_CTEST_COUNT = 'EXPECTED_WINDOWS_CTEST_COUNT: "69"'
 FORBIDDEN_SELECTED_FRESHNESS = (
     "report-index-oracle-freshness",
@@ -313,6 +315,21 @@ class StepRequirement:
 
 STEP_REQUIREMENTS = (
     StepRequirement(
+        WINDOWS_SELECTED_ROUTE_JOB,
+        "Preserve canonical source bytes for Windows receipt hashes",
+        ("git config --global core.autocrlf false",),
+    ),
+    StepRequirement(
+        WINDOWS_SELECTED_ROUTE_JOB,
+        "Verify Windows selected-route registration and harness",
+        ("python tests/test_idx_route_gate_registration.py", "python tests/test_windows_idx_route_harness.py", "$LASTEXITCODE"),
+    ),
+    StepRequirement(
+        WINDOWS_SELECTED_ROUTE_JOB,
+        "Execute native MSVC route and installed CMake matrix",
+        ("python tests/test_windows_idx_route.py", "--work-root", "--evidence-dir build/sprint231-windows-evidence"),
+    ),
+    StepRequirement(
         "build-and-test",
         "Run enforced reviewed CMake configure path",
         ("cmake -S . -B build", "Visual Studio 17 2022"),
@@ -457,13 +474,22 @@ def upload_path_entries(job_block: str, artifact_name: str) -> tuple[str, ...]:
             current_name = ""
             current_fail_closed = False
             current_paths = []
-            continue
+            # A step may start with uses rather than name. Process that first
+            # field too, so an extra unnamed upload cannot evade ownership.
+            line = "        " + line[len("      - "):]
+            if line.strip().startswith("{") and "actions/upload-artifact" in line:
+                raise ValidationError("upload-artifact steps must use block mappings")
         if not in_step:
             continue
-        if line.strip() == "uses: actions/upload-artifact@v4":
-            is_upload = True
-            in_path = False
-            continue
+        key, separator, value = line.strip().partition(":")
+        if separator and key == "uses":
+            action = value.split("#", 1)[0].strip().strip("\"'")
+            if action.split("@", 1)[0] == "actions/upload-artifact":
+                if action != "actions/upload-artifact@v4":
+                    raise ValidationError("upload-artifact steps must use actions/upload-artifact@v4")
+                is_upload = True
+                in_path = False
+                continue
         if is_upload and line.startswith("          name: "):
             current_name = line.split(":", 1)[1].strip()
             continue
@@ -484,7 +510,7 @@ def upload_path_entries(job_block: str, artifact_name: str) -> tuple[str, ...]:
         finish_step()
     if upload_names != [artifact_name]:
         raise ValidationError(
-            "selected QR upload validation must have exactly one upload-artifact step "
+            "selected upload validation must have exactly one upload-artifact step "
             f"named {artifact_name!r}"
         )
     if len(matching_uploads) != 1:
@@ -743,6 +769,7 @@ def validate_workflow_structure(
 
     selected_lane = validate_windows_selected_cholesky_lane(text)
     selected_qr_lane = validate_windows_selected_qr_lane(text)
+    route_lane = validate_windows_selected_route_lane(text)
     text_without_selected_lane = text.replace(selected_lane, "", 1).replace(
         selected_qr_lane, "", 1
     )
@@ -751,6 +778,7 @@ def validate_workflow_structure(
     for job_id in (
         "build-and-test",
         "install-and-downstream",
+        WINDOWS_SELECTED_ROUTE_JOB,
         HOSTED_VALIDATION_JOB,
         WINDOWS_SELECTED_CHOLESKY_JOB,
         WINDOWS_SELECTED_QR_JOB,
@@ -767,14 +795,34 @@ def validate_workflow_structure(
             raise ValidationError(
                 f"windows workflow must not run or upload selected report freshness {needle!r}"
             )
-    if "actions/upload-artifact" in text_without_selected_lane:
+    if "actions/upload-artifact" in text_without_selected_lane.replace(route_lane, "", 1):
         raise ValidationError(
             "windows workflow must not publish hosted artifacts outside the "
-            "owned selected comparison freshness lanes"
+            "owned selected comparison freshness or route-evidence lanes"
         )
     pass_msg("windows selected report freshness bounded promotion")
 
     return steps
+
+
+def validate_windows_selected_route_lane(text: str) -> str:
+    block = find_job_block(text, WINDOWS_SELECTED_ROUTE_JOB)
+    for needle in (
+        "runs-on: windows-2022", "timeout-minutes: 20",
+        "EXPECTED_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}",
+        "ref: ${{ github.event.pull_request.head.sha || github.sha }}",
+        "git config --global core.autocrlf false",
+        'python tests/test_windows_idx_route.py --work-root "$env:RUNNER_TEMP/s231 windows route" --evidence-dir build/sprint231-windows-evidence',
+    ):
+        if needle not in block:
+            raise ValidationError(f"{WINDOWS_SELECTED_ROUTE_JOB} missing route-evidence token {needle!r}")
+    if "continue-on-error:" in block:
+        raise ValidationError("selected route-evidence job must not soften failures")
+    if re.findall(r"^\s+if:\s*(.*)$", block, re.MULTILINE) != ["always()"]:
+        raise ValidationError("selected route-evidence job must execute unconditionally and retain always() receipts")
+    if upload_path_entries(block, WINDOWS_SELECTED_ROUTE_ARTIFACT) != ("build/sprint231-windows-evidence",):
+        raise ValidationError("selected route-evidence upload must use only its exact receipt directory")
+    return block
 
 
 def validate_windows_selected_cholesky_lane(text: str) -> str:

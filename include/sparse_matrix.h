@@ -520,8 +520,10 @@ sparse_err_t sparse_save_mm(const SparseMatrix *mat, const char *filename);
  * On I/O failure, returns SPARSE_ERR_IO and captures the system errno,
  * retrievable via sparse_errno(). On success, sparse_errno() is reset to 0.
  * Format errors (bad header, malformed dimensions/data, unsupported format,
+ * index tokens outside the configured idx_t range, nonpositive dimensions,
  * out-of-range coordinates, zero coordinates, or rectangular symmetric
- * input) return SPARSE_ERR_PARSE.
+ * input) return SPARSE_ERR_PARSE. Representable counts whose required storage
+ * size overflows return SPARSE_ERR_ALLOC, as do actual allocation failures.
  *
  * @param[out] mat_out  Pointer to receive the loaded caller-owned matrix. Set
  *                      to NULL after argument validation and left NULL on later

@@ -1,0 +1,1377 @@
+{
+  "scope": "Named job/cell reconciliation; registry coverage is static, not hosted execution",
+  "catalog_required_route_ids": [
+    "check_api_docs_local_only:ci:build-and-test:default:Validate structured API docs workflow reader",
+    "check_api_docs_local_only:macos-ci:build-and-test:compiler=apple-clang:Validate structured API docs workflow reader (Apple Clang leg)",
+    "test_api_docs_coverage:ci:build-and-test:default:Validate structured API docs workflow reader",
+    "test_api_docs_coverage:ci:build-and-test:default:Validate structured API docs workflow reader-macos-apple",
+    "test_api_docs_local_only_guard:ci:build-and-test:default:Validate structured API docs workflow reader",
+    "test_api_docs_local_only_guard:macos-ci:build-and-test:compiler=apple-clang:Validate structured API docs workflow reader (Apple Clang leg)",
+    "test_api_docs_routing:ci:build-and-test:default:Validate structured API docs workflow reader",
+    "test_api_docs_routing:ci:build-and-test:default:Validate structured API docs workflow reader-macos-apple",
+    "test_api_docs_workflow_differential:ci:build-and-test:default:Validate structured API docs workflow reader",
+    "test_api_docs_workflow_differential:macos-ci:build-and-test:compiler=apple-clang:Validate structured API docs workflow reader (Apple Clang leg)",
+    "test_api_docs_workflow_mutations:ci:build-and-test:default:Validate structured API docs workflow reader",
+    "test_api_docs_workflow_mutations:macos-ci:build-and-test:compiler=apple-clang:Validate structured API docs workflow reader (Apple Clang leg)",
+    "test_api_docs_workflow_policy:ci:build-and-test:default:Validate structured API docs workflow reader",
+    "test_api_docs_workflow_policy:macos-ci:build-and-test:compiler=apple-clang:Validate structured API docs workflow reader (Apple Clang leg)",
+    "test_api_docs_workflow_policy_inputs:ci:build-and-test:default:Validate structured API docs workflow reader",
+    "test_api_docs_workflow_policy_inputs:macos-ci:build-and-test:compiler=apple-clang:Validate structured API docs workflow reader (Apple Clang leg)",
+    "test_api_docs_workflow_reader:ci:build-and-test:default:Validate structured API docs workflow reader",
+    "test_api_docs_workflow_reader:macos-ci:build-and-test:compiler=apple-clang:Validate structured API docs workflow reader (Apple Clang leg)",
+    "test_bench_canonical_freshness:ci:build-and-test:default:Validate structured API docs workflow reader",
+    "test_bench_canonical_freshness:ci:build-and-test:default:Validate structured API docs workflow reader-macos-apple",
+    "test_block_solvers:ci:cg-contract:index_bits=32:Execute focused GCC CG contract with fixture diagnostics",
+    "test_block_solvers:ci:cg-contract:index_bits=64:Execute focused GCC CG contract with fixture diagnostics",
+    "test_block_solvers:macos-ci:cg-contract:index_bits=32:Execute focused Apple Clang CG contract with fixture diagnostics",
+    "test_block_solvers:macos-ci:cg-contract:index_bits=64:Execute focused Apple Clang CG contract with fixture diagnostics",
+    "test_block_solvers:windows-ci:cg-contract:index_bits=32:Execute focused MSVC CG contract with fixture diagnostics",
+    "test_block_solvers:windows-ci:cg-contract:index_bits=64:Execute focused MSVC CG contract with fixture diagnostics",
+    "test_cg_contract:ci:cg-contract:index_bits=32:Execute focused GCC CG contract with fixture diagnostics",
+    "test_cg_contract:ci:cg-contract:index_bits=64:Execute focused GCC CG contract with fixture diagnostics",
+    "test_cg_contract:macos-ci:cg-contract:index_bits=32:Execute focused Apple Clang CG contract with fixture diagnostics",
+    "test_cg_contract:macos-ci:cg-contract:index_bits=64:Execute focused Apple Clang CG contract with fixture diagnostics",
+    "test_cg_contract:windows-ci:cg-contract:index_bits=32:Execute focused MSVC CG contract with fixture diagnostics",
+    "test_cg_contract:windows-ci:cg-contract:index_bits=64:Execute focused MSVC CG contract with fixture diagnostics",
+    "test_cg_contract_gate_registration:ci:cg-contract:index_bits=32:Verify exact-head GCC CG contract provenance",
+    "test_cg_contract_gate_registration:ci:cg-contract:index_bits=64:Verify exact-head GCC CG contract provenance",
+    "test_cg_contract_gate_registration:macos-ci:cg-contract:index_bits=32:Verify exact-head Apple Clang CG contract provenance",
+    "test_cg_contract_gate_registration:macos-ci:cg-contract:index_bits=64:Verify exact-head Apple Clang CG contract provenance",
+    "test_cg_contract_gate_registration:windows-ci:cg-contract:index_bits=32:Verify exact-head MSVC CG contract provenance",
+    "test_cg_contract_gate_registration:windows-ci:cg-contract:index_bits=64:Verify exact-head MSVC CG contract provenance",
+    "test_ci_suite_catalog:ci:build-and-test:default:Validate structured API docs workflow reader",
+    "test_ci_suite_catalog:ci:build-and-test:default:Validate structured API docs workflow reader-macos-apple",
+    "test_ctest_discovery:ci:cg-contract:index_bits=32:Verify exact-head GCC CG contract provenance",
+    "test_ctest_discovery:ci:cg-contract:index_bits=64:Verify exact-head GCC CG contract provenance",
+    "test_ctest_discovery:macos-ci:cg-contract:index_bits=32:Verify exact-head Apple Clang CG contract provenance",
+    "test_ctest_discovery:macos-ci:cg-contract:index_bits=64:Verify exact-head Apple Clang CG contract provenance",
+    "test_ctest_discovery:windows-ci:cg-contract:index_bits=32:Verify exact-head MSVC CG contract provenance",
+    "test_ctest_discovery:windows-ci:cg-contract:index_bits=64:Verify exact-head MSVC CG contract provenance",
+    "test_external_baseline_claim_docs:ci:build-and-test:default:Validate structured API docs workflow reader",
+    "test_external_baseline_claim_docs:ci:build-and-test:default:Validate structured API docs workflow reader-macos-apple",
+    "test_installed_idx_route_harness:ci:selected-index-width-64",
+    "test_installed_idx_route_harness:macos-ci:selected-index-width-64",
+    "test_iterative:ci:minres-contract:index_bits=32:Execute focused GCC MINRES contract with fixture diagnostics",
+    "test_iterative:ci:minres-contract:index_bits=64:Execute focused GCC MINRES contract with fixture diagnostics",
+    "test_iterative:macos-ci:minres-contract:index_bits=32:Execute focused Apple Clang MINRES contract with fixture diagnostics",
+    "test_iterative:macos-ci:minres-contract:index_bits=64:Execute focused Apple Clang MINRES contract with fixture diagnostics",
+    "test_iterative:windows-ci:minres-contract:index_bits=32:Execute focused MSVC MINRES contract with fixture diagnostics",
+    "test_iterative:windows-ci:minres-contract:index_bits=64:Execute focused MSVC MINRES contract with fixture diagnostics",
+    "test_minres_contract_gate_registration:ci:idx32",
+    "test_minres_contract_gate_registration:ci:idx64",
+    "test_minres_contract_gate_registration:macos-ci:idx32",
+    "test_minres_contract_gate_registration:macos-ci:idx64",
+    "test_minres_contract_gate_registration:windows-ci:idx32",
+    "test_minres_contract_gate_registration:windows-ci:idx64",
+    "test_normalize_report_index:ci:build-and-test:default:Validate structured API docs workflow reader",
+    "test_normalize_report_index:ci:build-and-test:default:Validate structured API docs workflow reader-macos-apple",
+    "test_report_index_cli:ci:build-and-test:default:Validate structured API docs workflow reader",
+    "test_report_index_cli:ci:build-and-test:default:Validate structured API docs workflow reader-macos-apple",
+    "test_report_index_inputs:ci:build-and-test:default:Validate structured API docs workflow reader",
+    "test_report_index_inputs:ci:build-and-test:default:Validate structured API docs workflow reader-macos-apple",
+    "test_report_index_modules:ci:build-and-test:default:Validate structured API docs workflow reader",
+    "test_report_index_modules:ci:build-and-test:default:Validate structured API docs workflow reader-macos-apple",
+    "test_run_cholmod_pilot:ci:build-and-test:default:Validate optional external baseline evidence preflight",
+    "test_run_cholmod_pilot:ci:build-and-test:default:Validate optional external baseline evidence preflight-macos-apple",
+    "test_selected_comparison_workflow:ci:build-and-test:default:Run selected comparison workflow guard",
+    "test_selected_comparison_workflow:ci:build-and-test:default:Run selected comparison workflow guard-macos-apple",
+    "test_sprint232_adversarial:ci:build-and-test:default",
+    "test_sprint232_adversarial:ci:build-and-test:default-macos-apple",
+    "test_sprint232_compatibility:ci:build-and-test:default:Validate structured API docs workflow reader",
+    "test_sprint232_compatibility:ci:build-and-test:default:Validate structured API docs workflow reader-macos-apple",
+    "test_threads:ci:cg-contract:index_bits=32:Execute focused GCC CG contract with fixture diagnostics",
+    "test_threads:ci:cg-contract:index_bits=64:Execute focused GCC CG contract with fixture diagnostics",
+    "test_threads:macos-ci:cg-contract:index_bits=32:Execute focused Apple Clang CG contract with fixture diagnostics",
+    "test_threads:macos-ci:cg-contract:index_bits=64:Execute focused Apple Clang CG contract with fixture diagnostics",
+    "test_threads:windows-ci:cg-contract:index_bits=32:Execute focused MSVC CG contract with fixture diagnostics",
+    "test_threads:windows-ci:cg-contract:index_bits=64:Execute focused MSVC CG contract with fixture diagnostics",
+    "test_validate_external_baseline_evidence:ci:build-and-test:default:Validate optional external baseline evidence preflight",
+    "test_validate_external_baseline_evidence:ci:build-and-test:default:Validate optional external baseline evidence preflight-macos-apple",
+    "test_windows_idx_route_harness:windows-ci:selected-index-width-route"
+  ],
+  "job_cells": [
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job_id": "build-and-test",
+      "display_name": "Linux supplemental runtime and bench-fast path",
+      "runner": "ubuntu-latest",
+      "matrix": {},
+      "route_ids": [
+        "check_api_docs_local_only:ci:build-and-test:default:Validate structured API docs workflow reader",
+        "test_api_docs_coverage:ci:build-and-test:default:Validate structured API docs workflow reader",
+        "test_api_docs_local_only_guard:ci:build-and-test:default:Validate structured API docs workflow reader",
+        "test_api_docs_routing:ci:build-and-test:default:Validate structured API docs workflow reader",
+        "test_api_docs_workflow_differential:ci:build-and-test:default:Validate structured API docs workflow reader",
+        "test_api_docs_workflow_mutations:ci:build-and-test:default:Validate structured API docs workflow reader",
+        "test_api_docs_workflow_policy:ci:build-and-test:default:Validate structured API docs workflow reader",
+        "test_api_docs_workflow_policy_inputs:ci:build-and-test:default:Validate structured API docs workflow reader",
+        "test_api_docs_workflow_reader:ci:build-and-test:default:Validate structured API docs workflow reader",
+        "test_bench_canonical_freshness:ci:build-and-test:default:Validate structured API docs workflow reader",
+        "test_ci_suite_catalog:ci:build-and-test:default:Validate structured API docs workflow reader",
+        "test_external_baseline_claim_docs:ci:build-and-test:default:Validate structured API docs workflow reader",
+        "test_normalize_report_index:ci:build-and-test:default:Validate structured API docs workflow reader",
+        "test_report_index_cli:ci:build-and-test:default:Validate structured API docs workflow reader",
+        "test_report_index_inputs:ci:build-and-test:default:Validate structured API docs workflow reader",
+        "test_report_index_modules:ci:build-and-test:default:Validate structured API docs workflow reader",
+        "test_run_cholmod_pilot:ci:build-and-test:default:Validate optional external baseline evidence preflight",
+        "test_selected_comparison_workflow:ci:build-and-test:default:Run selected comparison workflow guard",
+        "test_sprint232_adversarial:ci:build-and-test:default",
+        "test_sprint232_compatibility:ci:build-and-test:default:Validate structured API docs workflow reader",
+        "test_validate_external_baseline_evidence:ci:build-and-test:default:Validate optional external baseline evidence preflight"
+      ],
+      "role": "selected required route or reviewed quality",
+      "requires_selected_exact_head_acceptance": true,
+      "root_checkout_refs": [
+        "${{ github.event.pull_request.head.sha || github.sha }}"
+      ],
+      "explicit_head_checkout": true,
+      "expected_source_sha_environment": "${{ github.event.pull_request.head.sha || github.sha }}",
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [
+        {
+          "step_name": "Retain Sprint 232 Linux check diagnostics",
+          "action": "actions/upload-artifact@v4",
+          "inputs": {
+            "name": "sprint232-linux-checks-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "build/sprint232-linux-evidence/source.txt\nbuild/sprint232-linux-evidence/catalog.json\nbuild/sprint232-linux-evidence/adversarial.json\n",
+            "retention-days": "7",
+            "if-no-files-found": "error"
+          },
+          "condition": "failure() && steps.s232_source.outcome == 'success'"
+        }
+      ],
+      "interpretation": "Explicit head checkout still requires actual run/step/source verification"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job_id": "cmake-build-and-test",
+      "display_name": "Linux enforced reviewed CMake parity path",
+      "runner": "ubuntu-latest",
+      "matrix": {},
+      "route_ids": [],
+      "role": "selected required route or reviewed quality",
+      "requires_selected_exact_head_acceptance": true,
+      "root_checkout_refs": [
+        "${{ github.event.pull_request.head.sha || github.sha }}"
+      ],
+      "explicit_head_checkout": true,
+      "expected_source_sha_environment": "${{ github.event.pull_request.head.sha || github.sha }}",
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [
+        {
+          "step_name": "Retain reviewed Linux CMake failure diagnostics",
+          "action": "actions/upload-artifact@v4",
+          "inputs": {
+            "name": "sprint232-linux-cmake-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "build/quality-review-cmake/Testing/Temporary/LastTest.log\nbuild/quality-review-cmake/Testing/Temporary/LastTestsFailed.log\nbuild/quality-review-cmake/CMakeFiles/CMakeConfigureLog.yaml\n",
+            "retention-days": "7",
+            "if-no-files-found": "warn"
+          },
+          "condition": "failure()"
+        }
+      ],
+      "interpretation": "Explicit head checkout still requires actual run/step/source verification"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job_id": "cg-contract",
+      "display_name": "Linux GCC CG contract (idx${{ matrix.index_bits }})",
+      "runner": "ubuntu-latest",
+      "matrix": {
+        "index_bits": "32"
+      },
+      "route_ids": [
+        "test_block_solvers:ci:cg-contract:index_bits=32:Execute focused GCC CG contract with fixture diagnostics",
+        "test_cg_contract:ci:cg-contract:index_bits=32:Execute focused GCC CG contract with fixture diagnostics",
+        "test_cg_contract_gate_registration:ci:cg-contract:index_bits=32:Verify exact-head GCC CG contract provenance",
+        "test_ctest_discovery:ci:cg-contract:index_bits=32:Verify exact-head GCC CG contract provenance",
+        "test_threads:ci:cg-contract:index_bits=32:Execute focused GCC CG contract with fixture diagnostics"
+      ],
+      "role": "selected required route or reviewed quality",
+      "requires_selected_exact_head_acceptance": true,
+      "root_checkout_refs": [
+        "${{ github.event.pull_request.head.sha || github.sha }}"
+      ],
+      "explicit_head_checkout": true,
+      "expected_source_sha_environment": "${{ github.event.pull_request.head.sha || github.sha }}",
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [],
+      "interpretation": "Explicit head checkout still requires actual run/step/source verification"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job_id": "cg-contract",
+      "display_name": "Linux GCC CG contract (idx${{ matrix.index_bits }})",
+      "runner": "ubuntu-latest",
+      "matrix": {
+        "index_bits": "64"
+      },
+      "route_ids": [
+        "test_block_solvers:ci:cg-contract:index_bits=64:Execute focused GCC CG contract with fixture diagnostics",
+        "test_cg_contract:ci:cg-contract:index_bits=64:Execute focused GCC CG contract with fixture diagnostics",
+        "test_cg_contract_gate_registration:ci:cg-contract:index_bits=64:Verify exact-head GCC CG contract provenance",
+        "test_ctest_discovery:ci:cg-contract:index_bits=64:Verify exact-head GCC CG contract provenance",
+        "test_threads:ci:cg-contract:index_bits=64:Execute focused GCC CG contract with fixture diagnostics"
+      ],
+      "role": "selected required route or reviewed quality",
+      "requires_selected_exact_head_acceptance": true,
+      "root_checkout_refs": [
+        "${{ github.event.pull_request.head.sha || github.sha }}"
+      ],
+      "explicit_head_checkout": true,
+      "expected_source_sha_environment": "${{ github.event.pull_request.head.sha || github.sha }}",
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [],
+      "interpretation": "Explicit head checkout still requires actual run/step/source verification"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job_id": "minres-contract",
+      "display_name": "Linux GCC MINRES contract (idx${{ matrix.index_bits }})",
+      "runner": "ubuntu-latest",
+      "matrix": {
+        "index_bits": "32"
+      },
+      "route_ids": [
+        "test_iterative:ci:minres-contract:index_bits=32:Execute focused GCC MINRES contract with fixture diagnostics",
+        "test_minres_contract_gate_registration:ci:idx32"
+      ],
+      "role": "selected required route or reviewed quality",
+      "requires_selected_exact_head_acceptance": true,
+      "root_checkout_refs": [
+        "${{ github.event.pull_request.head.sha || github.sha }}"
+      ],
+      "explicit_head_checkout": true,
+      "expected_source_sha_environment": "${{ github.event.pull_request.head.sha || github.sha }}",
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [],
+      "interpretation": "Explicit head checkout still requires actual run/step/source verification"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job_id": "minres-contract",
+      "display_name": "Linux GCC MINRES contract (idx${{ matrix.index_bits }})",
+      "runner": "ubuntu-latest",
+      "matrix": {
+        "index_bits": "64"
+      },
+      "route_ids": [
+        "test_iterative:ci:minres-contract:index_bits=64:Execute focused GCC MINRES contract with fixture diagnostics",
+        "test_minres_contract_gate_registration:ci:idx64"
+      ],
+      "role": "selected required route or reviewed quality",
+      "requires_selected_exact_head_acceptance": true,
+      "root_checkout_refs": [
+        "${{ github.event.pull_request.head.sha || github.sha }}"
+      ],
+      "explicit_head_checkout": true,
+      "expected_source_sha_environment": "${{ github.event.pull_request.head.sha || github.sha }}",
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [],
+      "interpretation": "Explicit head checkout still requires actual run/step/source verification"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job_id": "selected-index-width-64",
+      "display_name": "Linux GCC selected 32/64-bit input-to-solve contract",
+      "runner": "ubuntu-latest",
+      "matrix": {},
+      "route_ids": [
+        "test_installed_idx_route_harness:ci:selected-index-width-64"
+      ],
+      "role": "selected required route or reviewed quality",
+      "requires_selected_exact_head_acceptance": true,
+      "root_checkout_refs": [
+        "${{ github.event.pull_request.head.sha || github.sha }}"
+      ],
+      "explicit_head_checkout": true,
+      "expected_source_sha_environment": "${{ github.event.pull_request.head.sha || github.sha }}",
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [
+        {
+          "step_name": "Retain selected route package evidence",
+          "action": "actions/upload-artifact@v4",
+          "inputs": {
+            "name": "sprint231-linux-route-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "build/sprint231-gate-evidence\nbuild/sprint231-installed-evidence\n",
+            "retention-days": "14"
+          },
+          "condition": "always()"
+        }
+      ],
+      "interpretation": "Explicit head checkout still requires actual run/step/source verification"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job_id": "package-contract",
+      "display_name": "Linux reviewed static-first package contract",
+      "runner": "ubuntu-latest",
+      "matrix": {},
+      "route_ids": [],
+      "role": "separate existing CI/release policy; not a claimed ownership result",
+      "requires_selected_exact_head_acceptance": false,
+      "root_checkout_refs": [
+        "default event checkout"
+      ],
+      "explicit_head_checkout": false,
+      "expected_source_sha_environment": null,
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [],
+      "interpretation": "Default PR merge checkout results must not be relabeled exact-head evidence"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job_id": "generated-report-freshness",
+      "display_name": "Linux reviewed hosted oracle/comparison freshness",
+      "runner": "ubuntu-latest",
+      "matrix": {},
+      "route_ids": [],
+      "role": "separate existing CI/release policy; not a claimed ownership result",
+      "requires_selected_exact_head_acceptance": false,
+      "root_checkout_refs": [
+        "default event checkout"
+      ],
+      "explicit_head_checkout": false,
+      "expected_source_sha_environment": null,
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [
+        {
+          "step_name": "Upload reviewed oracle freshness artifacts",
+          "action": "actions/upload-artifact@v4",
+          "inputs": {
+            "name": "sprint159-oracle-freshness",
+            "retention-days": "7",
+            "if-no-files-found": "error",
+            "path": "build/corpus/oracle/corpus.oracle.tsv\nbuild/corpus-reports/index.tsv\nbuild/corpus-reports/skips.tsv\nbuild/corpus-reports/manifest.txt\n"
+          },
+          "condition": "always()"
+        },
+        {
+          "step_name": "Upload reviewed selected comparison freshness artifacts",
+          "action": "actions/upload-artifact@v4",
+          "inputs": {
+            "name": "sprint175-linux-selected-comparison-freshness",
+            "retention-days": "7",
+            "if-no-files-found": "error",
+            "path": "build/comparison/qr_minnorm/project_observations.tsv\nbuild/comparison/qr_minnorm/baseline_observations.tsv\nbuild/comparison/qr_minnorm/dependency_status.tsv\nbuild/comparison/qr_minnorm/study.tsv\nbuild/comparison/qr_minnorm/summary.md\nbuild/comparison/qr_minnorm/manifest.tsv\nbuild/comparison/qr_compatible_ls/project_observations.tsv\nbuild/comparison/qr_compatible_ls/baseline_observations.tsv\nbuild/comparison/qr_compatible_ls/dependency_status.tsv\nbuild/comparison/qr_compatible_ls/study.tsv\nbuild/comparison/qr_compatible_ls/summary.md\nbuild/comparison/qr_compatible_ls/manifest.tsv\nbuild/comparison/qr_incompatible_ls/project_observations.tsv\nbuild/comparison/qr_incompatible_ls/baseline_observations.tsv\nbuild/comparison/qr_incompatible_ls/dependency_status.tsv\nbuild/comparison/qr_incompatible_ls/study.tsv\nbuild/comparison/qr_incompatible_ls/summary.md\nbuild/comparison/qr_incompatible_ls/manifest.tsv\nbuild/comparison/partial_svd_diag6_k2/project_observations.tsv\nbuild/comparison/partial_svd_diag6_k2/baseline_observations.tsv\nbuild/comparison/partial_svd_diag6_k2/dependency_status.tsv\nbuild/comparison/partial_svd_diag6_k2/study.tsv\nbuild/comparison/partial_svd_diag6_k2/summary.md\nbuild/comparison/partial_svd_diag6_k2/manifest.tsv\nbuild/comparison/lu_nonsym_square_5/project_observations.tsv\nbuild/comparison/lu_nonsym_square_5/baseline_observations.tsv\nbuild/comparison/lu_nonsym_square_5/dependency_status.tsv\nbuild/comparison/lu_nonsym_square_5/study.tsv\nbuild/comparison/lu_nonsym_square_5/summary.md\nbuild/comparison/lu_nonsym_square_5/manifest.tsv\nbuild/comparison/cholesky_spd_tridiag_5/project_observations.tsv\nbuild/comparison/cholesky_spd_tridiag_5/baseline_observations.tsv\nbuild/comparison/cholesky_spd_tridiag_5/dependency_status.tsv\nbuild/comparison/cholesky_spd_tridiag_5/study.tsv\nbuild/comparison/cholesky_spd_tridiag_5/summary.md\nbuild/comparison/cholesky_spd_tridiag_5/manifest.tsv\n"
+          },
+          "condition": "always()"
+        }
+      ],
+      "interpretation": "Default PR merge checkout results must not be relabeled exact-head evidence"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job_id": "hosted-performance-freshness",
+      "display_name": "Linux reviewed hosted selected performance freshness",
+      "runner": "ubuntu-latest",
+      "matrix": {},
+      "route_ids": [],
+      "role": "separate existing CI/release policy; not a claimed ownership result",
+      "requires_selected_exact_head_acceptance": false,
+      "root_checkout_refs": [
+        "default event checkout"
+      ],
+      "explicit_head_checkout": false,
+      "expected_source_sha_environment": null,
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [
+        {
+          "step_name": "Upload reviewed selected performance freshness artifacts",
+          "action": "actions/upload-artifact@v4",
+          "inputs": {
+            "name": "sprint168-selected-performance-freshness",
+            "retention-days": "7",
+            "if-no-files-found": "error",
+            "path": "build/bench-reports/canonical/bench_refactor_csc.csv\nbuild/bench-reports/canonical/index.tsv\nbuild/bench-reports/canonical/manifest.txt\n"
+          },
+          "condition": "always()"
+        }
+      ],
+      "interpretation": "Default PR merge checkout results must not be relabeled exact-head evidence"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job_id": "tsan",
+      "display_name": "Linux supplemental ThreadSanitizer coverage",
+      "runner": "ubuntu-latest",
+      "matrix": {},
+      "route_ids": [],
+      "role": "separate existing CI/release policy; not a claimed ownership result",
+      "requires_selected_exact_head_acceptance": false,
+      "root_checkout_refs": [
+        "default event checkout"
+      ],
+      "explicit_head_checkout": false,
+      "expected_source_sha_environment": null,
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [],
+      "interpretation": "Default PR merge checkout results must not be relabeled exact-head evidence"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job_id": "lint",
+      "display_name": "Linux enforced reviewed Makefile compile-quality path",
+      "runner": "ubuntu-latest",
+      "matrix": {},
+      "route_ids": [],
+      "role": "selected required route or reviewed quality",
+      "requires_selected_exact_head_acceptance": true,
+      "root_checkout_refs": [
+        "${{ github.event.pull_request.head.sha || github.sha }}"
+      ],
+      "explicit_head_checkout": true,
+      "expected_source_sha_environment": "${{ github.event.pull_request.head.sha || github.sha }}",
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [],
+      "interpretation": "Explicit head checkout still requires actual run/step/source verification"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job_id": "deadcode",
+      "display_name": "Linux enforced dead-code report and completeness path",
+      "runner": "ubuntu-24.04",
+      "matrix": {},
+      "route_ids": [],
+      "role": "separate existing CI/release policy; not a claimed ownership result",
+      "requires_selected_exact_head_acceptance": false,
+      "root_checkout_refs": [
+        "default event checkout"
+      ],
+      "explicit_head_checkout": false,
+      "expected_source_sha_environment": null,
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [
+        {
+          "step_name": "Upload dead-code artifacts on failure or success",
+          "action": "actions/upload-artifact@v4",
+          "inputs": {
+            "name": "deadcode-report",
+            "path": "build/deadcode/report.md\nbuild/deadcode/report.tsv\nbuild/deadcode/coverage-notes.txt\nbuild/deadcode/cppcheck.txt\nbuild/deadcode/xunused.txt\n"
+          },
+          "condition": "always()"
+        }
+      ],
+      "interpretation": "Default PR merge checkout results must not be relabeled exact-head evidence"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job_id": "coverage",
+      "display_name": "Linux supplemental coverage report",
+      "runner": "ubuntu-latest",
+      "matrix": {},
+      "route_ids": [],
+      "role": "separate existing CI/release policy; not a claimed ownership result",
+      "requires_selected_exact_head_acceptance": false,
+      "root_checkout_refs": [
+        "default event checkout"
+      ],
+      "explicit_head_checkout": false,
+      "expected_source_sha_environment": null,
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [
+        {
+          "step_name": "Upload coverage report",
+          "action": "actions/upload-artifact@v4",
+          "inputs": {
+            "name": "coverage-report",
+            "path": "coverage/html/"
+          },
+          "condition": "always()"
+        }
+      ],
+      "interpretation": "Default PR merge checkout results must not be relabeled exact-head evidence"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job_id": "build-and-test",
+      "display_name": "macOS enforced Apple Clang reviewed path + supplemental GCC leg",
+      "runner": "macos-latest",
+      "matrix": {
+        "compiler": "apple-clang",
+        "cc": "cc",
+        "run_sanitize": "true",
+        "run_reviewed_makefile": "true",
+        "run_reviewed_cmake": "true",
+        "run_direct_make_test": "false"
+      },
+      "route_ids": [
+        "check_api_docs_local_only:macos-ci:build-and-test:compiler=apple-clang:Validate structured API docs workflow reader (Apple Clang leg)",
+        "test_api_docs_coverage:ci:build-and-test:default:Validate structured API docs workflow reader-macos-apple",
+        "test_api_docs_local_only_guard:macos-ci:build-and-test:compiler=apple-clang:Validate structured API docs workflow reader (Apple Clang leg)",
+        "test_api_docs_routing:ci:build-and-test:default:Validate structured API docs workflow reader-macos-apple",
+        "test_api_docs_workflow_differential:macos-ci:build-and-test:compiler=apple-clang:Validate structured API docs workflow reader (Apple Clang leg)",
+        "test_api_docs_workflow_mutations:macos-ci:build-and-test:compiler=apple-clang:Validate structured API docs workflow reader (Apple Clang leg)",
+        "test_api_docs_workflow_policy:macos-ci:build-and-test:compiler=apple-clang:Validate structured API docs workflow reader (Apple Clang leg)",
+        "test_api_docs_workflow_policy_inputs:macos-ci:build-and-test:compiler=apple-clang:Validate structured API docs workflow reader (Apple Clang leg)",
+        "test_api_docs_workflow_reader:macos-ci:build-and-test:compiler=apple-clang:Validate structured API docs workflow reader (Apple Clang leg)",
+        "test_bench_canonical_freshness:ci:build-and-test:default:Validate structured API docs workflow reader-macos-apple",
+        "test_ci_suite_catalog:ci:build-and-test:default:Validate structured API docs workflow reader-macos-apple",
+        "test_external_baseline_claim_docs:ci:build-and-test:default:Validate structured API docs workflow reader-macos-apple",
+        "test_normalize_report_index:ci:build-and-test:default:Validate structured API docs workflow reader-macos-apple",
+        "test_report_index_cli:ci:build-and-test:default:Validate structured API docs workflow reader-macos-apple",
+        "test_report_index_inputs:ci:build-and-test:default:Validate structured API docs workflow reader-macos-apple",
+        "test_report_index_modules:ci:build-and-test:default:Validate structured API docs workflow reader-macos-apple",
+        "test_run_cholmod_pilot:ci:build-and-test:default:Validate optional external baseline evidence preflight-macos-apple",
+        "test_selected_comparison_workflow:ci:build-and-test:default:Run selected comparison workflow guard-macos-apple",
+        "test_sprint232_adversarial:ci:build-and-test:default-macos-apple",
+        "test_sprint232_compatibility:ci:build-and-test:default:Validate structured API docs workflow reader-macos-apple",
+        "test_validate_external_baseline_evidence:ci:build-and-test:default:Validate optional external baseline evidence preflight-macos-apple"
+      ],
+      "role": "selected required route or reviewed quality",
+      "requires_selected_exact_head_acceptance": true,
+      "root_checkout_refs": [
+        "${{ github.event.pull_request.head.sha || github.sha }}"
+      ],
+      "explicit_head_checkout": true,
+      "expected_source_sha_environment": "${{ github.event.pull_request.head.sha || github.sha }}",
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [
+        {
+          "step_name": "Retain Sprint 232 macOS check diagnostics",
+          "action": "actions/upload-artifact@v4",
+          "inputs": {
+            "name": "sprint232-macos-checks-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "build/sprint232-macos-evidence/source.txt\nbuild/sprint232-macos-evidence/catalog.json\nbuild/sprint232-macos-evidence/adversarial.json\n",
+            "retention-days": "7",
+            "if-no-files-found": "error"
+          },
+          "condition": "failure() && matrix.compiler == 'apple-clang' && steps.s232_source.outcome == 'success'"
+        }
+      ],
+      "interpretation": "Explicit head checkout still requires actual run/step/source verification"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job_id": "build-and-test",
+      "display_name": "macOS enforced Apple Clang reviewed path + supplemental GCC leg",
+      "runner": "macos-latest",
+      "matrix": {
+        "compiler": "homebrew-gcc",
+        "cc": "gcc-15",
+        "run_sanitize": "false",
+        "run_reviewed_makefile": "false",
+        "run_reviewed_cmake": "false",
+        "run_direct_make_test": "true"
+      },
+      "route_ids": [],
+      "role": "separate existing CI/release policy; not a claimed ownership result",
+      "requires_selected_exact_head_acceptance": false,
+      "root_checkout_refs": [
+        "${{ github.event.pull_request.head.sha || github.sha }}"
+      ],
+      "explicit_head_checkout": true,
+      "expected_source_sha_environment": "${{ github.event.pull_request.head.sha || github.sha }}",
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [
+        {
+          "step_name": "Retain Sprint 232 macOS check diagnostics",
+          "action": "actions/upload-artifact@v4",
+          "inputs": {
+            "name": "sprint232-macos-checks-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "build/sprint232-macos-evidence/source.txt\nbuild/sprint232-macos-evidence/catalog.json\nbuild/sprint232-macos-evidence/adversarial.json\n",
+            "retention-days": "7",
+            "if-no-files-found": "error"
+          },
+          "condition": "failure() && matrix.compiler == 'apple-clang' && steps.s232_source.outcome == 'success'"
+        }
+      ],
+      "interpretation": "Explicit head checkout still requires actual run/step/source verification"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job_id": "selected-index-width-64",
+      "display_name": "macOS Apple Clang selected 32/64-bit input-to-solve contract",
+      "runner": "macos-latest",
+      "matrix": {},
+      "route_ids": [
+        "test_installed_idx_route_harness:macos-ci:selected-index-width-64"
+      ],
+      "role": "selected required route or reviewed quality",
+      "requires_selected_exact_head_acceptance": true,
+      "root_checkout_refs": [
+        "${{ github.event.pull_request.head.sha || github.sha }}"
+      ],
+      "explicit_head_checkout": true,
+      "expected_source_sha_environment": "${{ github.event.pull_request.head.sha || github.sha }}",
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [
+        {
+          "step_name": "Retain selected route package evidence",
+          "action": "actions/upload-artifact@v4",
+          "inputs": {
+            "name": "sprint231-macos-route-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "build/sprint231-gate-evidence\nbuild/sprint231-installed-evidence\n",
+            "retention-days": "14"
+          },
+          "condition": "always()"
+        }
+      ],
+      "interpretation": "Explicit head checkout still requires actual run/step/source verification"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job_id": "cg-contract",
+      "display_name": "macOS Apple Clang CG contract (idx${{ matrix.index_bits }})",
+      "runner": "macos-latest",
+      "matrix": {
+        "index_bits": "32"
+      },
+      "route_ids": [
+        "test_block_solvers:macos-ci:cg-contract:index_bits=32:Execute focused Apple Clang CG contract with fixture diagnostics",
+        "test_cg_contract:macos-ci:cg-contract:index_bits=32:Execute focused Apple Clang CG contract with fixture diagnostics",
+        "test_cg_contract_gate_registration:macos-ci:cg-contract:index_bits=32:Verify exact-head Apple Clang CG contract provenance",
+        "test_ctest_discovery:macos-ci:cg-contract:index_bits=32:Verify exact-head Apple Clang CG contract provenance",
+        "test_threads:macos-ci:cg-contract:index_bits=32:Execute focused Apple Clang CG contract with fixture diagnostics"
+      ],
+      "role": "selected required route or reviewed quality",
+      "requires_selected_exact_head_acceptance": true,
+      "root_checkout_refs": [
+        "${{ github.event.pull_request.head.sha || github.sha }}"
+      ],
+      "explicit_head_checkout": true,
+      "expected_source_sha_environment": "${{ github.event.pull_request.head.sha || github.sha }}",
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [],
+      "interpretation": "Explicit head checkout still requires actual run/step/source verification"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job_id": "cg-contract",
+      "display_name": "macOS Apple Clang CG contract (idx${{ matrix.index_bits }})",
+      "runner": "macos-latest",
+      "matrix": {
+        "index_bits": "64"
+      },
+      "route_ids": [
+        "test_block_solvers:macos-ci:cg-contract:index_bits=64:Execute focused Apple Clang CG contract with fixture diagnostics",
+        "test_cg_contract:macos-ci:cg-contract:index_bits=64:Execute focused Apple Clang CG contract with fixture diagnostics",
+        "test_cg_contract_gate_registration:macos-ci:cg-contract:index_bits=64:Verify exact-head Apple Clang CG contract provenance",
+        "test_ctest_discovery:macos-ci:cg-contract:index_bits=64:Verify exact-head Apple Clang CG contract provenance",
+        "test_threads:macos-ci:cg-contract:index_bits=64:Execute focused Apple Clang CG contract with fixture diagnostics"
+      ],
+      "role": "selected required route or reviewed quality",
+      "requires_selected_exact_head_acceptance": true,
+      "root_checkout_refs": [
+        "${{ github.event.pull_request.head.sha || github.sha }}"
+      ],
+      "explicit_head_checkout": true,
+      "expected_source_sha_environment": "${{ github.event.pull_request.head.sha || github.sha }}",
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [],
+      "interpretation": "Explicit head checkout still requires actual run/step/source verification"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job_id": "minres-contract",
+      "display_name": "macOS Apple Clang MINRES contract (idx${{ matrix.index_bits }})",
+      "runner": "macos-latest",
+      "matrix": {
+        "index_bits": "32"
+      },
+      "route_ids": [
+        "test_iterative:macos-ci:minres-contract:index_bits=32:Execute focused Apple Clang MINRES contract with fixture diagnostics",
+        "test_minres_contract_gate_registration:macos-ci:idx32"
+      ],
+      "role": "selected required route or reviewed quality",
+      "requires_selected_exact_head_acceptance": true,
+      "root_checkout_refs": [
+        "${{ github.event.pull_request.head.sha || github.sha }}"
+      ],
+      "explicit_head_checkout": true,
+      "expected_source_sha_environment": "${{ github.event.pull_request.head.sha || github.sha }}",
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [],
+      "interpretation": "Explicit head checkout still requires actual run/step/source verification"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job_id": "minres-contract",
+      "display_name": "macOS Apple Clang MINRES contract (idx${{ matrix.index_bits }})",
+      "runner": "macos-latest",
+      "matrix": {
+        "index_bits": "64"
+      },
+      "route_ids": [
+        "test_iterative:macos-ci:minres-contract:index_bits=64:Execute focused Apple Clang MINRES contract with fixture diagnostics",
+        "test_minres_contract_gate_registration:macos-ci:idx64"
+      ],
+      "role": "selected required route or reviewed quality",
+      "requires_selected_exact_head_acceptance": true,
+      "root_checkout_refs": [
+        "${{ github.event.pull_request.head.sha || github.sha }}"
+      ],
+      "explicit_head_checkout": true,
+      "expected_source_sha_environment": "${{ github.event.pull_request.head.sha || github.sha }}",
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [],
+      "interpretation": "Explicit head checkout still requires actual run/step/source verification"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job_id": "install-and-pkgconfig",
+      "display_name": "macOS reviewed static-first install and pkg-config proof",
+      "runner": "macos-latest",
+      "matrix": {},
+      "route_ids": [],
+      "role": "separate existing CI/release policy; not a claimed ownership result",
+      "requires_selected_exact_head_acceptance": false,
+      "root_checkout_refs": [
+        "default event checkout"
+      ],
+      "explicit_head_checkout": false,
+      "expected_source_sha_environment": null,
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [],
+      "interpretation": "Default PR merge checkout results must not be relabeled exact-head evidence"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job_id": "cmake-install-export",
+      "display_name": "macOS reviewed static-first CMake install/export proof",
+      "runner": "macos-latest",
+      "matrix": {},
+      "route_ids": [],
+      "role": "separate existing CI/release policy; not a claimed ownership result",
+      "requires_selected_exact_head_acceptance": false,
+      "root_checkout_refs": [
+        "default event checkout"
+      ],
+      "explicit_head_checkout": false,
+      "expected_source_sha_environment": null,
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [],
+      "interpretation": "Default PR merge checkout results must not be relabeled exact-head evidence"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job_id": "selected-comparison-freshness",
+      "display_name": "macOS reviewed selected comparison freshness",
+      "runner": "macos-latest",
+      "matrix": {},
+      "route_ids": [],
+      "role": "separate existing CI/release policy; not a claimed ownership result",
+      "requires_selected_exact_head_acceptance": false,
+      "root_checkout_refs": [
+        "default event checkout"
+      ],
+      "explicit_head_checkout": false,
+      "expected_source_sha_environment": null,
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [
+        {
+          "step_name": "Upload reviewed selected comparison freshness artifacts",
+          "action": "actions/upload-artifact@v4",
+          "inputs": {
+            "name": "sprint175-macos-selected-comparison-freshness",
+            "retention-days": "7",
+            "if-no-files-found": "error",
+            "path": "build/comparison/qr_minnorm/project_observations.tsv\nbuild/comparison/qr_minnorm/baseline_observations.tsv\nbuild/comparison/qr_minnorm/dependency_status.tsv\nbuild/comparison/qr_minnorm/study.tsv\nbuild/comparison/qr_minnorm/summary.md\nbuild/comparison/qr_minnorm/manifest.tsv\nbuild/comparison/qr_compatible_ls/project_observations.tsv\nbuild/comparison/qr_compatible_ls/baseline_observations.tsv\nbuild/comparison/qr_compatible_ls/dependency_status.tsv\nbuild/comparison/qr_compatible_ls/study.tsv\nbuild/comparison/qr_compatible_ls/summary.md\nbuild/comparison/qr_compatible_ls/manifest.tsv\nbuild/comparison/qr_incompatible_ls/project_observations.tsv\nbuild/comparison/qr_incompatible_ls/baseline_observations.tsv\nbuild/comparison/qr_incompatible_ls/dependency_status.tsv\nbuild/comparison/qr_incompatible_ls/study.tsv\nbuild/comparison/qr_incompatible_ls/summary.md\nbuild/comparison/qr_incompatible_ls/manifest.tsv\nbuild/comparison/partial_svd_diag6_k2/project_observations.tsv\nbuild/comparison/partial_svd_diag6_k2/baseline_observations.tsv\nbuild/comparison/partial_svd_diag6_k2/dependency_status.tsv\nbuild/comparison/partial_svd_diag6_k2/study.tsv\nbuild/comparison/partial_svd_diag6_k2/summary.md\nbuild/comparison/partial_svd_diag6_k2/manifest.tsv\nbuild/comparison/lu_nonsym_square_5/project_observations.tsv\nbuild/comparison/lu_nonsym_square_5/baseline_observations.tsv\nbuild/comparison/lu_nonsym_square_5/dependency_status.tsv\nbuild/comparison/lu_nonsym_square_5/study.tsv\nbuild/comparison/lu_nonsym_square_5/summary.md\nbuild/comparison/lu_nonsym_square_5/manifest.tsv\nbuild/comparison/cholesky_spd_tridiag_5/project_observations.tsv\nbuild/comparison/cholesky_spd_tridiag_5/baseline_observations.tsv\nbuild/comparison/cholesky_spd_tridiag_5/dependency_status.tsv\nbuild/comparison/cholesky_spd_tridiag_5/study.tsv\nbuild/comparison/cholesky_spd_tridiag_5/summary.md\nbuild/comparison/cholesky_spd_tridiag_5/manifest.tsv\n"
+          },
+          "condition": "always()"
+        }
+      ],
+      "interpretation": "Default PR merge checkout results must not be relabeled exact-head evidence"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job_id": "selected-performance-freshness",
+      "display_name": "macOS reviewed hosted selected performance freshness",
+      "runner": "macos-latest",
+      "matrix": {},
+      "route_ids": [],
+      "role": "separate existing CI/release policy; not a claimed ownership result",
+      "requires_selected_exact_head_acceptance": false,
+      "root_checkout_refs": [
+        "default event checkout"
+      ],
+      "explicit_head_checkout": false,
+      "expected_source_sha_environment": null,
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [
+        {
+          "step_name": "Upload reviewed selected performance freshness artifacts",
+          "action": "actions/upload-artifact@v4",
+          "inputs": {
+            "name": "sprint202-macos-selected-performance-freshness",
+            "retention-days": "7",
+            "if-no-files-found": "error",
+            "path": "build/bench-reports/canonical/bench_refactor_csc.csv\nbuild/bench-reports/canonical/index.tsv\nbuild/bench-reports/canonical/manifest.txt\n"
+          },
+          "condition": "always()"
+        }
+      ],
+      "interpretation": "Default PR merge checkout results must not be relabeled exact-head evidence"
+    },
+    {
+      "workflow": ".github/workflows/sprint225-baseline.yml",
+      "job_id": "collect-baseline",
+      "display_name": "macOS canonical refactor CSC baseline intake",
+      "runner": "macos-15-intel",
+      "matrix": {},
+      "route_ids": [],
+      "role": "separate existing CI/release policy; not a claimed ownership result",
+      "requires_selected_exact_head_acceptance": false,
+      "root_checkout_refs": [
+        "default event checkout"
+      ],
+      "explicit_head_checkout": false,
+      "expected_source_sha_environment": null,
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [
+        {
+          "step_name": "Upload raw baseline trial bundle",
+          "action": "actions/upload-artifact@v4",
+          "inputs": {
+            "name": "sprint225-baseline-${{ github.run_id }}-${{ github.run_attempt }}",
+            "retention-days": "90",
+            "if-no-files-found": "error",
+            "path": "build/sprint225-baseline/"
+          },
+          "condition": "always()"
+        }
+      ],
+      "interpretation": "Default PR merge checkout results must not be relabeled exact-head evidence"
+    },
+    {
+      "workflow": ".github/workflows/sprint225-timing.yml",
+      "job_id": "collect-pair",
+      "display_name": "macOS paired refactor CSC trial ${{ matrix.replica }} (s225-v5)",
+      "runner": "macos-15-intel",
+      "matrix": {
+        "replica": "1"
+      },
+      "route_ids": [],
+      "role": "separate existing CI/release policy; not a claimed ownership result",
+      "requires_selected_exact_head_acceptance": false,
+      "root_checkout_refs": [
+        "${{ github.event.pull_request.head.sha || github.sha }}"
+      ],
+      "explicit_head_checkout": true,
+      "expected_source_sha_environment": null,
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [
+        {
+          "step_name": "Upload paired raw trial bundle",
+          "action": "actions/upload-artifact@v4",
+          "inputs": {
+            "name": "sprint225-pair-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.replica }}",
+            "retention-days": "90",
+            "if-no-files-found": "error",
+            "path": "sprint225-pair-raw/"
+          },
+          "condition": "always()"
+        }
+      ],
+      "interpretation": "Explicit head checkout still requires actual run/step/source verification"
+    },
+    {
+      "workflow": ".github/workflows/sprint225-timing.yml",
+      "job_id": "collect-pair",
+      "display_name": "macOS paired refactor CSC trial ${{ matrix.replica }} (s225-v5)",
+      "runner": "macos-15-intel",
+      "matrix": {
+        "replica": "2"
+      },
+      "route_ids": [],
+      "role": "separate existing CI/release policy; not a claimed ownership result",
+      "requires_selected_exact_head_acceptance": false,
+      "root_checkout_refs": [
+        "${{ github.event.pull_request.head.sha || github.sha }}"
+      ],
+      "explicit_head_checkout": true,
+      "expected_source_sha_environment": null,
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [
+        {
+          "step_name": "Upload paired raw trial bundle",
+          "action": "actions/upload-artifact@v4",
+          "inputs": {
+            "name": "sprint225-pair-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.replica }}",
+            "retention-days": "90",
+            "if-no-files-found": "error",
+            "path": "sprint225-pair-raw/"
+          },
+          "condition": "always()"
+        }
+      ],
+      "interpretation": "Explicit head checkout still requires actual run/step/source verification"
+    },
+    {
+      "workflow": ".github/workflows/sprint225-timing.yml",
+      "job_id": "collect-pair",
+      "display_name": "macOS paired refactor CSC trial ${{ matrix.replica }} (s225-v5)",
+      "runner": "macos-15-intel",
+      "matrix": {
+        "replica": "3"
+      },
+      "route_ids": [],
+      "role": "separate existing CI/release policy; not a claimed ownership result",
+      "requires_selected_exact_head_acceptance": false,
+      "root_checkout_refs": [
+        "${{ github.event.pull_request.head.sha || github.sha }}"
+      ],
+      "explicit_head_checkout": true,
+      "expected_source_sha_environment": null,
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [
+        {
+          "step_name": "Upload paired raw trial bundle",
+          "action": "actions/upload-artifact@v4",
+          "inputs": {
+            "name": "sprint225-pair-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.replica }}",
+            "retention-days": "90",
+            "if-no-files-found": "error",
+            "path": "sprint225-pair-raw/"
+          },
+          "condition": "always()"
+        }
+      ],
+      "interpretation": "Explicit head checkout still requires actual run/step/source verification"
+    },
+    {
+      "workflow": ".github/workflows/sprint225-timing.yml",
+      "job_id": "canonical-refactor-csc-timing",
+      "display_name": "macOS enforced refactor CSC timing decision (s225-v5)",
+      "runner": "ubuntu-latest",
+      "matrix": {},
+      "route_ids": [],
+      "role": "separate existing CI/release policy; not a claimed ownership result",
+      "requires_selected_exact_head_acceptance": false,
+      "root_checkout_refs": [
+        "${{ github.event.pull_request.head.sha || github.sha }}"
+      ],
+      "explicit_head_checkout": true,
+      "expected_source_sha_environment": null,
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [
+        {
+          "step_name": "Upload paired timing decision",
+          "action": "actions/upload-artifact@v4",
+          "inputs": {
+            "name": "sprint225-timing-${{ github.run_id }}-${{ github.run_attempt }}",
+            "retention-days": "90",
+            "if-no-files-found": "error",
+            "path": "build/sprint225-timing-decision.json"
+          },
+          "condition": "always()"
+        }
+      ],
+      "interpretation": "Explicit head checkout still requires actual run/step/source verification"
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job_id": "build-and-test",
+      "display_name": "Windows enforced reviewed CMake consumer subset (MSVC)",
+      "runner": "windows-2022",
+      "matrix": {},
+      "route_ids": [],
+      "role": "reviewed Windows merge-context CMake/consumer surface; supporting only for exact-head claims",
+      "requires_selected_exact_head_acceptance": false,
+      "root_checkout_refs": [
+        "default event checkout"
+      ],
+      "explicit_head_checkout": false,
+      "expected_source_sha_environment": null,
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [],
+      "interpretation": "Default PR merge checkout results must not be relabeled exact-head evidence"
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job_id": "selected-index-width-route",
+      "display_name": "Windows MSVC selected 32/64-bit input-to-solve contract",
+      "runner": "windows-2022",
+      "matrix": {},
+      "route_ids": [
+        "test_windows_idx_route_harness:windows-ci:selected-index-width-route"
+      ],
+      "role": "selected required route or reviewed quality",
+      "requires_selected_exact_head_acceptance": true,
+      "root_checkout_refs": [
+        "${{ github.event.pull_request.head.sha || github.sha }}"
+      ],
+      "explicit_head_checkout": true,
+      "expected_source_sha_environment": "${{ github.event.pull_request.head.sha || github.sha }}",
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [
+        {
+          "step_name": "Retain selected Windows route evidence",
+          "action": "actions/upload-artifact@v4",
+          "inputs": {
+            "name": "sprint231-windows-route-${{ github.run_id }}-${{ github.run_attempt }}",
+            "if-no-files-found": "error",
+            "path": "build/sprint231-windows-evidence\n",
+            "retention-days": "14"
+          },
+          "condition": "always()"
+        }
+      ],
+      "interpretation": "Explicit head checkout still requires actual run/step/source verification"
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job_id": "cg-contract",
+      "display_name": "Windows MSVC CG contract (idx${{ matrix.index_bits }})",
+      "runner": "windows-2022",
+      "matrix": {
+        "index_bits": "32"
+      },
+      "route_ids": [
+        "test_block_solvers:windows-ci:cg-contract:index_bits=32:Execute focused MSVC CG contract with fixture diagnostics",
+        "test_cg_contract:windows-ci:cg-contract:index_bits=32:Execute focused MSVC CG contract with fixture diagnostics",
+        "test_cg_contract_gate_registration:windows-ci:cg-contract:index_bits=32:Verify exact-head MSVC CG contract provenance",
+        "test_ctest_discovery:windows-ci:cg-contract:index_bits=32:Verify exact-head MSVC CG contract provenance",
+        "test_threads:windows-ci:cg-contract:index_bits=32:Execute focused MSVC CG contract with fixture diagnostics"
+      ],
+      "role": "selected required route or reviewed quality",
+      "requires_selected_exact_head_acceptance": true,
+      "root_checkout_refs": [
+        "${{ github.event.pull_request.head.sha || github.sha }}"
+      ],
+      "explicit_head_checkout": true,
+      "expected_source_sha_environment": "${{ github.event.pull_request.head.sha || github.sha }}",
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [],
+      "interpretation": "Explicit head checkout still requires actual run/step/source verification"
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job_id": "cg-contract",
+      "display_name": "Windows MSVC CG contract (idx${{ matrix.index_bits }})",
+      "runner": "windows-2022",
+      "matrix": {
+        "index_bits": "64"
+      },
+      "route_ids": [
+        "test_block_solvers:windows-ci:cg-contract:index_bits=64:Execute focused MSVC CG contract with fixture diagnostics",
+        "test_cg_contract:windows-ci:cg-contract:index_bits=64:Execute focused MSVC CG contract with fixture diagnostics",
+        "test_cg_contract_gate_registration:windows-ci:cg-contract:index_bits=64:Verify exact-head MSVC CG contract provenance",
+        "test_ctest_discovery:windows-ci:cg-contract:index_bits=64:Verify exact-head MSVC CG contract provenance",
+        "test_threads:windows-ci:cg-contract:index_bits=64:Execute focused MSVC CG contract with fixture diagnostics"
+      ],
+      "role": "selected required route or reviewed quality",
+      "requires_selected_exact_head_acceptance": true,
+      "root_checkout_refs": [
+        "${{ github.event.pull_request.head.sha || github.sha }}"
+      ],
+      "explicit_head_checkout": true,
+      "expected_source_sha_environment": "${{ github.event.pull_request.head.sha || github.sha }}",
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [],
+      "interpretation": "Explicit head checkout still requires actual run/step/source verification"
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job_id": "minres-contract",
+      "display_name": "Windows MSVC MINRES contract (idx${{ matrix.index_bits }})",
+      "runner": "windows-2022",
+      "matrix": {
+        "index_bits": "32"
+      },
+      "route_ids": [
+        "test_iterative:windows-ci:minres-contract:index_bits=32:Execute focused MSVC MINRES contract with fixture diagnostics",
+        "test_minres_contract_gate_registration:windows-ci:idx32"
+      ],
+      "role": "selected required route or reviewed quality",
+      "requires_selected_exact_head_acceptance": true,
+      "root_checkout_refs": [
+        "${{ github.event.pull_request.head.sha || github.sha }}"
+      ],
+      "explicit_head_checkout": true,
+      "expected_source_sha_environment": "${{ github.event.pull_request.head.sha || github.sha }}",
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [],
+      "interpretation": "Explicit head checkout still requires actual run/step/source verification"
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job_id": "minres-contract",
+      "display_name": "Windows MSVC MINRES contract (idx${{ matrix.index_bits }})",
+      "runner": "windows-2022",
+      "matrix": {
+        "index_bits": "64"
+      },
+      "route_ids": [
+        "test_iterative:windows-ci:minres-contract:index_bits=64:Execute focused MSVC MINRES contract with fixture diagnostics",
+        "test_minres_contract_gate_registration:windows-ci:idx64"
+      ],
+      "role": "selected required route or reviewed quality",
+      "requires_selected_exact_head_acceptance": true,
+      "root_checkout_refs": [
+        "${{ github.event.pull_request.head.sha || github.sha }}"
+      ],
+      "explicit_head_checkout": true,
+      "expected_source_sha_environment": "${{ github.event.pull_request.head.sha || github.sha }}",
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [],
+      "interpretation": "Explicit head checkout still requires actual run/step/source verification"
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job_id": "powershell-validation",
+      "display_name": "Windows PowerShell validation ownership",
+      "runner": "windows-2022",
+      "matrix": {},
+      "route_ids": [],
+      "role": "separate existing CI/release policy; not a claimed ownership result",
+      "requires_selected_exact_head_acceptance": false,
+      "root_checkout_refs": [
+        "default event checkout"
+      ],
+      "explicit_head_checkout": false,
+      "expected_source_sha_environment": null,
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [],
+      "interpretation": "Default PR merge checkout results must not be relabeled exact-head evidence"
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job_id": "selected-comparison-freshness",
+      "display_name": "Windows selected Cholesky comparison freshness (MSVC)",
+      "runner": "windows-2022",
+      "matrix": {},
+      "route_ids": [],
+      "role": "separate existing CI/release policy; not a claimed ownership result",
+      "requires_selected_exact_head_acceptance": false,
+      "root_checkout_refs": [
+        "${{ github.event.pull_request.head.sha || github.sha }}"
+      ],
+      "explicit_head_checkout": true,
+      "expected_source_sha_environment": null,
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [
+        {
+          "step_name": "Upload selected Cholesky comparison freshness artifact",
+          "action": "actions/upload-artifact@v4",
+          "inputs": {
+            "name": "sprint190-windows-selected-comparison-cholesky",
+            "if-no-files-found": "error",
+            "path": "build/comparison/cholesky_spd_tridiag_5/project_observations.tsv\nbuild/comparison/cholesky_spd_tridiag_5/baseline_observations.tsv\nbuild/comparison/cholesky_spd_tridiag_5/dependency_status.tsv\nbuild/comparison/cholesky_spd_tridiag_5/study.tsv\nbuild/comparison/cholesky_spd_tridiag_5/summary.md\nbuild/comparison/cholesky_spd_tridiag_5/manifest.tsv\n"
+          },
+          "condition": "success()"
+        }
+      ],
+      "interpretation": "Explicit head checkout still requires actual run/step/source verification"
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job_id": "selected-qr-incompatible-comparison-freshness",
+      "display_name": "Windows selected QR incompatible comparison freshness (MSVC)",
+      "runner": "windows-2022",
+      "matrix": {},
+      "route_ids": [],
+      "role": "separate existing CI/release policy; not a claimed ownership result",
+      "requires_selected_exact_head_acceptance": false,
+      "root_checkout_refs": [
+        "${{ github.event.pull_request.head.sha || github.sha }}"
+      ],
+      "explicit_head_checkout": true,
+      "expected_source_sha_environment": null,
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [
+        {
+          "step_name": "Upload selected QR incompatible comparison freshness artifact",
+          "action": "actions/upload-artifact@v4",
+          "inputs": {
+            "name": "sprint209-windows-selected-comparison-qr-incompatible",
+            "if-no-files-found": "error",
+            "path": "build/comparison/qr_incompatible_ls/project_observations.tsv\nbuild/comparison/qr_incompatible_ls/baseline_observations.tsv\nbuild/comparison/qr_incompatible_ls/dependency_status.tsv\nbuild/comparison/qr_incompatible_ls/study.tsv\nbuild/comparison/qr_incompatible_ls/summary.md\nbuild/comparison/qr_incompatible_ls/manifest.tsv\n"
+          },
+          "condition": "success()"
+        }
+      ],
+      "interpretation": "Explicit head checkout still requires actual run/step/source verification"
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job_id": "install-and-downstream",
+      "display_name": "Windows reviewed CMake install/downstream validation path",
+      "runner": "windows-2022",
+      "matrix": {},
+      "route_ids": [],
+      "role": "reviewed Windows merge-context CMake/consumer surface; supporting only for exact-head claims",
+      "requires_selected_exact_head_acceptance": false,
+      "root_checkout_refs": [
+        "default event checkout"
+      ],
+      "explicit_head_checkout": false,
+      "expected_source_sha_environment": null,
+      "status": "PENDING_NO_PUBLISHED_CANDIDATE_EVIDENCE",
+      "run_id": null,
+      "run_attempt": null,
+      "actual_checkout_sha": null,
+      "source_check_and_step_logs_reviewed": false,
+      "configured_uploads": [],
+      "interpretation": "Default PR merge checkout results must not be relabeled exact-head evidence"
+    }
+  ],
+  "required_selected_cells": 19,
+  "hosted_execution_verified": false,
+  "github_observations": "build/sprint232-day14-evidence/github-observations.json",
+  "observed_branch_PRs": 0,
+  "observed_branch_runs": 0,
+  "acceptance": "PENDING; no older base-commit, branch-name, artifact-listing or merge-context substitution",
+  "publication_and_review_requirements": [
+    "Identify the published candidate SHA and verify its Git snapshot against day14-candidate.json",
+    "Inspect job/cell status, actual checkout/source check, compiler/index/configuration, test step outcomes and required artifact contents/logs",
+    "Keep explicit-head focused/installed routes separate from default PR merge consumer jobs",
+    "Apply repository branch protection and separate performance/release policies independently; this matrix does not waive them"
+  ]
+}

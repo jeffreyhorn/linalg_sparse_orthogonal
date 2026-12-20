@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-19",
+  "required_local_unresolved": [],
+  "repaired_inherited_defect": {
+    "issue": "LDLT native parity runner ignored BUILDDIR and could execute an unrelated successful default binary",
+    "files": [
+      "tests/test_ldlt_csc_native_parity_behavior.py",
+      "tests/test_ldlt_csc_helper_guard.py"
+    ],
+    "baseline_false_positive_reproduced": true,
+    "fixed_relative_absolute_default_and_actual_owner_verified": true,
+    "summary_contract_unchanged": {
+      "selected_markers": 13,
+      "Tests run": 100,
+      "Assertions": 3556
+    },
+    "complete_existing_helper_guard_rerun_exit": 0,
+    "scope": "Existing Unix reviewed-Make helper; no new Windows Make or public API claim"
+  },
+  "resolved_setup_or_audit_attempts": [
+    {
+      "attempt": "API freshness with unpinned Python",
+      "resolution": "Unchanged guard passes with API_DOCS_PYTHON set to pinned isolated interpreter",
+      "contract_weakened": false
+    },
+    {
+      "attempt": "Installed CG consumer used source-tree include spelling",
+      "resolution": "Use documented installed sparse/sparse_iterative.h namespace; six cells pass",
+      "contract_weakened": false
+    },
+    {
+      "attempt": "Audit assumed identical default references and function-only definitions",
+      "resolution": "Check the documented getter substitution, unchanged getter/initializer and error ClassDef explicitly",
+      "contract_weakened": false
+    },
+    {
+      "attempt": "TSan intentional-race control aborted on Darwin",
+      "resolution": "Set explicit non-aborting exit behavior in the control; project gate failure-on-error remains unchanged",
+      "contract_weakened": false
+    }
+  ],
+  "sanitizer_facilities_unavailable": [],
+  "expected_rejection_controls": {
+    "LeakSanitizer": {
+      "exit_code": 23,
+      "detector_verified": true
+    },
+    "ThreadSanitizer": {
+      "exit_code": 66,
+      "detector_verified": true
+    }
+  },
+  "unexercised_configurations": [
+    "Full-library idx64 matrix beyond selected 14 raw/alias tests",
+    "Idx64 and broad-library ThreadSanitizer suites",
+    "Optional OpenMP, mutex-enabled and backend branches not enabled in default builds"
+  ],
+  "conditional_skip_messages": [
+    "  [SKIP] Large matrix tests (set SPARSE_TEST_LARGE=1 to enable)",
+    "  [SKIP] test_analysis_typed_nd_sep_lift_weight_overrides_env",
+    "  [SKIP] test_concurrent_insert (requires -DSPARSE_MUTEX)",
+    "  [SKIP] test_experimental_wrapper_body (set SPARSE_TEST_EXPERIMENTAL=1)",
+    "  [SKIP] test_skip_macro_marks_current_test_skipped",
+    "  [SKIP] test_slow_wrapper_body (set SPARSE_TEST_SLOW=1)"
+  ],
+  "pending_external_acceptance": [
+    "Exact published candidate hosted Linux GCC quality/runtime and declared evidence-tool routes",
+    "Exact published candidate hosted macOS Apple Clang declared routes",
+    "Affected native MSVC CMake/installed-consumer verification; portable PowerShell parsing does not substitute"
+  ],
+  "not_promoted": [
+    "Shared/dynamic or cross-platform ABI acceptance",
+    "External numerical comparisons or performance baseline/speed claims",
+    "Release acceptance or merge authorization"
+  ],
+  "R21_06_10": "Local integration verified; Day14 final source/hosted/handoff reconciliation pending"
+}

@@ -1,0 +1,1007 @@
+{
+  "status": "Day 5 interface plan; only run adapter implemented; semantic extraction remains Days 6-7",
+  "source_sha256": "8d24ef11d4612284b5bfec268979f8202c5928aa9163f1bdeaa7d88f0c105422",
+  "definition_count": 68,
+  "functions": [
+    {
+      "name": "ReportIndexError",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_contract.py",
+      "line": 160,
+      "signature": "class(RuntimeError)",
+      "calls": [],
+      "contract_globals": []
+    },
+    {
+      "name": "read_tsv",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_inputs.py",
+      "line": 164,
+      "signature": "path: Path",
+      "calls": [
+        "ReportIndexError"
+      ],
+      "contract_globals": []
+    },
+    {
+      "name": "split_manifest_values",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_inputs.py",
+      "line": 179,
+      "signature": "value: str",
+      "calls": [],
+      "contract_globals": []
+    },
+    {
+      "name": "expected_int",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_inputs.py",
+      "line": 185,
+      "signature": "row: dict[str, str], field: str",
+      "calls": [
+        "ReportIndexError"
+      ],
+      "contract_globals": []
+    },
+    {
+      "name": "selected_report_targets",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_selection.py",
+      "line": 203,
+      "signature": "corpus_root: Path",
+      "calls": [
+        "read_tsv"
+      ],
+      "contract_globals": [
+        "SELECTED_REPORT_TARGET_MANIFEST"
+      ]
+    },
+    {
+      "name": "selected_targets_by_family",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_selection.py",
+      "line": 207,
+      "signature": "selected_targets: list[dict[str, str]], family: str",
+      "calls": [],
+      "contract_globals": []
+    },
+    {
+      "name": "selected_oracle_contract",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_selection.py",
+      "line": 213,
+      "signature": "selected_targets: list[dict[str, str]]",
+      "calls": [
+        "ReportIndexError",
+        "selected_targets_by_family"
+      ],
+      "contract_globals": [
+        "SELECTED_ORACLE_TARGET_ID",
+        "SELECTED_TARGET_VALIDATION_COMMAND"
+      ]
+    },
+    {
+      "name": "selected_comparison_contracts",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_selection.py",
+      "line": 228,
+      "signature": "selected_targets: list[dict[str, str]], target_keys: set[str] | None=None",
+      "calls": [
+        "ReportIndexError",
+        "selected_targets_by_family"
+      ],
+      "contract_globals": [
+        "SELECTED_TARGET_VALIDATION_COMMAND"
+      ]
+    },
+    {
+      "name": "selected_oracle_expected_rows",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_selection.py",
+      "line": 258,
+      "signature": "selected_targets: list[dict[str, str]]",
+      "calls": [
+        "expected_int",
+        "selected_oracle_contract"
+      ],
+      "contract_globals": []
+    },
+    {
+      "name": "selected_oracle_fixture_keys",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_selection.py",
+      "line": 262,
+      "signature": "selected_targets: list[dict[str, str]]",
+      "calls": [
+        "selected_oracle_contract",
+        "split_manifest_values"
+      ],
+      "contract_globals": []
+    },
+    {
+      "name": "selected_comparison_row_ids",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_selection.py",
+      "line": 266,
+      "signature": "selected_targets: list[dict[str, str]], target_keys: set[str] | None=None",
+      "calls": [
+        "selected_comparison_contracts",
+        "split_manifest_values"
+      ],
+      "contract_globals": []
+    },
+    {
+      "name": "selected_comparison_expected_rows",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_selection.py",
+      "line": 275,
+      "signature": "selected_targets: list[dict[str, str]], target_keys: set[str] | None=None",
+      "calls": [
+        "expected_int",
+        "selected_comparison_contracts"
+      ],
+      "contract_globals": []
+    },
+    {
+      "name": "selected_comparison_artifacts",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_selection.py",
+      "line": 284,
+      "signature": "selected_targets: list[dict[str, str]], target_keys: set[str] | None=None",
+      "calls": [
+        "selected_comparison_contracts"
+      ],
+      "contract_globals": []
+    },
+    {
+      "name": "selected_comparison_subfamilies",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_selection.py",
+      "line": 293,
+      "signature": "selected_targets: list[dict[str, str]], target_keys: set[str] | None=None",
+      "calls": [
+        "selected_comparison_contracts"
+      ],
+      "contract_globals": []
+    },
+    {
+      "name": "selected_comparison_artifact_diagnostic",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_selection.py",
+      "line": 302,
+      "signature": "selected_targets: list[dict[str, str]], target_keys: set[str] | None=None",
+      "calls": [
+        "selected_comparison_artifacts"
+      ],
+      "contract_globals": []
+    },
+    {
+      "name": "selected_comparison_required_file_diagnostics",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_selection.py",
+      "line": 308,
+      "signature": "selected_targets: list[dict[str, str]], *, build_root: Path, target_keys: set[str] | None=None",
+      "calls": [
+        "selected_comparison_artifact_diagnostic",
+        "selected_comparison_contracts",
+        "selected_comparison_remediation",
+        "split_manifest_values"
+      ],
+      "contract_globals": []
+    },
+    {
+      "name": "selected_comparison_remediation",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_selection.py",
+      "line": 362,
+      "signature": "target_keys: set[str] | None=None",
+      "calls": [],
+      "contract_globals": []
+    },
+    {
+      "name": "write_tsv",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_render.py",
+      "line": 372,
+      "signature": "path: Path, rows: list[dict[str, str]]",
+      "calls": [],
+      "contract_globals": [
+        "NORMALIZED_FIELDS"
+      ]
+    },
+    {
+      "name": "run_text",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_inputs.py",
+      "line": 386,
+      "signature": "args: list[str]",
+      "calls": [],
+      "contract_globals": [
+        "REPO_ROOT"
+      ]
+    },
+    {
+      "name": "source_commit",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_inputs.py",
+      "line": 395,
+      "signature": "",
+      "calls": [
+        "run_text"
+      ],
+      "contract_globals": []
+    },
+    {
+      "name": "source_branch",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_inputs.py",
+      "line": 399,
+      "signature": "",
+      "calls": [
+        "run_text"
+      ],
+      "contract_globals": []
+    },
+    {
+      "name": "slug",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_inputs.py",
+      "line": 404,
+      "signature": "value: str",
+      "calls": [],
+      "contract_globals": []
+    },
+    {
+      "name": "is_generated_artifact_pattern",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_inputs.py",
+      "line": 410,
+      "signature": "pattern: str",
+      "calls": [],
+      "contract_globals": [
+        "GENERATED_PREFIXES"
+      ]
+    },
+    {
+      "name": "pattern_to_paths",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_inputs.py",
+      "line": 414,
+      "signature": "pattern: str, build_root: Path, repo_root: Path",
+      "calls": [],
+      "contract_globals": []
+    },
+    {
+      "name": "display_path",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_inputs.py",
+      "line": 444,
+      "signature": "path: Path, repo_root: Path",
+      "calls": [],
+      "contract_globals": []
+    },
+    {
+      "name": "read_manifest",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_inputs.py",
+      "line": 451,
+      "signature": "path: Path",
+      "calls": [],
+      "contract_globals": []
+    },
+    {
+      "name": "configuration_value",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_inputs.py",
+      "line": 463,
+      "signature": "configuration: str, key: str",
+      "calls": [],
+      "contract_globals": []
+    },
+    {
+      "name": "configuration_field",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_inputs.py",
+      "line": 471,
+      "signature": "key: str, value: str",
+      "calls": [],
+      "contract_globals": []
+    },
+    {
+      "name": "configuration_fields",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_inputs.py",
+      "line": 476,
+      "signature": "fields: list[tuple[str, str]]",
+      "calls": [
+        "configuration_field"
+      ],
+      "contract_globals": []
+    },
+    {
+      "name": "base_row",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_row_model.py",
+      "line": 480,
+      "signature": "contract: dict[str, str], commit: str, branch: str",
+      "calls": [],
+      "contract_globals": []
+    },
+    {
+      "name": "row_with_overrides",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_row_model.py",
+      "line": 508,
+      "signature": "contract: dict[str, str], commit: str, branch: str, overrides: dict[str, str]",
+      "calls": [
+        "base_row"
+      ],
+      "contract_globals": []
+    },
+    {
+      "name": "contract_row",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_row_model.py",
+      "line": 516,
+      "signature": "contract: dict[str, str], commit: str, branch: str",
+      "calls": [
+        "base_row",
+        "slug"
+      ],
+      "contract_globals": []
+    },
+    {
+      "name": "corpus_fixture_rows",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_corpus.py",
+      "line": 534,
+      "signature": "contract: dict[str, str], corpus_root: Path, repo_root: Path, commit: str, branch: str",
+      "calls": [
+        "display_path",
+        "read_tsv",
+        "row_with_overrides",
+        "slug"
+      ],
+      "contract_globals": []
+    },
+    {
+      "name": "corpus_generator_rows",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_corpus.py",
+      "line": 568,
+      "signature": "contract: dict[str, str], corpus_root: Path, repo_root: Path, commit: str, branch: str",
+      "calls": [
+        "display_path",
+        "read_tsv",
+        "row_with_overrides",
+        "slug"
+      ],
+      "contract_globals": []
+    },
+    {
+      "name": "corpus_optional_rows",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_corpus.py",
+      "line": 598,
+      "signature": "contract: dict[str, str], corpus_root: Path, repo_root: Path, commit: str, branch: str",
+      "calls": [
+        "display_path",
+        "read_tsv",
+        "row_with_overrides",
+        "slug"
+      ],
+      "contract_globals": []
+    },
+    {
+      "name": "corpus_expected_rows",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_corpus.py",
+      "line": 634,
+      "signature": "contract: dict[str, str], corpus_root: Path, repo_root: Path, commit: str, branch: str",
+      "calls": [
+        "display_path",
+        "read_tsv",
+        "row_with_overrides",
+        "slug"
+      ],
+      "contract_globals": []
+    },
+    {
+      "name": "oracle_generated_rows",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_generated.py",
+      "line": 668,
+      "signature": "contract: dict[str, str], build_root: Path, repo_root: Path, commit: str, branch: str",
+      "calls": [
+        "display_path",
+        "pattern_to_paths",
+        "read_tsv",
+        "row_with_overrides",
+        "slug"
+      ],
+      "contract_globals": [
+        "ORACLE_STATUS_MAP"
+      ]
+    },
+    {
+      "name": "comparison_artifact_path_matches",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_selection.py",
+      "line": 723,
+      "signature": "recorded: str, expected: str, physical_path: Path | None=None",
+      "calls": [],
+      "contract_globals": []
+    },
+    {
+      "name": "validate_selected_hosted_metadata",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_hosted.py",
+      "line": 734,
+      "signature": "path: Path, rows: list[dict[str, str]], target_key: str, require_hosted: bool=False",
+      "calls": [
+        "ReportIndexError",
+        "configuration_value",
+        "read_tsv"
+      ],
+      "contract_globals": []
+    },
+    {
+      "name": "comparison_generated_rows",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_generated.py",
+      "line": 972,
+      "signature": "contract: dict[str, str], build_root: Path, repo_root: Path, commit: str, branch: str, validate_selected_hosted: bool=True, require_hosted_selected_targets: set[str] | None=None",
+      "calls": [
+        "ReportIndexError",
+        "comparison_artifact_path_matches",
+        "display_path",
+        "pattern_to_paths",
+        "read_tsv",
+        "row_with_overrides",
+        "validate_selected_hosted_metadata"
+      ],
+      "contract_globals": [
+        "GENERATED_STATUS_MAP",
+        "HOSTED_SELECTED_COMPARISON_TARGETS"
+      ]
+    },
+    {
+      "name": "benchmark_generated_rows",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_generated.py",
+      "line": 1061,
+      "signature": "contract: dict[str, str], build_root: Path, repo_root: Path, commit: str, branch: str",
+      "calls": [
+        "configuration_fields",
+        "display_path",
+        "pattern_to_paths",
+        "read_manifest",
+        "read_tsv",
+        "row_with_overrides",
+        "slug"
+      ],
+      "contract_globals": []
+    },
+    {
+      "name": "sentinel_generated_rows",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_generated.py",
+      "line": 1127,
+      "signature": "contract: dict[str, str], build_root: Path, repo_root: Path, commit: str, branch: str",
+      "calls": [
+        "configuration_fields",
+        "display_path",
+        "pattern_to_paths",
+        "read_manifest",
+        "read_tsv",
+        "row_with_overrides",
+        "slug"
+      ],
+      "contract_globals": [
+        "GENERATED_STATUS_MAP"
+      ]
+    },
+    {
+      "name": "guardrail_generated_rows",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_generated.py",
+      "line": 1214,
+      "signature": "contract: dict[str, str], build_root: Path, repo_root: Path, commit: str, branch: str",
+      "calls": [
+        "display_path",
+        "pattern_to_paths",
+        "read_manifest",
+        "read_tsv",
+        "row_with_overrides",
+        "slug"
+      ],
+      "contract_globals": [
+        "GENERATED_STATUS_MAP"
+      ]
+    },
+    {
+      "name": "coverage_generated_rows",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_generated.py",
+      "line": 1263,
+      "signature": "contract: dict[str, str], repo_root: Path, commit: str, branch: str",
+      "calls": [
+        "display_path",
+        "pattern_to_paths",
+        "row_with_overrides",
+        "slug"
+      ],
+      "contract_globals": [
+        "DEFAULT_BUILD_ROOT"
+      ]
+    },
+    {
+      "name": "deadcode_generated_rows",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_generated.py",
+      "line": 1296,
+      "signature": "contract: dict[str, str], build_root: Path, repo_root: Path, commit: str, branch: str",
+      "calls": [
+        "display_path",
+        "pattern_to_paths",
+        "read_tsv",
+        "row_with_overrides",
+        "slug"
+      ],
+      "contract_globals": []
+    },
+    {
+      "name": "package_proof_owner_rows",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_generated.py",
+      "line": 1344,
+      "signature": "contract: dict[str, str], repo_root: Path, commit: str, branch: str",
+      "calls": [
+        "row_with_overrides",
+        "slug"
+      ],
+      "contract_globals": []
+    },
+    {
+      "name": "generated_artifact_row",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_row_model.py",
+      "line": 1417,
+      "signature": "contract: dict[str, str], path: Path, commit: str, branch: str, repo_root: Path",
+      "calls": [
+        "base_row",
+        "display_path",
+        "slug"
+      ],
+      "contract_globals": []
+    },
+    {
+      "name": "not_generated_row",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_row_model.py",
+      "line": 1444,
+      "signature": "contract: dict[str, str], commit: str, branch: str",
+      "calls": [
+        "base_row",
+        "slug"
+      ],
+      "contract_globals": [
+        "CANONICAL_ORACLE_REMEDIATION"
+      ]
+    },
+    {
+      "name": "selected_contracts",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_rows.py",
+      "line": 1483,
+      "signature": "contracts: Iterable[dict[str, str]], families: set[str]",
+      "calls": [],
+      "contract_globals": []
+    },
+    {
+      "name": "emit_rows",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_rows.py",
+      "line": 1494,
+      "signature": "contracts: list[dict[str, str]], *, corpus_root: Path, build_root: Path, repo_root: Path, include_generated: bool, commit: str, branch: str, selected_comparison_subfamilies_filter: set[str] | None=None, require_hosted_selected_targets: set[str] | None=None",
+      "calls": [
+        "benchmark_generated_rows",
+        "comparison_generated_rows",
+        "contract_row",
+        "corpus_expected_rows",
+        "corpus_fixture_rows",
+        "corpus_generator_rows",
+        "corpus_optional_rows",
+        "coverage_generated_rows",
+        "deadcode_generated_rows",
+        "generated_artifact_row",
+        "guardrail_generated_rows",
+        "is_generated_artifact_pattern",
+        "not_generated_row",
+        "oracle_generated_rows",
+        "package_proof_owner_rows",
+        "pattern_to_paths",
+        "sentinel_generated_rows",
+        "sort_rows"
+      ],
+      "contract_globals": []
+    },
+    {
+      "name": "sort_rows",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_render.py",
+      "line": 1607,
+      "signature": "rows: list[dict[str, str]]",
+      "calls": [],
+      "contract_globals": []
+    },
+    {
+      "name": "validate_unique_row_ids",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_row_model.py",
+      "line": 1622,
+      "signature": "rows: Iterable[dict[str, str]]",
+      "calls": [
+        "ReportIndexError"
+      ],
+      "contract_globals": []
+    },
+    {
+      "name": "freshness_policy",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_freshness.py",
+      "line": 1631,
+      "signature": "row: dict[str, str]",
+      "calls": [
+        "configuration_value"
+      ],
+      "contract_globals": []
+    },
+    {
+      "name": "is_required_family",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_freshness.py",
+      "line": 1652,
+      "signature": "row: dict[str, str], required_families: set[str]",
+      "calls": [],
+      "contract_globals": []
+    },
+    {
+      "name": "oracle_artifact_detail",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_freshness.py",
+      "line": 1656,
+      "signature": "build_root: Path",
+      "calls": [
+        "display_path"
+      ],
+      "contract_globals": [
+        "REPO_ROOT"
+      ]
+    },
+    {
+      "name": "oracle_manifest_detail",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_freshness.py",
+      "line": 1661,
+      "signature": "build_root: Path",
+      "calls": [
+        "display_path"
+      ],
+      "contract_globals": [
+        "REPO_ROOT"
+      ]
+    },
+    {
+      "name": "stale_source_commit_reason",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_freshness.py",
+      "line": 1666,
+      "signature": "row: dict[str, str], current_commit: str, selected_target_keys: set[str] | None=None",
+      "calls": [
+        "selected_comparison_remediation"
+      ],
+      "contract_globals": [
+        "CANONICAL_ORACLE_REMEDIATION"
+      ]
+    },
+    {
+      "name": "selected_oracle_policy_enabled",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_freshness.py",
+      "line": 1688,
+      "signature": "required_families: set[str], strict_generated: bool",
+      "calls": [],
+      "contract_globals": []
+    },
+    {
+      "name": "selected_oracle_generated_rows",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_freshness.py",
+      "line": 1694,
+      "signature": "rows: list[dict[str, str]]",
+      "calls": [],
+      "contract_globals": []
+    },
+    {
+      "name": "selected_oracle_policy_diagnostics",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_freshness.py",
+      "line": 1704,
+      "signature": "rows: list[dict[str, str]], *, build_root: Path, selected_targets: list[dict[str, str]], required_families: set[str], strict_generated: bool",
+      "calls": [
+        "configuration_value",
+        "oracle_artifact_detail",
+        "oracle_manifest_detail",
+        "selected_oracle_contract",
+        "selected_oracle_expected_rows",
+        "selected_oracle_fixture_keys",
+        "selected_oracle_generated_rows",
+        "selected_oracle_policy_enabled"
+      ],
+      "contract_globals": [
+        "CANONICAL_ORACLE_REMEDIATION",
+        "SELECTED_ORACLE_ROW_COUNTS",
+        "SELECTED_REPORT_TARGET_MANIFEST"
+      ]
+    },
+    {
+      "name": "selected_comparison_policy_enabled",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_freshness.py",
+      "line": 1773,
+      "signature": "required_families: set[str], strict_generated: bool",
+      "calls": [],
+      "contract_globals": []
+    },
+    {
+      "name": "selected_comparison_generated_rows",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_freshness.py",
+      "line": 1779,
+      "signature": "rows: list[dict[str, str]], selected_artifacts: set[str] | None=None",
+      "calls": [
+        "comparison_artifact_path_matches"
+      ],
+      "contract_globals": []
+    },
+    {
+      "name": "selected_comparison_policy_diagnostics",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_freshness.py",
+      "line": 1798,
+      "signature": "rows: list[dict[str, str]], *, build_root: Path, selected_targets: list[dict[str, str]], required_families: set[str], strict_generated: bool, selected_target_keys: set[str] | None=None",
+      "calls": [
+        "selected_comparison_artifact_diagnostic",
+        "selected_comparison_artifacts",
+        "selected_comparison_contracts",
+        "selected_comparison_expected_rows",
+        "selected_comparison_generated_rows",
+        "selected_comparison_policy_enabled",
+        "selected_comparison_remediation",
+        "selected_comparison_required_file_diagnostics",
+        "selected_comparison_row_ids",
+        "selected_comparison_subfamilies"
+      ],
+      "contract_globals": []
+    },
+    {
+      "name": "is_selected_required_generated_row",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_freshness.py",
+      "line": 1900,
+      "signature": "row: dict[str, str], *, required_families: set[str], strict_generated: bool",
+      "calls": [
+        "selected_comparison_policy_enabled",
+        "selected_oracle_policy_enabled"
+      ],
+      "contract_globals": []
+    },
+    {
+      "name": "freshness_severity",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_freshness.py",
+      "line": 1921,
+      "signature": "row: dict[str, str], *, selected_targets: list[dict[str, str]], state: str, current_commit: str, required_families: set[str], strict_generated: bool, advisory_ok: bool, selected_target_keys: set[str] | None=None",
+      "calls": [
+        "configuration_value",
+        "freshness_policy",
+        "is_required_family",
+        "selected_comparison_artifact_diagnostic",
+        "selected_comparison_policy_enabled",
+        "selected_comparison_remediation",
+        "selected_oracle_policy_enabled",
+        "stale_source_commit_reason"
+      ],
+      "contract_globals": [
+        "ADVISORY_FRESHNESS_POLICIES",
+        "CANONICAL_ORACLE_REMEDIATION",
+        "STRICT_FRESHNESS_POLICIES"
+      ]
+    },
+    {
+      "name": "evaluate_freshness_state",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_freshness.py",
+      "line": 2024,
+      "signature": "row: dict[str, str], current_commit: str",
+      "calls": [
+        "freshness_policy"
+      ],
+      "contract_globals": [
+        "STRICT_FRESHNESS_POLICIES"
+      ]
+    },
+    {
+      "name": "freshness_diagnostics",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_freshness.py",
+      "line": 2036,
+      "signature": "rows: list[dict[str, str]], *, build_root: Path, selected_targets: list[dict[str, str]], current_commit: str, required_families: set[str], strict_generated: bool, advisory_ok: bool, selected_target_keys: set[str] | None=None",
+      "calls": [
+        "evaluate_freshness_state",
+        "freshness_severity",
+        "is_selected_required_generated_row",
+        "selected_comparison_policy_diagnostics",
+        "selected_comparison_subfamilies",
+        "selected_oracle_policy_diagnostics"
+      ],
+      "contract_globals": [
+        "ERROR_SEVERITIES"
+      ]
+    },
+    {
+      "name": "main",
+      "current_owner": "scripts/normalize_report_index.py",
+      "future_owner": "scripts/report_index_cli.py",
+      "line": 2105,
+      "signature": "",
+      "calls": [
+        "ReportIndexError",
+        "emit_rows",
+        "freshness_diagnostics",
+        "read_tsv",
+        "selected_comparison_subfamilies",
+        "selected_contracts",
+        "selected_report_targets",
+        "source_branch",
+        "source_commit",
+        "validate_unique_row_ids",
+        "write_tsv"
+      ],
+      "contract_globals": [
+        "DEFAULT_BUILD_ROOT",
+        "DEFAULT_CORPUS_ROOT",
+        "DEFAULT_OUTPUT",
+        "HOSTED_SELECTED_COMPARISON_TARGETS",
+        "REPORT_FAMILY_MANIFEST",
+        "REPO_ROOT"
+      ]
+    }
+  ],
+  "contract_constants": [
+    "REPO_ROOT",
+    "DEFAULT_CORPUS_ROOT",
+    "DEFAULT_BUILD_ROOT",
+    "DEFAULT_OUTPUT",
+    "REPORT_FAMILY_MANIFEST",
+    "SELECTED_REPORT_TARGET_MANIFEST",
+    "GENERATED_PREFIXES",
+    "ORACLE_STATUS_MAP",
+    "GENERATED_STATUS_MAP",
+    "STRICT_FRESHNESS_POLICIES",
+    "ADVISORY_FRESHNESS_POLICIES",
+    "HOSTED_SELECTED_COMPARISON_TARGETS",
+    "ERROR_SEVERITIES",
+    "CANONICAL_ORACLE_TARGET",
+    "CANONICAL_ORACLE_COMMAND",
+    "CANONICAL_ORACLE_REMEDIATION",
+    "SELECTED_ORACLE_ROW_COUNTS",
+    "SELECTED_ORACLE_TOTAL_ROWS",
+    "SELECTED_ORACLE_FIXTURE_KEYS",
+    "SELECTED_COMPARISON_ROW_IDS",
+    "SELECTED_COMPARISON_ARTIFACTS",
+    "SELECTED_COMPARISON_ARTIFACT_DIAGNOSTIC",
+    "SELECTED_ORACLE_TARGET_ID",
+    "SELECTED_TARGET_VALIDATION_COMMAND",
+    "NORMALIZED_FIELDS"
+  ],
+  "planned_module_dependencies": {
+    "report_index_contract": [],
+    "report_index_inputs": [
+      "report_index_contract"
+    ],
+    "report_index_selection": [
+      "report_index_contract",
+      "report_index_inputs"
+    ],
+    "report_index_render": [
+      "report_index_contract"
+    ],
+    "report_index_row_model": [
+      "report_index_contract",
+      "report_index_inputs"
+    ],
+    "report_index_corpus": [
+      "report_index_inputs",
+      "report_index_row_model"
+    ],
+    "report_index_hosted": [
+      "report_index_contract",
+      "report_index_inputs"
+    ],
+    "report_index_generated": [
+      "report_index_contract",
+      "report_index_hosted",
+      "report_index_inputs",
+      "report_index_row_model",
+      "report_index_selection"
+    ],
+    "report_index_rows": [
+      "report_index_corpus",
+      "report_index_generated",
+      "report_index_inputs",
+      "report_index_render",
+      "report_index_row_model"
+    ],
+    "report_index_freshness": [
+      "report_index_contract",
+      "report_index_inputs",
+      "report_index_selection"
+    ],
+    "report_index_cli": [
+      "report_index_contract",
+      "report_index_freshness",
+      "report_index_inputs",
+      "report_index_render",
+      "report_index_row_model",
+      "report_index_rows",
+      "report_index_selection"
+    ]
+  },
+  "leaf_first_implementation_order": [
+    "report_index_contract",
+    "report_index_inputs",
+    "report_index_selection",
+    "report_index_freshness",
+    "report_index_render",
+    "report_index_row_model",
+    "report_index_corpus",
+    "report_index_hosted",
+    "report_index_generated",
+    "report_index_rows",
+    "report_index_cli"
+  ],
+  "implemented_dispatch": {
+    "module": "scripts/report_index_cli.py",
+    "interface": "run(main: Callable[[], int], error_type: type[Exception]) -> int",
+    "imports_facade": false,
+    "effect": "call once; translate domain error to unchanged stderr and 1; propagate other exceptions"
+  },
+  "compatibility_facade": {
+    "path": "scripts/normalize_report_index.py",
+    "unchanged_imports": {
+      "ReportIndexError": "class",
+      "expected_int": "(row: 'dict[str, str]', field: 'str') -> 'int'",
+      "selected_comparison_artifact_diagnostic": "(selected_targets: 'list[dict[str, str]]', target_keys: 'set[str] | None' = None) -> 'str'",
+      "selected_comparison_artifacts": "(selected_targets: 'list[dict[str, str]]', target_keys: 'set[str] | None' = None) -> 'tuple[str, ...]'",
+      "selected_comparison_expected_rows": "(selected_targets: 'list[dict[str, str]]', target_keys: 'set[str] | None' = None) -> 'int'",
+      "selected_comparison_generated_rows": "(rows: 'list[dict[str, str]]', selected_artifacts: 'set[str] | None' = None) -> 'list[dict[str, str]]'",
+      "selected_comparison_row_ids": "(selected_targets: 'list[dict[str, str]]', target_keys: 'set[str] | None' = None) -> 'set[str]'",
+      "selected_oracle_expected_rows": "(selected_targets: 'list[dict[str, str]]') -> 'int'",
+      "selected_oracle_fixture_keys": "(selected_targets: 'list[dict[str, str]]') -> 'set[str]'",
+      "selected_report_targets": "(corpus_root: 'Path') -> 'list[dict[str, str]]'",
+      "split_manifest_values": "(value: 'str') -> 'list[str]'"
+    },
+    "no_import_time_cli": true,
+    "future_policy": "Retain compatible exports and defaults; do not have internal modules import the facade. Verify imported helpers and all 18 CLI goldens after each move."
+  },
+  "constraints": [
+    "No public schema or TSV field/order changes",
+    "No verdict or diagnostic weakening",
+    "No parser/rewrite of CLI strings through JSON",
+    "No import-time Git, evidence I/O, argparse execution, or CLI dispatch",
+    "No claim that map alone closes normalizer ownership",
+    "No raw JSON external-evidence schema change"
+  ]
+}

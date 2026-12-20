@@ -1,0 +1,2558 @@
+{
+  "source_sha": "4a726b9d093982cf4e470f3507fe21ec1f2e74f7",
+  "public_header_sha256": "a701b1674ded1d8071a14fa393ba3d0369f3be620de61038271e3ea42ff1ae77",
+  "implementation_moves": [
+    {
+      "symbol": "sparse_iter_handle_prepare_cg",
+      "public": true,
+      "current_owner": "src/sparse_iterative.c",
+      "start_line": 124,
+      "end_line": 135,
+      "planned_owner": "src/sparse_cg_internal.c",
+      "lexical_call_candidates": [
+        "s49_iter_handle_ensure",
+        "sparse_iter_workspace_prepare_cg"
+      ]
+    },
+    {
+      "symbol": "sparse_solve_cg_with_workspace_internal",
+      "public": false,
+      "current_owner": "src/sparse_iterative.c",
+      "start_line": 224,
+      "end_line": 429,
+      "planned_owner": "src/sparse_cg_internal.c",
+      "lexical_call_candidates": [
+        "isfinite",
+        "iter_report",
+        "precond",
+        "progress_cb",
+        "reshist_make",
+        "reshist_record",
+        "s217_iter_numeric_result",
+        "s217_iter_relative_residual",
+        "s217_iter_vector_finite",
+        "s229_iter_cg_opts_valid",
+        "s229_iter_history_published_count",
+        "s229_iter_terminal_result",
+        "s29_iter_now_s",
+        "s85_iter_handle_trivial_system",
+        "s85_iter_result_reset",
+        "sparse_cols",
+        "sparse_iter_stag_check",
+        "sparse_iter_stag_free",
+        "sparse_iter_stag_init",
+        "sparse_iter_stag_record",
+        "sparse_iter_workspace_prepare_cg",
+        "sparse_matvec",
+        "sparse_rel_tol",
+        "sparse_rows",
+        "vec_axpy",
+        "vec_copy",
+        "vec_dot",
+        "vec_norm2"
+      ]
+    },
+    {
+      "symbol": "sparse_solve_cg",
+      "public": true,
+      "current_owner": "src/sparse_iterative.c",
+      "start_line": 431,
+      "end_line": 439,
+      "planned_owner": "src/sparse_cg_internal.c",
+      "lexical_call_candidates": [
+        "sparse_iter_handle_free",
+        "sparse_solve_cg_with_handle"
+      ]
+    },
+    {
+      "symbol": "sparse_solve_cg_with_handle",
+      "public": true,
+      "current_owner": "src/sparse_iterative.c",
+      "start_line": 441,
+      "end_line": 451,
+      "planned_owner": "src/sparse_cg_internal.c",
+      "lexical_call_candidates": [
+        "s49_iter_handle_ensure",
+        "sparse_solve_cg_with_workspace_internal"
+      ]
+    },
+    {
+      "symbol": "sparse_solve_cg_mf",
+      "public": true,
+      "current_owner": "src/sparse_iterative.c",
+      "start_line": 457,
+      "end_line": 667,
+      "planned_owner": "src/sparse_cg_internal.c",
+      "lexical_call_candidates": [
+        "isfinite",
+        "iter_report",
+        "matvec",
+        "precond",
+        "progress_cb",
+        "reshist_make",
+        "reshist_record",
+        "s217_iter_numeric_result",
+        "s217_iter_relative_residual",
+        "s217_iter_vector_finite",
+        "s229_iter_cg_opts_valid",
+        "s229_iter_history_published_count",
+        "s229_iter_terminal_result",
+        "s29_iter_now_s",
+        "s85_iter_handle_trivial_system",
+        "s85_iter_result_reset",
+        "sparse_iter_stag_check",
+        "sparse_iter_stag_free",
+        "sparse_iter_stag_init",
+        "sparse_iter_stag_record",
+        "sparse_iter_workspace_free",
+        "sparse_iter_workspace_init",
+        "sparse_iter_workspace_prepare_cg",
+        "sparse_rel_tol",
+        "vec_axpy",
+        "vec_copy",
+        "vec_dot",
+        "vec_norm2"
+      ]
+    }
+  ],
+  "test_moves": [
+    {
+      "name": "test_s217_cg_tiny_rhs_not_false_success",
+      "path": "tests/test_iterative.c",
+      "line": 2810,
+      "end_line": 2838,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_FALSE",
+        "ASSERT_NOT_NULL",
+        "ASSERT_TRUE",
+        "build_identity",
+        "fabs",
+        "hypot",
+        "isfinite",
+        "printf",
+        "sparse_free",
+        "sparse_solve_cg"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_s217_gmres_tiny_rhs_not_false_success",
+      "path": "tests/test_iterative.c",
+      "line": 2840,
+      "end_line": 2868,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_FALSE",
+        "ASSERT_NOT_NULL",
+        "ASSERT_TRUE",
+        "build_identity",
+        "fabs",
+        "hypot",
+        "isfinite",
+        "printf",
+        "sparse_free",
+        "sparse_solve_gmres"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_s217_gmres_nonfinite_rhs",
+      "path": "tests/test_iterative.c",
+      "line": 2870,
+      "end_line": 2883,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_FALSE",
+        "ASSERT_NOT_NULL",
+        "build_identity",
+        "printf",
+        "sparse_free",
+        "sparse_solve_gmres"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_s217_cg_nonfinite_computed_residual",
+      "path": "tests/test_iterative.c",
+      "line": 2885,
+      "end_line": 2900,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_FALSE",
+        "ASSERT_NOT_NULL",
+        "printf",
+        "sparse_create",
+        "sparse_free",
+        "sparse_insert",
+        "sparse_solve_cg"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_s217_cg_nonfinite_initial_guess_precedes_zero_rhs",
+      "path": "tests/test_iterative.c",
+      "line": 2902,
+      "end_line": 2915,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_FALSE",
+        "ASSERT_NOT_NULL",
+        "build_identity",
+        "printf",
+        "sparse_free",
+        "sparse_solve_cg"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_s217_gmres_nonfinite_computed_residual",
+      "path": "tests/test_iterative.c",
+      "line": 3030,
+      "end_line": 3044,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_FALSE",
+        "ASSERT_NOT_NULL",
+        "ASSERT_TRUE",
+        "isnan",
+        "sparse_create",
+        "sparse_free",
+        "sparse_insert",
+        "sparse_solve_gmres"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_s217_nonfinite_preconditioned_norms",
+      "path": "tests/test_iterative.c",
+      "line": 3046,
+      "end_line": 3064,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_FALSE",
+        "ASSERT_NOT_NULL",
+        "ASSERT_TRUE",
+        "build_identity",
+        "isnan",
+        "sparse_free",
+        "sparse_solve_cg",
+        "sparse_solve_gmres"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_s217_cg_initial_convergence_skips_recurrence",
+      "path": "tests/test_iterative.c",
+      "line": 2934,
+      "end_line": 2950,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_ERR",
+        "ASSERT_NOT_NULL",
+        "ASSERT_TRUE",
+        "build_identity",
+        "sparse_free",
+        "sparse_solve_cg"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_s217_cg_mf_initial_convergence_skips_recurrence",
+      "path": "tests/test_iterative.c",
+      "line": 2952,
+      "end_line": 2969,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_ERR",
+        "ASSERT_NOT_NULL",
+        "ASSERT_TRUE",
+        "build_identity",
+        "sparse_free",
+        "sparse_solve_cg_mf"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_s217_cg_postupdate_convergence_skips_recurrence",
+      "path": "tests/test_iterative.c",
+      "line": 2993,
+      "end_line": 3009,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_ERR",
+        "ASSERT_NOT_NULL",
+        "ASSERT_TRUE",
+        "s217_cg_postupdate_matrix",
+        "sparse_free",
+        "sparse_solve_cg"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_s217_cg_mf_postupdate_convergence_skips_recurrence",
+      "path": "tests/test_iterative.c",
+      "line": 3011,
+      "end_line": 3028,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_ERR",
+        "ASSERT_NOT_NULL",
+        "ASSERT_TRUE",
+        "s217_cg_postupdate_matrix",
+        "sparse_free",
+        "sparse_solve_cg_mf"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_s217_matrix_free_entry_validation",
+      "path": "tests/test_iterative.c",
+      "line": 3066,
+      "end_line": 3081,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_FALSE",
+        "ASSERT_NOT_NULL",
+        "build_identity",
+        "sparse_free",
+        "sparse_solve_cg_mf",
+        "sparse_solve_gmres_mf"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_cg_assembled_contract_oracle",
+      "path": "tests/test_cg_contract_helpers.h",
+      "line": 297,
+      "end_line": 316,
+      "calls": [
+        "ASSERT_NOT_NULL",
+        "REQUIRE_OK",
+        "cg_oracle_build_matrix",
+        "cg_oracle_check_run",
+        "sparse_free",
+        "sparse_iter_handle_free",
+        "sparse_iter_handle_prepare_cg"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_assembled_contract_oracle_rejects_mutations",
+      "path": "tests/test_cg_contract_helpers.h",
+      "line": 318,
+      "end_line": 376,
+      "calls": [
+        "ASSERT_FALSE",
+        "ASSERT_TRUE",
+        "cg_oracle_observation_matches",
+        "cg_oracle_trace_matches"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_day4_extreme_scale_initial_and_budget_ordering",
+      "path": "tests/test_cg_scale_mf_helpers.h",
+      "line": 91,
+      "end_line": 135,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_NOT_NULL",
+        "build_identity",
+        "sparse_free",
+        "sparse_solve_cg",
+        "sparse_solve_cg_mf"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_day4_postupdate_and_subnormal_ordering",
+      "path": "tests/test_cg_scale_mf_helpers.h",
+      "line": 137,
+      "end_line": 169,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_TRUE",
+        "sparse_solve_cg_mf"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_day4_postupdate_metric_failure_retains_completed_step",
+      "path": "tests/test_cg_scale_mf_helpers.h",
+      "line": 171,
+      "end_line": 216,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_NOT_NULL",
+        "ASSERT_TRUE",
+        "build_identity",
+        "isfinite",
+        "isnan",
+        "sparse_free",
+        "sparse_solve_cg",
+        "sparse_solve_cg_mf"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_day4_preconditioner_classification_probe",
+      "path": "tests/test_cg_scale_mf_helpers.h",
+      "line": 218,
+      "end_line": 279,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_NOT_NULL",
+        "ASSERT_TRUE",
+        "build_identity",
+        "isnan",
+        "sparse_free",
+        "sparse_solve_cg",
+        "sparse_solve_cg_mf"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_day5_shared_option_validation",
+      "path": "tests/test_cg_scale_mf_helpers.h",
+      "line": 743,
+      "end_line": 776,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_NOT_NULL",
+        "build_identity",
+        "sparse_free",
+        "sparse_solve_cg",
+        "sparse_solve_cg_mf"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_day6_assembled_initial_recurrence_classification",
+      "path": "tests/test_cg_scale_mf_helpers.h",
+      "line": 292,
+      "end_line": 380,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_NOT_NULL",
+        "ASSERT_TRUE",
+        "REQUIRE_OK",
+        "build_identity",
+        "cg_day6_solve_assembled",
+        "sparse_create",
+        "sparse_free",
+        "sparse_insert",
+        "sparse_iter_handle_free",
+        "sparse_iter_handle_prepare_cg"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_day6_assembled_completed_step_terminals",
+      "path": "tests/test_cg_scale_mf_helpers.h",
+      "line": 382,
+      "end_line": 482,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_ERR",
+        "ASSERT_FALSE",
+        "ASSERT_NEAR",
+        "ASSERT_NOT_NULL",
+        "ASSERT_TRUE",
+        "REQUIRE_OK",
+        "cg_day6_solve_assembled",
+        "isnan",
+        "sparse_create",
+        "sparse_free",
+        "sparse_insert",
+        "sparse_iter_handle_free",
+        "sparse_iter_handle_prepare_cg"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_day7_mf_initial_recurrence_classification",
+      "path": "tests/test_cg_scale_mf_helpers.h",
+      "line": 484,
+      "end_line": 551,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_TRUE",
+        "sparse_solve_cg_mf"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_day7_mf_completed_step_terminals",
+      "path": "tests/test_cg_scale_mf_helpers.h",
+      "line": 553,
+      "end_line": 635,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_ERR",
+        "ASSERT_FALSE",
+        "ASSERT_NEAR",
+        "ASSERT_TRUE",
+        "isnan",
+        "sparse_solve_cg_mf"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_day7_mf_callback_error_propagation",
+      "path": "tests/test_cg_scale_mf_helpers.h",
+      "line": 637,
+      "end_line": 672,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_ERR",
+        "ASSERT_FALSE",
+        "sparse_solve_cg_mf"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_day7_assembled_mf_differential",
+      "path": "tests/test_cg_scale_mf_helpers.h",
+      "line": 674,
+      "end_line": 741,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_NOT_NULL",
+        "REQUIRE_OK",
+        "sparse_create",
+        "sparse_free",
+        "sparse_insert",
+        "sparse_solve_cg",
+        "sparse_solve_cg_mf"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_2x2_spd",
+      "path": "tests/test_iterative.c",
+      "line": 202,
+      "end_line": 224,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_TRUE",
+        "sparse_create",
+        "sparse_free",
+        "sparse_insert",
+        "sparse_solve_cg"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_3x3_tridiag",
+      "path": "tests/test_iterative.c",
+      "line": 227,
+      "end_line": 245,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_TRUE",
+        "build_spd_tridiag",
+        "compute_rhs",
+        "sparse_free",
+        "sparse_solve_cg"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_identity",
+      "path": "tests/test_iterative.c",
+      "line": 248,
+      "end_line": 264,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_TRUE",
+        "build_identity",
+        "sparse_free",
+        "sparse_solve_cg"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_zero_rhs",
+      "path": "tests/test_iterative.c",
+      "line": 267,
+      "end_line": 280,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_TRUE",
+        "build_spd_tridiag",
+        "sparse_free",
+        "sparse_solve_cg"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_default_opts",
+      "path": "tests/test_iterative.c",
+      "line": 283,
+      "end_line": 296,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_TRUE",
+        "build_spd_tridiag",
+        "compute_rhs",
+        "sparse_free",
+        "sparse_solve_cg"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_laplacian_2d",
+      "path": "tests/test_iterative.c",
+      "line": 299,
+      "end_line": 327,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_TRUE",
+        "build_laplacian_2d",
+        "calloc",
+        "free",
+        "require_iterative_exact_rhs",
+        "sparse_free",
+        "sparse_solve_cg",
+        "tf_relative_residual_l2"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_initial_guess",
+      "path": "tests/test_iterative.c",
+      "line": 330,
+      "end_line": 363,
+      "calls": [
+        "ASSERT_TRUE",
+        "build_spd_tridiag",
+        "calloc",
+        "free",
+        "malloc",
+        "require_iterative_exact_rhs",
+        "sparse_free",
+        "sparse_solve_cg"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_1x1",
+      "path": "tests/test_iterative.c",
+      "line": 366,
+      "end_line": 381,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_TRUE",
+        "sparse_create",
+        "sparse_free",
+        "sparse_insert",
+        "sparse_solve_cg"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_diagonal",
+      "path": "tests/test_iterative.c",
+      "line": 384,
+      "end_line": 408,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_TRUE",
+        "compute_rhs",
+        "sparse_create",
+        "sparse_free",
+        "sparse_insert",
+        "sparse_solve_cg"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_large_tridiag",
+      "path": "tests/test_iterative.c",
+      "line": 411,
+      "end_line": 438,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_TRUE",
+        "build_spd_tridiag",
+        "calloc",
+        "free",
+        "require_iterative_exact_rhs",
+        "sparse_free",
+        "sparse_solve_cg",
+        "tf_relative_residual_l2"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_max_iter_exceeded",
+      "path": "tests/test_iterative.c",
+      "line": 441,
+      "end_line": 466,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_ERR",
+        "ASSERT_FALSE",
+        "ASSERT_TRUE",
+        "build_spd_tridiag",
+        "calloc",
+        "free",
+        "require_iterative_exact_rhs",
+        "sparse_free",
+        "sparse_solve_cg"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_exact_initial_guess",
+      "path": "tests/test_iterative.c",
+      "line": 469,
+      "end_line": 490,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_ERR",
+        "ASSERT_TRUE",
+        "build_spd_tridiag",
+        "compute_rhs",
+        "sparse_free",
+        "sparse_solve_cg"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_diagonal_preconditioner",
+      "path": "tests/test_iterative.c",
+      "line": 507,
+      "end_line": 562,
+      "calls": [
+        "ASSERT_NEAR",
+        "ASSERT_TRUE",
+        "calloc",
+        "free",
+        "malloc",
+        "require_iterative_exact_rhs",
+        "sparse_create",
+        "sparse_free",
+        "sparse_insert",
+        "sparse_solve_cg"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_precond_laplacian",
+      "path": "tests/test_iterative.c",
+      "line": 565,
+      "end_line": 599,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_TRUE",
+        "build_laplacian_2d",
+        "calloc",
+        "free",
+        "malloc",
+        "require_iterative_exact_rhs",
+        "sparse_free",
+        "sparse_solve_cg",
+        "tf_relative_residual_l2"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_nos4",
+      "path": "tests/test_iterative.c",
+      "line": 606,
+      "end_line": 638,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_ERR",
+        "ASSERT_NOT_NULL",
+        "ASSERT_TRUE",
+        "calloc",
+        "free",
+        "printf",
+        "require_iterative_exact_rhs",
+        "sparse_free",
+        "sparse_load_mm",
+        "sparse_rows",
+        "sparse_solve_cg",
+        "tf_relative_residual_l2"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_bcsstk04",
+      "path": "tests/test_iterative.c",
+      "line": 641,
+      "end_line": 672,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_ERR",
+        "ASSERT_NOT_NULL",
+        "ASSERT_TRUE",
+        "calloc",
+        "free",
+        "printf",
+        "require_iterative_exact_rhs",
+        "sparse_free",
+        "sparse_load_mm",
+        "sparse_rows",
+        "sparse_solve_cg",
+        "tf_relative_residual_l2"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_suitesparse_initial_guess",
+      "path": "tests/test_iterative.c",
+      "line": 675,
+      "end_line": 712,
+      "calls": [
+        "ASSERT_TRUE",
+        "calloc",
+        "free",
+        "malloc",
+        "printf",
+        "require_iterative_exact_rhs",
+        "sparse_free",
+        "sparse_load_mm",
+        "sparse_rows",
+        "sparse_solve_cg"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_tight_tolerance",
+      "path": "tests/test_iterative.c",
+      "line": 719,
+      "end_line": 754,
+      "calls": [
+        "ASSERT_TRUE",
+        "build_spd_tridiag",
+        "calloc",
+        "free",
+        "require_iterative_exact_rhs",
+        "sparse_free",
+        "sparse_solve_cg"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_loose_tolerance",
+      "path": "tests/test_iterative.c",
+      "line": 757,
+      "end_line": 781,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_TRUE",
+        "build_spd_tridiag",
+        "calloc",
+        "free",
+        "require_iterative_exact_rhs",
+        "sparse_free",
+        "sparse_solve_cg"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_residual_accuracy",
+      "path": "tests/test_iterative.c",
+      "line": 784,
+      "end_line": 822,
+      "calls": [
+        "ASSERT_NEAR",
+        "ASSERT_TRUE",
+        "build_spd_tridiag",
+        "calloc",
+        "free",
+        "require_iterative_exact_rhs",
+        "sparse_free",
+        "sparse_solve_cg",
+        "tf_relative_residual_l2"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_nonsymmetric_behavior",
+      "path": "tests/test_iterative.c",
+      "line": 829,
+      "end_line": 851,
+      "calls": [
+        "ASSERT_TRUE",
+        "sparse_create",
+        "sparse_free",
+        "sparse_insert",
+        "sparse_solve_cg"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_indefinite_behavior",
+      "path": "tests/test_iterative.c",
+      "line": 854,
+      "end_line": 872,
+      "calls": [
+        "ASSERT_TRUE",
+        "sparse_create",
+        "sparse_free",
+        "sparse_insert",
+        "sparse_solve_cg"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_vs_cholesky_tridiag",
+      "path": "tests/test_iterative.c",
+      "line": 879,
+      "end_line": 918,
+      "calls": [
+        "ASSERT_NEAR",
+        "ASSERT_TRUE",
+        "build_spd_tridiag",
+        "calloc",
+        "compute_rhs",
+        "free",
+        "malloc",
+        "sin",
+        "sparse_cholesky_factor",
+        "sparse_cholesky_solve",
+        "sparse_free",
+        "sparse_solve_cg"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_vs_cholesky_nos4",
+      "path": "tests/test_iterative.c",
+      "line": 921,
+      "end_line": 971,
+      "calls": [
+        "ASSERT_TRUE",
+        "calloc",
+        "compute_rhs",
+        "fabs",
+        "free",
+        "malloc",
+        "printf",
+        "sparse_cholesky_factor",
+        "sparse_cholesky_solve",
+        "sparse_free",
+        "sparse_load_mm",
+        "sparse_rows",
+        "sparse_solve_cg",
+        "tf_relative_residual_l2"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_vs_cholesky_bcsstk04",
+      "path": "tests/test_iterative.c",
+      "line": 974,
+      "end_line": 1014,
+      "calls": [
+        "ASSERT_TRUE",
+        "calloc",
+        "compute_rhs",
+        "free",
+        "malloc",
+        "printf",
+        "sparse_cholesky_factor",
+        "sparse_cholesky_solve",
+        "sparse_free",
+        "sparse_load_mm",
+        "sparse_rows",
+        "sparse_solve_cg",
+        "tf_relative_residual_l2"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_verbose_mode",
+      "path": "tests/test_iterative.c",
+      "line": 1021,
+      "end_line": 1071,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_TRUE",
+        "build_spd_tridiag",
+        "close",
+        "compute_rhs",
+        "dup",
+        "dup2",
+        "fflush",
+        "fileno",
+        "open",
+        "sparse_free",
+        "sparse_solve_cg"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_null_inputs",
+      "path": "tests/test_iterative.c",
+      "line": 1078,
+      "end_line": 1088,
+      "calls": [
+        "ASSERT_ERR",
+        "build_spd_tridiag",
+        "sparse_free",
+        "sparse_solve_cg"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_nonsquare",
+      "path": "tests/test_iterative.c",
+      "line": 1091,
+      "end_line": 1100,
+      "calls": [
+        "ASSERT_ERR",
+        "sparse_create",
+        "sparse_free",
+        "sparse_insert",
+        "sparse_solve_cg"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_gmres_null_inputs",
+      "path": "tests/test_iterative.c",
+      "line": 1103,
+      "end_line": 1113,
+      "calls": [
+        "ASSERT_ERR",
+        "build_spd_tridiag",
+        "sparse_free",
+        "sparse_solve_gmres"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_nonsquare",
+      "path": "tests/test_iterative.c",
+      "line": 1115,
+      "end_line": 1123,
+      "calls": [
+        "ASSERT_ERR",
+        "sparse_create",
+        "sparse_free",
+        "sparse_insert",
+        "sparse_solve_gmres"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_on_spd",
+      "path": "tests/test_iterative.c",
+      "line": 1126,
+      "end_line": 1139,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_TRUE",
+        "build_spd_tridiag",
+        "compute_rhs",
+        "sparse_free",
+        "sparse_solve_gmres"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_cg_result_struct",
+      "path": "tests/test_iterative.c",
+      "line": 1146,
+      "end_line": 1166,
+      "calls": [
+        "ASSERT_TRUE",
+        "build_spd_tridiag",
+        "compute_rhs",
+        "sparse_free",
+        "sparse_solve_cg"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_null_result",
+      "path": "tests/test_iterative.c",
+      "line": 1169,
+      "end_line": 1179,
+      "calls": [
+        "ASSERT_ERR",
+        "build_spd_tridiag",
+        "compute_rhs",
+        "sparse_free",
+        "sparse_solve_cg"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_gmres_2x2_nonsymmetric",
+      "path": "tests/test_iterative.c",
+      "line": 1468,
+      "end_line": 1490,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_TRUE",
+        "sparse_create",
+        "sparse_free",
+        "sparse_insert",
+        "sparse_solve_gmres"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_3x3_nonsymmetric",
+      "path": "tests/test_iterative.c",
+      "line": 1493,
+      "end_line": 1517,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_TRUE",
+        "compute_rhs",
+        "sparse_create",
+        "sparse_free",
+        "sparse_insert",
+        "sparse_solve_gmres"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_identity",
+      "path": "tests/test_iterative.c",
+      "line": 1520,
+      "end_line": 1535,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_TRUE",
+        "build_identity",
+        "sparse_free",
+        "sparse_solve_gmres"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_zero_rhs",
+      "path": "tests/test_iterative.c",
+      "line": 1538,
+      "end_line": 1550,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_TRUE",
+        "build_spd_tridiag",
+        "sparse_free",
+        "sparse_solve_gmres"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_4x4_unsymmetric",
+      "path": "tests/test_iterative.c",
+      "line": 1553,
+      "end_line": 1583,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_TRUE",
+        "compute_rhs",
+        "sparse_create",
+        "sparse_free",
+        "sparse_insert",
+        "sparse_solve_gmres"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_1x1",
+      "path": "tests/test_iterative.c",
+      "line": 1586,
+      "end_line": 1598,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_TRUE",
+        "sparse_create",
+        "sparse_free",
+        "sparse_insert",
+        "sparse_solve_gmres"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_default_opts",
+      "path": "tests/test_iterative.c",
+      "line": 1601,
+      "end_line": 1622,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_TRUE",
+        "compute_rhs",
+        "sparse_create",
+        "sparse_free",
+        "sparse_insert",
+        "sparse_solve_gmres"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_large_unsymmetric",
+      "path": "tests/test_iterative.c",
+      "line": 1625,
+      "end_line": 1660,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_TRUE",
+        "calloc",
+        "free",
+        "require_iterative_exact_rhs",
+        "sparse_create",
+        "sparse_free",
+        "sparse_insert",
+        "sparse_solve_gmres",
+        "tf_relative_residual_l2"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_exact_initial_guess",
+      "path": "tests/test_iterative.c",
+      "line": 1663,
+      "end_line": 1685,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_ERR",
+        "ASSERT_TRUE",
+        "compute_rhs",
+        "sparse_create",
+        "sparse_free",
+        "sparse_insert",
+        "sparse_solve_gmres"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_max_iter_exceeded",
+      "path": "tests/test_iterative.c",
+      "line": 1688,
+      "end_line": 1720,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_FALSE",
+        "ASSERT_TRUE",
+        "calloc",
+        "free",
+        "require_iterative_exact_rhs",
+        "sparse_create",
+        "sparse_free",
+        "sparse_insert",
+        "sparse_solve_gmres"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_arnoldi_correctness",
+      "path": "tests/test_iterative.c",
+      "line": 1723,
+      "end_line": 1762,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_TRUE",
+        "compute_rhs",
+        "sparse_create",
+        "sparse_free",
+        "sparse_insert",
+        "sparse_solve_gmres",
+        "tf_relative_residual_l2"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_restart_comparison",
+      "path": "tests/test_iterative.c",
+      "line": 1784,
+      "end_line": 1828,
+      "calls": [
+        "ASSERT_TRUE",
+        "build_unsym_tridiag",
+        "calloc",
+        "free",
+        "printf",
+        "require_iterative_exact_rhs",
+        "sparse_free",
+        "sparse_solve_gmres",
+        "tf_relative_residual_l2"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_unrestarted",
+      "path": "tests/test_iterative.c",
+      "line": 1831,
+      "end_line": 1857,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_TRUE",
+        "build_unsym_tridiag",
+        "calloc",
+        "compute_rhs",
+        "free",
+        "malloc",
+        "sparse_free",
+        "sparse_solve_gmres"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_lucky_breakdown",
+      "path": "tests/test_iterative.c",
+      "line": 1860,
+      "end_line": 1880,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_TRUE",
+        "sparse_create",
+        "sparse_free",
+        "sparse_insert",
+        "sparse_solve_gmres"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_small_krylov",
+      "path": "tests/test_iterative.c",
+      "line": 1883,
+      "end_line": 1913,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_TRUE",
+        "calloc",
+        "compute_rhs",
+        "free",
+        "malloc",
+        "sparse_create",
+        "sparse_free",
+        "sparse_insert",
+        "sparse_solve_gmres"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_diagonal_preconditioner",
+      "path": "tests/test_iterative.c",
+      "line": 1916,
+      "end_line": 1971,
+      "calls": [
+        "ASSERT_NOT_NULL",
+        "ASSERT_TRUE",
+        "build_scaled_unsym_tridiag_with_diag_inv",
+        "calloc",
+        "free",
+        "printf",
+        "require_iterative_exact_rhs",
+        "sparse_free",
+        "sparse_solve_gmres",
+        "tf_relative_residual_l2"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_precond_large",
+      "path": "tests/test_iterative.c",
+      "line": 1974,
+      "end_line": 2005,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_TRUE",
+        "build_unsym_tridiag",
+        "calloc",
+        "compute_rhs",
+        "cos",
+        "free",
+        "malloc",
+        "sparse_free",
+        "sparse_solve_gmres",
+        "tf_relative_residual_l2"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_verbose_mode",
+      "path": "tests/test_iterative.c",
+      "line": 2008,
+      "end_line": 2058,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_TRUE",
+        "close",
+        "compute_rhs",
+        "dup",
+        "dup2",
+        "fflush",
+        "fileno",
+        "open",
+        "sparse_create",
+        "sparse_free",
+        "sparse_insert",
+        "sparse_solve_gmres"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_restart_1",
+      "path": "tests/test_iterative.c",
+      "line": 2061,
+      "end_line": 2080,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_TRUE",
+        "build_unsym_tridiag",
+        "compute_rhs",
+        "sparse_free",
+        "sparse_solve_gmres"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_initial_guess",
+      "path": "tests/test_iterative.c",
+      "line": 2083,
+      "end_line": 2116,
+      "calls": [
+        "ASSERT_TRUE",
+        "build_unsym_tridiag",
+        "calloc",
+        "compute_rhs",
+        "free",
+        "malloc",
+        "sparse_free",
+        "sparse_solve_gmres"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_west0067",
+      "path": "tests/test_iterative.c",
+      "line": 2123,
+      "end_line": 2152,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_ERR",
+        "ASSERT_TRUE",
+        "calloc",
+        "compute_rhs",
+        "free",
+        "malloc",
+        "printf",
+        "sparse_free",
+        "sparse_load_mm",
+        "sparse_rows",
+        "sparse_solve_gmres",
+        "tf_relative_residual_l2"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_steam1",
+      "path": "tests/test_iterative.c",
+      "line": 2155,
+      "end_line": 2184,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_ERR",
+        "ASSERT_TRUE",
+        "calloc",
+        "compute_rhs",
+        "free",
+        "malloc",
+        "printf",
+        "sparse_free",
+        "sparse_load_mm",
+        "sparse_rows",
+        "sparse_solve_gmres",
+        "tf_relative_residual_l2"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_orsirr_1",
+      "path": "tests/test_iterative.c",
+      "line": 2187,
+      "end_line": 2222,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_TRUE",
+        "calloc",
+        "compute_rhs",
+        "free",
+        "malloc",
+        "printf",
+        "sin",
+        "sparse_free",
+        "sparse_load_mm",
+        "sparse_rows",
+        "sparse_solve_gmres",
+        "tf_relative_residual_l2"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_restart_comparison_suitesparse",
+      "path": "tests/test_iterative.c",
+      "line": 2225,
+      "end_line": 2262,
+      "calls": [
+        "ASSERT_TRUE",
+        "calloc",
+        "compute_rhs",
+        "free",
+        "malloc",
+        "printf",
+        "sparse_free",
+        "sparse_load_mm",
+        "sparse_rows",
+        "sparse_solve_gmres",
+        "tf_relative_residual_l2"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_restart_comparison_steam1",
+      "path": "tests/test_iterative.c",
+      "line": 2265,
+      "end_line": 2295,
+      "calls": [
+        "ASSERT_TRUE",
+        "calloc",
+        "compute_rhs",
+        "free",
+        "malloc",
+        "printf",
+        "sparse_free",
+        "sparse_load_mm",
+        "sparse_rows",
+        "sparse_solve_gmres",
+        "tf_relative_residual_l2"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_vs_lu_west0067",
+      "path": "tests/test_iterative.c",
+      "line": 2298,
+      "end_line": 2349,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_NOT_NULL",
+        "ASSERT_TRUE",
+        "calloc",
+        "compute_rhs",
+        "fabs",
+        "free",
+        "malloc",
+        "printf",
+        "sparse_free",
+        "sparse_load_mm",
+        "sparse_lu_factor",
+        "sparse_lu_solve",
+        "sparse_rows",
+        "sparse_solve_gmres",
+        "tf_relative_residual_l2"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_vs_lu_steam1",
+      "path": "tests/test_iterative.c",
+      "line": 2352,
+      "end_line": 2393,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_NOT_NULL",
+        "ASSERT_TRUE",
+        "calloc",
+        "compute_rhs",
+        "free",
+        "malloc",
+        "printf",
+        "sparse_free",
+        "sparse_load_mm",
+        "sparse_lu_factor",
+        "sparse_lu_solve",
+        "sparse_rows",
+        "sparse_solve_gmres",
+        "tf_relative_residual_l2"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_vs_cg_nos4",
+      "path": "tests/test_iterative.c",
+      "line": 2396,
+      "end_line": 2438,
+      "calls": [
+        "ASSERT_TRUE",
+        "calloc",
+        "compute_rhs",
+        "free",
+        "malloc",
+        "printf",
+        "sparse_free",
+        "sparse_load_mm",
+        "sparse_rows",
+        "sparse_solve_cg",
+        "sparse_solve_gmres",
+        "tf_relative_residual_l2"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_right_precond_diag",
+      "path": "tests/test_iterative.c",
+      "line": 1191,
+      "end_line": 1272,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_NOT_NULL",
+        "ASSERT_TRUE",
+        "build_scaled_unsym_tridiag_with_diag_inv",
+        "calloc",
+        "free",
+        "malloc",
+        "printf",
+        "sparse_free",
+        "sparse_matvec",
+        "sparse_solve_gmres",
+        "tf_relative_residual_l2"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_right_precond_ilu_nos4",
+      "path": "tests/test_iterative.c",
+      "line": 1275,
+      "end_line": 1341,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_NOT_NULL",
+        "ASSERT_TRUE",
+        "calloc",
+        "fabs",
+        "free",
+        "malloc",
+        "printf",
+        "sparse_free",
+        "sparse_ilu_factor",
+        "sparse_ilu_free",
+        "sparse_load_mm",
+        "sparse_matvec",
+        "sparse_rows",
+        "sparse_solve_gmres",
+        "tf_relative_residual_l2"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_right_precond_default",
+      "path": "tests/test_iterative.c",
+      "line": 1344,
+      "end_line": 1365,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_NOT_NULL",
+        "ASSERT_TRUE",
+        "build_spd_tridiag",
+        "sparse_free",
+        "sparse_matvec",
+        "sparse_solve_gmres"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_right_vs_left_residual",
+      "path": "tests/test_iterative.c",
+      "line": 1368,
+      "end_line": 1455,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_NOT_NULL",
+        "ASSERT_TRUE",
+        "build_unsym_tridiag",
+        "calloc",
+        "fabs",
+        "free",
+        "malloc",
+        "printf",
+        "sin",
+        "sparse_free",
+        "sparse_ilu_factor",
+        "sparse_ilu_free",
+        "sparse_matvec",
+        "sparse_solve_gmres",
+        "tf_relative_residual_l2"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_not_converged_strerror",
+      "path": "tests/test_iterative.c",
+      "line": 1457,
+      "end_line": 1461,
+      "calls": [
+        "ASSERT_NOT_NULL",
+        "ASSERT_TRUE",
+        "sparse_strerror"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_cg_public_handle_validation_reuse_and_on_demand",
+      "path": "tests/test_iterative_handle_helpers.h",
+      "line": 46,
+      "end_line": 88,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_TRUE",
+        "REQUIRE_OK",
+        "build_spd_tridiag",
+        "compute_rhs",
+        "sparse_free",
+        "sparse_iter_handle_free",
+        "sparse_iter_handle_prepare_cg",
+        "sparse_solve_cg_with_handle"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_gmres_public_handle_prepare_reuse_and_growth",
+      "path": "tests/test_iterative_handle_helpers.h",
+      "line": 93,
+      "end_line": 163,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_TRUE",
+        "REQUIRE_OK",
+        "build_unsym_tridiag",
+        "compute_rhs",
+        "sparse_free",
+        "sparse_iter_handle_free",
+        "sparse_iter_handle_prepare_gmres",
+        "sparse_solve_gmres_with_handle"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_minres_public_handle_prepare_reuse_and_growth",
+      "path": "tests/test_iterative_handle_helpers.h",
+      "line": 168,
+      "end_line": 236,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_TRUE",
+        "REQUIRE_OK",
+        "build_spd_tridiag",
+        "compute_rhs",
+        "sparse_free",
+        "sparse_iter_handle_free",
+        "sparse_iter_handle_prepare_minres",
+        "sparse_solve_minres_with_handle"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_iter_handle_owner_allocation_failure_leaves_handle_empty",
+      "path": "tests/test_iterative_handle_helpers.h",
+      "line": 238,
+      "end_line": 250,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_NULL",
+        "sparse_alloc_test_fail_after",
+        "sparse_alloc_test_reset",
+        "sparse_iter_handle_free",
+        "sparse_iter_handle_prepare_cg"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_cg_handle_workspace_allocation_failure_recovers",
+      "path": "tests/test_iterative_handle_helpers.h",
+      "line": 252,
+      "end_line": 265,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_NOT_NULL",
+        "ASSERT_NULL",
+        "sparse_alloc_test_fail_after",
+        "sparse_alloc_test_reset",
+        "sparse_iter_handle_free",
+        "sparse_iter_handle_prepare_cg"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_day9_prepare_capacity_growth_and_failure_recovery",
+      "path": "tests/test_iterative_handle_helpers.h",
+      "line": 267,
+      "end_line": 319,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_ERR",
+        "ASSERT_NOT_NULL",
+        "ASSERT_NULL",
+        "ASSERT_TRUE",
+        "sparse_alloc_test_fail_after",
+        "sparse_alloc_test_reset",
+        "sparse_iter_handle_free",
+        "sparse_iter_handle_init",
+        "sparse_iter_handle_prepare_cg"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_day9_reuse_after_all_terminal_classes",
+      "path": "tests/test_iterative_handle_helpers.h",
+      "line": 321,
+      "end_line": 467,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_ERR",
+        "ASSERT_FALSE",
+        "ASSERT_NEAR",
+        "ASSERT_NOT_NULL",
+        "ASSERT_TRUE",
+        "REQUIRE_OK",
+        "isfinite",
+        "sparse_create",
+        "sparse_free",
+        "sparse_insert",
+        "sparse_iter_handle_free",
+        "sparse_iter_handle_prepare_cg",
+        "sparse_solve_cg_mf",
+        "sparse_solve_cg_with_handle"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_day9_underprepared_growth_and_dimension_alternation",
+      "path": "tests/test_iterative_handle_helpers.h",
+      "line": 469,
+      "end_line": 530,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_ERR",
+        "ASSERT_FALSE",
+        "ASSERT_NEAR",
+        "ASSERT_NOT_NULL",
+        "ASSERT_TRUE",
+        "REQUIRE_OK",
+        "build_spd_tridiag",
+        "compute_rhs",
+        "sparse_free",
+        "sparse_iter_handle_free",
+        "sparse_iter_handle_prepare_cg",
+        "sparse_solve_cg_with_handle"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_day10_one_shot_allocation_boundaries_retry_cleanly",
+      "path": "tests/test_iterative_handle_helpers.h",
+      "line": 532,
+      "end_line": 593,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_NOT_NULL",
+        "ASSERT_TRUE",
+        "REQUIRE_OK",
+        "memset",
+        "sparse_alloc_test_fail_after",
+        "sparse_alloc_test_reset",
+        "sparse_create",
+        "sparse_free",
+        "sparse_insert",
+        "sparse_solve_cg"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_day10_reentrant_callback_and_context_isolation",
+      "path": "tests/test_iterative_handle_helpers.h",
+      "line": 595,
+      "end_line": 641,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_NOT_NULL",
+        "ASSERT_TRUE",
+        "REQUIRE_OK",
+        "sparse_create",
+        "sparse_free",
+        "sparse_insert",
+        "sparse_solve_cg"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_iter_handle_invalid_prepare_calls_do_not_publish_state",
+      "path": "tests/test_iterative_handle_helpers.h",
+      "line": 643,
+      "end_line": 663,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_NOT_NULL",
+        "ASSERT_NULL",
+        "sparse_alloc_test_fail_after",
+        "sparse_alloc_test_reset",
+        "sparse_iter_handle_free",
+        "sparse_iter_handle_prepare_cg",
+        "sparse_iter_handle_prepare_gmres",
+        "sparse_iter_handle_prepare_minres"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_handle_growth_allocation_failure_preserves_existing_workspace",
+      "path": "tests/test_iterative_handle_helpers.h",
+      "line": 665,
+      "end_line": 682,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_NOT_NULL",
+        "ASSERT_NULL",
+        "sparse_alloc_test_fail_after",
+        "sparse_alloc_test_reset",
+        "sparse_iter_handle_free",
+        "sparse_iter_handle_prepare_gmres"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_minres_handle_growth_allocation_failure_preserves_existing_workspace",
+      "path": "tests/test_iterative_handle_helpers.h",
+      "line": 684,
+      "end_line": 701,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_NOT_NULL",
+        "ASSERT_NULL",
+        "sparse_alloc_test_fail_after",
+        "sparse_alloc_test_reset",
+        "sparse_iter_handle_free",
+        "sparse_iter_handle_prepare_minres"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_minres_day9_prepare_capacity_growth_and_failure_recovery",
+      "path": "tests/test_iterative_handle_helpers.h",
+      "line": 734,
+      "end_line": 807,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_ERR",
+        "ASSERT_NOT_NULL",
+        "ASSERT_NULL",
+        "ASSERT_TRUE",
+        "sparse_alloc_test_fail_after",
+        "sparse_alloc_test_reset",
+        "sparse_iter_handle_free",
+        "sparse_iter_handle_prepare_minres"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_minres_day9_underprepared_growth_and_dimension_alternation",
+      "path": "tests/test_iterative_handle_helpers.h",
+      "line": 845,
+      "end_line": 919,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_NOT_NULL",
+        "ASSERT_NULL",
+        "ASSERT_TRUE",
+        "REQUIRE_OK",
+        "build_spd_tridiag",
+        "minres_day9_run_known_solution",
+        "sparse_free",
+        "sparse_iter_handle_free",
+        "sparse_iter_handle_init",
+        "sparse_iter_handle_prepare_minres"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_minres_empty_handle_preflight_skips_owner_allocation",
+      "path": "tests/test_iterative_handle_helpers.h",
+      "line": 809,
+      "end_line": 843,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_ERR",
+        "ASSERT_NOT_NULL",
+        "ASSERT_NULL",
+        "ASSERT_TRUE",
+        "build_spd_tridiag",
+        "sparse_alloc_test_fail_after",
+        "sparse_alloc_test_reset",
+        "sparse_free",
+        "sparse_solve_minres_with_handle"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_cg_mf_basic",
+      "path": "tests/test_iterative.c",
+      "line": 2452,
+      "end_line": 2496,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_NOT_NULL",
+        "ASSERT_TRUE",
+        "build_spd_tridiag",
+        "calloc",
+        "fill_sequential_rhs",
+        "free",
+        "malloc",
+        "printf",
+        "sparse_free",
+        "sparse_solve_cg",
+        "sparse_solve_cg_mf"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_mf_diagonal",
+      "path": "tests/test_iterative.c",
+      "line": 2527,
+      "end_line": 2547,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_TRUE",
+        "sparse_solve_cg_mf"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_iterative_public_scalar_alias",
+      "path": "tests/test_iterative.c",
+      "line": 2549,
+      "end_line": 2570,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_TRUE",
+        "sparse_scalar_bits",
+        "sparse_solve_cg_mf"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_cg_mf_null",
+      "path": "tests/test_iterative.c",
+      "line": 2573,
+      "end_line": 2576,
+      "calls": [
+        "ASSERT_ERR",
+        "sparse_solve_cg_mf"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_cg_mf_nos4",
+      "path": "tests/test_iterative.c",
+      "line": 2579,
+      "end_line": 2629,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_ERR",
+        "ASSERT_NOT_NULL",
+        "ASSERT_TRUE",
+        "calloc",
+        "fabs",
+        "fill_sequential_rhs",
+        "free",
+        "malloc",
+        "printf",
+        "sparse_free",
+        "sparse_load_mm",
+        "sparse_rows",
+        "sparse_solve_cg",
+        "sparse_solve_cg_mf"
+      ],
+      "planned_owner": "tests/test_cg_contract.c",
+      "decision": "move scalar-CG responsibility"
+    },
+    {
+      "name": "test_gmres_mf_basic",
+      "path": "tests/test_iterative.c",
+      "line": 2636,
+      "end_line": 2680,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_NOT_NULL",
+        "ASSERT_TRUE",
+        "build_unsym_tridiag",
+        "calloc",
+        "fill_sequential_rhs",
+        "free",
+        "malloc",
+        "printf",
+        "sparse_free",
+        "sparse_solve_gmres",
+        "sparse_solve_gmres_mf"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_mf_right_precond",
+      "path": "tests/test_iterative.c",
+      "line": 2683,
+      "end_line": 2745,
+      "calls": [
+        "ASSERT_EQ",
+        "ASSERT_ERR",
+        "ASSERT_NOT_NULL",
+        "ASSERT_TRUE",
+        "calloc",
+        "fill_sequential_rhs",
+        "free",
+        "malloc",
+        "printf",
+        "sparse_free",
+        "sparse_ilu_factor",
+        "sparse_ilu_free",
+        "sparse_load_mm",
+        "sparse_rows",
+        "sparse_solve_gmres",
+        "sparse_solve_gmres_mf"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_mf_unsymmetric",
+      "path": "tests/test_iterative.c",
+      "line": 2748,
+      "end_line": 2769,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_TRUE",
+        "sparse_solve_gmres_mf"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_mf_null",
+      "path": "tests/test_iterative.c",
+      "line": 2772,
+      "end_line": 2775,
+      "calls": [
+        "ASSERT_ERR",
+        "sparse_solve_gmres_mf"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_mf_zero_dim",
+      "path": "tests/test_iterative.c",
+      "line": 2778,
+      "end_line": 2785,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_TRUE",
+        "sparse_solve_gmres_mf"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    },
+    {
+      "name": "test_gmres_mf_error_propagation",
+      "path": "tests/test_iterative.c",
+      "line": 2796,
+      "end_line": 2804,
+      "calls": [
+        "ASSERT_TRUE",
+        "sparse_solve_gmres_mf"
+      ],
+      "planned_owner": "tests/test_iterative.c",
+      "decision": "retain mixed/shared/other-solver responsibility"
+    }
+  ],
+  "counts": {
+    "move": 61,
+    "retain": 57
+  },
+  "support_definitions": [
+    {
+      "name": "build_identity",
+      "path": "tests/test_iterative.c",
+      "line": 66,
+      "end_line": 73,
+      "calls": [
+        "sparse_create",
+        "sparse_insert"
+      ],
+      "decision": "shared test support; one header owner or retain with integration"
+    },
+    {
+      "name": "build_laplacian_2d",
+      "path": "tests/test_iterative.c",
+      "line": 79,
+      "end_line": 99,
+      "calls": [
+        "sparse_create",
+        "sparse_insert"
+      ],
+      "decision": "move CG-only support"
+    },
+    {
+      "name": "build_scaled_unsym_tridiag_with_diag_inv",
+      "path": "tests/test_iterative.c",
+      "line": 101,
+      "end_line": 132,
+      "calls": [
+        "free",
+        "malloc",
+        "sparse_create",
+        "sparse_free",
+        "sparse_insert"
+      ],
+      "decision": "retain integration support"
+    },
+    {
+      "name": "build_spd_tridiag",
+      "path": "tests/test_iterative.c",
+      "line": 49,
+      "end_line": 61,
+      "calls": [
+        "sparse_create",
+        "sparse_insert"
+      ],
+      "decision": "shared test support; one header owner or retain with integration"
+    },
+    {
+      "name": "build_unsym_tridiag",
+      "path": "tests/test_iterative.c",
+      "line": 1769,
+      "end_line": 1781,
+      "calls": [
+        "sparse_create",
+        "sparse_insert"
+      ],
+      "decision": "retain integration support"
+    },
+    {
+      "name": "cg_day6_solve_assembled",
+      "path": "tests/test_cg_scale_mf_helpers.h",
+      "line": 281,
+      "end_line": 290,
+      "calls": [
+        "sparse_solve_cg",
+        "sparse_solve_cg_with_handle"
+      ],
+      "decision": "move CG-only support"
+    },
+    {
+      "name": "cg_oracle_build_matrix",
+      "path": "tests/test_cg_contract_helpers.h",
+      "line": 140,
+      "end_line": 155,
+      "calls": [
+        "sparse_create",
+        "sparse_free",
+        "sparse_insert"
+      ],
+      "decision": "move CG-only support"
+    },
+    {
+      "name": "cg_oracle_check_run",
+      "path": "tests/test_cg_contract_helpers.h",
+      "line": 245,
+      "end_line": 295,
+      "calls": [
+        "ASSERT_NEAR",
+        "ASSERT_TRUE",
+        "cg_oracle_observation_matches",
+        "cg_oracle_relative_residual",
+        "cg_oracle_trace_matches",
+        "fabs",
+        "isfinite",
+        "memcpy",
+        "sparse_solve_cg",
+        "sparse_solve_cg_with_handle"
+      ],
+      "decision": "move CG-only support"
+    },
+    {
+      "name": "cg_oracle_observation_matches",
+      "path": "tests/test_cg_contract_helpers.h",
+      "line": 209,
+      "end_line": 229,
+      "calls": [
+        "fabs",
+        "isfinite"
+      ],
+      "decision": "move CG-only support"
+    },
+    {
+      "name": "cg_oracle_relative_residual",
+      "path": "tests/test_cg_contract_helpers.h",
+      "line": 157,
+      "end_line": 173,
+      "calls": [
+        "sqrt"
+      ],
+      "decision": "move CG-only support"
+    },
+    {
+      "name": "cg_oracle_trace_matches",
+      "path": "tests/test_cg_contract_helpers.h",
+      "line": 231,
+      "end_line": 243,
+      "calls": [
+        "isfinite"
+      ],
+      "decision": "move CG-only support"
+    },
+    {
+      "name": "compute_rhs",
+      "path": "tests/test_iterative.c",
+      "line": 137,
+      "end_line": 139,
+      "calls": [
+        "sparse_matvec"
+      ],
+      "decision": "shared test support; one header owner or retain with integration"
+    },
+    {
+      "name": "fill_sequential_rhs",
+      "path": "tests/test_iterative.c",
+      "line": 192,
+      "end_line": 195,
+      "calls": [],
+      "decision": "shared test support; one header owner or retain with integration"
+    },
+    {
+      "name": "make_iterative_exact_rhs",
+      "path": "tests/test_iterative.c",
+      "line": 153,
+      "end_line": 180,
+      "calls": [
+        "compute_rhs",
+        "free",
+        "malloc",
+        "value_fn"
+      ],
+      "decision": "shared test support; one header owner or retain with integration"
+    },
+    {
+      "name": "minres_day9_run_known_solution",
+      "path": "tests/test_iterative_handle_helpers.h",
+      "line": 712,
+      "end_line": 732,
+      "calls": [
+        "ASSERT_ERR",
+        "ASSERT_NEAR",
+        "ASSERT_TRUE",
+        "compute_rhs",
+        "sparse_solve_minres_with_handle"
+      ],
+      "decision": "retain integration support"
+    },
+    {
+      "name": "require_iterative_exact_rhs",
+      "path": "tests/test_iterative.c",
+      "line": 182,
+      "end_line": 190,
+      "calls": [
+        "TF_FAIL_",
+        "make_iterative_exact_rhs"
+      ],
+      "decision": "shared test support; one header owner or retain with integration"
+    },
+    {
+      "name": "s217_cg_postupdate_matrix",
+      "path": "tests/test_iterative.c",
+      "line": 2971,
+      "end_line": 2980,
+      "calls": [
+        "sparse_create",
+        "sparse_insert"
+      ],
+      "decision": "move CG-only support"
+    }
+  ],
+  "other_c_owners": "Retain all registrations listed in day1-owner-and-ci-inventory.json outside test_iterative.c; no duplicate execution added",
+  "shared_implementation_decisions": {
+    "defaults": "Keep cg_defaults and s85_iter_cg_defaults in sparse_iterative.c; moved CG reads existing accessor.",
+    "trivial_system": "Keep single implementation in sparse_iterative.c; remove static and add private declaration in sparse_iterative_internal.h. No public header/export promise.",
+    "prepare_cg": "Move public prepare_cg wrapper; reuse shared ensure and workspace allocator.",
+    "workspace_lifetime": "Generic handle init/free/ensure and all workspace reserve/free stay in current shared owners."
+  }
+}

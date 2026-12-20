@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "scope_file": "build-metadata/ci_suite_scope.json",
+  "registry_file": "build-metadata/ci_suites.json",
+  "schema_file": "build-metadata/ci_suites.schema.json",
+  "stage": "day9_static_execution_contract",
+  "execution_coverage_claim": false,
+  "comparisons": [
+    {
+      "id": "schema",
+      "phase": 8,
+      "operator": "schema_validate",
+      "observed": "ci_suites.json",
+      "declared": "ci_suites.schema.json"
+    },
+    {
+      "id": "workflows",
+      "phase": 8,
+      "operator": "set_equal",
+      "observed": "structured reader: all .github/workflows/*.yml and *.yaml paths",
+      "declared": "/workflows/*/path"
+    },
+    {
+      "id": "jobs",
+      "phase": 8,
+      "operator": "set_equal_per_workflow",
+      "observed": "structured reader: job keys",
+      "declared": "/workflows/*/jobs/*/id"
+    },
+    {
+      "id": "suite_owners",
+      "phase": 8,
+      "operator": "set_equal",
+      "observed": "independent scope-file globs, existing regular files",
+      "declared": "/suites/*/owner"
+    },
+    {
+      "id": "uniqueness_and_references",
+      "phase": 8,
+      "operator": "unique_and_resolve",
+      "observed": "workflow/job/suite/owner/route/environment IDs and support-file references",
+      "declared": "registry identities and referenced existing files"
+    },
+    {
+      "id": "effective_matrix",
+      "phase": 9,
+      "operator": "expand_and_compare",
+      "observed": "actual matrix axes/include/exclude, runner and job/step conditions",
+      "declared": "job matrix and route matrix_selector/platform/condition"
+    },
+    {
+      "id": "execution_owner",
+      "phase": 9,
+      "operator": "executable_step_match",
+      "observed": "structured run step at declared job/step and effective shell",
+      "declared": "route invocation command; comments, names, disabled/inert steps are not execution"
+    },
+    {
+      "id": "environment",
+      "phase": 9,
+      "operator": "environment_proof",
+      "observed": "effective interpreter, env, dependency installation and checkout before invocation",
+      "declared": "environment setup, requirements pins and history"
+    },
+    {
+      "id": "indirection",
+      "phase": 9,
+      "operator": "resolve_runner",
+      "observed": "Make prerequisites/recipes and CMake target/CTest aliases",
+      "declared": "invocation.via chain and callee; compile-only or ctest -N is not runtime"
+    },
+    {
+      "id": "no_silent_skips",
+      "phase": 9,
+      "operator": "reject_unresolved",
+      "observed": "dynamic/unsupported matrix, conditions, shell, runner or unresolved route",
+      "declared": "fail closed or explicitly reviewed bounded subset; planned routes never count as covered"
+    }
+  ],
+  "review_procedure": [
+    "Inspect identity-level additions/removals; never repair a failure by changing only an aggregate count.",
+    "Review scope-file changes separately from suite declarations; new ownership families require explicit boundary review.",
+    "For additions, retain file/job identity and add an executable caller, dependencies, platform/matrix scope and failure/evidence contract.",
+    "For renames, update actual file/job/caller and declaration together; preserve a failing rename control before the restored positive.",
+    "For removals, remove actual owner/caller and declaration, review support files and explain replacement or intentional retirement.",
+    "Close planned routes only after semantic enforcement and real caller tests pass; do not relabel observed candidates as execution proof.",
+    "Preserve existing artifact publication/claim limits; catalog evidence is local inventory metadata, not hosted acceptance."
+  ],
+  "static_execution_contract_required": true,
+  "implementation": {
+    "catalog_and_reference_checks": "scripts/check_ci_suite_catalog.py",
+    "execution_checks": "scripts/ci_suite_execution.py",
+    "focused_discovery": "scripts/check_ctest_discovery.py",
+    "regressions": "tests/test_ci_suite_catalog.py",
+    "supported_language": "literal matrices with include/exclude; empty/true/success() or matrix equality/inequality conditions; top-level simple bash/pwsh commands; explicit Make recipe and CTest alias indirection",
+    "unsupported_language": "dynamic matrix/context expressions, arbitrary shell control/indirection, environment shadowing and ambiguous callees reject instead of satisfying required routes",
+    "linux_checks": "scripts/ci_suite_linux.py",
+    "portable_checks": "scripts/ci_suite_portable.py"
+  }
+}

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import csv
+import yaml
 import sys
 import tempfile
 import unittest
@@ -18,6 +19,7 @@ from api_docs_workflow_reader import (  # noqa: E402
     read_workflow,
     read_workflows,
 )
+from check_ci_suite_catalog import declared_workflow_paths, declared_uploads
 
 
 FIXTURES = REPO_ROOT / "tests" / "fixtures" / "api_docs_yaml_edges"
@@ -42,11 +44,8 @@ class WorkflowReaderTests(unittest.TestCase):
     def test_real_workflows_parse_into_bounded_jobs_and_steps(self):
         records = read_workflows(REPO_ROOT)
         self.assertEqual(
-            {record.path.name for record in records},
-            {
-                "ci.yml", "macos-ci.yml", "windows-ci.yml",
-                "sprint225-baseline.yml", "sprint225-timing.yml",
-            },
+            {record.path.relative_to(REPO_ROOT).as_posix() for record in records},
+            declared_workflow_paths(),
         )
         self.assertGreater(sum(len(job.steps) for record in records for job in record.jobs), 0)
         upload_steps = [
@@ -57,7 +56,16 @@ class WorkflowReaderTests(unittest.TestCase):
             if step.action_identity is not None
             and step.action_identity.value == "actions/upload-artifact@v4"
         ]
-        self.assertEqual(len(upload_steps), 15)
+        actual_uploads = {}
+        for record in records:
+            raw = yaml.load(record.path.read_text(), Loader=yaml.BaseLoader)
+            for job in record.jobs:
+                for step in job.steps:
+                    if step in upload_steps:
+                        name = raw["jobs"][job.key]["steps"][step.step_index].get("name", "")
+                        actual_uploads[(record.path.relative_to(REPO_ROOT).as_posix(), job.key, name)] = (
+                            step.action_identity.value, {key: value.value for key, value in step.with_inputs})
+        self.assertEqual(actual_uploads, declared_uploads())
         self.assertTrue(all("path" in dict(step.with_inputs) for step in upload_steps))
         self.assertTrue(
             any(

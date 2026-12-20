@@ -97,6 +97,7 @@ LIB_SRCS = $(SRCDIR)/sparse_types.c \
            $(SRCDIR)/sparse_cholesky.c \
            $(SRCDIR)/sparse_csr.c \
            $(SRCDIR)/sparse_iterative.c \
+           $(SRCDIR)/sparse_cg_internal.c \
            $(SRCDIR)/sparse_iterative_block.c \
            $(SRCDIR)/sparse_iterative_minres.c \
            $(SRCDIR)/sparse_iterative_workspace_internal.c \
@@ -159,6 +160,7 @@ TEST_SRCS = $(TESTDIR)/test_sparse_matrix.c \
             $(TESTDIR)/test_threads.c \
             $(TESTDIR)/test_sprint4_integration.c \
             $(TESTDIR)/test_iterative.c \
+            $(TESTDIR)/test_cg_contract.c \
             $(TESTDIR)/test_ilu.c \
             $(TESTDIR)/test_omp.c \
             $(TESTDIR)/test_sprint5_integration.c \
@@ -354,7 +356,10 @@ $(BUILDDIR)/test_svd: $(TESTDIR)/test_svd.c $(TESTDIR)/test_svd_helpers.h $(TEST
 $(BUILDDIR)/test_ldlt_csc: $(TESTDIR)/test_ldlt_csc.c $(TESTDIR)/test_ldlt_csc_fixtures.h $(TESTDIR)/test_ldlt_csc_native_parity_helpers.h $(TESTDIR)/test_ldlt_csc_oracle_helpers.h $(TESTDIR)/test_ldlt_csc_supernode_helpers.h $(LIB) | $(BUILDDIR)
 	$(CC) $(SPARSE_CFLAGS) $(INCLUDE) -I$(TESTDIR) -I$(SRCDIR) $< -L$(BUILDDIR) -lsparse_lu_ortho $(LDFLAGS) -o $@
 
-$(BUILDDIR)/test_iterative: $(TESTDIR)/test_iterative.c $(TESTDIR)/test_cg_contract_helpers.h $(TESTDIR)/test_cg_scale_mf_helpers.h $(TESTDIR)/test_iterative_handle_helpers.h $(LIB) | $(BUILDDIR)
+$(BUILDDIR)/test_iterative: $(TESTDIR)/test_iterative.c $(TESTDIR)/test_iterative_shared_helpers.h $(TESTDIR)/test_iterative_handle_helpers.h $(TESTDIR)/test_framework.h $(TESTDIR)/test_solver_helpers.h $(LIB) | $(BUILDDIR)
+	$(CC) $(SPARSE_CFLAGS) $(INCLUDE) -I$(TESTDIR) -I$(SRCDIR) $< -L$(BUILDDIR) -lsparse_lu_ortho $(LDFLAGS) -o $@
+
+$(BUILDDIR)/test_cg_contract: $(TESTDIR)/test_cg_contract.c $(TESTDIR)/test_iterative_shared_helpers.h $(TESTDIR)/test_cg_contract_helpers.h $(TESTDIR)/test_cg_scale_mf_helpers.h $(TESTDIR)/test_cg_handle_helpers.h $(TESTDIR)/test_cg_frozen_invariants.h $(TESTDIR)/test_framework.h $(TESTDIR)/test_solver_helpers.h $(LIB) | $(BUILDDIR)
 	$(CC) $(SPARSE_CFLAGS) $(INCLUDE) -I$(TESTDIR) -I$(SRCDIR) $< -L$(BUILDDIR) -lsparse_lu_ortho $(LDFLAGS) -o $@
 
 $(BUILDDIR)/test_minres: $(TESTDIR)/test_minres.c $(TESTDIR)/test_minres_contract_helpers.h $(TESTDIR)/test_minres_breakdown_helpers.h $(TESTDIR)/test_minres_initialization_helpers.h $(TESTDIR)/test_minres_recurrence_helpers.h $(TESTDIR)/test_minres_handle_reuse_helpers.h $(TESTDIR)/test_minres_lifecycle_helpers.h $(LIB) | $(BUILDDIR)
@@ -445,12 +450,12 @@ iterative-allocation-failure-gate: $(BUILDDIR)/test_iterative
 	@echo "iterative-allocation-failure-gate: passed"
 
 .PHONY: cg-contract-gate
-cg-contract-gate: $(BUILDDIR)/test_iterative \
+cg-contract-gate: $(BUILDDIR)/test_cg_contract \
                   $(BUILDDIR)/test_block_solvers \
                   $(BUILDDIR)/test_threads
 	@python3 tests/test_cg_contract_gate_registration.py
-	@echo "=== Running CG contract iterative owner ==="
-	@$(BUILDDIR)/test_iterative
+	@echo "=== Running focused scalar CG contract owner ==="
+	@$(BUILDDIR)/test_cg_contract
 	@echo "=== Running CG contract block owner ==="
 	@$(BUILDDIR)/test_block_solvers
 	@echo "=== Running CG contract independent-context thread owner ==="

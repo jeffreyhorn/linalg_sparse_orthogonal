@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "purpose": "Representation-only expectations added for Sprint 232 Day 6; existing Day 2 CLI/evidence goldens unchanged",
+  "cases_sha256": "efa9d25ccebc470b6bd7c0e6a495b64c2794a839ef16f1c5fb2a8c78ebbb7c65",
+  "cases": 38
+}

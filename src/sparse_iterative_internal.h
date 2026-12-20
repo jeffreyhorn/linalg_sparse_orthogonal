@@ -37,6 +37,8 @@ sparse_err_t s49_iter_handle_ensure(sparse_iter_handle_t *handle,
 const sparse_iter_opts_t *s85_iter_cg_defaults(void);
 void s85_iter_result_reset(sparse_iter_result_t *result);
 void s85_iter_result_mark_converged(sparse_iter_result_t *result);
+int s85_iter_handle_trivial_system(idx_t n, const double *b, double *x,
+                                   sparse_iter_result_t *result, double *bnorm_out);
 
 static inline int s217_iter_vector_finite(const double *values, idx_t n) {
     for (idx_t i = 0; i < n; i++) {

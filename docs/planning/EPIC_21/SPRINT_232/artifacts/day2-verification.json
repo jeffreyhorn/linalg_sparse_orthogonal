@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-19",
+  "baseline_source_sha": "4a726b9d093982cf4e470f3507fe21ec1f2e74f7",
+  "source_state": "Uncommitted Sprint 232 plan/artifacts/adapter/fixtures plus a Python guard assertion repair; no maintained C/header or production-tool/build/workflow changes",
+  "day2_status": "complete_locally",
+  "hosted_acceptance": "pending; no Sprint 232 hosted run claimed",
+  "python": "3.14.5",
+  "PyYAML": "6.0.3",
+  "golden_cases": 18,
+  "compatibility_unittests": 7,
+  "import_contract_names": 11,
+  "rational_invariant_cases": 6,
+  "migration_counts": {
+    "move": 61,
+    "retain": 57
+  },
+  "shallow_clone": {
+    "directory": "/private/tmp/s232-day2-shallow",
+    "commit_count": 1,
+    "is_shallow": true,
+    "new_files_overlaid": true,
+    "adapter_passed": true,
+    "compatibility_unittests_passed": true,
+    "historical_git_objects_required": false
+  },
+  "c_checks": {
+    "maintained_c_changed": false,
+    "runtime_source": "Same runtime inputs as Day 1 CMake archives",
+    "cg_contract_aliases": {
+      "32": "3/3 passed",
+      "64": "3/3 passed"
+    },
+    "public_layout_probes": {
+      "32": "compiled and ran, -Wall -Wextra -Werror",
+      "64": "compiled and ran, -Wall -Wextra -Werror"
+    },
+    "full_make_format_lint_test": "not run; no maintained C/header change"
+  },
+  "neighbors": {
+    "selected_comparison_workflow": "passed",
+    "api_docs_policy": "passed",
+    "api_docs_differential": "passed",
+    "api_docs_mutations": "passed"
+  },
+  "resolved_findings": [
+    {
+      "id": "S232-D1-01",
+      "change": "Whitespace-independent assertion of current counting sentence, with positive wrapping and negative meaning mutations",
+      "runtime_or_header_changed": false,
+      "guard": "passed"
+    }
+  ],
+  "source_file_sha256": {
+    "scripts/check_sprint232_compatibility.py": "9066c4da3eb1da1a536c6fdda531ba1ca57202fea8709c33b7c2ebc6592b945b",
+    "tests/test_sprint232_compatibility.py": "6d025b815d27cd84cddc37dc834ed02405972b230dc833eb1110c20d704c78bb",
+    "tests/test_cg_contract_gate_registration.py": "6ea7bb2652879f8da1674f143cd9ffaaf3fa8276999c4cdebb69368cb88e823d"
+  },
+  "fixture_manifest_sha256": "e80901c3ff6c03aeb1667537302305d10c4c7522b7bfc2abdfb49c303b405719",
+  "receipts": [
+    {
+      "path": "build/sprint232-day2-evidence/abi-32.tsv",
+      "sha256": "1d113a75604818003e0f5c506798a33d6b19063dd1d4dd09d28421c909737901",
+      "bytes": 1003
+    },
+    {
+      "path": "build/sprint232-day2-evidence/abi-64.tsv",
+      "sha256": "30eba35e4ce1cb314a32268893575b5dc2d1c6133fde6e4fb4cb87eeec13acbb",
+      "bytes": 1003
+    },
+    {
+      "path": "build/sprint232-day2-evidence/cg-32.log",
+      "sha256": "e08771c6947b47e01a90003791e700e53ab20c291bf2fc8b05add983bfb939eb",
+      "bytes": 618
+    },
+    {
+      "path": "build/sprint232-day2-evidence/cg-64.log",
+      "sha256": "6000b482a245c5491efc1d8119cd90b0eec0185d22205a073c2fbb5574750134",
+      "bytes": 618
+    },
+    {
+      "path": "build/sprint232-day2-evidence/cg-registration.log",
+      "sha256": "7dd074b28e0b30996001bde7f4fd4f138297e6eddda7ab6c332eb0ea53b2c531",
+      "bytes": 38
+    },
+    {
+      "path": "build/sprint232-day2-evidence/compatibility-tests.log",
+      "sha256": "bad6a46294c3a7f61d7aa2261db3c3635e57aa5d8d9eb3b752c05c14922dd205",
+      "bytes": 105
+    },
+    {
+      "path": "build/sprint232-day2-evidence/differential.log",
+      "sha256": "da9ed258dd6c738bd8bc496a85f98fd450965b9feeb32fe21a6d85a47159ebc3",
+      "bytes": 244
+    },
+    {
+      "path": "build/sprint232-day2-evidence/frozen-cases.json",
+      "sha256": "fadd53a4b3fcf76193a05ff2074c7b3699c85a0f8de8a37765c0b3edd36f555c",
+      "bytes": 1618
+    },
+    {
+      "path": "build/sprint232-day2-evidence/frozen-cases.log",
+      "sha256": "f894e7dbdd60c88aff92ecb37928a4d531c62ac2a655444b562b082e30563653",
+      "bytes": 48
+    },
+    {
+      "path": "build/sprint232-day2-evidence/mutations.log",
+      "sha256": "e95902bd992d08d2acdf6a726e022821f98169fa2d752557a5e9699450a1301c",
+      "bytes": 103
+    },
+    {
+      "path": "build/sprint232-day2-evidence/policy.log",
+      "sha256": "73c904484b50072ca57cb31e3b6cafe7d6710dcbb1e62b5219e824de4a143b11",
+      "bytes": 149
+    },
+    {
+      "path": "build/sprint232-day2-evidence/selected-workflow.log",
+      "sha256": "8bd9fff5f442314b420d4cb3f932bf5909bfc01b310c00216c031e4bf067084e",
+      "bytes": 38
+    },
+    {
+      "path": "build/sprint232-day2-evidence/shallow-clone.log",
+      "sha256": "92e51030f2b813c906819588dd21c0e419e92fbdd0e7477629ff03fba926cb48",
+      "bytes": 160
+    }
+  ],
+  "commands": [
+    [
+      "build/sprint231-day10-workflow-venv/bin/python",
+      "tests/test_sprint232_compatibility.py"
+    ],
+    [
+      "build/sprint231-day10-workflow-venv/bin/python",
+      "scripts/check_sprint232_compatibility.py",
+      "--output",
+      "build/sprint232-day2-evidence/frozen-cases.json"
+    ],
+    [
+      "python3",
+      "tests/test_cg_contract_gate_registration.py"
+    ]
+  ],
+  "limits": [
+    "Synthetic hosted/external fixtures are compatibility inputs, not execution provenance or fresh hosted approval",
+    "Exact-rational oracle checking is not C solver execution",
+    "Public layout observations apply only to this local host/compiler",
+    "Extraction, registry enforcement and hosted wiring remain future planned work"
+  ]
+}

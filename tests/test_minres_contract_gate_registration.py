@@ -45,7 +45,7 @@ def main() -> None:
         "$(BUILDDIR)/test_stagnation",
         "python3 tests/test_minres_contract_gate_registration.py",
         "$(BUILDDIR)/test_minres: $(TESTDIR)/test_minres.c $(TESTDIR)/test_minres_contract_helpers.h $(TESTDIR)/test_minres_breakdown_helpers.h $(TESTDIR)/test_minres_initialization_helpers.h $(TESTDIR)/test_minres_recurrence_helpers.h $(TESTDIR)/test_minres_handle_reuse_helpers.h $(TESTDIR)/test_minres_lifecycle_helpers.h",
-        "$(BUILDDIR)/test_iterative: $(TESTDIR)/test_iterative.c $(TESTDIR)/test_cg_contract_helpers.h $(TESTDIR)/test_cg_scale_mf_helpers.h $(TESTDIR)/test_iterative_handle_helpers.h",
+        "$(BUILDDIR)/test_iterative: $(TESTDIR)/test_iterative.c $(TESTDIR)/test_iterative_shared_helpers.h $(TESTDIR)/test_iterative_handle_helpers.h",
     ):
         require_contains(makefile, needle, owner=MAKEFILE)
 
@@ -96,7 +96,7 @@ def main() -> None:
             "EXPECTED_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}",
             "ref: ${{ github.event.pull_request.head.sha || github.sha }}",
             "minres_contract",
-            "minres_contract_core",
+            "scripts/check_ctest_discovery.py",
             "test_minres_contract_gate_registration.py",
             "--timeout 120",
         ):

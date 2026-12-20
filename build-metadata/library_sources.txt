@@ -14,6 +14,7 @@ src/sparse_reorder.c
 src/sparse_cholesky.c
 src/sparse_csr.c
 src/sparse_iterative.c
+src/sparse_cg_internal.c
 src/sparse_iterative_block.c
 src/sparse_iterative_minres.c
 src/sparse_iterative_workspace_internal.c

@@ -1,0 +1,93 @@
+{
+  "status": "Local qualification complete; exact published-candidate hosted acceptance pending",
+  "candidate_id": "s232-sha256:aebf9281cbe26a0569fd1f176f44c9753eb8f99ff15577a927e19a8a2a0c6496",
+  "sprint_acceptance_granted": false,
+  "findings": [
+    {
+      "id": "R21-06",
+      "finding_closed": false,
+      "selected_scope": "Scalar CG implementation and focused executable test ownership",
+      "local_criteria": {
+        "single_implementation_owner": "src/sparse_cg_internal.c",
+        "single_focused_test_owner": "tests/test_cg_contract.c",
+        "implementation_definitions_reconciled": 5,
+        "legacy_test_bodies_reconciled": 118,
+        "moved_cases": 61,
+        "retained_cases": 57,
+        "unchanged_public_headers": 18,
+        "build_registration": "Make and CMake",
+        "local_proof": "Both-width focused tests, independent invariants, installed consumers, native symbols/layouts and supported sanitizer configurations"
+      },
+      "evidence": [
+        "day13-verification.json",
+        "day14-closure-handoff.md",
+        "day14-verification.json"
+      ],
+      "remaining": "Inspect exact published-candidate Linux/macOS and affected native MSVC jobs and receipts; no project-wide C decomposition claim"
+    },
+    {
+      "id": "R21-10",
+      "finding_closed": false,
+      "selected_scope": "Report-index normalizer ownership and declared CI execution inventory",
+      "local_criteria": {
+        "reconciled_definitions": 68,
+        "compatible_entrypoint": "scripts/normalize_report_index.py",
+        "ownership": "Parser, contract, row, freshness, selection, hosted, generated, corpus and render modules; facade main retains orchestration",
+        "frozen_cases": 18,
+        "diagnostic_signatures": 11,
+        "declared_suites": 30,
+        "workflows": 5,
+        "declared_jobs": 31,
+        "validated_routes": 87,
+        "static_execution_contract_verified": true,
+        "dependency_and_omission_controls": "Pinned interpreter and Linux/macOS lane declarations checked; missing owners reject"
+      },
+      "evidence": [
+        "day13-verification.json",
+        "day14-closure-handoff.md",
+        "day14-hosted-matrix.json",
+        "day14-verification.json"
+      ],
+      "remaining": "Verify actual published-candidate execution and retained receipt contents; static registry acceptance is not hosted proof"
+    }
+  ],
+  "project_items": [
+    {
+      "item": "232.1",
+      "local_status": "qualified",
+      "evidence": "Frozen fixtures, adapter, invariants and public compatibility bindings"
+    },
+    {
+      "item": "232.2",
+      "local_status": "qualified",
+      "evidence": "Five implementation definitions and 118 test bodies reconciled"
+    },
+    {
+      "item": "232.3",
+      "local_status": "qualified",
+      "evidence": "68 definitions and frozen outputs reconciled"
+    },
+    {
+      "item": "232.4",
+      "local_status": "qualified",
+      "evidence": "87 routes plus adversarial and omission controls"
+    },
+    {
+      "item": "232.5",
+      "local_status": "wiring qualified",
+      "remaining": "Observe declared Linux/macOS execution and affected Windows receipts"
+    },
+    {
+      "item": "232.6",
+      "local_status": "local quality qualified",
+      "remaining": "Exact published-candidate hosted checks and receipt inspection"
+    }
+  ],
+  "not_authorized_or_claimed": [
+    "Merge",
+    "Release",
+    "Performance acceptance",
+    "External evidence approval",
+    "Closure of all oversized project modules"
+  ]
+}

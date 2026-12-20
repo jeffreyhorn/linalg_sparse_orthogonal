@@ -1,0 +1,731 @@
+{
+  "legacy_count": 118,
+  "move_count": 61,
+  "retain_count": 57,
+  "rows": [
+    {
+      "name": "test_s217_cg_tiny_rhs_not_false_success",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_s217_gmres_tiny_rhs_not_false_success",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_s217_gmres_nonfinite_rhs",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_s217_cg_nonfinite_computed_residual",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_s217_cg_nonfinite_initial_guess_precedes_zero_rhs",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_s217_gmres_nonfinite_computed_residual",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_s217_nonfinite_preconditioned_norms",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_s217_cg_initial_convergence_skips_recurrence",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_s217_cg_mf_initial_convergence_skips_recurrence",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_s217_cg_postupdate_convergence_skips_recurrence",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_s217_cg_mf_postupdate_convergence_skips_recurrence",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_s217_matrix_free_entry_validation",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_assembled_contract_oracle",
+      "definition": "tests/test_cg_contract_helpers.h",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_assembled_contract_oracle_rejects_mutations",
+      "definition": "tests/test_cg_contract_helpers.h",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_day4_extreme_scale_initial_and_budget_ordering",
+      "definition": "tests/test_cg_scale_mf_helpers.h",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_day4_postupdate_and_subnormal_ordering",
+      "definition": "tests/test_cg_scale_mf_helpers.h",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_day4_postupdate_metric_failure_retains_completed_step",
+      "definition": "tests/test_cg_scale_mf_helpers.h",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_day4_preconditioner_classification_probe",
+      "definition": "tests/test_cg_scale_mf_helpers.h",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_day5_shared_option_validation",
+      "definition": "tests/test_cg_scale_mf_helpers.h",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_day6_assembled_initial_recurrence_classification",
+      "definition": "tests/test_cg_scale_mf_helpers.h",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_day6_assembled_completed_step_terminals",
+      "definition": "tests/test_cg_scale_mf_helpers.h",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_day7_mf_initial_recurrence_classification",
+      "definition": "tests/test_cg_scale_mf_helpers.h",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_day7_mf_completed_step_terminals",
+      "definition": "tests/test_cg_scale_mf_helpers.h",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_day7_mf_callback_error_propagation",
+      "definition": "tests/test_cg_scale_mf_helpers.h",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_day7_assembled_mf_differential",
+      "definition": "tests/test_cg_scale_mf_helpers.h",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_2x2_spd",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_3x3_tridiag",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_identity",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_zero_rhs",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_default_opts",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_laplacian_2d",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_initial_guess",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_1x1",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_diagonal",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_large_tridiag",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_max_iter_exceeded",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_exact_initial_guess",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_diagonal_preconditioner",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_precond_laplacian",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_nos4",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_bcsstk04",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_suitesparse_initial_guess",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_tight_tolerance",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_loose_tolerance",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_residual_accuracy",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_nonsymmetric_behavior",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_indefinite_behavior",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_vs_cholesky_tridiag",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_vs_cholesky_nos4",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_vs_cholesky_bcsstk04",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_verbose_mode",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_null_inputs",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_nonsquare",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_null_inputs",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_nonsquare",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_on_spd",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_result_struct",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_null_result",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_2x2_nonsymmetric",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_3x3_nonsymmetric",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_identity",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_zero_rhs",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_4x4_unsymmetric",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_1x1",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_default_opts",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_large_unsymmetric",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_exact_initial_guess",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_max_iter_exceeded",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_arnoldi_correctness",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_restart_comparison",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_unrestarted",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_lucky_breakdown",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_small_krylov",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_diagonal_preconditioner",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_precond_large",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_verbose_mode",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_restart_1",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_initial_guess",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_west0067",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_steam1",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_orsirr_1",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_restart_comparison_suitesparse",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_restart_comparison_steam1",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_vs_lu_west0067",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_vs_lu_steam1",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_vs_cg_nos4",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_right_precond_diag",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_right_precond_ilu_nos4",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_right_precond_default",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_right_vs_left_residual",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_not_converged_strerror",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_public_handle_validation_reuse_and_on_demand",
+      "definition": "tests/test_cg_handle_helpers.h",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_public_handle_prepare_reuse_and_growth",
+      "definition": "tests/test_iterative_handle_helpers.h",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_minres_public_handle_prepare_reuse_and_growth",
+      "definition": "tests/test_iterative_handle_helpers.h",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_iter_handle_owner_allocation_failure_leaves_handle_empty",
+      "definition": "tests/test_iterative_handle_helpers.h",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_handle_workspace_allocation_failure_recovers",
+      "definition": "tests/test_cg_handle_helpers.h",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_day9_prepare_capacity_growth_and_failure_recovery",
+      "definition": "tests/test_cg_handle_helpers.h",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_day9_reuse_after_all_terminal_classes",
+      "definition": "tests/test_cg_handle_helpers.h",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_day9_underprepared_growth_and_dimension_alternation",
+      "definition": "tests/test_cg_handle_helpers.h",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_day10_one_shot_allocation_boundaries_retry_cleanly",
+      "definition": "tests/test_cg_handle_helpers.h",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_day10_reentrant_callback_and_context_isolation",
+      "definition": "tests/test_cg_handle_helpers.h",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_iter_handle_invalid_prepare_calls_do_not_publish_state",
+      "definition": "tests/test_iterative_handle_helpers.h",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_handle_growth_allocation_failure_preserves_existing_workspace",
+      "definition": "tests/test_iterative_handle_helpers.h",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_minres_handle_growth_allocation_failure_preserves_existing_workspace",
+      "definition": "tests/test_iterative_handle_helpers.h",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_minres_day9_prepare_capacity_growth_and_failure_recovery",
+      "definition": "tests/test_iterative_handle_helpers.h",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_minres_day9_underprepared_growth_and_dimension_alternation",
+      "definition": "tests/test_iterative_handle_helpers.h",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_minres_empty_handle_preflight_skips_owner_allocation",
+      "definition": "tests/test_iterative_handle_helpers.h",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_mf_basic",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_mf_diagonal",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_iterative_public_scalar_alias",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_mf_null",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_cg_mf_nos4",
+      "definition": "tests/test_cg_contract.c",
+      "execution_owner": "tests/test_cg_contract.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_mf_basic",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_mf_right_precond",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_mf_unsymmetric",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_mf_null",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_mf_zero_dim",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    },
+    {
+      "name": "test_gmres_mf_error_propagation",
+      "definition": "tests/test_iterative.c",
+      "execution_owner": "tests/test_iterative.c",
+      "body_token_equivalent": true
+    }
+  ],
+  "new_invariant_groups": [
+    "test_s232_frozen_scalar_contract_corpus",
+    "test_s232_frozen_oracle_nonfinite_control"
+  ],
+  "owners": {
+    "test_cg_contract": {
+      "source": "tests/test_cg_contract.c",
+      "lines": 1292,
+      "registered_groups": 63
+    },
+    "test_iterative": {
+      "source": "tests/test_iterative.c",
+      "lines": 1683,
+      "registered_groups": 57
+    }
+  }
+}

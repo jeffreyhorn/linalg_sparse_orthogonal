@@ -1,0 +1,200 @@
+{
+  "date": "2026-12-19",
+  "base_commit": "4a726b9d093982cf4e470f3507fe21ec1f2e74f7",
+  "branch": "sprint-232",
+  "status": "Day 6 complete locally",
+  "source_state": "Uncommitted Sprint 232 working tree; source hashes bind local tests, not a new hosted candidate",
+  "extraction": {
+    "input_owner": "scripts/report_index_inputs.py",
+    "parser_definitions": 14,
+    "input_module_lines": 151,
+    "leaf_owner": "scripts/report_index_contract.py",
+    "leaf_definitions": [
+      "ReportIndexError",
+      "REPO_ROOT",
+      "GENERATED_PREFIXES"
+    ],
+    "facade_remaining_original_definitions": 53,
+    "facade_lines": 2135,
+    "all_original_definitions_preserved_once": 68,
+    "bodies_signatures_defaults_AST_equivalent": true,
+    "shared_error_identity": "verified in both script and package namespaces",
+    "reverse_import_from_facade": false,
+    "import_time_cli_evidence_or_Git_execution": false
+  },
+  "checks": [
+    {
+      "command": "python3 tests/test_report_index_inputs.py",
+      "exit_code": 0,
+      "result": "8 groups; 38 fixed representation cases plus filesystem, process, import and ownership checks"
+    },
+    {
+      "command": "python3 tests/test_report_index_cli.py",
+      "exit_code": 0,
+      "result": "6 groups passed"
+    },
+    {
+      "command": "build/sprint231-day10-workflow-venv/bin/python tests/test_sprint232_compatibility.py",
+      "exit_code": 0,
+      "result": "8 groups, all 18 frozen CLI/evidence cases and 11 imported signatures passed"
+    },
+    {
+      "command": "python3 tests/test_normalize_report_index.py",
+      "exit_code": 0,
+      "result": "full regression passed"
+    },
+    {
+      "command": "python3 tests/test_bench_canonical_freshness.py",
+      "exit_code": 0,
+      "result": "35 downstream checks passed"
+    },
+    {
+      "command": "python3 tests/test_selected_comparison_workflow.py",
+      "exit_code": 0,
+      "result": "passed"
+    },
+    {
+      "command": "python3 -m scripts.normalize_report_index --no-generated --check",
+      "exit_code": 0,
+      "result": "114 rows ok"
+    },
+    {
+      "command": "python3 scripts/normalize_report_index.py --no-generated --check",
+      "exit_code": 0,
+      "result": "114 rows ok"
+    },
+    {
+      "command": "python3 /Users/jeff/experiments/linalg_sparse_orthogonal/scripts/normalize_report_index.py --no-generated --check (cwd=/private/tmp)",
+      "exit_code": 0,
+      "result": "114 rows ok"
+    },
+    {
+      "command": "python3 build/sprint232-day6-evidence/audit-extraction.py",
+      "exit_code": 0,
+      "result": "68 unique equivalent definitions; 38 parser cases match Day 5 and independent expectations; 11 selected C/header hashes unchanged"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "result": "passed"
+    }
+  ],
+  "fixture_discipline": {
+    "Day2_goldens_changed": false,
+    "new_parser_expected_cases": 38,
+    "new_cases_match_pre_extraction_implementation": true,
+    "before_snapshot_matches_day5_hash": true,
+    "day5_raw_receipts_unchanged": 37,
+    "normalizer_TSV_fields": 22,
+    "schema_or_policy_change": false
+  },
+  "C_quality": {
+    "new_C_or_header_change_on_day6": false,
+    "C_quality_rerun": false,
+    "reason": "Only Python and documentation changed today; required full C quality and both-width sanitizer checks passed on Day 5 and are retained as historical results, not new runs."
+  },
+  "source_file_sha256": {
+    ".github/workflows/ci.yml": "23082195f981e5a00fad1187d0d04bacdf5d25773614a74f5155a6b0c7a735e3",
+    ".github/workflows/macos-ci.yml": "91ea20b3d1d10dcda0ac0b3e3ab84917217d180bb10da9acfa9207d4321ec89d",
+    ".github/workflows/windows-ci.yml": "cce1856d5750ef6105d1f09c2ca1d8e2fa9af3a1aab74c24efaec44ffc7bd0a3",
+    "CMakeLists.txt": "4ff665010df12ae8f324283112b9f1af63ec691005e8a9f7ffe65a882e674905",
+    "Makefile": "3ba2cff4e44d6023171cd1509ff42597182a4d0c80cb92469186dadde930ebae",
+    "docs/planning/EPIC_21/SPRINT_232/artifacts/day5-normalizer-module-map.json": "472555230220f82f87f31c14695f0b57bc57ed764a6c439dbbb3b0507ff6604c",
+    "docs/planning/EPIC_21/SPRINT_232/artifacts/day6-parser-compatibility.json": "9b4458c4aacf1b0ce83ca2d55a586fb71c5fa1849c4e63589558c09c4a52fd5c",
+    "scripts/check_ctest_discovery.py": "16e16ccd37cac8cf1e615b36bb57312e58b510555ec0f133f7294c79565af369",
+    "scripts/normalize_report_index.py": "10ef0d7b3e922c30845edafb40cd9b753c5f7a8f81ec4bd2b94648f7849354a9",
+    "scripts/report_index_cli.py": "1ac450ce289563776b124a1dbcab20ea051152dfbc16da7c4e3ba8daa25a8d09",
+    "scripts/report_index_contract.py": "c124e54ad89e9798c021f2645da19a6c35c6459b19366e8aa052606b0428fd30",
+    "scripts/report_index_inputs.py": "49943c84b26810f6e44b27afaf42493a33c0a8f1b0387656e7f781cfd88b89b0",
+    "scripts/validate_windows_powershell.py": "51d2520a66fe6cb17b202d93f017d87f5b25475b818c98464482346e17ebd224",
+    "src/sparse_cg_internal.c": "2571c0948c742655f33f388998c4cb6ae80a29b7b60de519663c934c8e8745a1",
+    "src/sparse_iterative.c": "6b872af8953b5106db5d7d1044059e4490132f3e494531f95b8c5b8c9cf3278c",
+    "src/sparse_iterative_internal.h": "7e6380d54695613f6864fdad6421459de3cf291bfad6135fd8cbc0a9d4522675",
+    "tests/fixtures/sprint232_parser/README.md": "260047d229a9c844363df6d7d9f8620a566f957b7b68b5284f43c069b73a8f9d",
+    "tests/fixtures/sprint232_parser/cases.json": "efa9d25ccebc470b6bd7c0e6a495b64c2794a839ef16f1c5fb2a8c78ebbb7c65",
+    "tests/fixtures/sprint232_parser/manifest.json": "9da78c366b741d56dac0f545cee9da375ff1daef9588a45c77ba97910e09bf2b",
+    "tests/test_cg_contract.c": "e68ded903f2a6dd964b49cda21db3a0f31ed5b21a33d24227d90466cc9aed955",
+    "tests/test_cg_contract_gate_registration.py": "a89d1dcb3d1f7332b08d1fda3a65ae9600feebcba3750e360e452a7cd4849df0",
+    "tests/test_cg_contract_helpers.h": "ae040854749aa2923c142fe770c9275f36f9b10cd41a8f73f3b22c0f04103c8b",
+    "tests/test_cg_frozen_invariants.h": "8f8a917abeeefbfbb534496ea935c4438851e031fd4a08a11c43ecf88db03fa3",
+    "tests/test_cg_handle_helpers.h": "f3cf041cbc370444a3cbdfe1e1cfd0e27ca837415c8c9fb2666dd312eac2f3d7",
+    "tests/test_cg_scale_mf_helpers.h": "b283b9cd8593b1c3b74a3297e8511f285c690fddf157397b9574e82750a54102",
+    "tests/test_ctest_discovery.py": "9889f50486cf7daea856acf3e18c118f17035a0575e51d341f4920f6f077083d",
+    "tests/test_iterative.c": "1bcbfe9791198b54e5477da7e89ac6ff65e4b1b15ad09b664d7871c4746c1346",
+    "tests/test_iterative_handle_helpers.h": "5bcf55d0bce3798b510fab52b59313d86610a71234e3dd2abcab720e6adf5e9e",
+    "tests/test_iterative_shared_helpers.h": "0acdb27fecfbe0c50f04ae2cd9bb09b691d07c2889a87b1efd94c335cd0b657f",
+    "tests/test_minres_contract_gate_registration.py": "b2c25b913ebb579a6a7bc2387764abae094f347d36ba768ba1b925d308b2c476",
+    "tests/test_report_index_cli.py": "6f7a367ca3a99b4340f567941f398aa22dc9d89f187baf23cf75385efc1e82a0",
+    "tests/test_report_index_inputs.py": "eb9ace92963386a31abf6c98fd1cfba45cd811befbf8eca5b74fc058434d8423",
+    "tests/test_sprint232_compatibility.py": "7a15f41783c130f8d75662cb52b1e85ce3096e093f0c27db1c07ff06724cc5de",
+    "tests/test_validate_windows_powershell.py": "08e5968d84c3a95a5deff9b615d40d4bd30e2b25994c6221948333b4212251a6"
+  },
+  "frozen_day2_manifest_sha256": "e80901c3ff6c03aeb1667537302305d10c4c7522b7bfc2abdfb49c303b405719",
+  "receipts": {
+    "build/sprint232-day6-evidence/audit-extraction.py": {
+      "sha256": "ed9f1c838d9fcd81e0c0c8e540680f81a095a93ee12c2ec8dc22c3e4a555920a",
+      "bytes": 3724
+    },
+    "build/sprint232-day6-evidence/canonical-freshness.log": {
+      "sha256": "9094d797ee1a2089c68a44ce736f6c35d7e2ae4d9046d3d6d5ff99dbcab4a978",
+      "bytes": 2045
+    },
+    "build/sprint232-day6-evidence/cli-adapter.log": {
+      "sha256": "2173d1480e58efa5bd89bf22db5bc4cb4ad8841397e9b171dc3eb95551fd81e7",
+      "bytes": 104
+    },
+    "build/sprint232-day6-evidence/compatibility.log": {
+      "sha256": "4e488d63e4671b76ac7e10d3b9d5c1efc07da4009b66afe12b28560f1b71bc6e",
+      "bytes": 106
+    },
+    "build/sprint232-day6-evidence/extraction-audit.json": {
+      "sha256": "9b4458c4aacf1b0ce83ca2d55a586fb71c5fa1849c4e63589558c09c4a52fd5c",
+      "bytes": 14013
+    },
+    "build/sprint232-day6-evidence/extraction-audit.log": {
+      "sha256": "feb259169f7a74b480b3a56526c265d77261a42609bb01e3243af8ca0ffd4dd4",
+      "bytes": 139
+    },
+    "build/sprint232-day6-evidence/finalize-receipt.py": {
+      "sha256": "fb10627c87307ffad49cc2d5be64f56c35447942a931b16034ece3f11ad4f8c1",
+      "bytes": 5843
+    },
+    "build/sprint232-day6-evidence/normalizer-before.py": {
+      "sha256": "8d24ef11d4612284b5bfec268979f8202c5928aa9163f1bdeaa7d88f0c105422",
+      "bytes": 96507
+    },
+    "build/sprint232-day6-evidence/normalizer-regressions.log": {
+      "sha256": "9a975a94abb7799ddd9def32e4037db76d209185a5bb1930db7130b6edc14732",
+      "bytes": 32
+    },
+    "build/sprint232-day6-evidence/outside-cwd-check.log": {
+      "sha256": "958c538365fca8e2ca59ed125c0abde1b6d63879bb86d8204f1bb178b7540690",
+      "bytes": 36
+    },
+    "build/sprint232-day6-evidence/package-check.log": {
+      "sha256": "958c538365fca8e2ca59ed125c0abde1b6d63879bb86d8204f1bb178b7540690",
+      "bytes": 36
+    },
+    "build/sprint232-day6-evidence/parser-tests.log": {
+      "sha256": "143fe1955e115f45bc75623de5194ebc42b1d5cd0727081b8cd4b5d75bad4b17",
+      "bytes": 106
+    },
+    "build/sprint232-day6-evidence/script-check.log": {
+      "sha256": "958c538365fca8e2ca59ed125c0abde1b6d63879bb86d8204f1bb178b7540690",
+      "bytes": 36
+    },
+    "build/sprint232-day6-evidence/selected-workflow.log": {
+      "sha256": "8bd9fff5f442314b420d4cb3f932bf5909bfc01b310c00216c031e4bf067084e",
+      "bytes": 38
+    }
+  },
+  "limits": [
+    "Local macOS execution; native Windows/Linux execution not claimed",
+    "Existing permissive representation behavior deliberately preserved; schema/freshness validation remains above the input layer",
+    "Day 7 policy/row/render extraction still pending",
+    "Whole-CI suite inventory/registration and exact final-source hosted acceptance remain later gates",
+    "R21-06/10 not closed by this extraction",
+    "Ignored local pre-extraction snapshot is retained for audit; ongoing tests use checked-in fixtures and do not depend on old Git objects",
+    "No release, performance or evidence-promotion claim"
+  ]
+}

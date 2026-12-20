@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "unix_archive": "/prefix with spaces/lib/libsparse_lu_ortho.a",
+  "cases": [
+    {"id":"msvc-1104","platform":"windows","accept":true,"text":"LINK : fatal error LNK1104: cannot open file 'C:\\prefix with spaces\\sparse_lu_ortho.lib'"},
+    {"id":"msvc-1181","platform":"windows","accept":true,"text":"LINK : fatal error LNK1181: cannot open input file 'prefix/sparse_lu_ortho.lib'"},
+    {"id":"msvc-uppercase-path","platform":"windows","accept":true,"text":"LINK : fatal error LNK1181: cannot open input file 'prefix/SPARSE_LU_ORTHO.LIB'"},
+    {"id":"cmake-missing","platform":"windows","accept":true,"text":"CMake Error: sparse_lu_ortho.lib does not exist"},
+    {"id":"bare-qualified-missing","platform":"windows","accept":true,"text":"sparse_lu_ortho.lib does not exist"},
+    {"id":"cmake-imported-target","platform":"windows","accept":true,"text":"The imported target Sparse::sparse references the file\n  \"C:\\prefix with spaces\\sparse_lu_ortho.lib\"\nbut this file does not exist."},
+    {"id":"unrelated-msvc-compiler","platform":"windows","accept":false,"text":"C1189: unrelated compiler failure sparse_lu_ortho.lib"},
+    {"id":"unrelated-msvc-library","platform":"windows","accept":false,"text":"LNK1181: cannot open input file 'unrelated.lib'"},
+    {"id":"msvc-command-trace-confounder","platform":"windows","accept":false,"text":"$ link sparse_lu_ortho.lib\nLNK1181: cannot open input file 'unrelated.lib'"},
+    {"id":"msvc-symbol-confounder","platform":"windows","accept":false,"text":"LNK2019: unresolved external symbol in sparse_lu_ortho.lib"},
+    {"id":"msvc-wrong-suffix","platform":"windows","accept":false,"text":"LNK1104: cannot open file 'sparse_lu_ortho.lib.other'"},
+    {"id":"msvc-code-without-diagnostic","platform":"windows","accept":false,"text":"LNK1181 sparse_lu_ortho.lib"},
+    {"id":"cmake-unrelated-import","platform":"windows","accept":false,"text":"$ link sparse_lu_ortho.lib\nThe imported target Other references the file\n  \"unrelated.lib\"\nbut this file does not exist."},
+    {"id":"gnu-missing","platform":"unix","accept":true,"text":"ld: cannot find {archive}: No such file or directory"},
+    {"id":"clang-missing","platform":"unix","accept":true,"text":"clang: error: no such file or directory: '{archive}'"},
+    {"id":"apple-ld-missing","platform":"unix","accept":true,"text":"ld: file not found: {archive}"},
+    {"id":"gcc-missing","platform":"unix","accept":true,"text":"cc: error: {archive}: No such file or directory"},
+    {"id":"unix-malformed-object","platform":"unix","accept":false,"text":"cc: error: malformed object {archive}"},
+    {"id":"unix-command-trace-confounder","platform":"unix","accept":false,"text":"$ cc {archive}\nld: cannot find unrelated.a: No such file or directory"},
+    {"id":"unix-symbol-confounder","platform":"unix","accept":false,"text":"ld: undefined reference in {archive}"},
+    {"id":"unix-wrong-suffix","platform":"unix","accept":false,"text":"ld: cannot find {archive}.other: No such file or directory"},
+    {"id":"unix-wrong-prefix","platform":"unix","accept":false,"text":"ld: cannot find /other{archive}: No such file or directory"}
+  ]
+}

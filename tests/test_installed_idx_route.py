@@ -12,6 +12,7 @@ import json
 import math
 import os
 import platform
+import re
 from pathlib import Path
 import shlex
 import shutil
@@ -45,12 +46,26 @@ def run(command, log, env, cwd):
                        stdout=output, stderr=subprocess.STDOUT, timeout=300)
 
 
-def reject(command, diagnostic, log, env, cwd):
+def reject(command, diagnostic, log, env, cwd, classifier=None):
     result = subprocess.run(list(map(str, command)), cwd=cwd, env=env, text=True,
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=30)
     with log.open("a", encoding="utf-8") as output:
         output.write("$ " + shlex.join(map(str, command)) + "\n" + result.stdout)
-    require(result.returncode != 0 and diagnostic in result.stdout, result.stdout)
+    require(result.returncode != 0 and diagnostic in result.stdout
+            and (classifier is None or classifier(result.stdout)), result.stdout)
+
+
+def missing_archive_diagnostic(output, archive):
+    target = r"(?<![^\s'\":])" + re.escape(str(archive))
+    before = re.compile(r"(?i:no such file or directory|file not found|cannot find|cannot open)"
+                        r"[^\r\n]*?['\"]?" + target + r"['\"]?(?=[:\s]|$)")
+    after = re.compile(target + r"['\"]?:?\s*(?i:no such file or directory|file not found|does not exist)")
+    for line in output.splitlines():
+        if re.match(r"^\s*(?:\$\s|>\s|\+\s|echo\s)", line, re.I):
+            continue
+        if before.search(line) or after.search(line):
+            return True
+    return False
 
 
 def observation(text, width, version):
@@ -108,8 +123,8 @@ def package_negatives(cell, stage, fixture, width, producer, version, compiler, 
     log = cell / "package-negatives.log"
     other = 96 - width
     completed = []
-    def checked(name, command, diagnostic):
-        reject(command, diagnostic, log, env, work)
+    def checked(name, command, diagnostic, classifier=None):
+        reject(command, diagnostic, log, env, work, classifier=classifier)
         completed.append({"producer": producer, "width": width, "check": name})
     checked("opposite-compile", [compiler, "-std=c11", *flags, f"-DSPARSE_IDX_BITS={other}",
                                 "-fsyntax-only", stage / "main.c"],
@@ -143,7 +158,7 @@ def package_negatives(cell, stage, fixture, width, producer, version, compiler, 
                 "--mode", producer, "--platform", "unix", "--version", version],
                 f"missing regular static archive: {archive}")
         checked("missing-archive-link", [compiler, obj, archive, "-lm", "-o", cell / "missing-link"],
-                str(archive))
+                str(archive), lambda output: missing_archive_diagnostic(output, archive))
     finally:
         hidden_archive.rename(archive)
     pc = prefix / "lib/pkgconfig/sparse.pc"

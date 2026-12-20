@@ -28,6 +28,10 @@ jobs:
   build-and-test:
     name: macOS enforced Apple Clang reviewed path + supplemental GCC leg
     runs-on: macos-latest
+    timeout-minutes: 90
+    env:
+      EXPECTED_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      PYTHONUNBUFFERED: "1"
     strategy:
       fail-fast: false
       matrix:
@@ -56,13 +60,36 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0 # The differential guard reads its frozen baseline commit.
+
+      - name: Verify Sprint 232 macOS source and fresh receipts
+        id: s232_source
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
+          test ! -e build/sprint232-macos-evidence
+          mkdir -p build/sprint232-macos-evidence
+          git rev-parse HEAD > build/sprint232-macos-evidence/source.txt
 
       - name: Validate structured API docs workflow reader (Apple Clang leg)
         if: matrix.compiler == 'apple-clang'
+        timeout-minutes: 30
         run: |
           python3 -m venv "$RUNNER_TEMP/api-docs-reader-venv"
           "$RUNNER_TEMP/api-docs-reader-venv/bin/python" -m pip install --disable-pip-version-check -r requirements-api-docs.txt
+          "$RUNNER_TEMP/api-docs-reader-venv/bin/python" -c "import sys, yaml; assert yaml.__version__ == '6.0.3'; print(sys.executable, yaml.__version__)"
+          "$RUNNER_TEMP/api-docs-reader-venv/bin/python" scripts/check_ci_suite_catalog.py --output build/sprint232-macos-evidence/catalog.json
+          "$RUNNER_TEMP/api-docs-reader-venv/bin/python" tests/test_api_docs_coverage.py
+          "$RUNNER_TEMP/api-docs-reader-venv/bin/python" tests/test_api_docs_routing.py
+          make bench-canonical-report-freshness-tests
+          "$RUNNER_TEMP/api-docs-reader-venv/bin/python" tests/test_ci_suite_catalog.py
+          "$RUNNER_TEMP/api-docs-reader-venv/bin/python" tests/test_external_baseline_claim_docs.py
+          "$RUNNER_TEMP/api-docs-reader-venv/bin/python" tests/test_normalize_report_index.py
+          "$RUNNER_TEMP/api-docs-reader-venv/bin/python" tests/test_report_index_cli.py
+          "$RUNNER_TEMP/api-docs-reader-venv/bin/python" tests/test_report_index_inputs.py
+          "$RUNNER_TEMP/api-docs-reader-venv/bin/python" tests/test_report_index_modules.py
+          "$RUNNER_TEMP/api-docs-reader-venv/bin/python" tests/test_sprint232_compatibility.py
+          "$RUNNER_TEMP/api-docs-reader-venv/bin/python" tests/test_sprint232_adversarial.py --report build/sprint232-macos-evidence/adversarial.json
           "$RUNNER_TEMP/api-docs-reader-venv/bin/python" tests/test_api_docs_workflow_reader.py
           "$RUNNER_TEMP/api-docs-reader-venv/bin/python" tests/test_api_docs_workflow_policy_inputs.py
           "$RUNNER_TEMP/api-docs-reader-venv/bin/python" tests/test_api_docs_workflow_policy.py
@@ -70,9 +97,26 @@ jobs:
           "$RUNNER_TEMP/api-docs-reader-venv/bin/python" tests/test_api_docs_local_only_guard.py
           "$RUNNER_TEMP/api-docs-reader-venv/bin/python" tests/test_api_docs_workflow_mutations.py
           "$RUNNER_TEMP/api-docs-reader-venv/bin/python" tests/test_sprint225_timing_workflow.py
+          "$RUNNER_TEMP/api-docs-reader-venv/bin/python" tests/test_check_refactor_csc_timing.py
           "$RUNNER_TEMP/api-docs-reader-venv/bin/python" tests/test_check_refactor_csc_pair.py
           "$RUNNER_TEMP/api-docs-reader-venv/bin/python" tests/test_check_refactor_csc_dedicated.py
           API_DOCS_PYTHON="$RUNNER_TEMP/api-docs-reader-venv/bin/python" bash scripts/check_api_docs_local_only.sh
+          "$RUNNER_TEMP/api-docs-reader-venv/bin/python" tests/test_selected_comparison_workflow.py
+          "$RUNNER_TEMP/api-docs-reader-venv/bin/python" scripts/validate_external_baseline_evidence.py --schema tests/corpus/schemas/external_baseline_evidence_v1.json --self-test
+          "$RUNNER_TEMP/api-docs-reader-venv/bin/python" tests/test_validate_external_baseline_evidence.py
+          "$RUNNER_TEMP/api-docs-reader-venv/bin/python" tests/test_run_cholmod_pilot.py
+
+      - name: Retain Sprint 232 macOS check diagnostics
+        if: failure() && matrix.compiler == 'apple-clang' && steps.s232_source.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sprint232-macos-checks-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/sprint232-macos-evidence/source.txt
+            build/sprint232-macos-evidence/catalog.json
+            build/sprint232-macos-evidence/adversarial.json
+          retention-days: 7
+          if-no-files-found: error
 
       # Apple Clang ships with the macos-latest image; no install
       # step needed.  Homebrew GCC needs an explicit `brew install`.
@@ -178,6 +222,8 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
           cc --version
+          python3 tests/test_cg_contract_gate_registration.py
+          python3 tests/test_ctest_discovery.py
 
       - name: Configure and build focused Apple Clang CG contract owners
         run: |
@@ -185,17 +231,10 @@ jobs:
             -DCMAKE_C_COMPILER=cc \
             -DSPARSE_IDX_BITS=${{ matrix.index_bits }}
           cmake --build "build/cg-contract-${{ matrix.index_bits }}" --parallel 2 \
-            --target test_iterative test_block_solvers test_threads
+            --target test_cg_contract test_block_solvers test_threads
 
       - name: Prove focused Apple Clang CG contract discovery
-        run: |
-          discovery="$(cmake -E chdir "build/cg-contract-${{ matrix.index_bits }}" \
-            ctest -N -L '^cg_contract$')"
-          printf '%s\n' "$discovery"
-          for name in cg_contract_iterative cg_contract_block cg_contract_threads; do
-            printf '%s\n' "$discovery" | grep -F "$name"
-          done
-          test "$(printf '%s\n' "$discovery" | sed -n 's/.*Total Tests: *//p')" = 3
+        run: python3 scripts/check_ctest_discovery.py --build-root "build/cg-contract-${{ matrix.index_bits }}" --label cg_contract --require-built
 
       - name: Execute focused Apple Clang CG contract with fixture diagnostics
         run: cmake -E chdir "build/cg-contract-${{ matrix.index_bits }}" ctest -V -L '^cg_contract$' --timeout 120
@@ -232,14 +271,7 @@ jobs:
             --target test_minres test_iterative test_stagnation
 
       - name: Prove focused Apple Clang MINRES contract discovery
-        run: |
-          discovery="$(cmake -E chdir "build/minres-contract-${{ matrix.index_bits }}" \
-            ctest -N -L '^minres_contract$')"
-          printf '%s\n' "$discovery"
-          for name in minres_contract_core minres_contract_handles minres_contract_observability; do
-            printf '%s\n' "$discovery" | grep -F "$name"
-          done
-          test "$(printf '%s\n' "$discovery" | sed -n 's/.*Total Tests: *//p')" = 3
+        run: python3 scripts/check_ctest_discovery.py --build-root "build/minres-contract-${{ matrix.index_bits }}" --label minres_contract --require-built
 
       - name: Execute focused Apple Clang MINRES contract with fixture diagnostics
         run: cmake -E chdir "build/minres-contract-${{ matrix.index_bits }}" ctest -V -L '^minres_contract$' --timeout 120

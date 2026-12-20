@@ -1,0 +1,3014 @@
+{
+  "version": 1,
+  "status": "enforced",
+  "workflows": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "jobs": [
+        {
+          "id": "build-and-test",
+          "display_name": "Linux supplemental runtime and bench-fast path",
+          "runner": "ubuntu-latest",
+          "matrix": {},
+          "uploads": [
+            {
+              "step_name": "Retain Sprint 232 Linux check diagnostics",
+              "action": "actions/upload-artifact@v4",
+              "inputs": {
+                "name": "sprint232-linux-checks-${{ github.run_id }}-${{ github.run_attempt }}",
+                "path": "build/sprint232-linux-evidence/source.txt\nbuild/sprint232-linux-evidence/catalog.json\nbuild/sprint232-linux-evidence/adversarial.json\n",
+                "retention-days": "7",
+                "if-no-files-found": "error"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cmake-build-and-test",
+          "display_name": "Linux enforced reviewed CMake parity path",
+          "runner": "ubuntu-latest",
+          "matrix": {},
+          "uploads": [
+            {
+              "step_name": "Retain reviewed Linux CMake failure diagnostics",
+              "action": "actions/upload-artifact@v4",
+              "inputs": {
+                "name": "sprint232-linux-cmake-${{ github.run_id }}-${{ github.run_attempt }}",
+                "path": "build/quality-review-cmake/Testing/Temporary/LastTest.log\nbuild/quality-review-cmake/Testing/Temporary/LastTestsFailed.log\nbuild/quality-review-cmake/CMakeFiles/CMakeConfigureLog.yaml\n",
+                "retention-days": "7",
+                "if-no-files-found": "warn"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cg-contract",
+          "display_name": "Linux GCC CG contract (idx${{ matrix.index_bits }})",
+          "runner": "ubuntu-latest",
+          "matrix": {
+            "index_bits": [
+              "32",
+              "64"
+            ]
+          },
+          "uploads": []
+        },
+        {
+          "id": "minres-contract",
+          "display_name": "Linux GCC MINRES contract (idx${{ matrix.index_bits }})",
+          "runner": "ubuntu-latest",
+          "matrix": {
+            "index_bits": [
+              "32",
+              "64"
+            ]
+          },
+          "uploads": []
+        },
+        {
+          "id": "selected-index-width-64",
+          "display_name": "Linux GCC selected 32/64-bit input-to-solve contract",
+          "runner": "ubuntu-latest",
+          "matrix": {},
+          "uploads": [
+            {
+              "step_name": "Retain selected route package evidence",
+              "action": "actions/upload-artifact@v4",
+              "inputs": {
+                "name": "sprint231-linux-route-${{ github.run_id }}-${{ github.run_attempt }}",
+                "path": "build/sprint231-gate-evidence\nbuild/sprint231-installed-evidence\n",
+                "retention-days": "14"
+              }
+            }
+          ]
+        },
+        {
+          "id": "package-contract",
+          "display_name": "Linux reviewed static-first package contract",
+          "runner": "ubuntu-latest",
+          "matrix": {},
+          "uploads": []
+        },
+        {
+          "id": "generated-report-freshness",
+          "display_name": "Linux reviewed hosted oracle/comparison freshness",
+          "runner": "ubuntu-latest",
+          "matrix": {},
+          "uploads": [
+            {
+              "step_name": "Upload reviewed oracle freshness artifacts",
+              "action": "actions/upload-artifact@v4",
+              "inputs": {
+                "name": "sprint159-oracle-freshness",
+                "retention-days": "7",
+                "if-no-files-found": "error",
+                "path": "build/corpus/oracle/corpus.oracle.tsv\nbuild/corpus-reports/index.tsv\nbuild/corpus-reports/skips.tsv\nbuild/corpus-reports/manifest.txt\n"
+              }
+            },
+            {
+              "step_name": "Upload reviewed selected comparison freshness artifacts",
+              "action": "actions/upload-artifact@v4",
+              "inputs": {
+                "name": "sprint175-linux-selected-comparison-freshness",
+                "retention-days": "7",
+                "if-no-files-found": "error",
+                "path": "build/comparison/qr_minnorm/project_observations.tsv\nbuild/comparison/qr_minnorm/baseline_observations.tsv\nbuild/comparison/qr_minnorm/dependency_status.tsv\nbuild/comparison/qr_minnorm/study.tsv\nbuild/comparison/qr_minnorm/summary.md\nbuild/comparison/qr_minnorm/manifest.tsv\nbuild/comparison/qr_compatible_ls/project_observations.tsv\nbuild/comparison/qr_compatible_ls/baseline_observations.tsv\nbuild/comparison/qr_compatible_ls/dependency_status.tsv\nbuild/comparison/qr_compatible_ls/study.tsv\nbuild/comparison/qr_compatible_ls/summary.md\nbuild/comparison/qr_compatible_ls/manifest.tsv\nbuild/comparison/qr_incompatible_ls/project_observations.tsv\nbuild/comparison/qr_incompatible_ls/baseline_observations.tsv\nbuild/comparison/qr_incompatible_ls/dependency_status.tsv\nbuild/comparison/qr_incompatible_ls/study.tsv\nbuild/comparison/qr_incompatible_ls/summary.md\nbuild/comparison/qr_incompatible_ls/manifest.tsv\nbuild/comparison/partial_svd_diag6_k2/project_observations.tsv\nbuild/comparison/partial_svd_diag6_k2/baseline_observations.tsv\nbuild/comparison/partial_svd_diag6_k2/dependency_status.tsv\nbuild/comparison/partial_svd_diag6_k2/study.tsv\nbuild/comparison/partial_svd_diag6_k2/summary.md\nbuild/comparison/partial_svd_diag6_k2/manifest.tsv\nbuild/comparison/lu_nonsym_square_5/project_observations.tsv\nbuild/comparison/lu_nonsym_square_5/baseline_observations.tsv\nbuild/comparison/lu_nonsym_square_5/dependency_status.tsv\nbuild/comparison/lu_nonsym_square_5/study.tsv\nbuild/comparison/lu_nonsym_square_5/summary.md\nbuild/comparison/lu_nonsym_square_5/manifest.tsv\nbuild/comparison/cholesky_spd_tridiag_5/project_observations.tsv\nbuild/comparison/cholesky_spd_tridiag_5/baseline_observations.tsv\nbuild/comparison/cholesky_spd_tridiag_5/dependency_status.tsv\nbuild/comparison/cholesky_spd_tridiag_5/study.tsv\nbuild/comparison/cholesky_spd_tridiag_5/summary.md\nbuild/comparison/cholesky_spd_tridiag_5/manifest.tsv\n"
+              }
+            }
+          ]
+        },
+        {
+          "id": "hosted-performance-freshness",
+          "display_name": "Linux reviewed hosted selected performance freshness",
+          "runner": "ubuntu-latest",
+          "matrix": {},
+          "uploads": [
+            {
+              "step_name": "Upload reviewed selected performance freshness artifacts",
+              "action": "actions/upload-artifact@v4",
+              "inputs": {
+                "name": "sprint168-selected-performance-freshness",
+                "retention-days": "7",
+                "if-no-files-found": "error",
+                "path": "build/bench-reports/canonical/bench_refactor_csc.csv\nbuild/bench-reports/canonical/index.tsv\nbuild/bench-reports/canonical/manifest.txt\n"
+              }
+            }
+          ]
+        },
+        {
+          "id": "tsan",
+          "display_name": "Linux supplemental ThreadSanitizer coverage",
+          "runner": "ubuntu-latest",
+          "matrix": {},
+          "uploads": []
+        },
+        {
+          "id": "lint",
+          "display_name": "Linux enforced reviewed Makefile compile-quality path",
+          "runner": "ubuntu-latest",
+          "matrix": {},
+          "uploads": []
+        },
+        {
+          "id": "deadcode",
+          "display_name": "Linux enforced dead-code report and completeness path",
+          "runner": "ubuntu-24.04",
+          "matrix": {},
+          "uploads": [
+            {
+              "step_name": "Upload dead-code artifacts on failure or success",
+              "action": "actions/upload-artifact@v4",
+              "inputs": {
+                "name": "deadcode-report",
+                "path": "build/deadcode/report.md\nbuild/deadcode/report.tsv\nbuild/deadcode/coverage-notes.txt\nbuild/deadcode/cppcheck.txt\nbuild/deadcode/xunused.txt\n"
+              }
+            }
+          ]
+        },
+        {
+          "id": "coverage",
+          "display_name": "Linux supplemental coverage report",
+          "runner": "ubuntu-latest",
+          "matrix": {},
+          "uploads": [
+            {
+              "step_name": "Upload coverage report",
+              "action": "actions/upload-artifact@v4",
+              "inputs": {
+                "name": "coverage-report",
+                "path": "coverage/html/"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/macos-ci.yml",
+      "jobs": [
+        {
+          "id": "build-and-test",
+          "display_name": "macOS enforced Apple Clang reviewed path + supplemental GCC leg",
+          "runner": "macos-latest",
+          "matrix": {
+            "include": [
+              {
+                "compiler": "apple-clang",
+                "cc": "cc",
+                "run_sanitize": "true",
+                "run_reviewed_makefile": "true",
+                "run_reviewed_cmake": "true",
+                "run_direct_make_test": "false"
+              },
+              {
+                "compiler": "homebrew-gcc",
+                "cc": "gcc-15",
+                "run_sanitize": "false",
+                "run_reviewed_makefile": "false",
+                "run_reviewed_cmake": "false",
+                "run_direct_make_test": "true"
+              }
+            ]
+          },
+          "uploads": [
+            {
+              "step_name": "Retain Sprint 232 macOS check diagnostics",
+              "action": "actions/upload-artifact@v4",
+              "inputs": {
+                "name": "sprint232-macos-checks-${{ github.run_id }}-${{ github.run_attempt }}",
+                "path": "build/sprint232-macos-evidence/source.txt\nbuild/sprint232-macos-evidence/catalog.json\nbuild/sprint232-macos-evidence/adversarial.json\n",
+                "retention-days": "7",
+                "if-no-files-found": "error"
+              }
+            }
+          ]
+        },
+        {
+          "id": "selected-index-width-64",
+          "display_name": "macOS Apple Clang selected 32/64-bit input-to-solve contract",
+          "runner": "macos-latest",
+          "matrix": {},
+          "uploads": [
+            {
+              "step_name": "Retain selected route package evidence",
+              "action": "actions/upload-artifact@v4",
+              "inputs": {
+                "name": "sprint231-macos-route-${{ github.run_id }}-${{ github.run_attempt }}",
+                "path": "build/sprint231-gate-evidence\nbuild/sprint231-installed-evidence\n",
+                "retention-days": "14"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cg-contract",
+          "display_name": "macOS Apple Clang CG contract (idx${{ matrix.index_bits }})",
+          "runner": "macos-latest",
+          "matrix": {
+            "index_bits": [
+              "32",
+              "64"
+            ]
+          },
+          "uploads": []
+        },
+        {
+          "id": "minres-contract",
+          "display_name": "macOS Apple Clang MINRES contract (idx${{ matrix.index_bits }})",
+          "runner": "macos-latest",
+          "matrix": {
+            "index_bits": [
+              "32",
+              "64"
+            ]
+          },
+          "uploads": []
+        },
+        {
+          "id": "install-and-pkgconfig",
+          "display_name": "macOS reviewed static-first install and pkg-config proof",
+          "runner": "macos-latest",
+          "matrix": {},
+          "uploads": []
+        },
+        {
+          "id": "cmake-install-export",
+          "display_name": "macOS reviewed static-first CMake install/export proof",
+          "runner": "macos-latest",
+          "matrix": {},
+          "uploads": []
+        },
+        {
+          "id": "selected-comparison-freshness",
+          "display_name": "macOS reviewed selected comparison freshness",
+          "runner": "macos-latest",
+          "matrix": {},
+          "uploads": [
+            {
+              "step_name": "Upload reviewed selected comparison freshness artifacts",
+              "action": "actions/upload-artifact@v4",
+              "inputs": {
+                "name": "sprint175-macos-selected-comparison-freshness",
+                "retention-days": "7",
+                "if-no-files-found": "error",
+                "path": "build/comparison/qr_minnorm/project_observations.tsv\nbuild/comparison/qr_minnorm/baseline_observations.tsv\nbuild/comparison/qr_minnorm/dependency_status.tsv\nbuild/comparison/qr_minnorm/study.tsv\nbuild/comparison/qr_minnorm/summary.md\nbuild/comparison/qr_minnorm/manifest.tsv\nbuild/comparison/qr_compatible_ls/project_observations.tsv\nbuild/comparison/qr_compatible_ls/baseline_observations.tsv\nbuild/comparison/qr_compatible_ls/dependency_status.tsv\nbuild/comparison/qr_compatible_ls/study.tsv\nbuild/comparison/qr_compatible_ls/summary.md\nbuild/comparison/qr_compatible_ls/manifest.tsv\nbuild/comparison/qr_incompatible_ls/project_observations.tsv\nbuild/comparison/qr_incompatible_ls/baseline_observations.tsv\nbuild/comparison/qr_incompatible_ls/dependency_status.tsv\nbuild/comparison/qr_incompatible_ls/study.tsv\nbuild/comparison/qr_incompatible_ls/summary.md\nbuild/comparison/qr_incompatible_ls/manifest.tsv\nbuild/comparison/partial_svd_diag6_k2/project_observations.tsv\nbuild/comparison/partial_svd_diag6_k2/baseline_observations.tsv\nbuild/comparison/partial_svd_diag6_k2/dependency_status.tsv\nbuild/comparison/partial_svd_diag6_k2/study.tsv\nbuild/comparison/partial_svd_diag6_k2/summary.md\nbuild/comparison/partial_svd_diag6_k2/manifest.tsv\nbuild/comparison/lu_nonsym_square_5/project_observations.tsv\nbuild/comparison/lu_nonsym_square_5/baseline_observations.tsv\nbuild/comparison/lu_nonsym_square_5/dependency_status.tsv\nbuild/comparison/lu_nonsym_square_5/study.tsv\nbuild/comparison/lu_nonsym_square_5/summary.md\nbuild/comparison/lu_nonsym_square_5/manifest.tsv\nbuild/comparison/cholesky_spd_tridiag_5/project_observations.tsv\nbuild/comparison/cholesky_spd_tridiag_5/baseline_observations.tsv\nbuild/comparison/cholesky_spd_tridiag_5/dependency_status.tsv\nbuild/comparison/cholesky_spd_tridiag_5/study.tsv\nbuild/comparison/cholesky_spd_tridiag_5/summary.md\nbuild/comparison/cholesky_spd_tridiag_5/manifest.tsv\n"
+              }
+            }
+          ]
+        },
+        {
+          "id": "selected-performance-freshness",
+          "display_name": "macOS reviewed hosted selected performance freshness",
+          "runner": "macos-latest",
+          "matrix": {},
+          "uploads": [
+            {
+              "step_name": "Upload reviewed selected performance freshness artifacts",
+              "action": "actions/upload-artifact@v4",
+              "inputs": {
+                "name": "sprint202-macos-selected-performance-freshness",
+                "retention-days": "7",
+                "if-no-files-found": "error",
+                "path": "build/bench-reports/canonical/bench_refactor_csc.csv\nbuild/bench-reports/canonical/index.tsv\nbuild/bench-reports/canonical/manifest.txt\n"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/sprint225-baseline.yml",
+      "jobs": [
+        {
+          "id": "collect-baseline",
+          "display_name": "macOS canonical refactor CSC baseline intake",
+          "runner": "macos-15-intel",
+          "matrix": {},
+          "uploads": [
+            {
+              "step_name": "Upload raw baseline trial bundle",
+              "action": "actions/upload-artifact@v4",
+              "inputs": {
+                "name": "sprint225-baseline-${{ github.run_id }}-${{ github.run_attempt }}",
+                "retention-days": "90",
+                "if-no-files-found": "error",
+                "path": "build/sprint225-baseline/"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/sprint225-timing.yml",
+      "jobs": [
+        {
+          "id": "collect-pair",
+          "display_name": "macOS paired refactor CSC trial ${{ matrix.replica }} (s225-v5)",
+          "runner": "macos-15-intel",
+          "matrix": {
+            "replica": [
+              "1",
+              "2",
+              "3"
+            ]
+          },
+          "uploads": [
+            {
+              "step_name": "Upload paired raw trial bundle",
+              "action": "actions/upload-artifact@v4",
+              "inputs": {
+                "name": "sprint225-pair-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.replica }}",
+                "retention-days": "90",
+                "if-no-files-found": "error",
+                "path": "sprint225-pair-raw/"
+              }
+            }
+          ]
+        },
+        {
+          "id": "canonical-refactor-csc-timing",
+          "display_name": "macOS enforced refactor CSC timing decision (s225-v5)",
+          "runner": "ubuntu-latest",
+          "matrix": {},
+          "uploads": [
+            {
+              "step_name": "Upload paired timing decision",
+              "action": "actions/upload-artifact@v4",
+              "inputs": {
+                "name": "sprint225-timing-${{ github.run_id }}-${{ github.run_attempt }}",
+                "retention-days": "90",
+                "if-no-files-found": "error",
+                "path": "build/sprint225-timing-decision.json"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/windows-ci.yml",
+      "jobs": [
+        {
+          "id": "build-and-test",
+          "display_name": "Windows enforced reviewed CMake consumer subset (MSVC)",
+          "runner": "windows-2022",
+          "matrix": {},
+          "uploads": []
+        },
+        {
+          "id": "selected-index-width-route",
+          "display_name": "Windows MSVC selected 32/64-bit input-to-solve contract",
+          "runner": "windows-2022",
+          "matrix": {},
+          "uploads": [
+            {
+              "step_name": "Retain selected Windows route evidence",
+              "action": "actions/upload-artifact@v4",
+              "inputs": {
+                "name": "sprint231-windows-route-${{ github.run_id }}-${{ github.run_attempt }}",
+                "if-no-files-found": "error",
+                "path": "build/sprint231-windows-evidence\n",
+                "retention-days": "14"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cg-contract",
+          "display_name": "Windows MSVC CG contract (idx${{ matrix.index_bits }})",
+          "runner": "windows-2022",
+          "matrix": {
+            "index_bits": [
+              "32",
+              "64"
+            ]
+          },
+          "uploads": []
+        },
+        {
+          "id": "minres-contract",
+          "display_name": "Windows MSVC MINRES contract (idx${{ matrix.index_bits }})",
+          "runner": "windows-2022",
+          "matrix": {
+            "index_bits": [
+              "32",
+              "64"
+            ]
+          },
+          "uploads": []
+        },
+        {
+          "id": "powershell-validation",
+          "display_name": "Windows PowerShell validation ownership",
+          "runner": "windows-2022",
+          "matrix": {},
+          "uploads": []
+        },
+        {
+          "id": "selected-comparison-freshness",
+          "display_name": "Windows selected Cholesky comparison freshness (MSVC)",
+          "runner": "windows-2022",
+          "matrix": {},
+          "uploads": [
+            {
+              "step_name": "Upload selected Cholesky comparison freshness artifact",
+              "action": "actions/upload-artifact@v4",
+              "inputs": {
+                "name": "sprint190-windows-selected-comparison-cholesky",
+                "if-no-files-found": "error",
+                "path": "build/comparison/cholesky_spd_tridiag_5/project_observations.tsv\nbuild/comparison/cholesky_spd_tridiag_5/baseline_observations.tsv\nbuild/comparison/cholesky_spd_tridiag_5/dependency_status.tsv\nbuild/comparison/cholesky_spd_tridiag_5/study.tsv\nbuild/comparison/cholesky_spd_tridiag_5/summary.md\nbuild/comparison/cholesky_spd_tridiag_5/manifest.tsv\n"
+              }
+            }
+          ]
+        },
+        {
+          "id": "selected-qr-incompatible-comparison-freshness",
+          "display_name": "Windows selected QR incompatible comparison freshness (MSVC)",
+          "runner": "windows-2022",
+          "matrix": {},
+          "uploads": [
+            {
+              "step_name": "Upload selected QR incompatible comparison freshness artifact",
+              "action": "actions/upload-artifact@v4",
+              "inputs": {
+                "name": "sprint209-windows-selected-comparison-qr-incompatible",
+                "if-no-files-found": "error",
+                "path": "build/comparison/qr_incompatible_ls/project_observations.tsv\nbuild/comparison/qr_incompatible_ls/baseline_observations.tsv\nbuild/comparison/qr_incompatible_ls/dependency_status.tsv\nbuild/comparison/qr_incompatible_ls/study.tsv\nbuild/comparison/qr_incompatible_ls/summary.md\nbuild/comparison/qr_incompatible_ls/manifest.tsv\n"
+              }
+            }
+          ]
+        },
+        {
+          "id": "install-and-downstream",
+          "display_name": "Windows reviewed CMake install/downstream validation path",
+          "runner": "windows-2022",
+          "matrix": {},
+          "uploads": []
+        }
+      ]
+    }
+  ],
+  "environments": [
+    {
+      "id": "python-stdlib",
+      "interpreter_or_toolchain": "python3 on Linux/macOS; python on Windows",
+      "requirements": [],
+      "setup": [
+        "runner-provided Python; invocation command retains its platform spelling"
+      ],
+      "history": "current checkout; suite-specific historical requirements declared by differential owner",
+      "interpreter_by_platform": {
+        "linux": "python3",
+        "macos": "python3",
+        "windows": "python"
+      }
+    },
+    {
+      "id": "python-yaml-venv",
+      "interpreter_or_toolchain": "$RUNNER_TEMP/api-docs-reader-venv/bin/python",
+      "requirements": [
+        {
+          "path": "requirements-api-docs.txt",
+          "packages": [
+            "PyYAML==6.0.3"
+          ]
+        }
+      ],
+      "setup": [
+        "python3 -m venv \"$RUNNER_TEMP/api-docs-reader-venv\"",
+        "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" -m pip install --disable-pip-version-check -r requirements-api-docs.txt"
+      ],
+      "history": "differential caller jobs require checkout fetch-depth: 0",
+      "interpreter_by_platform": {
+        "linux": "$RUNNER_TEMP/api-docs-reader-venv/bin/python",
+        "macos": "$RUNNER_TEMP/api-docs-reader-venv/bin/python"
+      }
+    },
+    {
+      "id": "cmake-gcc",
+      "interpreter_or_toolchain": "GCC; CMake; CTest",
+      "requirements": [],
+      "setup": [
+        "-DCMAKE_C_COMPILER=gcc",
+        "-DSPARSE_IDX_BITS=${{ matrix.index_bits }}"
+      ],
+      "history": "exact-head source provenance checked by focused job",
+      "interpreter_by_platform": {}
+    },
+    {
+      "id": "cmake-apple-clang",
+      "interpreter_or_toolchain": "Apple Clang cc; CMake; CTest",
+      "requirements": [],
+      "setup": [
+        "-DCMAKE_C_COMPILER=cc",
+        "-DSPARSE_IDX_BITS=${{ matrix.index_bits }}"
+      ],
+      "history": "exact-head source provenance checked by focused job",
+      "interpreter_by_platform": {}
+    },
+    {
+      "id": "cmake-msvc",
+      "interpreter_or_toolchain": "MSVC Visual Studio 17 2022 x64; CMake; CTest Release; pwsh",
+      "requirements": [],
+      "setup": [
+        "-G \"Visual Studio 17 2022\" -A x64",
+        "-DSPARSE_IDX_BITS=${{ matrix.index_bits }}",
+        "--config Release"
+      ],
+      "history": "exact-head source provenance checked by focused job",
+      "interpreter_by_platform": {}
+    },
+    {
+      "id": "make-c-and-python",
+      "interpreter_or_toolchain": "Make; C compiler; Python stdlib",
+      "requirements": [],
+      "setup": [
+        "build maintained benchmark owners through Make prerequisite chain"
+      ],
+      "history": "report provenance keeps actual checkout identity; no promotion from absence",
+      "interpreter_by_platform": {
+        "linux": "python3",
+        "macos": "python3"
+      }
+    }
+  ],
+  "suites": [
+    {
+      "id": "check_api_docs_local_only",
+      "owner": "scripts/check_api_docs_local_only.sh",
+      "kind": "shell",
+      "responsibility": "Local-only API-doc policy command entry point",
+      "support_files": [],
+      "routes": [
+        {
+          "id": "check_api_docs_local_only:ci:build-and-test:default:Validate structured API docs workflow reader",
+          "state": "required",
+          "workflow": ".github/workflows/ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader",
+          "matrix_selector": {},
+          "condition": "",
+          "environment": "python-yaml-venv",
+          "invocation": {
+            "kind": "direct_shell",
+            "command": "API_DOCS_PYTHON=\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" bash scripts/check_api_docs_local_only.sh",
+            "via": []
+          },
+          "platform": "linux",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "check_api_docs_local_only:macos-ci:build-and-test:compiler=apple-clang:Validate structured API docs workflow reader (Apple Clang leg)",
+          "state": "required",
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader (Apple Clang leg)",
+          "matrix_selector": {
+            "compiler": "apple-clang"
+          },
+          "condition": "matrix.compiler == 'apple-clang'",
+          "environment": "python-yaml-venv",
+          "invocation": {
+            "kind": "direct_shell",
+            "command": "API_DOCS_PYTHON=\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" bash scripts/check_api_docs_local_only.sh",
+            "via": []
+          },
+          "platform": "macos",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test_api_docs_coverage",
+      "owner": "tests/test_api_docs_coverage.py",
+      "kind": "python",
+      "responsibility": "Maintained regression/guard owner: test_api_docs_coverage",
+      "support_files": [],
+      "routes": [
+        {
+          "id": "test_api_docs_coverage:ci:build-and-test:default:Validate structured API docs workflow reader",
+          "state": "required",
+          "workflow": ".github/workflows/ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader",
+          "matrix_selector": {},
+          "condition": "",
+          "environment": "python-yaml-venv",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_api_docs_coverage.py",
+            "via": []
+          },
+          "platform": "linux",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_api_docs_coverage:ci:build-and-test:default:Validate structured API docs workflow reader-macos-apple",
+          "state": "required",
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader (Apple Clang leg)",
+          "matrix_selector": {
+            "compiler": "apple-clang"
+          },
+          "condition": "matrix.compiler == 'apple-clang'",
+          "environment": "python-yaml-venv",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_api_docs_coverage.py",
+            "via": []
+          },
+          "platform": "macos",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test_api_docs_local_only_guard",
+      "owner": "tests/test_api_docs_local_only_guard.py",
+      "kind": "python",
+      "responsibility": "Maintained regression/guard owner: test_api_docs_local_only_guard",
+      "support_files": [],
+      "routes": [
+        {
+          "id": "test_api_docs_local_only_guard:ci:build-and-test:default:Validate structured API docs workflow reader",
+          "state": "required",
+          "workflow": ".github/workflows/ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader",
+          "matrix_selector": {},
+          "condition": "",
+          "environment": "python-yaml-venv",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_api_docs_local_only_guard.py",
+            "via": []
+          },
+          "platform": "linux",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_api_docs_local_only_guard:macos-ci:build-and-test:compiler=apple-clang:Validate structured API docs workflow reader (Apple Clang leg)",
+          "state": "required",
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader (Apple Clang leg)",
+          "matrix_selector": {
+            "compiler": "apple-clang"
+          },
+          "condition": "matrix.compiler == 'apple-clang'",
+          "environment": "python-yaml-venv",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_api_docs_local_only_guard.py",
+            "via": []
+          },
+          "platform": "macos",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test_api_docs_routing",
+      "owner": "tests/test_api_docs_routing.py",
+      "kind": "python",
+      "responsibility": "Maintained regression/guard owner: test_api_docs_routing",
+      "support_files": [],
+      "routes": [
+        {
+          "id": "test_api_docs_routing:ci:build-and-test:default:Validate structured API docs workflow reader",
+          "state": "required",
+          "workflow": ".github/workflows/ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader",
+          "matrix_selector": {},
+          "condition": "",
+          "environment": "python-yaml-venv",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_api_docs_routing.py",
+            "via": []
+          },
+          "platform": "linux",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_api_docs_routing:ci:build-and-test:default:Validate structured API docs workflow reader-macos-apple",
+          "state": "required",
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader (Apple Clang leg)",
+          "matrix_selector": {
+            "compiler": "apple-clang"
+          },
+          "condition": "matrix.compiler == 'apple-clang'",
+          "environment": "python-yaml-venv",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_api_docs_routing.py",
+            "via": []
+          },
+          "platform": "macos",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test_api_docs_workflow_differential",
+      "owner": "tests/test_api_docs_workflow_differential.py",
+      "kind": "python",
+      "responsibility": "Maintained regression/guard owner: test_api_docs_workflow_differential",
+      "support_files": [],
+      "routes": [
+        {
+          "id": "test_api_docs_workflow_differential:ci:build-and-test:default:Validate structured API docs workflow reader",
+          "state": "required",
+          "workflow": ".github/workflows/ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader",
+          "matrix_selector": {},
+          "condition": "",
+          "environment": "python-yaml-venv",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_api_docs_workflow_differential.py",
+            "via": []
+          },
+          "platform": "linux",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_api_docs_workflow_differential:macos-ci:build-and-test:compiler=apple-clang:Validate structured API docs workflow reader (Apple Clang leg)",
+          "state": "required",
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader (Apple Clang leg)",
+          "matrix_selector": {
+            "compiler": "apple-clang"
+          },
+          "condition": "matrix.compiler == 'apple-clang'",
+          "environment": "python-yaml-venv",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_api_docs_workflow_differential.py",
+            "via": []
+          },
+          "platform": "macos",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test_api_docs_workflow_mutations",
+      "owner": "tests/test_api_docs_workflow_mutations.py",
+      "kind": "python",
+      "responsibility": "Maintained regression/guard owner: test_api_docs_workflow_mutations",
+      "support_files": [],
+      "routes": [
+        {
+          "id": "test_api_docs_workflow_mutations:ci:build-and-test:default:Validate structured API docs workflow reader",
+          "state": "required",
+          "workflow": ".github/workflows/ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader",
+          "matrix_selector": {},
+          "condition": "",
+          "environment": "python-yaml-venv",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_api_docs_workflow_mutations.py",
+            "via": []
+          },
+          "platform": "linux",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_api_docs_workflow_mutations:macos-ci:build-and-test:compiler=apple-clang:Validate structured API docs workflow reader (Apple Clang leg)",
+          "state": "required",
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader (Apple Clang leg)",
+          "matrix_selector": {
+            "compiler": "apple-clang"
+          },
+          "condition": "matrix.compiler == 'apple-clang'",
+          "environment": "python-yaml-venv",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_api_docs_workflow_mutations.py",
+            "via": []
+          },
+          "platform": "macos",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test_api_docs_workflow_policy",
+      "owner": "tests/test_api_docs_workflow_policy.py",
+      "kind": "python",
+      "responsibility": "Maintained regression/guard owner: test_api_docs_workflow_policy",
+      "support_files": [],
+      "routes": [
+        {
+          "id": "test_api_docs_workflow_policy:ci:build-and-test:default:Validate structured API docs workflow reader",
+          "state": "required",
+          "workflow": ".github/workflows/ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader",
+          "matrix_selector": {},
+          "condition": "",
+          "environment": "python-yaml-venv",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_api_docs_workflow_policy.py",
+            "via": []
+          },
+          "platform": "linux",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_api_docs_workflow_policy:macos-ci:build-and-test:compiler=apple-clang:Validate structured API docs workflow reader (Apple Clang leg)",
+          "state": "required",
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader (Apple Clang leg)",
+          "matrix_selector": {
+            "compiler": "apple-clang"
+          },
+          "condition": "matrix.compiler == 'apple-clang'",
+          "environment": "python-yaml-venv",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_api_docs_workflow_policy.py",
+            "via": []
+          },
+          "platform": "macos",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test_api_docs_workflow_policy_inputs",
+      "owner": "tests/test_api_docs_workflow_policy_inputs.py",
+      "kind": "python",
+      "responsibility": "Maintained regression/guard owner: test_api_docs_workflow_policy_inputs",
+      "support_files": [],
+      "routes": [
+        {
+          "id": "test_api_docs_workflow_policy_inputs:ci:build-and-test:default:Validate structured API docs workflow reader",
+          "state": "required",
+          "workflow": ".github/workflows/ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader",
+          "matrix_selector": {},
+          "condition": "",
+          "environment": "python-yaml-venv",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_api_docs_workflow_policy_inputs.py",
+            "via": []
+          },
+          "platform": "linux",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_api_docs_workflow_policy_inputs:macos-ci:build-and-test:compiler=apple-clang:Validate structured API docs workflow reader (Apple Clang leg)",
+          "state": "required",
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader (Apple Clang leg)",
+          "matrix_selector": {
+            "compiler": "apple-clang"
+          },
+          "condition": "matrix.compiler == 'apple-clang'",
+          "environment": "python-yaml-venv",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_api_docs_workflow_policy_inputs.py",
+            "via": []
+          },
+          "platform": "macos",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test_api_docs_workflow_reader",
+      "owner": "tests/test_api_docs_workflow_reader.py",
+      "kind": "python",
+      "responsibility": "Maintained regression/guard owner: test_api_docs_workflow_reader",
+      "support_files": [],
+      "routes": [
+        {
+          "id": "test_api_docs_workflow_reader:ci:build-and-test:default:Validate structured API docs workflow reader",
+          "state": "required",
+          "workflow": ".github/workflows/ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader",
+          "matrix_selector": {},
+          "condition": "",
+          "environment": "python-yaml-venv",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_api_docs_workflow_reader.py",
+            "via": []
+          },
+          "platform": "linux",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_api_docs_workflow_reader:macos-ci:build-and-test:compiler=apple-clang:Validate structured API docs workflow reader (Apple Clang leg)",
+          "state": "required",
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader (Apple Clang leg)",
+          "matrix_selector": {
+            "compiler": "apple-clang"
+          },
+          "condition": "matrix.compiler == 'apple-clang'",
+          "environment": "python-yaml-venv",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_api_docs_workflow_reader.py",
+            "via": []
+          },
+          "platform": "macos",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test_bench_canonical_freshness",
+      "owner": "tests/test_bench_canonical_freshness.py",
+      "kind": "python",
+      "responsibility": "Maintained regression/guard owner: test_bench_canonical_freshness",
+      "support_files": [],
+      "routes": [
+        {
+          "id": "test_bench_canonical_freshness:ci:build-and-test:default:Validate structured API docs workflow reader",
+          "state": "required",
+          "workflow": ".github/workflows/ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader",
+          "matrix_selector": {},
+          "condition": "",
+          "environment": "make-c-and-python",
+          "invocation": {
+            "kind": "indirect_make",
+            "command": "make bench-canonical-report-freshness-tests",
+            "via": [
+              {
+                "path": "Makefile",
+                "selector": "bench-canonical-report-freshness-tests",
+                "callee": "tests/test_bench_canonical_freshness.py"
+              }
+            ]
+          },
+          "platform": "linux",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_bench_canonical_freshness:ci:build-and-test:default:Validate structured API docs workflow reader-macos-apple",
+          "state": "required",
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader (Apple Clang leg)",
+          "matrix_selector": {
+            "compiler": "apple-clang"
+          },
+          "condition": "matrix.compiler == 'apple-clang'",
+          "environment": "make-c-and-python",
+          "invocation": {
+            "kind": "indirect_make",
+            "command": "make bench-canonical-report-freshness-tests",
+            "via": [
+              {
+                "path": "Makefile",
+                "selector": "bench-canonical-report-freshness-tests",
+                "callee": "tests/test_bench_canonical_freshness.py"
+              }
+            ]
+          },
+          "platform": "macos",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test_block_solvers",
+      "owner": "tests/test_block_solvers.c",
+      "kind": "c",
+      "responsibility": "Focused C executable owner and declared CTest selector",
+      "support_files": [],
+      "routes": [
+        {
+          "id": "test_block_solvers:ci:cg-contract:index_bits=32:Execute focused GCC CG contract with fixture diagnostics",
+          "state": "required",
+          "workflow": ".github/workflows/ci.yml",
+          "job_id": "cg-contract",
+          "step_name": "Execute focused GCC CG contract with fixture diagnostics",
+          "matrix_selector": {
+            "index_bits": "32"
+          },
+          "condition": "",
+          "environment": "cmake-gcc",
+          "invocation": {
+            "kind": "indirect_ctest",
+            "command": "cmake -E chdir \"build/cg-contract-${{ matrix.index_bits }}\" ctest -V -L '^cg_contract$' --timeout 120",
+            "via": [
+              {
+                "path": "CMakeLists.txt",
+                "selector": "cg_contract_block",
+                "callee": "test_block_solvers"
+              }
+            ]
+          },
+          "platform": "linux",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_block_solvers:ci:cg-contract:index_bits=64:Execute focused GCC CG contract with fixture diagnostics",
+          "state": "required",
+          "workflow": ".github/workflows/ci.yml",
+          "job_id": "cg-contract",
+          "step_name": "Execute focused GCC CG contract with fixture diagnostics",
+          "matrix_selector": {
+            "index_bits": "64"
+          },
+          "condition": "",
+          "environment": "cmake-gcc",
+          "invocation": {
+            "kind": "indirect_ctest",
+            "command": "cmake -E chdir \"build/cg-contract-${{ matrix.index_bits }}\" ctest -V -L '^cg_contract$' --timeout 120",
+            "via": [
+              {
+                "path": "CMakeLists.txt",
+                "selector": "cg_contract_block",
+                "callee": "test_block_solvers"
+              }
+            ]
+          },
+          "platform": "linux",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_block_solvers:macos-ci:cg-contract:index_bits=32:Execute focused Apple Clang CG contract with fixture diagnostics",
+          "state": "required",
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job_id": "cg-contract",
+          "step_name": "Execute focused Apple Clang CG contract with fixture diagnostics",
+          "matrix_selector": {
+            "index_bits": "32"
+          },
+          "condition": "",
+          "environment": "cmake-apple-clang",
+          "invocation": {
+            "kind": "indirect_ctest",
+            "command": "cmake -E chdir \"build/cg-contract-${{ matrix.index_bits }}\" ctest -V -L '^cg_contract$' --timeout 120",
+            "via": [
+              {
+                "path": "CMakeLists.txt",
+                "selector": "cg_contract_block",
+                "callee": "test_block_solvers"
+              }
+            ]
+          },
+          "platform": "macos",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_block_solvers:macos-ci:cg-contract:index_bits=64:Execute focused Apple Clang CG contract with fixture diagnostics",
+          "state": "required",
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job_id": "cg-contract",
+          "step_name": "Execute focused Apple Clang CG contract with fixture diagnostics",
+          "matrix_selector": {
+            "index_bits": "64"
+          },
+          "condition": "",
+          "environment": "cmake-apple-clang",
+          "invocation": {
+            "kind": "indirect_ctest",
+            "command": "cmake -E chdir \"build/cg-contract-${{ matrix.index_bits }}\" ctest -V -L '^cg_contract$' --timeout 120",
+            "via": [
+              {
+                "path": "CMakeLists.txt",
+                "selector": "cg_contract_block",
+                "callee": "test_block_solvers"
+              }
+            ]
+          },
+          "platform": "macos",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_block_solvers:windows-ci:cg-contract:index_bits=32:Execute focused MSVC CG contract with fixture diagnostics",
+          "state": "required",
+          "workflow": ".github/workflows/windows-ci.yml",
+          "job_id": "cg-contract",
+          "step_name": "Execute focused MSVC CG contract with fixture diagnostics",
+          "matrix_selector": {
+            "index_bits": "32"
+          },
+          "condition": "",
+          "environment": "cmake-msvc",
+          "invocation": {
+            "kind": "indirect_ctest",
+            "command": "cmake -E chdir \"build/cg-contract-${{ matrix.index_bits }}\" ctest -C Release -V -L \"^cg_contract$\" --timeout 120",
+            "via": [
+              {
+                "path": "CMakeLists.txt",
+                "selector": "cg_contract_block",
+                "callee": "test_block_solvers"
+              }
+            ]
+          },
+          "platform": "windows",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_block_solvers:windows-ci:cg-contract:index_bits=64:Execute focused MSVC CG contract with fixture diagnostics",
+          "state": "required",
+          "workflow": ".github/workflows/windows-ci.yml",
+          "job_id": "cg-contract",
+          "step_name": "Execute focused MSVC CG contract with fixture diagnostics",
+          "matrix_selector": {
+            "index_bits": "64"
+          },
+          "condition": "",
+          "environment": "cmake-msvc",
+          "invocation": {
+            "kind": "indirect_ctest",
+            "command": "cmake -E chdir \"build/cg-contract-${{ matrix.index_bits }}\" ctest -C Release -V -L \"^cg_contract$\" --timeout 120",
+            "via": [
+              {
+                "path": "CMakeLists.txt",
+                "selector": "cg_contract_block",
+                "callee": "test_block_solvers"
+              }
+            ]
+          },
+          "platform": "windows",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test_cg_contract",
+      "owner": "tests/test_cg_contract.c",
+      "kind": "c",
+      "responsibility": "Focused C executable owner and declared CTest selector",
+      "support_files": [
+        "tests/test_cg_contract_helpers.h",
+        "tests/test_cg_scale_mf_helpers.h",
+        "tests/test_cg_handle_helpers.h",
+        "tests/test_cg_frozen_invariants.h",
+        "tests/test_iterative_shared_helpers.h",
+        "src/sparse_cg_internal.c",
+        "src/sparse_iterative_internal.h",
+        "src/sparse_iterative_workspace_internal.c",
+        "src/sparse_iterative_workspace_internal.h",
+        "include/sparse_iterative.h",
+        "tests/test_framework.h"
+      ],
+      "routes": [
+        {
+          "id": "test_cg_contract:ci:cg-contract:index_bits=32:Execute focused GCC CG contract with fixture diagnostics",
+          "state": "required",
+          "workflow": ".github/workflows/ci.yml",
+          "job_id": "cg-contract",
+          "step_name": "Execute focused GCC CG contract with fixture diagnostics",
+          "matrix_selector": {
+            "index_bits": "32"
+          },
+          "condition": "",
+          "environment": "cmake-gcc",
+          "invocation": {
+            "kind": "indirect_ctest",
+            "command": "cmake -E chdir \"build/cg-contract-${{ matrix.index_bits }}\" ctest -V -L '^cg_contract$' --timeout 120",
+            "via": [
+              {
+                "path": "CMakeLists.txt",
+                "selector": "cg_contract_iterative",
+                "callee": "test_cg_contract"
+              }
+            ]
+          },
+          "platform": "linux",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_cg_contract:ci:cg-contract:index_bits=64:Execute focused GCC CG contract with fixture diagnostics",
+          "state": "required",
+          "workflow": ".github/workflows/ci.yml",
+          "job_id": "cg-contract",
+          "step_name": "Execute focused GCC CG contract with fixture diagnostics",
+          "matrix_selector": {
+            "index_bits": "64"
+          },
+          "condition": "",
+          "environment": "cmake-gcc",
+          "invocation": {
+            "kind": "indirect_ctest",
+            "command": "cmake -E chdir \"build/cg-contract-${{ matrix.index_bits }}\" ctest -V -L '^cg_contract$' --timeout 120",
+            "via": [
+              {
+                "path": "CMakeLists.txt",
+                "selector": "cg_contract_iterative",
+                "callee": "test_cg_contract"
+              }
+            ]
+          },
+          "platform": "linux",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_cg_contract:macos-ci:cg-contract:index_bits=32:Execute focused Apple Clang CG contract with fixture diagnostics",
+          "state": "required",
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job_id": "cg-contract",
+          "step_name": "Execute focused Apple Clang CG contract with fixture diagnostics",
+          "matrix_selector": {
+            "index_bits": "32"
+          },
+          "condition": "",
+          "environment": "cmake-apple-clang",
+          "invocation": {
+            "kind": "indirect_ctest",
+            "command": "cmake -E chdir \"build/cg-contract-${{ matrix.index_bits }}\" ctest -V -L '^cg_contract$' --timeout 120",
+            "via": [
+              {
+                "path": "CMakeLists.txt",
+                "selector": "cg_contract_iterative",
+                "callee": "test_cg_contract"
+              }
+            ]
+          },
+          "platform": "macos",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_cg_contract:macos-ci:cg-contract:index_bits=64:Execute focused Apple Clang CG contract with fixture diagnostics",
+          "state": "required",
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job_id": "cg-contract",
+          "step_name": "Execute focused Apple Clang CG contract with fixture diagnostics",
+          "matrix_selector": {
+            "index_bits": "64"
+          },
+          "condition": "",
+          "environment": "cmake-apple-clang",
+          "invocation": {
+            "kind": "indirect_ctest",
+            "command": "cmake -E chdir \"build/cg-contract-${{ matrix.index_bits }}\" ctest -V -L '^cg_contract$' --timeout 120",
+            "via": [
+              {
+                "path": "CMakeLists.txt",
+                "selector": "cg_contract_iterative",
+                "callee": "test_cg_contract"
+              }
+            ]
+          },
+          "platform": "macos",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_cg_contract:windows-ci:cg-contract:index_bits=32:Execute focused MSVC CG contract with fixture diagnostics",
+          "state": "required",
+          "workflow": ".github/workflows/windows-ci.yml",
+          "job_id": "cg-contract",
+          "step_name": "Execute focused MSVC CG contract with fixture diagnostics",
+          "matrix_selector": {
+            "index_bits": "32"
+          },
+          "condition": "",
+          "environment": "cmake-msvc",
+          "invocation": {
+            "kind": "indirect_ctest",
+            "command": "cmake -E chdir \"build/cg-contract-${{ matrix.index_bits }}\" ctest -C Release -V -L \"^cg_contract$\" --timeout 120",
+            "via": [
+              {
+                "path": "CMakeLists.txt",
+                "selector": "cg_contract_iterative",
+                "callee": "test_cg_contract"
+              }
+            ]
+          },
+          "platform": "windows",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_cg_contract:windows-ci:cg-contract:index_bits=64:Execute focused MSVC CG contract with fixture diagnostics",
+          "state": "required",
+          "workflow": ".github/workflows/windows-ci.yml",
+          "job_id": "cg-contract",
+          "step_name": "Execute focused MSVC CG contract with fixture diagnostics",
+          "matrix_selector": {
+            "index_bits": "64"
+          },
+          "condition": "",
+          "environment": "cmake-msvc",
+          "invocation": {
+            "kind": "indirect_ctest",
+            "command": "cmake -E chdir \"build/cg-contract-${{ matrix.index_bits }}\" ctest -C Release -V -L \"^cg_contract$\" --timeout 120",
+            "via": [
+              {
+                "path": "CMakeLists.txt",
+                "selector": "cg_contract_iterative",
+                "callee": "test_cg_contract"
+              }
+            ]
+          },
+          "platform": "windows",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test_cg_contract_gate_registration",
+      "owner": "tests/test_cg_contract_gate_registration.py",
+      "kind": "python",
+      "responsibility": "Maintained regression/guard owner: test_cg_contract_gate_registration",
+      "support_files": [],
+      "routes": [
+        {
+          "id": "test_cg_contract_gate_registration:ci:cg-contract:index_bits=32:Verify exact-head GCC CG contract provenance",
+          "state": "required",
+          "workflow": ".github/workflows/ci.yml",
+          "job_id": "cg-contract",
+          "step_name": "Verify exact-head GCC CG contract provenance",
+          "matrix_selector": {
+            "index_bits": "32"
+          },
+          "condition": "",
+          "environment": "python-stdlib",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "python3 tests/test_cg_contract_gate_registration.py",
+            "via": []
+          },
+          "platform": "linux",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_cg_contract_gate_registration:ci:cg-contract:index_bits=64:Verify exact-head GCC CG contract provenance",
+          "state": "required",
+          "workflow": ".github/workflows/ci.yml",
+          "job_id": "cg-contract",
+          "step_name": "Verify exact-head GCC CG contract provenance",
+          "matrix_selector": {
+            "index_bits": "64"
+          },
+          "condition": "",
+          "environment": "python-stdlib",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "python3 tests/test_cg_contract_gate_registration.py",
+            "via": []
+          },
+          "platform": "linux",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_cg_contract_gate_registration:macos-ci:cg-contract:index_bits=32:Verify exact-head Apple Clang CG contract provenance",
+          "state": "required",
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job_id": "cg-contract",
+          "step_name": "Verify exact-head Apple Clang CG contract provenance",
+          "matrix_selector": {
+            "index_bits": "32"
+          },
+          "condition": "",
+          "environment": "python-stdlib",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "python3 tests/test_cg_contract_gate_registration.py",
+            "via": []
+          },
+          "platform": "macos",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_cg_contract_gate_registration:macos-ci:cg-contract:index_bits=64:Verify exact-head Apple Clang CG contract provenance",
+          "state": "required",
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job_id": "cg-contract",
+          "step_name": "Verify exact-head Apple Clang CG contract provenance",
+          "matrix_selector": {
+            "index_bits": "64"
+          },
+          "condition": "",
+          "environment": "python-stdlib",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "python3 tests/test_cg_contract_gate_registration.py",
+            "via": []
+          },
+          "platform": "macos",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_cg_contract_gate_registration:windows-ci:cg-contract:index_bits=32:Verify exact-head MSVC CG contract provenance",
+          "state": "required",
+          "workflow": ".github/workflows/windows-ci.yml",
+          "job_id": "cg-contract",
+          "step_name": "Verify exact-head MSVC CG contract provenance",
+          "matrix_selector": {
+            "index_bits": "32"
+          },
+          "condition": "",
+          "environment": "python-stdlib",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "python tests/test_cg_contract_gate_registration.py",
+            "via": []
+          },
+          "platform": "windows",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_cg_contract_gate_registration:windows-ci:cg-contract:index_bits=64:Verify exact-head MSVC CG contract provenance",
+          "state": "required",
+          "workflow": ".github/workflows/windows-ci.yml",
+          "job_id": "cg-contract",
+          "step_name": "Verify exact-head MSVC CG contract provenance",
+          "matrix_selector": {
+            "index_bits": "64"
+          },
+          "condition": "",
+          "environment": "python-stdlib",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "python tests/test_cg_contract_gate_registration.py",
+            "via": []
+          },
+          "platform": "windows",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test_ci_suite_catalog",
+      "owner": "tests/test_ci_suite_catalog.py",
+      "kind": "python",
+      "responsibility": "Maintained regression/guard owner: test_ci_suite_catalog",
+      "support_files": [
+        "scripts/check_ci_suite_catalog.py",
+        "build-metadata/ci_suites.schema.json",
+        "build-metadata/ci_suite_scope.json",
+        "requirements-api-docs.txt",
+        "scripts/ci_suite_execution.py",
+        "Makefile",
+        "CMakeLists.txt",
+        "scripts/ci_suite_linux.py",
+        "build-metadata/library_sources.txt",
+        "scripts/ci_suite_portable.py"
+      ],
+      "routes": [
+        {
+          "id": "test_ci_suite_catalog:ci:build-and-test:default:Validate structured API docs workflow reader",
+          "state": "required",
+          "workflow": ".github/workflows/ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader",
+          "matrix_selector": {},
+          "condition": "",
+          "environment": "python-yaml-venv",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_ci_suite_catalog.py",
+            "via": []
+          },
+          "platform": "linux",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_ci_suite_catalog:ci:build-and-test:default:Validate structured API docs workflow reader-macos-apple",
+          "state": "required",
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader (Apple Clang leg)",
+          "matrix_selector": {
+            "compiler": "apple-clang"
+          },
+          "condition": "matrix.compiler == 'apple-clang'",
+          "environment": "python-yaml-venv",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_ci_suite_catalog.py",
+            "via": []
+          },
+          "platform": "macos",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test_ctest_discovery",
+      "owner": "tests/test_ctest_discovery.py",
+      "kind": "python",
+      "responsibility": "Maintained regression/guard owner: test_ctest_discovery",
+      "support_files": [],
+      "routes": [
+        {
+          "id": "test_ctest_discovery:ci:cg-contract:index_bits=32:Verify exact-head GCC CG contract provenance",
+          "state": "required",
+          "workflow": ".github/workflows/ci.yml",
+          "job_id": "cg-contract",
+          "step_name": "Verify exact-head GCC CG contract provenance",
+          "matrix_selector": {
+            "index_bits": "32"
+          },
+          "condition": "",
+          "environment": "python-stdlib",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "python3 tests/test_ctest_discovery.py",
+            "via": []
+          },
+          "platform": "linux",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_ctest_discovery:ci:cg-contract:index_bits=64:Verify exact-head GCC CG contract provenance",
+          "state": "required",
+          "workflow": ".github/workflows/ci.yml",
+          "job_id": "cg-contract",
+          "step_name": "Verify exact-head GCC CG contract provenance",
+          "matrix_selector": {
+            "index_bits": "64"
+          },
+          "condition": "",
+          "environment": "python-stdlib",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "python3 tests/test_ctest_discovery.py",
+            "via": []
+          },
+          "platform": "linux",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_ctest_discovery:macos-ci:cg-contract:index_bits=32:Verify exact-head Apple Clang CG contract provenance",
+          "state": "required",
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job_id": "cg-contract",
+          "step_name": "Verify exact-head Apple Clang CG contract provenance",
+          "matrix_selector": {
+            "index_bits": "32"
+          },
+          "condition": "",
+          "environment": "python-stdlib",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "python3 tests/test_ctest_discovery.py",
+            "via": []
+          },
+          "platform": "macos",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_ctest_discovery:macos-ci:cg-contract:index_bits=64:Verify exact-head Apple Clang CG contract provenance",
+          "state": "required",
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job_id": "cg-contract",
+          "step_name": "Verify exact-head Apple Clang CG contract provenance",
+          "matrix_selector": {
+            "index_bits": "64"
+          },
+          "condition": "",
+          "environment": "python-stdlib",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "python3 tests/test_ctest_discovery.py",
+            "via": []
+          },
+          "platform": "macos",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_ctest_discovery:windows-ci:cg-contract:index_bits=32:Verify exact-head MSVC CG contract provenance",
+          "state": "required",
+          "workflow": ".github/workflows/windows-ci.yml",
+          "job_id": "cg-contract",
+          "step_name": "Verify exact-head MSVC CG contract provenance",
+          "matrix_selector": {
+            "index_bits": "32"
+          },
+          "condition": "",
+          "environment": "python-stdlib",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "python tests/test_ctest_discovery.py",
+            "via": []
+          },
+          "platform": "windows",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_ctest_discovery:windows-ci:cg-contract:index_bits=64:Verify exact-head MSVC CG contract provenance",
+          "state": "required",
+          "workflow": ".github/workflows/windows-ci.yml",
+          "job_id": "cg-contract",
+          "step_name": "Verify exact-head MSVC CG contract provenance",
+          "matrix_selector": {
+            "index_bits": "64"
+          },
+          "condition": "",
+          "environment": "python-stdlib",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "python tests/test_ctest_discovery.py",
+            "via": []
+          },
+          "platform": "windows",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test_external_baseline_claim_docs",
+      "owner": "tests/test_external_baseline_claim_docs.py",
+      "kind": "python",
+      "responsibility": "Maintained regression/guard owner: test_external_baseline_claim_docs",
+      "support_files": [],
+      "routes": [
+        {
+          "id": "test_external_baseline_claim_docs:ci:build-and-test:default:Validate structured API docs workflow reader",
+          "state": "required",
+          "workflow": ".github/workflows/ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader",
+          "matrix_selector": {},
+          "condition": "",
+          "environment": "python-yaml-venv",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_external_baseline_claim_docs.py",
+            "via": []
+          },
+          "platform": "linux",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_external_baseline_claim_docs:ci:build-and-test:default:Validate structured API docs workflow reader-macos-apple",
+          "state": "required",
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader (Apple Clang leg)",
+          "matrix_selector": {
+            "compiler": "apple-clang"
+          },
+          "condition": "matrix.compiler == 'apple-clang'",
+          "environment": "python-yaml-venv",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_external_baseline_claim_docs.py",
+            "via": []
+          },
+          "platform": "macos",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test_installed_idx_route_harness",
+      "owner": "tests/test_installed_idx_route_harness.py",
+      "kind": "python",
+      "responsibility": "Installed route collection diagnostics and receipt isolation",
+      "support_files": [
+        "tests/test_windows_idx_route.py",
+        "tests/test_installed_idx_route.py"
+      ],
+      "routes": [
+        {
+          "id": "test_installed_idx_route_harness:ci:selected-index-width-64",
+          "state": "required",
+          "workflow": ".github/workflows/ci.yml",
+          "job_id": "selected-index-width-64",
+          "step_name": "Verify selected route source and registration",
+          "matrix_selector": {},
+          "condition": "",
+          "environment": "python-stdlib",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "python3 tests/test_installed_idx_route_harness.py",
+            "via": []
+          },
+          "platform": "linux",
+          "evidence": [
+            "qualified expected-failure diagnostics and fresh receipt retention controls; exit failures propagate"
+          ]
+        },
+        {
+          "id": "test_installed_idx_route_harness:macos-ci:selected-index-width-64",
+          "state": "required",
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job_id": "selected-index-width-64",
+          "step_name": "Verify selected route source and registration",
+          "matrix_selector": {},
+          "condition": "",
+          "environment": "python-stdlib",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "python3 tests/test_installed_idx_route_harness.py",
+            "via": []
+          },
+          "platform": "macos",
+          "evidence": [
+            "qualified expected-failure diagnostics and fresh receipt retention controls; exit failures propagate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test_iterative",
+      "owner": "tests/test_iterative.c",
+      "kind": "c",
+      "responsibility": "Focused C executable owner and declared CTest selector",
+      "support_files": [
+        "tests/test_iterative_handle_helpers.h",
+        "tests/test_iterative_shared_helpers.h"
+      ],
+      "routes": [
+        {
+          "id": "test_iterative:ci:minres-contract:index_bits=32:Execute focused GCC MINRES contract with fixture diagnostics",
+          "state": "required",
+          "workflow": ".github/workflows/ci.yml",
+          "job_id": "minres-contract",
+          "step_name": "Execute focused GCC MINRES contract with fixture diagnostics",
+          "matrix_selector": {
+            "index_bits": "32"
+          },
+          "condition": "",
+          "environment": "cmake-gcc",
+          "invocation": {
+            "kind": "indirect_ctest",
+            "command": "cmake -E chdir \"build/minres-contract-${{ matrix.index_bits }}\" ctest -V -L '^minres_contract$' --timeout 120",
+            "via": [
+              {
+                "path": "CMakeLists.txt",
+                "selector": "minres_contract_handles",
+                "callee": "test_iterative"
+              }
+            ]
+          },
+          "platform": "linux",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_iterative:ci:minres-contract:index_bits=64:Execute focused GCC MINRES contract with fixture diagnostics",
+          "state": "required",
+          "workflow": ".github/workflows/ci.yml",
+          "job_id": "minres-contract",
+          "step_name": "Execute focused GCC MINRES contract with fixture diagnostics",
+          "matrix_selector": {
+            "index_bits": "64"
+          },
+          "condition": "",
+          "environment": "cmake-gcc",
+          "invocation": {
+            "kind": "indirect_ctest",
+            "command": "cmake -E chdir \"build/minres-contract-${{ matrix.index_bits }}\" ctest -V -L '^minres_contract$' --timeout 120",
+            "via": [
+              {
+                "path": "CMakeLists.txt",
+                "selector": "minres_contract_handles",
+                "callee": "test_iterative"
+              }
+            ]
+          },
+          "platform": "linux",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_iterative:macos-ci:minres-contract:index_bits=32:Execute focused Apple Clang MINRES contract with fixture diagnostics",
+          "state": "required",
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job_id": "minres-contract",
+          "step_name": "Execute focused Apple Clang MINRES contract with fixture diagnostics",
+          "matrix_selector": {
+            "index_bits": "32"
+          },
+          "condition": "",
+          "environment": "cmake-apple-clang",
+          "invocation": {
+            "kind": "indirect_ctest",
+            "command": "cmake -E chdir \"build/minres-contract-${{ matrix.index_bits }}\" ctest -V -L '^minres_contract$' --timeout 120",
+            "via": [
+              {
+                "path": "CMakeLists.txt",
+                "selector": "minres_contract_handles",
+                "callee": "test_iterative"
+              }
+            ]
+          },
+          "platform": "macos",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_iterative:macos-ci:minres-contract:index_bits=64:Execute focused Apple Clang MINRES contract with fixture diagnostics",
+          "state": "required",
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job_id": "minres-contract",
+          "step_name": "Execute focused Apple Clang MINRES contract with fixture diagnostics",
+          "matrix_selector": {
+            "index_bits": "64"
+          },
+          "condition": "",
+          "environment": "cmake-apple-clang",
+          "invocation": {
+            "kind": "indirect_ctest",
+            "command": "cmake -E chdir \"build/minres-contract-${{ matrix.index_bits }}\" ctest -V -L '^minres_contract$' --timeout 120",
+            "via": [
+              {
+                "path": "CMakeLists.txt",
+                "selector": "minres_contract_handles",
+                "callee": "test_iterative"
+              }
+            ]
+          },
+          "platform": "macos",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_iterative:windows-ci:minres-contract:index_bits=32:Execute focused MSVC MINRES contract with fixture diagnostics",
+          "state": "required",
+          "workflow": ".github/workflows/windows-ci.yml",
+          "job_id": "minres-contract",
+          "step_name": "Execute focused MSVC MINRES contract with fixture diagnostics",
+          "matrix_selector": {
+            "index_bits": "32"
+          },
+          "condition": "",
+          "environment": "cmake-msvc",
+          "invocation": {
+            "kind": "indirect_ctest",
+            "command": "cmake -E chdir \"build/minres-contract-${{ matrix.index_bits }}\" ctest -C Release -V -L \"^minres_contract$\" --timeout 120",
+            "via": [
+              {
+                "path": "CMakeLists.txt",
+                "selector": "minres_contract_handles",
+                "callee": "test_iterative"
+              }
+            ]
+          },
+          "platform": "windows",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_iterative:windows-ci:minres-contract:index_bits=64:Execute focused MSVC MINRES contract with fixture diagnostics",
+          "state": "required",
+          "workflow": ".github/workflows/windows-ci.yml",
+          "job_id": "minres-contract",
+          "step_name": "Execute focused MSVC MINRES contract with fixture diagnostics",
+          "matrix_selector": {
+            "index_bits": "64"
+          },
+          "condition": "",
+          "environment": "cmake-msvc",
+          "invocation": {
+            "kind": "indirect_ctest",
+            "command": "cmake -E chdir \"build/minres-contract-${{ matrix.index_bits }}\" ctest -C Release -V -L \"^minres_contract$\" --timeout 120",
+            "via": [
+              {
+                "path": "CMakeLists.txt",
+                "selector": "minres_contract_handles",
+                "callee": "test_iterative"
+              }
+            ]
+          },
+          "platform": "windows",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test_minres_contract_gate_registration",
+      "owner": "tests/test_minres_contract_gate_registration.py",
+      "kind": "python",
+      "responsibility": "Guard the retained iterative MINRES integration owner and focused labels",
+      "support_files": [
+        "CMakeLists.txt",
+        "scripts/check_ctest_discovery.py"
+      ],
+      "routes": [
+        {
+          "id": "test_minres_contract_gate_registration:ci:idx32",
+          "state": "required",
+          "workflow": ".github/workflows/ci.yml",
+          "job_id": "minres-contract",
+          "step_name": "Validate focused GCC MINRES contract registration",
+          "matrix_selector": {
+            "index_bits": "32"
+          },
+          "condition": "",
+          "environment": "python-stdlib",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "python3 tests/test_minres_contract_gate_registration.py",
+            "via": []
+          },
+          "platform": "linux",
+          "evidence": [
+            "zero exit status; focused MINRES registration and exact source identity remain guarded"
+          ]
+        },
+        {
+          "id": "test_minres_contract_gate_registration:ci:idx64",
+          "state": "required",
+          "workflow": ".github/workflows/ci.yml",
+          "job_id": "minres-contract",
+          "step_name": "Validate focused GCC MINRES contract registration",
+          "matrix_selector": {
+            "index_bits": "64"
+          },
+          "condition": "",
+          "environment": "python-stdlib",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "python3 tests/test_minres_contract_gate_registration.py",
+            "via": []
+          },
+          "platform": "linux",
+          "evidence": [
+            "zero exit status; focused MINRES registration and exact source identity remain guarded"
+          ]
+        },
+        {
+          "id": "test_minres_contract_gate_registration:macos-ci:idx32",
+          "state": "required",
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job_id": "minres-contract",
+          "step_name": "Validate focused Apple Clang MINRES contract registration",
+          "matrix_selector": {
+            "index_bits": "32"
+          },
+          "condition": "",
+          "environment": "python-stdlib",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "python3 tests/test_minres_contract_gate_registration.py",
+            "via": []
+          },
+          "platform": "macos",
+          "evidence": [
+            "zero exit status; focused MINRES registration and exact source identity remain guarded"
+          ]
+        },
+        {
+          "id": "test_minres_contract_gate_registration:macos-ci:idx64",
+          "state": "required",
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job_id": "minres-contract",
+          "step_name": "Validate focused Apple Clang MINRES contract registration",
+          "matrix_selector": {
+            "index_bits": "64"
+          },
+          "condition": "",
+          "environment": "python-stdlib",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "python3 tests/test_minres_contract_gate_registration.py",
+            "via": []
+          },
+          "platform": "macos",
+          "evidence": [
+            "zero exit status; focused MINRES registration and exact source identity remain guarded"
+          ]
+        },
+        {
+          "id": "test_minres_contract_gate_registration:windows-ci:idx32",
+          "state": "required",
+          "workflow": ".github/workflows/windows-ci.yml",
+          "job_id": "minres-contract",
+          "step_name": "Validate focused MSVC MINRES contract registration",
+          "matrix_selector": {
+            "index_bits": "32"
+          },
+          "condition": "",
+          "environment": "python-stdlib",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "python tests/test_minres_contract_gate_registration.py",
+            "via": []
+          },
+          "platform": "windows",
+          "evidence": [
+            "zero exit status; focused MINRES registration and exact source identity remain guarded"
+          ]
+        },
+        {
+          "id": "test_minres_contract_gate_registration:windows-ci:idx64",
+          "state": "required",
+          "workflow": ".github/workflows/windows-ci.yml",
+          "job_id": "minres-contract",
+          "step_name": "Validate focused MSVC MINRES contract registration",
+          "matrix_selector": {
+            "index_bits": "64"
+          },
+          "condition": "",
+          "environment": "python-stdlib",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "python tests/test_minres_contract_gate_registration.py",
+            "via": []
+          },
+          "platform": "windows",
+          "evidence": [
+            "zero exit status; focused MINRES registration and exact source identity remain guarded"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test_normalize_report_index",
+      "owner": "tests/test_normalize_report_index.py",
+      "kind": "python",
+      "responsibility": "Maintained regression/guard owner: test_normalize_report_index",
+      "support_files": [
+        "scripts/normalize_report_index.py",
+        "scripts/report_index_cli.py",
+        "scripts/report_index_contract.py",
+        "scripts/report_index_corpus.py",
+        "scripts/report_index_freshness.py",
+        "scripts/report_index_generated.py",
+        "scripts/report_index_hosted.py",
+        "scripts/report_index_inputs.py",
+        "scripts/report_index_render.py",
+        "scripts/report_index_row_model.py",
+        "scripts/report_index_rows.py",
+        "scripts/report_index_selection.py"
+      ],
+      "routes": [
+        {
+          "id": "test_normalize_report_index:ci:build-and-test:default:Validate structured API docs workflow reader",
+          "state": "required",
+          "workflow": ".github/workflows/ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader",
+          "matrix_selector": {},
+          "condition": "",
+          "environment": "python-yaml-venv",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_normalize_report_index.py",
+            "via": []
+          },
+          "platform": "linux",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_normalize_report_index:ci:build-and-test:default:Validate structured API docs workflow reader-macos-apple",
+          "state": "required",
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader (Apple Clang leg)",
+          "matrix_selector": {
+            "compiler": "apple-clang"
+          },
+          "condition": "matrix.compiler == 'apple-clang'",
+          "environment": "python-yaml-venv",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_normalize_report_index.py",
+            "via": []
+          },
+          "platform": "macos",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test_report_index_cli",
+      "owner": "tests/test_report_index_cli.py",
+      "kind": "python",
+      "responsibility": "Maintained regression/guard owner: test_report_index_cli",
+      "support_files": [],
+      "routes": [
+        {
+          "id": "test_report_index_cli:ci:build-and-test:default:Validate structured API docs workflow reader",
+          "state": "required",
+          "workflow": ".github/workflows/ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader",
+          "matrix_selector": {},
+          "condition": "",
+          "environment": "python-yaml-venv",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_report_index_cli.py",
+            "via": []
+          },
+          "platform": "linux",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_report_index_cli:ci:build-and-test:default:Validate structured API docs workflow reader-macos-apple",
+          "state": "required",
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader (Apple Clang leg)",
+          "matrix_selector": {
+            "compiler": "apple-clang"
+          },
+          "condition": "matrix.compiler == 'apple-clang'",
+          "environment": "python-yaml-venv",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_report_index_cli.py",
+            "via": []
+          },
+          "platform": "macos",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test_report_index_inputs",
+      "owner": "tests/test_report_index_inputs.py",
+      "kind": "python",
+      "responsibility": "Maintained regression/guard owner: test_report_index_inputs",
+      "support_files": [],
+      "routes": [
+        {
+          "id": "test_report_index_inputs:ci:build-and-test:default:Validate structured API docs workflow reader",
+          "state": "required",
+          "workflow": ".github/workflows/ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader",
+          "matrix_selector": {},
+          "condition": "",
+          "environment": "python-yaml-venv",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_report_index_inputs.py",
+            "via": []
+          },
+          "platform": "linux",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_report_index_inputs:ci:build-and-test:default:Validate structured API docs workflow reader-macos-apple",
+          "state": "required",
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader (Apple Clang leg)",
+          "matrix_selector": {
+            "compiler": "apple-clang"
+          },
+          "condition": "matrix.compiler == 'apple-clang'",
+          "environment": "python-yaml-venv",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_report_index_inputs.py",
+            "via": []
+          },
+          "platform": "macos",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test_report_index_modules",
+      "owner": "tests/test_report_index_modules.py",
+      "kind": "python",
+      "responsibility": "Maintained regression/guard owner: test_report_index_modules",
+      "support_files": [
+        "scripts/normalize_report_index.py",
+        "scripts/report_index_cli.py",
+        "scripts/report_index_contract.py",
+        "scripts/report_index_corpus.py",
+        "scripts/report_index_freshness.py",
+        "scripts/report_index_generated.py",
+        "scripts/report_index_hosted.py",
+        "scripts/report_index_inputs.py",
+        "scripts/report_index_render.py",
+        "scripts/report_index_row_model.py",
+        "scripts/report_index_rows.py",
+        "scripts/report_index_selection.py"
+      ],
+      "routes": [
+        {
+          "id": "test_report_index_modules:ci:build-and-test:default:Validate structured API docs workflow reader",
+          "state": "required",
+          "workflow": ".github/workflows/ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader",
+          "matrix_selector": {},
+          "condition": "",
+          "environment": "python-yaml-venv",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_report_index_modules.py",
+            "via": []
+          },
+          "platform": "linux",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_report_index_modules:ci:build-and-test:default:Validate structured API docs workflow reader-macos-apple",
+          "state": "required",
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader (Apple Clang leg)",
+          "matrix_selector": {
+            "compiler": "apple-clang"
+          },
+          "condition": "matrix.compiler == 'apple-clang'",
+          "environment": "python-yaml-venv",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_report_index_modules.py",
+            "via": []
+          },
+          "platform": "macos",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test_run_cholmod_pilot",
+      "owner": "tests/test_run_cholmod_pilot.py",
+      "kind": "python",
+      "responsibility": "Maintained regression/guard owner: test_run_cholmod_pilot",
+      "support_files": [],
+      "routes": [
+        {
+          "id": "test_run_cholmod_pilot:ci:build-and-test:default:Validate optional external baseline evidence preflight",
+          "state": "required",
+          "workflow": ".github/workflows/ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate optional external baseline evidence preflight",
+          "matrix_selector": {},
+          "condition": "",
+          "environment": "python-stdlib",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "python3 tests/test_run_cholmod_pilot.py",
+            "via": []
+          },
+          "platform": "linux",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_run_cholmod_pilot:ci:build-and-test:default:Validate optional external baseline evidence preflight-macos-apple",
+          "state": "required",
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader (Apple Clang leg)",
+          "matrix_selector": {
+            "compiler": "apple-clang"
+          },
+          "condition": "matrix.compiler == 'apple-clang'",
+          "environment": "python-yaml-venv",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_run_cholmod_pilot.py",
+            "via": []
+          },
+          "platform": "macos",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test_selected_comparison_workflow",
+      "owner": "tests/test_selected_comparison_workflow.py",
+      "kind": "python",
+      "responsibility": "Maintained regression/guard owner: test_selected_comparison_workflow",
+      "support_files": [],
+      "routes": [
+        {
+          "id": "test_selected_comparison_workflow:ci:build-and-test:default:Run selected comparison workflow guard",
+          "state": "required",
+          "workflow": ".github/workflows/ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Run selected comparison workflow guard",
+          "matrix_selector": {},
+          "condition": "",
+          "environment": "python-stdlib",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "python3 tests/test_selected_comparison_workflow.py",
+            "via": []
+          },
+          "platform": "linux",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_selected_comparison_workflow:ci:build-and-test:default:Run selected comparison workflow guard-macos-apple",
+          "state": "required",
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader (Apple Clang leg)",
+          "matrix_selector": {
+            "compiler": "apple-clang"
+          },
+          "condition": "matrix.compiler == 'apple-clang'",
+          "environment": "python-yaml-venv",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_selected_comparison_workflow.py",
+            "via": []
+          },
+          "platform": "macos",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test_sprint232_adversarial",
+      "owner": "tests/test_sprint232_adversarial.py",
+      "kind": "python",
+      "responsibility": "Stage-specific restored-control provenance, qualified diagnostic, receipt isolation and policy fixtures",
+      "support_files": [
+        "tests/fixtures/sprint232_adversarial/missing-archive-diagnostics.json",
+        "tests/test_installed_idx_route.py",
+        "tests/test_windows_idx_route.py",
+        "docs/planning/EPIC_21/SPRINT_231/artifacts/day11-audit-hosted-receipts.py",
+        "docs/planning/EPIC_21/SPRINT_231/artifacts/day12-audit-windows-receipts.py"
+      ],
+      "routes": [
+        {
+          "id": "test_sprint232_adversarial:ci:build-and-test:default",
+          "state": "required",
+          "workflow": ".github/workflows/ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader",
+          "matrix_selector": {},
+          "condition": "",
+          "environment": "python-yaml-venv",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_sprint232_adversarial.py --report build/sprint232-linux-evidence/adversarial.json",
+            "via": []
+          },
+          "platform": "linux",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_sprint232_adversarial:ci:build-and-test:default-macos-apple",
+          "state": "required",
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader (Apple Clang leg)",
+          "matrix_selector": {
+            "compiler": "apple-clang"
+          },
+          "condition": "matrix.compiler == 'apple-clang'",
+          "environment": "python-yaml-venv",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_sprint232_adversarial.py --report build/sprint232-macos-evidence/adversarial.json",
+            "via": []
+          },
+          "platform": "macos",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test_sprint232_compatibility",
+      "owner": "tests/test_sprint232_compatibility.py",
+      "kind": "python",
+      "responsibility": "Maintained regression/guard owner: test_sprint232_compatibility",
+      "support_files": [
+        "scripts/check_sprint232_compatibility.py",
+        "tests/fixtures/sprint232_compatibility/manifest.json"
+      ],
+      "routes": [
+        {
+          "id": "test_sprint232_compatibility:ci:build-and-test:default:Validate structured API docs workflow reader",
+          "state": "required",
+          "workflow": ".github/workflows/ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader",
+          "matrix_selector": {},
+          "condition": "",
+          "environment": "python-yaml-venv",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_sprint232_compatibility.py",
+            "via": []
+          },
+          "platform": "linux",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_sprint232_compatibility:ci:build-and-test:default:Validate structured API docs workflow reader-macos-apple",
+          "state": "required",
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader (Apple Clang leg)",
+          "matrix_selector": {
+            "compiler": "apple-clang"
+          },
+          "condition": "matrix.compiler == 'apple-clang'",
+          "environment": "python-yaml-venv",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_sprint232_compatibility.py",
+            "via": []
+          },
+          "platform": "macos",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test_threads",
+      "owner": "tests/test_threads.c",
+      "kind": "c",
+      "responsibility": "Focused C executable owner and declared CTest selector",
+      "support_files": [],
+      "routes": [
+        {
+          "id": "test_threads:ci:cg-contract:index_bits=32:Execute focused GCC CG contract with fixture diagnostics",
+          "state": "required",
+          "workflow": ".github/workflows/ci.yml",
+          "job_id": "cg-contract",
+          "step_name": "Execute focused GCC CG contract with fixture diagnostics",
+          "matrix_selector": {
+            "index_bits": "32"
+          },
+          "condition": "",
+          "environment": "cmake-gcc",
+          "invocation": {
+            "kind": "indirect_ctest",
+            "command": "cmake -E chdir \"build/cg-contract-${{ matrix.index_bits }}\" ctest -V -L '^cg_contract$' --timeout 120",
+            "via": [
+              {
+                "path": "CMakeLists.txt",
+                "selector": "cg_contract_threads",
+                "callee": "test_threads"
+              }
+            ]
+          },
+          "platform": "linux",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_threads:ci:cg-contract:index_bits=64:Execute focused GCC CG contract with fixture diagnostics",
+          "state": "required",
+          "workflow": ".github/workflows/ci.yml",
+          "job_id": "cg-contract",
+          "step_name": "Execute focused GCC CG contract with fixture diagnostics",
+          "matrix_selector": {
+            "index_bits": "64"
+          },
+          "condition": "",
+          "environment": "cmake-gcc",
+          "invocation": {
+            "kind": "indirect_ctest",
+            "command": "cmake -E chdir \"build/cg-contract-${{ matrix.index_bits }}\" ctest -V -L '^cg_contract$' --timeout 120",
+            "via": [
+              {
+                "path": "CMakeLists.txt",
+                "selector": "cg_contract_threads",
+                "callee": "test_threads"
+              }
+            ]
+          },
+          "platform": "linux",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_threads:macos-ci:cg-contract:index_bits=32:Execute focused Apple Clang CG contract with fixture diagnostics",
+          "state": "required",
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job_id": "cg-contract",
+          "step_name": "Execute focused Apple Clang CG contract with fixture diagnostics",
+          "matrix_selector": {
+            "index_bits": "32"
+          },
+          "condition": "",
+          "environment": "cmake-apple-clang",
+          "invocation": {
+            "kind": "indirect_ctest",
+            "command": "cmake -E chdir \"build/cg-contract-${{ matrix.index_bits }}\" ctest -V -L '^cg_contract$' --timeout 120",
+            "via": [
+              {
+                "path": "CMakeLists.txt",
+                "selector": "cg_contract_threads",
+                "callee": "test_threads"
+              }
+            ]
+          },
+          "platform": "macos",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_threads:macos-ci:cg-contract:index_bits=64:Execute focused Apple Clang CG contract with fixture diagnostics",
+          "state": "required",
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job_id": "cg-contract",
+          "step_name": "Execute focused Apple Clang CG contract with fixture diagnostics",
+          "matrix_selector": {
+            "index_bits": "64"
+          },
+          "condition": "",
+          "environment": "cmake-apple-clang",
+          "invocation": {
+            "kind": "indirect_ctest",
+            "command": "cmake -E chdir \"build/cg-contract-${{ matrix.index_bits }}\" ctest -V -L '^cg_contract$' --timeout 120",
+            "via": [
+              {
+                "path": "CMakeLists.txt",
+                "selector": "cg_contract_threads",
+                "callee": "test_threads"
+              }
+            ]
+          },
+          "platform": "macos",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_threads:windows-ci:cg-contract:index_bits=32:Execute focused MSVC CG contract with fixture diagnostics",
+          "state": "required",
+          "workflow": ".github/workflows/windows-ci.yml",
+          "job_id": "cg-contract",
+          "step_name": "Execute focused MSVC CG contract with fixture diagnostics",
+          "matrix_selector": {
+            "index_bits": "32"
+          },
+          "condition": "",
+          "environment": "cmake-msvc",
+          "invocation": {
+            "kind": "indirect_ctest",
+            "command": "cmake -E chdir \"build/cg-contract-${{ matrix.index_bits }}\" ctest -C Release -V -L \"^cg_contract$\" --timeout 120",
+            "via": [
+              {
+                "path": "CMakeLists.txt",
+                "selector": "cg_contract_threads",
+                "callee": "test_threads"
+              }
+            ]
+          },
+          "platform": "windows",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_threads:windows-ci:cg-contract:index_bits=64:Execute focused MSVC CG contract with fixture diagnostics",
+          "state": "required",
+          "workflow": ".github/workflows/windows-ci.yml",
+          "job_id": "cg-contract",
+          "step_name": "Execute focused MSVC CG contract with fixture diagnostics",
+          "matrix_selector": {
+            "index_bits": "64"
+          },
+          "condition": "",
+          "environment": "cmake-msvc",
+          "invocation": {
+            "kind": "indirect_ctest",
+            "command": "cmake -E chdir \"build/cg-contract-${{ matrix.index_bits }}\" ctest -C Release -V -L \"^cg_contract$\" --timeout 120",
+            "via": [
+              {
+                "path": "CMakeLists.txt",
+                "selector": "cg_contract_threads",
+                "callee": "test_threads"
+              }
+            ]
+          },
+          "platform": "windows",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test_validate_external_baseline_evidence",
+      "owner": "tests/test_validate_external_baseline_evidence.py",
+      "kind": "python",
+      "responsibility": "Maintained regression/guard owner: test_validate_external_baseline_evidence",
+      "support_files": [
+        "scripts/validate_external_baseline_evidence.py",
+        "tests/corpus/schemas/external_baseline_evidence_v1.json"
+      ],
+      "routes": [
+        {
+          "id": "test_validate_external_baseline_evidence:ci:build-and-test:default:Validate optional external baseline evidence preflight",
+          "state": "required",
+          "workflow": ".github/workflows/ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate optional external baseline evidence preflight",
+          "matrix_selector": {},
+          "condition": "",
+          "environment": "python-stdlib",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "python3 tests/test_validate_external_baseline_evidence.py",
+            "via": []
+          },
+          "platform": "linux",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        },
+        {
+          "id": "test_validate_external_baseline_evidence:ci:build-and-test:default:Validate optional external baseline evidence preflight-macos-apple",
+          "state": "required",
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job_id": "build-and-test",
+          "step_name": "Validate structured API docs workflow reader (Apple Clang leg)",
+          "matrix_selector": {
+            "compiler": "apple-clang"
+          },
+          "condition": "matrix.compiler == 'apple-clang'",
+          "environment": "python-yaml-venv",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_validate_external_baseline_evidence.py",
+            "via": []
+          },
+          "platform": "macos",
+          "evidence": [
+            "zero exit status with nonzero failures propagated to job",
+            "suite-specific assertions and diagnostics in owned step log",
+            "no hosted freshness/performance promotion from catalog metadata"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test_windows_idx_route_harness",
+      "owner": "tests/test_windows_idx_route_harness.py",
+      "kind": "python",
+      "responsibility": "Installed route collection diagnostics and receipt isolation",
+      "support_files": [
+        "tests/test_windows_idx_route.py",
+        "tests/test_installed_idx_route.py",
+        "docs/planning/EPIC_21/SPRINT_231/artifacts/day11-audit-hosted-receipts.py",
+        "docs/planning/EPIC_21/SPRINT_231/artifacts/day12-audit-windows-receipts.py"
+      ],
+      "routes": [
+        {
+          "id": "test_windows_idx_route_harness:windows-ci:selected-index-width-route",
+          "state": "required",
+          "workflow": ".github/workflows/windows-ci.yml",
+          "job_id": "selected-index-width-route",
+          "step_name": "Verify Windows selected-route registration and harness",
+          "matrix_selector": {},
+          "condition": "",
+          "environment": "python-stdlib",
+          "invocation": {
+            "kind": "direct_python",
+            "command": "python tests/test_windows_idx_route_harness.py",
+            "via": []
+          },
+          "platform": "windows",
+          "evidence": [
+            "qualified expected-failure diagnostics and fresh receipt retention controls; exit failures propagate"
+          ]
+        }
+      ]
+    }
+  ]
+}

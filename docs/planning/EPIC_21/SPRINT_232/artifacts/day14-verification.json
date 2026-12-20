@@ -1,0 +1,184 @@
+{
+  "date": "2026-12-19",
+  "branch": "sprint-232",
+  "base_commit": "4a726b9d093982cf4e470f3507fe21ec1f2e74f7",
+  "status": "Day14 local qualification and handoff complete; final hosted acceptance pending",
+  "candidate_id": "s232-sha256:aebf9281cbe26a0569fd1f176f44c9753eb8f99ff15577a927e19a8a2a0c6496",
+  "candidate_manifest_sha256": "57dd0227c3c2ce2da90a0fc405fb06933b6aa1e44035096cc1417cae8e14a42b",
+  "published_candidate_commit": null,
+  "hosted_execution_verified": false,
+  "sprint_acceptance_granted": false,
+  "findings_closed": false,
+  "candidate_inputs": 118,
+  "candidate_deletions": 0,
+  "reused_proof": {
+    "record": "day13-verification.json",
+    "record_sha256": "9fff7260f4c9410336c35c0594bf45a6fbba70a739916065ce9d30f18276c89a",
+    "indexed_sources_verified_at_start": 303,
+    "raw_receipts_verified_at_start_and_finish": 419,
+    "changed_indexed_inputs": [
+      "docs/maintainer_guide.md",
+      "docs/planning/EPIC_21/SPRINT_232/WORKING_NOTES.md"
+    ],
+    "explanation": "Only the maintainer handoff paragraph and working notes changed. Numerical C/header, normalizer, build and workflow inputs remain identical. Heavy C gates are reused by identity, not reported as Day14 executions."
+  },
+  "freeze_bindings": {
+    "Day2_manifest_unchanged": true,
+    "fixture_files_verified": 20,
+    "contract_inputs_verified": 18,
+    "adapter_matches_Day2_source": true,
+    "source_list_revalidated": "50 source identities match Make/CMake/manifest; no library rebuild needed for this metadata binding"
+  },
+  "fresh_checks": {
+    "compatibility_groups": 8,
+    "frozen_cli_cases": 18,
+    "adversarial_groups": 6,
+    "adversarial_observations": 41,
+    "implementation_definitions": 5,
+    "legacy_test_bodies": 118,
+    "public_headers": 18,
+    "normalizer_definitions": 68,
+    "library_source_identities": 50,
+    "static_ci_routes": 87,
+    "powershell_snippets": 12,
+    "documentation": [
+      "api-docs-freshness",
+      "support-docs-guard",
+      "external-baseline-claim-docs"
+    ],
+    "candidate_verifier_controls": 11,
+    "relative_packet_links_checked": 9
+  },
+  "hosted_matrix": {
+    "declared_job_cells": 40,
+    "selected_acceptance_cells": 19,
+    "status": "All pending; no branch PR/run records returned by read-only queries",
+    "source_semantics": "Preserve explicit-head versus PR-merge checkouts; inspect compiled identity and raw evidence before acceptance"
+  },
+  "planning": {
+    "days": 14,
+    "estimated_hours": 140,
+    "measured_elapsed_hours": null
+  },
+  "scope_limits": [
+    "Local native macOS/static evidence only; no new native MSVC or hosted pass",
+    "Ignored build evidence requires supplied bytes or independent reproduction",
+    "No release, merge, timing or external evidence approval",
+    "No commit, push or PR creation"
+  ],
+  "packet_file_sha256": {
+    "docs/planning/EPIC_21/SPRINT_232/artifacts/day14-candidate.json": "57dd0227c3c2ce2da90a0fc405fb06933b6aa1e44035096cc1417cae8e14a42b",
+    "docs/planning/EPIC_21/SPRINT_232/artifacts/day14-closure-handoff.md": "276de23588c58d391463da4f777bf12a0aa163c4a410f6eaaee32a03a69c9a78",
+    "docs/planning/EPIC_21/SPRINT_232/artifacts/day14-finding-closure.json": "4d3f603582fa04462f91b412af4b4367dcbc1e259f5609ce7de33ac8d1e8b96b",
+    "docs/planning/EPIC_21/SPRINT_232/artifacts/day14-hosted-matrix.json": "958af9471822d43e5eade6befbae38592b32e5ea3d7bb52a52dccfa5f600bea5",
+    "docs/planning/EPIC_21/SPRINT_232/artifacts/day14-pr-handoff.md": "d605a2c2d6f46c34a9bffdd1b30b04ad0a8d67ab875e259bd464d26d9a63ef3e",
+    "docs/planning/EPIC_21/SPRINT_232/artifacts/day14-retrospective-inputs.md": "75bcd9dad2e7f1a0607eefdb896ad7e019ad5e34c730f493aea1e722031ec80e",
+    "docs/planning/EPIC_21/SPRINT_232/artifacts/day14-verify-candidate.py": "977aeb9b8e647aac6c84fb36f3b50a46a05a07d82ce2a123074551338b43855f"
+  },
+  "new_raw_receipts": {
+    "build/sprint232-day14-evidence/adversarial.json": {
+      "sha256": "a03342a8aa8242e50a90852c3fc757194e9540639a81c0cadb12986b4590607a",
+      "bytes": 18372
+    },
+    "build/sprint232-day14-evidence/adversarial.log": {
+      "sha256": "4a3949aa3d1a1093df3da23187d8f4e31bc87c5adc4481a62a4ad01b3c8f598d",
+      "bytes": 1001
+    },
+    "build/sprint232-day14-evidence/api-docs-freshness.log": {
+      "sha256": "7ef55c188843e0f8d9c68d5e1d770f6d6919c24667b369ff9faccd289a2b224d",
+      "bytes": 1838
+    },
+    "build/sprint232-day14-evidence/candidate-final.json": {
+      "sha256": "ad6e318ab566d1c16fddcbd3ab3821a80c2ed951d878e7e881cbe0ab7ec59be2",
+      "bytes": 423
+    },
+    "build/sprint232-day14-evidence/candidate-local.json": {
+      "sha256": "ad6e318ab566d1c16fddcbd3ab3821a80c2ed951d878e7e881cbe0ab7ec59be2",
+      "bytes": 423
+    },
+    "build/sprint232-day14-evidence/candidate-verifier-controls.json": {
+      "sha256": "484716348022caf30a89a235b889839bc977509a72ba1a3e28052668d9810247",
+      "bytes": 8028
+    },
+    "build/sprint232-day14-evidence/candidate-verifier-controls.log": {
+      "sha256": "5d44042cd0ef52af43d0022e500aba18e234bb0a5df8a9305543b4481dd6f257",
+      "bytes": 38
+    },
+    "build/sprint232-day14-evidence/catalog.json": {
+      "sha256": "45641f0a4c5c8f9fdeb6a6f0832a2b8318af8f27802e74a6fc5b7f26d09e1649",
+      "bytes": 12593
+    },
+    "build/sprint232-day14-evidence/catalog.log": {
+      "sha256": "38b20805c01849be29e39fc841697573003f57465148bff177afb2826f99aade",
+      "bytes": 98
+    },
+    "build/sprint232-day14-evidence/claim-docs.log": {
+      "sha256": "3b1544c2868834bf7053470d866541a7ddaef8a688da6c26f529992be4ac6cdd",
+      "bytes": 103
+    },
+    "build/sprint232-day14-evidence/compatibility.log": {
+      "sha256": "a683056f5fe55fa7f11b8c3fa0917072a1ab03b55f73909d26db680646ffc060",
+      "bytes": 106
+    },
+    "build/sprint232-day14-evidence/freeze-bindings.json": {
+      "sha256": "ecd1db7679ac2eed9980ffda6db019ae2cc3dd6298675421cc1119cefcc02d81",
+      "bytes": 275
+    },
+    "build/sprint232-day14-evidence/frozen-case-observations.json": {
+      "sha256": "fadd53a4b3fcf76193a05ff2074c7b3699c85a0f8de8a37765c0b3edd36f555c",
+      "bytes": 1618
+    },
+    "build/sprint232-day14-evidence/frozen-cases.log": {
+      "sha256": "f894e7dbdd60c88aff92ecb37928a4d531c62ac2a655444b562b082e30563653",
+      "bytes": 48
+    },
+    "build/sprint232-day14-evidence/github-0.log": {
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    "build/sprint232-day14-evidence/github-1.log": {
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    "build/sprint232-day14-evidence/github-observations.json": {
+      "sha256": "19e2185ece5e9f7d52d722fe33f7826f5be3100f1d3d6409aa96e62235efc2d7",
+      "bytes": 748
+    },
+    "build/sprint232-day14-evidence/ownership-audit/ownership-audit.json": {
+      "sha256": "01b9e562a1fab6fd29761e033a24ef99dcb2bed6af27a7333d57e4e6679fd1bb",
+      "bytes": 39710
+    },
+    "build/sprint232-day14-evidence/ownership-audit.log": {
+      "sha256": "d8464b7e159d0f1483f3373df4cfe29a7c117cc489f2b3644c032b29e14b3e56",
+      "bytes": 107
+    },
+    "build/sprint232-day14-evidence/powershell.log": {
+      "sha256": "ac99fbad6ebb523c951b1e8eeb973d4eb5f2b58339bbbb89d276939876ca71df",
+      "bytes": 27316
+    },
+    "build/sprint232-day14-evidence/s232-day14-hosted-matrix.py": {
+      "sha256": "0f44c137698ff3d8c4d162127f40fff76f37be7e926146b9f38278dc57001f6d",
+      "bytes": 3900
+    },
+    "build/sprint232-day14-evidence/s232-day14-verifier-controls.py": {
+      "sha256": "189d5441c2ca90cfe8287d1c4562417af2442491ac0b1b9fd32ea17097375d59",
+      "bytes": 3289
+    },
+    "build/sprint232-day14-evidence/source-list.log": {
+      "sha256": "58f3c15188e1c082c90b4f12319f6ccab9c9e713f6cae65ed3caaae6b98ed673",
+      "bytes": 45
+    },
+    "build/sprint232-day14-evidence/source-reconciliation.json": {
+      "sha256": "d13461c29828dacbe4dd1a73c5d5025fc5c1b04c46f95d40987c3d668c88521c",
+      "bytes": 6119
+    },
+    "build/sprint232-day14-evidence/start.json": {
+      "sha256": "caff12d63d7ac2e66e2e0aee8c770f8fb2b223c7b1cceb9dd7d27d0bb1f13fb2",
+      "bytes": 117095
+    },
+    "build/sprint232-day14-evidence/support-docs.log": {
+      "sha256": "62be2a570e20eaf80747515e0322df278a7a4ba6043f4c738c39eb8d9428b2e3",
+      "bytes": 38
+    }
+  }
+}

@@ -1,0 +1,314 @@
+{
+  "date": "2026-12-19",
+  "base_commit": "4a726b9d093982cf4e470f3507fe21ec1f2e74f7",
+  "source_state": "Uncommitted C extraction/source registration plus earlier Sprint 232 working files; source-file hashes bind this local result, not clean hosted acceptance",
+  "day3_status": "complete_locally",
+  "platform": "macOS-15.7.9-x86_64-i386-64bit-Mach-O",
+  "compiler": "Apple Clang 17.0.0",
+  "cmake": "4.4.4",
+  "ownership": {
+    "new_owner": "src/sparse_cg_internal.c",
+    "new_owner_lines": 462,
+    "old_owner": "src/sparse_iterative.c",
+    "old_owner_lines": 1257,
+    "public_headers_changed": false,
+    "shared_helper": "s85_iter_handle_trivial_system remains in old owner; private declaration added, static removed",
+    "defaults": "Existing shared object/accessor retained; two direct references replaced by accessor calls",
+    "test_owners_moved": false
+  },
+  "source_membership": {
+    "library_sources": 50,
+    "lists": [
+      "Makefile",
+      "CMakeLists.txt",
+      "build-metadata/library_sources.txt"
+    ],
+    "guard": "make source-list-check PASS"
+  },
+  "required_quality": {
+    "command": "make format && make source-list-check && make lint BUILDDIR=build/sprint232-day3-make && make test BUILDDIR=build/sprint232-day3-make",
+    "exit_code": 0,
+    "runtime_owners": 62,
+    "strict_compiler": "passed",
+    "clang_tidy_sources": 50,
+    "cppcheck_files": 114,
+    "TMPDIR": "/private/tmp/s232-day3-make"
+  },
+  "focused_cmake": {
+    "32": "10/10 CTests; seven unique owners plus three CG aliases",
+    "64": "10/10 CTests; seven unique owners plus three CG aliases"
+  },
+  "make64": {
+    "build": "build/sprint232-day3-make64",
+    "owners": [
+      "test_iterative",
+      "test_block_solvers",
+      "test_threads"
+    ],
+    "result": "all three passed"
+  },
+  "sanitizer": {
+    "mode": "ASan+UBSan",
+    "32": "4/4 owners passed",
+    "64": "4/4 owners passed",
+    "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+    "MallocNanoZone": "0",
+    "limit": "No local leak-detection or TSan acceptance"
+  },
+  "compatibility": {
+    "frozen_tool_cases": 18,
+    "unit_tests": 7,
+    "cg_registration": "passed",
+    "minres_registration": "passed",
+    "public_symbols": "All prior global text definitions preserved, no duplicates; only additional global is the private trivial-system helper"
+  },
+  "mechanical_comparison": {
+    "cg_definitions": [
+      {
+        "symbol": "sparse_iter_handle_prepare_cg",
+        "token_equivalent": true,
+        "old_definition_sha256": "0d822ef3c533c144bf98291c08732e3d5febd03b4ae67626b044c9ca573a436c",
+        "new_definition_sha256": "0d822ef3c533c144bf98291c08732e3d5febd03b4ae67626b044c9ca573a436c",
+        "allowed_change": "shared defaults accessor in the two solver bodies; formatting/comments ignored, string literals preserved"
+      },
+      {
+        "symbol": "sparse_solve_cg_with_workspace_internal",
+        "token_equivalent": true,
+        "old_definition_sha256": "45097bbbc514ce176fd8494e0d4dab7e0be59d4a4724a856d47325f302429673",
+        "new_definition_sha256": "709ef7590205629e01326a09fab35c265c55942a5c97f6ae1f85c886af80eda9",
+        "allowed_change": "shared defaults accessor in the two solver bodies; formatting/comments ignored, string literals preserved"
+      },
+      {
+        "symbol": "sparse_solve_cg",
+        "token_equivalent": true,
+        "old_definition_sha256": "8379c9ee819f085ef054ef4253a13929516ee2092d66d65f0225d859058be3ca",
+        "new_definition_sha256": "8379c9ee819f085ef054ef4253a13929516ee2092d66d65f0225d859058be3ca",
+        "allowed_change": "shared defaults accessor in the two solver bodies; formatting/comments ignored, string literals preserved"
+      },
+      {
+        "symbol": "sparse_solve_cg_with_handle",
+        "token_equivalent": true,
+        "old_definition_sha256": "d98980432b15e2d076d83404150ec0d8b797197969fe439924ceb3684f8d8723",
+        "new_definition_sha256": "d98980432b15e2d076d83404150ec0d8b797197969fe439924ceb3684f8d8723",
+        "allowed_change": "shared defaults accessor in the two solver bodies; formatting/comments ignored, string literals preserved"
+      },
+      {
+        "symbol": "sparse_solve_cg_mf",
+        "token_equivalent": true,
+        "old_definition_sha256": "88611fab263cc6f5141f5d12412ae5b81ed51b9ca91b23d61d339a13aa442010",
+        "new_definition_sha256": "61045f47d6b0cca55dade7ba34916355f9b4ca8c7f76e43e878aaca9db761247",
+        "allowed_change": "shared defaults accessor in the two solver bodies; formatting/comments ignored, string literals preserved"
+      }
+    ],
+    "remaining_shared_owner_token_equivalent": true,
+    "only_noncomment_shared_owner_change": "s85_iter_handle_trivial_system loses static; declaration remains private in src/",
+    "public_header_sha256": "a701b1674ded1d8071a14fa393ba3d0369f3be620de61038271e3ea42ff1ae77"
+  },
+  "public_consumers": [
+    {
+      "index_bits": 32,
+      "source": "benchmarks/bench_iterative_reuse.c",
+      "consumer_scope": "Built against installed public headers and exact installed static archive; compatibility execution only, not performance evidence",
+      "cg": {
+        "matrix": "cg-tridiag-300",
+        "solver": "cg",
+        "n": "300",
+        "repeats": "400",
+        "one_shot_iters": "17",
+        "reuse_iters": "17",
+        "one_shot_relres": "5.192e-11",
+        "reuse_relres": "5.192e-11",
+        "one_shot_converged": "1",
+        "reuse_converged": "1",
+        "one_shot_status": "OK",
+        "reuse_status": "OK"
+      },
+      "example": "examples/example_ic_minres.c compiled and ran from same installed prefix",
+      "build_archive_sha256": "9cf2d7d13faf342cf3a4a9dba62116b45283ee081d2bc5715d022b71d59ca0bd",
+      "installed_archive_sha256": "d0dd6833e38df42983c4ff652ef6799989e11bd03f949fbbba3a63f361ac4d53",
+      "installed_public_header_sha256": "a701b1674ded1d8071a14fa393ba3d0369f3be620de61038271e3ea42ff1ae77",
+      "archive_identity": "All bytes identical except first archive-index timestamp bytes [24:36]; installed CMake ranlib updates that timestamp. Object payload bytes are unchanged."
+    },
+    {
+      "index_bits": 64,
+      "source": "benchmarks/bench_iterative_reuse.c",
+      "consumer_scope": "Built against installed public headers and exact installed static archive; compatibility execution only, not performance evidence",
+      "cg": {
+        "matrix": "cg-tridiag-300",
+        "solver": "cg",
+        "n": "300",
+        "repeats": "400",
+        "one_shot_iters": "17",
+        "reuse_iters": "17",
+        "one_shot_relres": "5.192e-11",
+        "reuse_relres": "5.192e-11",
+        "one_shot_converged": "1",
+        "reuse_converged": "1",
+        "one_shot_status": "OK",
+        "reuse_status": "OK"
+      },
+      "example": "examples/example_ic_minres.c compiled and ran from same installed prefix",
+      "build_archive_sha256": "fddc26b2a63d73446ece9662fbdbcd5dbe27b29d06ee46099810e93315195f05",
+      "installed_archive_sha256": "43ffec7d00ddde3dd6a1fc4d75f36956ebf7793a6d5e24442652d1ecc612bb98",
+      "installed_public_header_sha256": "a701b1674ded1d8071a14fa393ba3d0369f3be620de61038271e3ea42ff1ae77",
+      "archive_identity": "All bytes identical except first archive-index timestamp bytes [24:36]; installed CMake ranlib updates that timestamp. Object payload bytes are unchanged."
+    }
+  ],
+  "make_archive_membership": [
+    {
+      "build": "sprint232-day3-make",
+      "object_members": 50,
+      "archive_index_members": [
+        "__.SYMDEF SORTED"
+      ],
+      "cg_owner_objects": 1,
+      "duplicate_global_definitions": false,
+      "public_cg_symbols_unique": true
+    },
+    {
+      "build": "sprint232-day3-make64",
+      "object_members": 50,
+      "archive_index_members": [
+        "__.SYMDEF SORTED"
+      ],
+      "cg_owner_objects": 1,
+      "duplicate_global_definitions": false,
+      "public_cg_symbols_unique": true
+    }
+  ],
+  "source_file_sha256": {
+    "src/sparse_cg_internal.c": "2571c0948c742655f33f388998c4cb6ae80a29b7b60de519663c934c8e8745a1",
+    "src/sparse_iterative.c": "6b872af8953b5106db5d7d1044059e4490132f3e494531f95b8c5b8c9cf3278c",
+    "src/sparse_iterative_internal.h": "7e6380d54695613f6864fdad6421459de3cf291bfad6135fd8cbc0a9d4522675",
+    "CMakeLists.txt": "bf9260a926630e51f4d92c68c5e9ecc53b4b1706068d035c58f0d13b04d09b09",
+    "Makefile": "9fd71d2431c7e35dfca00cf940a29e34eba473717ebdd49595f4176a0865e52e",
+    "build-metadata/library_sources.txt": "09c03d0373530f96398eee1d507ba44c0e6916767df2226354fee139a8529688",
+    "include/sparse_iterative.h": "a701b1674ded1d8071a14fa393ba3d0369f3be620de61038271e3ea42ff1ae77",
+    "include/sparse_types.h": "798254579f8b9f0c377a8530b7ce30150e4586678bd01cf66515e74014f068f2"
+  },
+  "receipts": [
+    {
+      "path": "build/sprint232-day3-evidence/cg-compile-32.json",
+      "bytes": 771,
+      "sha256": "d17b73b387438c3b05a984836d1f0c2d0f3ede1e8d4229e4fdc64b682e399099"
+    },
+    {
+      "path": "build/sprint232-day3-evidence/cg-compile-64.json",
+      "bytes": 771,
+      "sha256": "feb56aa84b8b26771039a89465e6756d1bb05a127bb102356178f5ac9fc85ecd"
+    },
+    {
+      "path": "build/sprint232-day3-evidence/cg-registration.log",
+      "bytes": 38,
+      "sha256": "7dd074b28e0b30996001bde7f4fd4f138297e6eddda7ab6c332eb0ea53b2c531"
+    },
+    {
+      "path": "build/sprint232-day3-evidence/cmake-32.log",
+      "bytes": 52852,
+      "sha256": "06cf59d6ec8551d4e930a5616b35f57e3eeaee2edb2c32117e5a1fadd2b1bd25"
+    },
+    {
+      "path": "build/sprint232-day3-evidence/cmake-64.log",
+      "bytes": 52852,
+      "sha256": "e73281cbf212974e61df7caffadeaf646db59c8c25375ec5b3073b81bc7c8c5c"
+    },
+    {
+      "path": "build/sprint232-day3-evidence/compatibility-tests.log",
+      "bytes": 106,
+      "sha256": "3a604ee009ffb3abf1ffad14432be8bf93b8a07db40ed183103427e4472600f8"
+    },
+    {
+      "path": "build/sprint232-day3-evidence/frozen-cases.json",
+      "bytes": 1618,
+      "sha256": "fadd53a4b3fcf76193a05ff2074c7b3699c85a0f8de8a37765c0b3edd36f555c"
+    },
+    {
+      "path": "build/sprint232-day3-evidence/frozen-cases.log",
+      "bytes": 48,
+      "sha256": "f894e7dbdd60c88aff92ecb37928a4d531c62ac2a655444b562b082e30563653"
+    },
+    {
+      "path": "build/sprint232-day3-evidence/install-32.log",
+      "bytes": 2623,
+      "sha256": "affa932374fb0183904ad273ea2c1bf424c47e61ba87879aa275ef90e2a68ebd"
+    },
+    {
+      "path": "build/sprint232-day3-evidence/install-64.log",
+      "bytes": 2623,
+      "sha256": "b780680bce5695efb6f649c8bb3314a27463d988b7903a419bfc0d99bbe4b96d"
+    },
+    {
+      "path": "build/sprint232-day3-evidence/make-archive-membership.json",
+      "bytes": 487,
+      "sha256": "92c57e08b626ed825a93b36969736ab71c50af3d6edd997d38e0115a358357a1"
+    },
+    {
+      "path": "build/sprint232-day3-evidence/make64-symbols.txt",
+      "bytes": 17176,
+      "sha256": "36d55830362320125fa3a0163289a23dc0301e9602e4119c84aa3c8bb1ba3aa1"
+    },
+    {
+      "path": "build/sprint232-day3-evidence/make64.log",
+      "bytes": 27862,
+      "sha256": "403fd342fa57c73be6c917411b6ce00c821907cd3a2ad31a0f6d97bd456a24d2"
+    },
+    {
+      "path": "build/sprint232-day3-evidence/mechanical-move.json",
+      "bytes": 2402,
+      "sha256": "af4ce45d525f2c05430dd1b91593a1fbc1468fd395812e7bddaa7f47274d93bf"
+    },
+    {
+      "path": "build/sprint232-day3-evidence/minres-registration.log",
+      "bytes": 42,
+      "sha256": "efce9ab7010c9442b1b24a30c639b653f904bb6d6ec5d1b928070f4057de45e2"
+    },
+    {
+      "path": "build/sprint232-day3-evidence/public-consumers.json",
+      "bytes": 2363,
+      "sha256": "6365328ebdaf5679143da09085e5eacb9823d03eeacc77fd695a16d6ba8d4be3"
+    },
+    {
+      "path": "build/sprint232-day3-evidence/quality.log",
+      "bytes": 282724,
+      "sha256": "86bba61d40833400c0176795b29ba81bb74722759dfe8d6e3cc791936e3296cd"
+    },
+    {
+      "path": "build/sprint232-day3-evidence/reuse-32.csv",
+      "bytes": 606,
+      "sha256": "780bbd5fe23e39630da258ab5a2066eade409afb4a1611bedfe455d964e43bd0"
+    },
+    {
+      "path": "build/sprint232-day3-evidence/reuse-64.csv",
+      "bytes": 606,
+      "sha256": "8fa89ac7775987bc3b69cf38d10bd31d453969a96369d3fecd4c5b8e0e300095"
+    },
+    {
+      "path": "build/sprint232-day3-evidence/sanitize-32.log",
+      "bytes": 50270,
+      "sha256": "e7316dee3877548100e4e7c38533473c35b2f1d4fe3b248f6de3f453b7512f49"
+    },
+    {
+      "path": "build/sprint232-day3-evidence/sanitize-64.log",
+      "bytes": 50270,
+      "sha256": "c14ae5d11d06af835cc0ac75a0ad0582c8cfc72040402e1e39abd6d9053a08a9"
+    },
+    {
+      "path": "build/sprint232-day3-evidence/symbols-32.txt",
+      "bytes": 17276,
+      "sha256": "69c17c65c0bf6e1d686deb88a8aed0d3315f65699f74ffa35b563f8da58481fd"
+    },
+    {
+      "path": "build/sprint232-day3-evidence/symbols-64.txt",
+      "bytes": 17276,
+      "sha256": "0ee38c15c14bba184f496981ff870d6130880b21934ac35d098ff5e9150205f1"
+    }
+  ],
+  "limits": [
+    "No new hosted Linux/macOS/Windows result; local Apple Clang only",
+    "No C test executable ownership move yet; Day 4 pending",
+    "No full 64-bit Make runtime or all-CTest execution claim",
+    "No new public API/shared-library ABI, release acceptance or performance claim",
+    "Alternative TSan/OpenMP/coverage paths inspected for membership, not executed"
+  ]
+}

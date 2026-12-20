@@ -1,0 +1,279 @@
+{
+  "date": "2026-12-19",
+  "base_commit": "4a726b9d093982cf4e470f3507fe21ec1f2e74f7",
+  "source_state": "Uncommitted Sprint 232 working changes; tested files are identified by hashes, not a clean published head",
+  "day4_status": "complete_locally",
+  "hosted_execution": "not yet run for these changes",
+  "migration": {
+    "legacy_groups": 118,
+    "moved_to_cg": 61,
+    "retained_iterative": 57,
+    "new_invariant_groups": 2,
+    "actual_cg_groups": 63,
+    "actual_iterative_groups": 57,
+    "body_equivalence_and_single_ownership": true
+  },
+  "owners": {
+    "tests/test_iterative.c": 1683,
+    "tests/test_cg_contract.c": 1292
+  },
+  "required_quality": {
+    "command": "make format && make source-list-check && make lint BUILDDIR=build/sprint232-day4-make && make test BUILDDIR=build/sprint232-day4-make",
+    "exit_code": 0,
+    "runtime_executables": 63,
+    "clang_tidy_library_sources": 50,
+    "cppcheck_files": 115,
+    "source_list_check": "50 library sources PASS"
+  },
+  "focused_cmake": {
+    "32": "14/14 CTests; eight owner executables and six CG/MINRES aliases",
+    "64": "14/14 CTests; eight owner executables and six CG/MINRES aliases",
+    "final_cg_invariant_rerun": "63 groups passed at each width after final structural/bounded oracle changes"
+  },
+  "make64": "Focused CG gate (scalar/block/thread) and retained iterative owner passed; final new invariant owner rerun passed",
+  "sanitizer": {
+    "mode": "ASan+UBSan",
+    "32": "5/5 owners passed; final CG owner rebuilt/rerun passed",
+    "64": "5/5 owners passed; final CG owner rebuilt/rerun passed",
+    "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+    "MallocNanoZone": "0",
+    "limits": "No leak detection, TSan or native Windows execution claim"
+  },
+  "discovery": {
+    "observed_names": 70,
+    "declared_executables": 63,
+    "focused_aliases": 7,
+    "fixed_aggregate_count_required": false,
+    "local_partial_builds": "32 and 64 identity/owner checks passed",
+    "strict_full_build": "32-bit CMake all targets built and --require-built passed",
+    "regression_tests": 6,
+    "rejects": [
+      "same-count name substitution",
+      "duplicates",
+      "wrong alias executable",
+      "missing built executable",
+      "disabled identity"
+    ]
+  },
+  "python_checks": {
+    "frozen_tool_cases": 18,
+    "compatibility_tests": 8,
+    "c_fixture_to_json_binding": "all six matrices/vectors/budgets/statuses/tolerances/residuals match",
+    "cg_registration": "passed",
+    "minres_registration": "passed",
+    "windows_guard": "passed",
+    "selected_comparison_guard": "passed",
+    "reader": "passed",
+    "policy_inputs": "passed",
+    "policy": "passed",
+    "differential": "passed",
+    "mutations": "passed",
+    "local_only": "passed",
+    "powershell": "12 snippets parsed with portable PowerShell; not native workflow execution"
+  },
+  "ci_changes": "Existing CG provenance steps run stdlib guards; existing Windows discovery step checks declared identities/owners with --require-built; no new workflow/upload step",
+  "source_file_sha256": {
+    "tests/test_cg_contract.c": "7e0ccbb960bfe20c811ac7a28618e846ab082022d5250948b89aac5fd1de7d6d",
+    "tests/test_iterative.c": "1bcbfe9791198b54e5477da7e89ac6ff65e4b1b15ad09b664d7871c4746c1346",
+    "tests/test_iterative_shared_helpers.h": "0acdb27fecfbe0c50f04ae2cd9bb09b691d07c2889a87b1efd94c335cd0b657f",
+    "tests/test_cg_handle_helpers.h": "2d74d1048d5c9f77a03faa6f3ee244e74f6906fc3dc9fa34e6e3bc18cac3f0cf",
+    "tests/test_iterative_handle_helpers.h": "5bcf55d0bce3798b510fab52b59313d86610a71234e3dd2abcab720e6adf5e9e",
+    "tests/test_cg_contract_helpers.h": "ae040854749aa2923c142fe770c9275f36f9b10cd41a8f73f3b22c0f04103c8b",
+    "tests/test_cg_scale_mf_helpers.h": "b283b9cd8593b1c3b74a3297e8511f285c690fddf157397b9574e82750a54102",
+    "tests/test_cg_frozen_invariants.h": "8f8a917abeeefbfbb534496ea935c4438851e031fd4a08a11c43ecf88db03fa3",
+    "tests/test_cg_contract_gate_registration.py": "a89d1dcb3d1f7332b08d1fda3a65ae9600feebcba3750e360e452a7cd4849df0",
+    "tests/test_minres_contract_gate_registration.py": "b2c25b913ebb579a6a7bc2387764abae094f347d36ba768ba1b925d308b2c476",
+    "tests/test_sprint232_compatibility.py": "7a15f41783c130f8d75662cb52b1e85ce3096e093f0c27db1c07ff06724cc5de",
+    "tests/test_ctest_discovery.py": "9889f50486cf7daea856acf3e18c118f17035a0575e51d341f4920f6f077083d",
+    "tests/test_validate_windows_powershell.py": "08e5968d84c3a95a5deff9b615d40d4bd30e2b25994c6221948333b4212251a6",
+    "scripts/check_ctest_discovery.py": "16e16ccd37cac8cf1e615b36bb57312e58b510555ec0f133f7294c79565af369",
+    "scripts/validate_windows_powershell.py": "51d2520a66fe6cb17b202d93f017d87f5b25475b818c98464482346e17ebd224",
+    "Makefile": "3ba2cff4e44d6023171cd1509ff42597182a4d0c80cb92469186dadde930ebae",
+    "CMakeLists.txt": "4ff665010df12ae8f324283112b9f1af63ec691005e8a9f7ffe65a882e674905",
+    ".github/workflows/ci.yml": "23082195f981e5a00fad1187d0d04bacdf5d25773614a74f5155a6b0c7a735e3",
+    ".github/workflows/macos-ci.yml": "91ea20b3d1d10dcda0ac0b3e3ab84917217d180bb10da9acfa9207d4321ec89d",
+    ".github/workflows/windows-ci.yml": "cce1856d5750ef6105d1f09c2ca1d8e2fa9af3a1aab74c24efaec44ffc7bd0a3",
+    "src/sparse_iterative.c": "6b872af8953b5106db5d7d1044059e4490132f3e494531f95b8c5b8c9cf3278c",
+    "src/sparse_cg_internal.c": "2571c0948c742655f33f388998c4cb6ae80a29b7b60de519663c934c8e8745a1",
+    "src/sparse_iterative_internal.h": "7e6380d54695613f6864fdad6421459de3cf291bfad6135fd8cbc0a9d4522675"
+  },
+  "fixture_manifest_sha256": "e80901c3ff6c03aeb1667537302305d10c4c7522b7bfc2abdfb49c303b405719",
+  "receipts": [
+    {
+      "path": "build/sprint232-day4-evidence/cg-owner-32.log",
+      "bytes": 4777,
+      "sha256": "e248068deb327aa8ab275652ddef775072ea7c9b23b85e8a2933f68afa045555"
+    },
+    {
+      "path": "build/sprint232-day4-evidence/cg-owner-64.log",
+      "bytes": 4777,
+      "sha256": "58cef6e7fe75b0cced68c08b4833b172d970b81f44a203737d313bef575b0834"
+    },
+    {
+      "path": "build/sprint232-day4-evidence/cg-registration.log",
+      "bytes": 38,
+      "sha256": "7dd074b28e0b30996001bde7f4fd4f138297e6eddda7ab6c332eb0ea53b2c531"
+    },
+    {
+      "path": "build/sprint232-day4-evidence/cmake-32.log",
+      "bytes": 69779,
+      "sha256": "cfeee44dcacd87fd2ee8a2db245c1e3c028e4e8f7ece2ab449026010bec01f36"
+    },
+    {
+      "path": "build/sprint232-day4-evidence/cmake-64.log",
+      "bytes": 70343,
+      "sha256": "8fe0245189214eb80c6aca352439d6f095a8397def08dbfea0fc5c5a5bc09a41"
+    },
+    {
+      "path": "build/sprint232-day4-evidence/compatibility-tests.log",
+      "bytes": 106,
+      "sha256": "3adb2238801266d5edcb24d91c4391f0caa7fc1cea0cce808654061bdb7d3e8e"
+    },
+    {
+      "path": "build/sprint232-day4-evidence/differential.log",
+      "bytes": 244,
+      "sha256": "4c0ba85da9e5a7aa05aac4df177a66b7200c8857f217deb7d3b1e0f446a30ba0"
+    },
+    {
+      "path": "build/sprint232-day4-evidence/discovery-32.log",
+      "bytes": 69,
+      "sha256": "e51ca24a6373edcea2a294711282668f6b5d41556c36ee17a3f4936e34acd0c4"
+    },
+    {
+      "path": "build/sprint232-day4-evidence/discovery-64.log",
+      "bytes": 69,
+      "sha256": "e51ca24a6373edcea2a294711282668f6b5d41556c36ee17a3f4936e34acd0c4"
+    },
+    {
+      "path": "build/sprint232-day4-evidence/discovery-tests.log",
+      "bytes": 104,
+      "sha256": "a25b5619af971eae96a8c9d37ebc69133b4c28e990455e210be0507206df182c"
+    },
+    {
+      "path": "build/sprint232-day4-evidence/focused-compile.log",
+      "bytes": 7979,
+      "sha256": "e90b1c543deb91d135166a741858efe20ed686d5838d8c158133828358a4cb1c"
+    },
+    {
+      "path": "build/sprint232-day4-evidence/focused-initial.log",
+      "bytes": 476,
+      "sha256": "209d8c4d80a06e82e70b9649d5351c11e2c66fec0b01ebfbcc8965fa9c3bf294"
+    },
+    {
+      "path": "build/sprint232-day4-evidence/format-final.log",
+      "bytes": 6194,
+      "sha256": "5af05a5dae7260855904a3cdbaf93db990387b7ba82c5478c0a898b7713b99f2"
+    },
+    {
+      "path": "build/sprint232-day4-evidence/format.log",
+      "bytes": 12354,
+      "sha256": "cf09777d68e5f82101f57253472cb0869e299ea040ef8178002e4f4a53e1bb41"
+    },
+    {
+      "path": "build/sprint232-day4-evidence/frozen-cases.json",
+      "bytes": 1618,
+      "sha256": "fadd53a4b3fcf76193a05ff2074c7b3699c85a0f8de8a37765c0b3edd36f555c"
+    },
+    {
+      "path": "build/sprint232-day4-evidence/frozen-cases.log",
+      "bytes": 48,
+      "sha256": "f894e7dbdd60c88aff92ecb37928a4d531c62ac2a655444b562b082e30563653"
+    },
+    {
+      "path": "build/sprint232-day4-evidence/full-build-discovery-32.log",
+      "bytes": 51956,
+      "sha256": "bab432c99f8fe05d02113a557707f6da70f08b2d1996ad81ebb5b4bbb9b381cb"
+    },
+    {
+      "path": "build/sprint232-day4-evidence/legacy-ownership.json",
+      "bytes": 23815,
+      "sha256": "3b165c54f141e0c8305288204d540034fd22f0cf45af41abb9e048f86a0388f4"
+    },
+    {
+      "path": "build/sprint232-day4-evidence/local-only.log",
+      "bytes": 1224,
+      "sha256": "1fef19156ed54caab1d5f788bd4c629f210495e87d2593a55a1ec4388e8a6f8c"
+    },
+    {
+      "path": "build/sprint232-day4-evidence/make64-final-cg.log",
+      "bytes": 8658,
+      "sha256": "006ce6a8b44dd9195528c94f966524b759e591ad80f2d2f454930df1d442d559"
+    },
+    {
+      "path": "build/sprint232-day4-evidence/make64-final.log",
+      "bytes": 29831,
+      "sha256": "160bb752a36cbba210e08759431e0edb8cb0dea7f529e9e91ba07d954c23d113"
+    },
+    {
+      "path": "build/sprint232-day4-evidence/make64.log",
+      "bytes": 29975,
+      "sha256": "70fd744b4e1136987f255fc99f67b1afdb466b40e8295e2593804b7b1eeaa783"
+    },
+    {
+      "path": "build/sprint232-day4-evidence/mechanical.log",
+      "bytes": 88,
+      "sha256": "45fdab647c23801a24650e21c05ec99fd1c0e17cdd5cb18c497beb7895ae6790"
+    },
+    {
+      "path": "build/sprint232-day4-evidence/minres-registration.log",
+      "bytes": 42,
+      "sha256": "efce9ab7010c9442b1b24a30c639b653f904bb6d6ec5d1b928070f4057de45e2"
+    },
+    {
+      "path": "build/sprint232-day4-evidence/mutations.log",
+      "bytes": 103,
+      "sha256": "eac3bf003597729f16fe3d325f7ca8c434ef2d11a17edac5d4d5889ef304066d"
+    },
+    {
+      "path": "build/sprint232-day4-evidence/policy-inputs.log",
+      "bytes": 106,
+      "sha256": "a454c9b7d00dffdc7180177fbe47a1a441c1cb414f2903fefb7bff9e0986ab1a"
+    },
+    {
+      "path": "build/sprint232-day4-evidence/policy.log",
+      "bytes": 149,
+      "sha256": "412c1798939021a31440de86b1b10504ccfd17540caee3e3856a17284574f176"
+    },
+    {
+      "path": "build/sprint232-day4-evidence/powershell.log",
+      "bytes": 1324,
+      "sha256": "42a8b0e05ac7ae62b093e803132a9f192b35d4f435664ea32ab63271b6084d4d"
+    },
+    {
+      "path": "build/sprint232-day4-evidence/quality.log",
+      "bytes": 301183,
+      "sha256": "f152e2ddef02de8952b872a99dbad9983ead5c5cc0adb29ca3c724d482c10a42"
+    },
+    {
+      "path": "build/sprint232-day4-evidence/reader.log",
+      "bytes": 119,
+      "sha256": "ae3bc3b82ce31e309dbe0935c3522a4bde80d80b981a9ac25e4e7f306aae5c20"
+    },
+    {
+      "path": "build/sprint232-day4-evidence/sanitize-32.log",
+      "bytes": 67344,
+      "sha256": "eac01a5fd94c8a8d5ebac94be372e145e38b464f3de83c6d263e923fa10cd52e"
+    },
+    {
+      "path": "build/sprint232-day4-evidence/sanitize-64.log",
+      "bytes": 67344,
+      "sha256": "548c5487c3e7b3353754a7b22e8714213aa096f8c5a7922a4f91f35e294bf0b2"
+    },
+    {
+      "path": "build/sprint232-day4-evidence/selected-workflow.log",
+      "bytes": 38,
+      "sha256": "8bd9fff5f442314b420d4cb3f932bf5909bfc01b310c00216c031e4bf067084e"
+    },
+    {
+      "path": "build/sprint232-day4-evidence/windows-guard.log",
+      "bytes": 27316,
+      "sha256": "ac99fbad6ebb523c951b1e8eeb973d4eb5f2b58339bbbb89d276939876ca71df"
+    }
+  ],
+  "limits": [
+    "Later whole-workflow inventory, normalizer extraction and hosted rollout remain pending",
+    "No new public numerical behavior, release acceptance, external evidence approval or performance claim",
+    "Earlier day receipts remain historical and are not overwritten"
+  ]
+}

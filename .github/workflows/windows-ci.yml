@@ -35,8 +35,6 @@ jobs:
     # `windows-latest` no longer guarantees that, so pin the runner to the
     # image that actually carries the reviewed MSVC/CMake surface.
     runs-on: windows-2022
-    env:
-      EXPECTED_WINDOWS_CTEST_COUNT: "69"
     steps:
       - uses: actions/checkout@v4
 
@@ -62,10 +60,15 @@ jobs:
           }
           $count = [int]($line.ToString().Split(':')[-1].Trim())
           Write-Host "Windows CTest registered tests: $count"
-          if ($count -ne [int]$env:EXPECTED_WINDOWS_CTEST_COUNT) {
-            throw "Expected $env:EXPECTED_WINDOWS_CTEST_COUNT Windows CTest tests, got $count."
+          python scripts/check_ctest_discovery.py --build-root build --configuration Release --require-built
+          if ($LASTEXITCODE -ne 0) {
+            throw "Windows CTest identity inventory or executable ownership differs."
           }
-          foreach ($name in @("test_idx_width", "test_idx_width_functional", "test_sparse_io", "test_csr", "test_chol_csc")) {
+          python scripts/check_ctest_discovery.py --build-root build --configuration Release --label cg_contract --require-built
+          if ($LASTEXITCODE -ne 0) {
+            throw "Sprint 232 portable CG aliases must resolve to built MSVC owners."
+          }
+          foreach ($name in @("test_cg_contract", "test_iterative", "test_idx_width", "test_idx_width_functional", "test_sparse_io", "test_csr", "test_chol_csc")) {
             if (-not ($ctestOutput | Select-String -Pattern ("\b" + [regex]::Escape($name) + "\b"))) {
               throw "Missing Sprint 231 portable route owner: $name"
             }
@@ -139,6 +142,10 @@ jobs:
           if ($actual -ne $env:EXPECTED_SOURCE_SHA) {
             throw "Expected exact head $env:EXPECTED_SOURCE_SHA, got $actual."
           }
+          python tests/test_cg_contract_gate_registration.py
+          if ($LASTEXITCODE -ne 0) { throw "CG registration guard failed." }
+          python tests/test_ctest_discovery.py
+          if ($LASTEXITCODE -ne 0) { throw "CTest discovery regression failed." }
         shell: pwsh
 
       - name: Configure and build focused MSVC CG contract owners
@@ -148,23 +155,13 @@ jobs:
             -DSPARSE_IDX_BITS=${{ matrix.index_bits }}
           cmake --build "build/cg-contract-${{ matrix.index_bits }}" `
             --config Release `
-            --target test_iterative test_block_solvers test_threads
+            --target test_cg_contract test_block_solvers test_threads
         shell: pwsh
 
       - name: Prove focused MSVC CG contract discovery
         run: |
-          $buildDir = "build/cg-contract-${{ matrix.index_bits }}"
-          $discovery = cmake -E chdir $buildDir ctest -C Release -N -L "^cg_contract$"
-          $discovery
-          foreach ($name in @("cg_contract_iterative", "cg_contract_block", "cg_contract_threads")) {
-            if (-not ($discovery | Select-String -SimpleMatch $name)) {
-              throw "Focused CG contract selector did not discover $name."
-            }
-          }
-          $line = $discovery | Select-String "Total Tests:"
-          if (-not $line -or [int]($line.ToString().Split(':')[-1].Trim()) -ne 3) {
-            throw "Expected exactly three focused CG contract tests."
-          }
+          python scripts/check_ctest_discovery.py --build-root "build/cg-contract-${{ matrix.index_bits }}" --label cg_contract --require-built --configuration Release
+          if ($LASTEXITCODE -ne 0) { throw "Focused discovery contract failed." }
         shell: pwsh
 
       - name: Execute focused MSVC CG contract with fixture diagnostics
@@ -210,18 +207,8 @@ jobs:
 
       - name: Prove focused MSVC MINRES contract discovery
         run: |
-          $buildDir = "build/minres-contract-${{ matrix.index_bits }}"
-          $discovery = cmake -E chdir $buildDir ctest -C Release -N -L "^minres_contract$"
-          $discovery
-          foreach ($name in @("minres_contract_core", "minres_contract_handles", "minres_contract_observability")) {
-            if (-not ($discovery | Select-String -SimpleMatch $name)) {
-              throw "Focused MINRES contract selector did not discover $name."
-            }
-          }
-          $line = $discovery | Select-String "Total Tests:"
-          if (-not $line -or [int]($line.ToString().Split(':')[-1].Trim()) -ne 3) {
-            throw "Expected exactly three focused MINRES contract tests."
-          }
+          python scripts/check_ctest_discovery.py --build-root "build/minres-contract-${{ matrix.index_bits }}" --label minres_contract --require-built --configuration Release
+          if ($LASTEXITCODE -ne 0) { throw "Focused discovery contract failed." }
         shell: pwsh
 
       - name: Execute focused MSVC MINRES contract with fixture diagnostics

@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -87,11 +88,15 @@ def assert_selected_tests_passed_in_order(output: str) -> None:
 
 
 def main() -> None:
-    build = run_command(["make", "build/test_ldlt_csc"])
-    require_success(build, "make build/test_ldlt_csc")
+    build_dir = Path(os.environ.get("BUILDDIR", "build"))
+    binary = build_dir / "test_ldlt_csc"
+    build_command = ["make", f"BUILDDIR={build_dir}", str(binary)]
+    build = run_command(build_command)
+    require_success(build, " ".join(build_command))
 
-    result = run_command(["./build/test_ldlt_csc"])
-    require_success(result, "./build/test_ldlt_csc")
+    executable = (REPO_ROOT / binary).resolve()
+    result = run_command([str(executable)])
+    require_success(result, str(executable))
     output = result.stdout + result.stderr
 
     assert_selected_tests_passed_in_order(output)

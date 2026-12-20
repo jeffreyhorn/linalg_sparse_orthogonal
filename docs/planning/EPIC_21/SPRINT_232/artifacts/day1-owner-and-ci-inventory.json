@@ -1,0 +1,3409 @@
+{
+  "purpose": "Day 1 source inventory, not the future enforced registry or Day 2 frozen compatibility contract",
+  "source_sha": "4a726b9d093982cf4e470f3507fe21ec1f2e74f7",
+  "branch": "sprint-232",
+  "source_state": "No tracked runtime/test/workflow changes; uncommitted Sprint 232 planning/inventory artifacts",
+  "source_files": [
+    {
+      "path": "src/sparse_iterative.c",
+      "lines": 1723,
+      "sha256": "38453b19cc2467bcd3efffb60be561e0b5b9b1643943cc32c111011a40cdaf90"
+    },
+    {
+      "path": "src/sparse_iterative_internal.h",
+      "lines": 137,
+      "sha256": "e1bf5c02204ebb2306c179c4b4e1caaafb90f145b8b2ddc772e4c6d3391bbc38"
+    },
+    {
+      "path": "src/sparse_iterative_workspace_internal.c",
+      "lines": 217,
+      "sha256": "fac1f69e364aa51fc94118d6ab2ee6952fab1631e85cb7c1940a3b17cc14abc6"
+    },
+    {
+      "path": "src/sparse_iterative_workspace_internal.h",
+      "lines": 76,
+      "sha256": "5a1e8fd070938af7f5098b0e3b85b18ff127de9e315b090b4d0e51825935fee2"
+    },
+    {
+      "path": "src/sparse_iterative_block.c",
+      "lines": 622,
+      "sha256": "ae3029aa02707a3b9697536eec0ea59adc625ef2976cc7098f8a3f4726a98ff5"
+    },
+    {
+      "path": "src/sparse_iterative_minres.c",
+      "lines": 392,
+      "sha256": "f77e079a145413972dfc1dad2f7dc102fec9479d5d5bd93965c348fe7ce17087"
+    },
+    {
+      "path": "include/sparse_iterative.h",
+      "lines": 976,
+      "sha256": "a701b1674ded1d8071a14fa393ba3d0369f3be620de61038271e3ea42ff1ae77"
+    },
+    {
+      "path": "include/sparse_types.h",
+      "lines": 346,
+      "sha256": "798254579f8b9f0c377a8530b7ce30150e4586678bd01cf66515e74014f068f2"
+    },
+    {
+      "path": "tests/test_iterative.c",
+      "lines": 3246,
+      "sha256": "4cef8fbcc6f676f8fbdcc72c8cd2d5521234a13b77e0a01a7945e9d06678a7e8"
+    },
+    {
+      "path": "tests/test_cg_contract_helpers.h",
+      "lines": 378,
+      "sha256": "ae040854749aa2923c142fe770c9275f36f9b10cd41a8f73f3b22c0f04103c8b"
+    },
+    {
+      "path": "tests/test_cg_scale_mf_helpers.h",
+      "lines": 778,
+      "sha256": "b283b9cd8593b1c3b74a3297e8511f285c690fddf157397b9574e82750a54102"
+    },
+    {
+      "path": "tests/test_iterative_handle_helpers.h",
+      "lines": 921,
+      "sha256": "a2470bf6b24faec7323497695d00fde004bf62a14df1a258149936f770a9f9bd"
+    },
+    {
+      "path": "tests/test_cg_contract_gate_registration.py",
+      "lines": 99,
+      "sha256": "d2ab1b5cf38b25596a1e653f6521d4aa7702fd5b4691798b54170114486ae468"
+    },
+    {
+      "path": "scripts/normalize_report_index.py",
+      "lines": 2237,
+      "sha256": "234c7f06e8760543f0c31fcc55b934c862760e15dc28dbdab3a8b20ae2a74905"
+    },
+    {
+      "path": "Makefile",
+      "lines": 1288,
+      "sha256": "795f6019c70c049b45ca9a81e9afc5729366965480a738bca4f699442bbfa3c0"
+    },
+    {
+      "path": "CMakeLists.txt",
+      "lines": 568,
+      "sha256": "2ad0f8b4d097a946392d6f08bc1266e8817f62031b9585b942563ccd64551bab"
+    },
+    {
+      "path": "requirements-api-docs.txt",
+      "lines": 1,
+      "sha256": "0969da99a0bc2a1b71ed50584560f4588a37567ac63af3ddbaf3c4617ca5621a"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "lines": 737,
+      "sha256": "0da091e9070139877ce4a8c6ecdc4a7fdf1d00bef4380547fe8253ac09b7c07b"
+    },
+    {
+      "path": ".github/workflows/macos-ci.yml",
+      "lines": 548,
+      "sha256": "61d985225e47a2645dbb7a0edf10c26c050c1f00550efed14ee4f8e79cf40c58"
+    },
+    {
+      "path": ".github/workflows/sprint225-baseline.yml",
+      "lines": 35,
+      "sha256": "504a38eabca1b4263c18e5b3c87ca3fdfa74c05148b0690c51125ba45d34ede0"
+    },
+    {
+      "path": ".github/workflows/sprint225-timing.yml",
+      "lines": 87,
+      "sha256": "6696c07c186d7469d9c29634f94f61a65aef18d2eadc1234dd942b1553fbb73f"
+    },
+    {
+      "path": ".github/workflows/windows-ci.yml",
+      "lines": 614,
+      "sha256": "534918d6d3d0c323121da0385b2ecbcf3105fc158c78a430dee57c6a2500dcda"
+    },
+    {
+      "path": "scripts/check_bench_canonical_freshness.py",
+      "lines": 557,
+      "sha256": "7205b538eebc5daf6d35de7504347df69d308a94fcc098bbebcb362943fa7d64"
+    },
+    {
+      "path": "tests/corpus/manifests/report_families.tsv",
+      "lines": 24,
+      "sha256": "dbcce47a281a4b09b090c1952e5e4505d4c9b9e2a5ad26e9817b4d738976955c"
+    },
+    {
+      "path": "tests/corpus/manifests/selected_report_targets.tsv",
+      "lines": 9,
+      "sha256": "8a4852f2927c76ffd89ec363891309f653b924853928d8a987851202d8b44998"
+    },
+    {
+      "path": "tests/test_api_docs_local_only_guard.py",
+      "lines": 4319,
+      "sha256": "22bfaa88c4949469f4095b157abd6f6c715e096129fe295f5a97e2406d68bbc9"
+    },
+    {
+      "path": "tests/test_api_docs_workflow_differential.py",
+      "lines": 132,
+      "sha256": "de66b4c9f7f1f7cdcd3cdac71e1bef97d87c644c0d453be67aff7fe345a7b14c"
+    },
+    {
+      "path": "tests/test_api_docs_workflow_mutations.py",
+      "lines": 166,
+      "sha256": "526fe4e4896a5d5a55257c66b435d65329e4686f9001a85d2eddd2923f61fcbf"
+    },
+    {
+      "path": "tests/test_api_docs_workflow_policy.py",
+      "lines": 694,
+      "sha256": "85132da0caef52820f9afba9214b585b9c150bc01833c2e434bcc3677b6961c9"
+    },
+    {
+      "path": "tests/test_api_docs_workflow_policy_inputs.py",
+      "lines": 181,
+      "sha256": "fbd25ce89eb5e063e7c43f3b29b410206c7e4f254ee1c58e5e4fbb06d70d2609"
+    },
+    {
+      "path": "tests/test_api_docs_workflow_reader.py",
+      "lines": 421,
+      "sha256": "68f1d97367213237c709109f6595f7c5d7f280c77c6e85ae34f9465e24fbfcee"
+    },
+    {
+      "path": "tests/test_bench_canonical_freshness.py",
+      "lines": 788,
+      "sha256": "86b2c73237f95fef61019ca12772f78b971f001b863a8e64493ea2c277a618b0"
+    },
+    {
+      "path": "tests/test_idx_route_gate_registration.py",
+      "lines": 86,
+      "sha256": "2817687b364e7b081e7d1f4987b485c1b28404efb74cb7ccabc485dc8a8c24ed"
+    },
+    {
+      "path": "tests/test_installed_idx_route_harness.py",
+      "lines": 134,
+      "sha256": "b79d994f9e5d6571489c0109ca5d83c0ddc809a66852450adb551cd5b8627b38"
+    },
+    {
+      "path": "tests/test_minres_contract_gate_registration.py",
+      "lines": 115,
+      "sha256": "0970bd1c145868a1be297b17d92c3d1d3cf630384a9118ce640027591a567bd4"
+    },
+    {
+      "path": "tests/test_normalize_report_index.py",
+      "lines": 3629,
+      "sha256": "2ebd11f724e3a8baa42094416cb0ff86e8cb4757dadabb185ab84f911b2e0b43"
+    },
+    {
+      "path": "tests/test_selected_comparison_workflow.py",
+      "lines": 1414,
+      "sha256": "0c5e989cf7efc5a688d5ce1d6f59bd4247367df988a6beaadb5e8bc2571e0166"
+    },
+    {
+      "path": "tests/test_validate_external_baseline_evidence.py",
+      "lines": 1674,
+      "sha256": "fbdb85b28a2cb4f9f54e449d3d5ac1f1570cb6e788ca22fb713b29f605e9990f"
+    },
+    {
+      "path": "tests/test_validate_windows_powershell.py",
+      "lines": 1142,
+      "sha256": "68853f96530a7579549ebc16245f838d8a8dcd25fb0cb020d2946050b149f8cf"
+    },
+    {
+      "path": "tests/test_windows_idx_route_harness.py",
+      "lines": 147,
+      "sha256": "9dc89e64efe289982be5edec166f942d34ba1be51c673a3543c56c02937429fa"
+    }
+  ],
+  "normalizer_functions": [
+    {
+      "name": "ReportIndexError",
+      "line": 160,
+      "end_line": 161,
+      "calls_in_same_module": []
+    },
+    {
+      "name": "read_tsv",
+      "line": 164,
+      "end_line": 176,
+      "calls_in_same_module": [
+        "ReportIndexError"
+      ]
+    },
+    {
+      "name": "split_manifest_values",
+      "line": 179,
+      "end_line": 182,
+      "calls_in_same_module": []
+    },
+    {
+      "name": "expected_int",
+      "line": 185,
+      "end_line": 200,
+      "calls_in_same_module": [
+        "ReportIndexError"
+      ]
+    },
+    {
+      "name": "selected_report_targets",
+      "line": 203,
+      "end_line": 204,
+      "calls_in_same_module": [
+        "read_tsv"
+      ]
+    },
+    {
+      "name": "selected_targets_by_family",
+      "line": 207,
+      "end_line": 210,
+      "calls_in_same_module": []
+    },
+    {
+      "name": "selected_oracle_contract",
+      "line": 213,
+      "end_line": 225,
+      "calls_in_same_module": [
+        "ReportIndexError",
+        "selected_targets_by_family"
+      ]
+    },
+    {
+      "name": "selected_comparison_contracts",
+      "line": 228,
+      "end_line": 255,
+      "calls_in_same_module": [
+        "ReportIndexError",
+        "selected_targets_by_family"
+      ]
+    },
+    {
+      "name": "selected_oracle_expected_rows",
+      "line": 258,
+      "end_line": 259,
+      "calls_in_same_module": [
+        "expected_int",
+        "selected_oracle_contract"
+      ]
+    },
+    {
+      "name": "selected_oracle_fixture_keys",
+      "line": 262,
+      "end_line": 263,
+      "calls_in_same_module": [
+        "selected_oracle_contract",
+        "split_manifest_values"
+      ]
+    },
+    {
+      "name": "selected_comparison_row_ids",
+      "line": 266,
+      "end_line": 272,
+      "calls_in_same_module": [
+        "selected_comparison_contracts",
+        "split_manifest_values"
+      ]
+    },
+    {
+      "name": "selected_comparison_expected_rows",
+      "line": 275,
+      "end_line": 281,
+      "calls_in_same_module": [
+        "expected_int",
+        "selected_comparison_contracts"
+      ]
+    },
+    {
+      "name": "selected_comparison_artifacts",
+      "line": 284,
+      "end_line": 290,
+      "calls_in_same_module": [
+        "selected_comparison_contracts"
+      ]
+    },
+    {
+      "name": "selected_comparison_subfamilies",
+      "line": 293,
+      "end_line": 299,
+      "calls_in_same_module": [
+        "selected_comparison_contracts"
+      ]
+    },
+    {
+      "name": "selected_comparison_artifact_diagnostic",
+      "line": 302,
+      "end_line": 305,
+      "calls_in_same_module": [
+        "selected_comparison_artifacts"
+      ]
+    },
+    {
+      "name": "selected_comparison_required_file_diagnostics",
+      "line": 308,
+      "end_line": 359,
+      "calls_in_same_module": [
+        "selected_comparison_artifact_diagnostic",
+        "selected_comparison_contracts",
+        "selected_comparison_remediation",
+        "split_manifest_values"
+      ]
+    },
+    {
+      "name": "selected_comparison_remediation",
+      "line": 362,
+      "end_line": 369,
+      "calls_in_same_module": []
+    },
+    {
+      "name": "write_tsv",
+      "line": 372,
+      "end_line": 383,
+      "calls_in_same_module": []
+    },
+    {
+      "name": "run_text",
+      "line": 386,
+      "end_line": 392,
+      "calls_in_same_module": []
+    },
+    {
+      "name": "source_commit",
+      "line": 395,
+      "end_line": 396,
+      "calls_in_same_module": [
+        "run_text"
+      ]
+    },
+    {
+      "name": "source_branch",
+      "line": 399,
+      "end_line": 401,
+      "calls_in_same_module": [
+        "run_text"
+      ]
+    },
+    {
+      "name": "slug",
+      "line": 404,
+      "end_line": 407,
+      "calls_in_same_module": []
+    },
+    {
+      "name": "is_generated_artifact_pattern",
+      "line": 410,
+      "end_line": 411,
+      "calls_in_same_module": []
+    },
+    {
+      "name": "pattern_to_paths",
+      "line": 414,
+      "end_line": 441,
+      "calls_in_same_module": []
+    },
+    {
+      "name": "display_path",
+      "line": 444,
+      "end_line": 448,
+      "calls_in_same_module": []
+    },
+    {
+      "name": "read_manifest",
+      "line": 451,
+      "end_line": 460,
+      "calls_in_same_module": []
+    },
+    {
+      "name": "configuration_value",
+      "line": 463,
+      "end_line": 468,
+      "calls_in_same_module": []
+    },
+    {
+      "name": "configuration_field",
+      "line": 471,
+      "end_line": 473,
+      "calls_in_same_module": []
+    },
+    {
+      "name": "configuration_fields",
+      "line": 476,
+      "end_line": 477,
+      "calls_in_same_module": [
+        "configuration_field"
+      ]
+    },
+    {
+      "name": "base_row",
+      "line": 480,
+      "end_line": 505,
+      "calls_in_same_module": []
+    },
+    {
+      "name": "row_with_overrides",
+      "line": 508,
+      "end_line": 513,
+      "calls_in_same_module": [
+        "base_row"
+      ]
+    },
+    {
+      "name": "contract_row",
+      "line": 516,
+      "end_line": 531,
+      "calls_in_same_module": [
+        "base_row",
+        "slug"
+      ]
+    },
+    {
+      "name": "corpus_fixture_rows",
+      "line": 534,
+      "end_line": 565,
+      "calls_in_same_module": [
+        "display_path",
+        "read_tsv",
+        "row_with_overrides",
+        "slug"
+      ]
+    },
+    {
+      "name": "corpus_generator_rows",
+      "line": 568,
+      "end_line": 595,
+      "calls_in_same_module": [
+        "display_path",
+        "read_tsv",
+        "row_with_overrides",
+        "slug"
+      ]
+    },
+    {
+      "name": "corpus_optional_rows",
+      "line": 598,
+      "end_line": 631,
+      "calls_in_same_module": [
+        "display_path",
+        "read_tsv",
+        "row_with_overrides",
+        "slug"
+      ]
+    },
+    {
+      "name": "corpus_expected_rows",
+      "line": 634,
+      "end_line": 665,
+      "calls_in_same_module": [
+        "display_path",
+        "read_tsv",
+        "row_with_overrides",
+        "slug"
+      ]
+    },
+    {
+      "name": "oracle_generated_rows",
+      "line": 668,
+      "end_line": 720,
+      "calls_in_same_module": [
+        "display_path",
+        "pattern_to_paths",
+        "read_tsv",
+        "row_with_overrides",
+        "slug"
+      ]
+    },
+    {
+      "name": "comparison_artifact_path_matches",
+      "line": 723,
+      "end_line": 731,
+      "calls_in_same_module": []
+    },
+    {
+      "name": "validate_selected_hosted_metadata",
+      "line": 734,
+      "end_line": 969,
+      "calls_in_same_module": [
+        "ReportIndexError",
+        "configuration_value",
+        "read_tsv"
+      ]
+    },
+    {
+      "name": "comparison_generated_rows",
+      "line": 972,
+      "end_line": 1058,
+      "calls_in_same_module": [
+        "ReportIndexError",
+        "comparison_artifact_path_matches",
+        "display_path",
+        "pattern_to_paths",
+        "read_tsv",
+        "row_with_overrides",
+        "validate_selected_hosted_metadata"
+      ]
+    },
+    {
+      "name": "benchmark_generated_rows",
+      "line": 1061,
+      "end_line": 1124,
+      "calls_in_same_module": [
+        "configuration_fields",
+        "display_path",
+        "pattern_to_paths",
+        "read_manifest",
+        "read_tsv",
+        "row_with_overrides",
+        "slug"
+      ]
+    },
+    {
+      "name": "sentinel_generated_rows",
+      "line": 1127,
+      "end_line": 1211,
+      "calls_in_same_module": [
+        "configuration_fields",
+        "display_path",
+        "pattern_to_paths",
+        "read_manifest",
+        "read_tsv",
+        "row_with_overrides",
+        "slug"
+      ]
+    },
+    {
+      "name": "guardrail_generated_rows",
+      "line": 1214,
+      "end_line": 1260,
+      "calls_in_same_module": [
+        "display_path",
+        "pattern_to_paths",
+        "read_manifest",
+        "read_tsv",
+        "row_with_overrides",
+        "slug"
+      ]
+    },
+    {
+      "name": "coverage_generated_rows",
+      "line": 1263,
+      "end_line": 1293,
+      "calls_in_same_module": [
+        "display_path",
+        "pattern_to_paths",
+        "row_with_overrides",
+        "slug"
+      ]
+    },
+    {
+      "name": "deadcode_generated_rows",
+      "line": 1296,
+      "end_line": 1341,
+      "calls_in_same_module": [
+        "display_path",
+        "pattern_to_paths",
+        "read_tsv",
+        "row_with_overrides",
+        "slug"
+      ]
+    },
+    {
+      "name": "package_proof_owner_rows",
+      "line": 1344,
+      "end_line": 1414,
+      "calls_in_same_module": [
+        "row_with_overrides",
+        "slug"
+      ]
+    },
+    {
+      "name": "generated_artifact_row",
+      "line": 1417,
+      "end_line": 1441,
+      "calls_in_same_module": [
+        "base_row",
+        "display_path",
+        "slug"
+      ]
+    },
+    {
+      "name": "not_generated_row",
+      "line": 1444,
+      "end_line": 1480,
+      "calls_in_same_module": [
+        "base_row",
+        "slug"
+      ]
+    },
+    {
+      "name": "selected_contracts",
+      "line": 1483,
+      "end_line": 1491,
+      "calls_in_same_module": []
+    },
+    {
+      "name": "emit_rows",
+      "line": 1494,
+      "end_line": 1604,
+      "calls_in_same_module": [
+        "benchmark_generated_rows",
+        "comparison_generated_rows",
+        "contract_row",
+        "corpus_expected_rows",
+        "corpus_fixture_rows",
+        "corpus_generator_rows",
+        "corpus_optional_rows",
+        "coverage_generated_rows",
+        "deadcode_generated_rows",
+        "generated_artifact_row",
+        "guardrail_generated_rows",
+        "is_generated_artifact_pattern",
+        "not_generated_row",
+        "oracle_generated_rows",
+        "package_proof_owner_rows",
+        "pattern_to_paths",
+        "sentinel_generated_rows",
+        "sort_rows"
+      ]
+    },
+    {
+      "name": "sort_rows",
+      "line": 1607,
+      "end_line": 1619,
+      "calls_in_same_module": []
+    },
+    {
+      "name": "validate_unique_row_ids",
+      "line": 1622,
+      "end_line": 1628,
+      "calls_in_same_module": [
+        "ReportIndexError"
+      ]
+    },
+    {
+      "name": "freshness_policy",
+      "line": 1631,
+      "end_line": 1649,
+      "calls_in_same_module": [
+        "configuration_value"
+      ]
+    },
+    {
+      "name": "is_required_family",
+      "line": 1652,
+      "end_line": 1653,
+      "calls_in_same_module": []
+    },
+    {
+      "name": "oracle_artifact_detail",
+      "line": 1656,
+      "end_line": 1658,
+      "calls_in_same_module": [
+        "display_path"
+      ]
+    },
+    {
+      "name": "oracle_manifest_detail",
+      "line": 1661,
+      "end_line": 1663,
+      "calls_in_same_module": [
+        "display_path"
+      ]
+    },
+    {
+      "name": "stale_source_commit_reason",
+      "line": 1666,
+      "end_line": 1685,
+      "calls_in_same_module": [
+        "selected_comparison_remediation"
+      ]
+    },
+    {
+      "name": "selected_oracle_policy_enabled",
+      "line": 1688,
+      "end_line": 1691,
+      "calls_in_same_module": []
+    },
+    {
+      "name": "selected_oracle_generated_rows",
+      "line": 1694,
+      "end_line": 1701,
+      "calls_in_same_module": []
+    },
+    {
+      "name": "selected_oracle_policy_diagnostics",
+      "line": 1704,
+      "end_line": 1770,
+      "calls_in_same_module": [
+        "configuration_value",
+        "oracle_artifact_detail",
+        "oracle_manifest_detail",
+        "selected_oracle_contract",
+        "selected_oracle_expected_rows",
+        "selected_oracle_fixture_keys",
+        "selected_oracle_generated_rows",
+        "selected_oracle_policy_enabled"
+      ]
+    },
+    {
+      "name": "selected_comparison_policy_enabled",
+      "line": 1773,
+      "end_line": 1776,
+      "calls_in_same_module": []
+    },
+    {
+      "name": "selected_comparison_generated_rows",
+      "line": 1779,
+      "end_line": 1795,
+      "calls_in_same_module": [
+        "comparison_artifact_path_matches"
+      ]
+    },
+    {
+      "name": "selected_comparison_policy_diagnostics",
+      "line": 1798,
+      "end_line": 1897,
+      "calls_in_same_module": [
+        "selected_comparison_artifact_diagnostic",
+        "selected_comparison_artifacts",
+        "selected_comparison_contracts",
+        "selected_comparison_expected_rows",
+        "selected_comparison_generated_rows",
+        "selected_comparison_policy_enabled",
+        "selected_comparison_remediation",
+        "selected_comparison_required_file_diagnostics",
+        "selected_comparison_row_ids",
+        "selected_comparison_subfamilies"
+      ]
+    },
+    {
+      "name": "is_selected_required_generated_row",
+      "line": 1900,
+      "end_line": 1918,
+      "calls_in_same_module": [
+        "selected_comparison_policy_enabled",
+        "selected_oracle_policy_enabled"
+      ]
+    },
+    {
+      "name": "freshness_severity",
+      "line": 1921,
+      "end_line": 2021,
+      "calls_in_same_module": [
+        "configuration_value",
+        "freshness_policy",
+        "is_required_family",
+        "selected_comparison_artifact_diagnostic",
+        "selected_comparison_policy_enabled",
+        "selected_comparison_remediation",
+        "selected_oracle_policy_enabled",
+        "stale_source_commit_reason"
+      ]
+    },
+    {
+      "name": "evaluate_freshness_state",
+      "line": 2024,
+      "end_line": 2033,
+      "calls_in_same_module": [
+        "freshness_policy"
+      ]
+    },
+    {
+      "name": "freshness_diagnostics",
+      "line": 2036,
+      "end_line": 2102,
+      "calls_in_same_module": [
+        "evaluate_freshness_state",
+        "freshness_severity",
+        "is_selected_required_generated_row",
+        "selected_comparison_policy_diagnostics",
+        "selected_comparison_subfamilies",
+        "selected_oracle_policy_diagnostics"
+      ]
+    },
+    {
+      "name": "main",
+      "line": 2105,
+      "end_line": 2229,
+      "calls_in_same_module": [
+        "ReportIndexError",
+        "emit_rows",
+        "freshness_diagnostics",
+        "read_tsv",
+        "selected_comparison_subfamilies",
+        "selected_contracts",
+        "selected_report_targets",
+        "source_branch",
+        "source_commit",
+        "validate_unique_row_ids",
+        "write_tsv"
+      ]
+    }
+  ],
+  "normalizer_import_consumers": [
+    {
+      "path": "scripts/check_bench_canonical_freshness.py",
+      "line": 18,
+      "imports": [
+        "ReportIndexError",
+        "selected_report_targets",
+        "split_manifest_values"
+      ]
+    },
+    {
+      "path": "tests/test_bench_canonical_freshness.py",
+      "line": 19,
+      "imports": [
+        "expected_int",
+        "selected_report_targets",
+        "split_manifest_values"
+      ]
+    },
+    {
+      "path": "tests/test_normalize_report_index.py",
+      "line": 22,
+      "module_alias": "normalize_index"
+    },
+    {
+      "path": "tests/test_selected_comparison_workflow.py",
+      "line": 14,
+      "imports": [
+        "expected_int",
+        "selected_report_targets",
+        "split_manifest_values"
+      ]
+    }
+  ],
+  "c_test_owners": [
+    {
+      "owner": "tests/test_iterative.c",
+      "cases": [
+        "test_s217_cg_tiny_rhs_not_false_success",
+        "test_s217_gmres_tiny_rhs_not_false_success",
+        "test_s217_gmres_nonfinite_rhs",
+        "test_s217_cg_nonfinite_computed_residual",
+        "test_s217_cg_nonfinite_initial_guess_precedes_zero_rhs",
+        "test_s217_gmres_nonfinite_computed_residual",
+        "test_s217_nonfinite_preconditioned_norms",
+        "test_s217_cg_initial_convergence_skips_recurrence",
+        "test_s217_cg_mf_initial_convergence_skips_recurrence",
+        "test_s217_cg_postupdate_convergence_skips_recurrence",
+        "test_s217_cg_mf_postupdate_convergence_skips_recurrence",
+        "test_s217_matrix_free_entry_validation",
+        "test_cg_assembled_contract_oracle",
+        "test_cg_assembled_contract_oracle_rejects_mutations",
+        "test_cg_day4_extreme_scale_initial_and_budget_ordering",
+        "test_cg_day4_postupdate_and_subnormal_ordering",
+        "test_cg_day4_postupdate_metric_failure_retains_completed_step",
+        "test_cg_day4_preconditioner_classification_probe",
+        "test_cg_day5_shared_option_validation",
+        "test_cg_day6_assembled_initial_recurrence_classification",
+        "test_cg_day6_assembled_completed_step_terminals",
+        "test_cg_day7_mf_initial_recurrence_classification",
+        "test_cg_day7_mf_completed_step_terminals",
+        "test_cg_day7_mf_callback_error_propagation",
+        "test_cg_day7_assembled_mf_differential",
+        "test_cg_2x2_spd",
+        "test_cg_3x3_tridiag",
+        "test_cg_identity",
+        "test_cg_zero_rhs",
+        "test_cg_default_opts",
+        "test_cg_laplacian_2d",
+        "test_cg_initial_guess",
+        "test_cg_1x1",
+        "test_cg_diagonal",
+        "test_cg_large_tridiag",
+        "test_cg_max_iter_exceeded",
+        "test_cg_exact_initial_guess",
+        "test_cg_diagonal_preconditioner",
+        "test_cg_precond_laplacian",
+        "test_cg_nos4",
+        "test_cg_bcsstk04",
+        "test_cg_suitesparse_initial_guess",
+        "test_cg_tight_tolerance",
+        "test_cg_loose_tolerance",
+        "test_cg_residual_accuracy",
+        "test_cg_nonsymmetric_behavior",
+        "test_cg_indefinite_behavior",
+        "test_cg_vs_cholesky_tridiag",
+        "test_cg_vs_cholesky_nos4",
+        "test_cg_vs_cholesky_bcsstk04",
+        "test_cg_verbose_mode",
+        "test_cg_null_inputs",
+        "test_cg_nonsquare",
+        "test_gmres_null_inputs",
+        "test_gmres_nonsquare",
+        "test_gmres_on_spd",
+        "test_cg_result_struct",
+        "test_cg_null_result",
+        "test_gmres_2x2_nonsymmetric",
+        "test_gmres_3x3_nonsymmetric",
+        "test_gmres_identity",
+        "test_gmres_zero_rhs",
+        "test_gmres_4x4_unsymmetric",
+        "test_gmres_1x1",
+        "test_gmres_default_opts",
+        "test_gmres_large_unsymmetric",
+        "test_gmres_exact_initial_guess",
+        "test_gmres_max_iter_exceeded",
+        "test_gmres_arnoldi_correctness",
+        "test_gmres_restart_comparison",
+        "test_gmres_unrestarted",
+        "test_gmres_lucky_breakdown",
+        "test_gmres_small_krylov",
+        "test_gmres_diagonal_preconditioner",
+        "test_gmres_precond_large",
+        "test_gmres_verbose_mode",
+        "test_gmres_restart_1",
+        "test_gmres_initial_guess",
+        "test_gmres_west0067",
+        "test_gmres_steam1",
+        "test_gmres_orsirr_1",
+        "test_gmres_restart_comparison_suitesparse",
+        "test_gmres_restart_comparison_steam1",
+        "test_gmres_vs_lu_west0067",
+        "test_gmres_vs_lu_steam1",
+        "test_gmres_vs_cg_nos4",
+        "test_gmres_right_precond_diag",
+        "test_gmres_right_precond_ilu_nos4",
+        "test_gmres_right_precond_default",
+        "test_gmres_right_vs_left_residual",
+        "test_not_converged_strerror",
+        "test_cg_public_handle_validation_reuse_and_on_demand",
+        "test_gmres_public_handle_prepare_reuse_and_growth",
+        "test_minres_public_handle_prepare_reuse_and_growth",
+        "test_iter_handle_owner_allocation_failure_leaves_handle_empty",
+        "test_cg_handle_workspace_allocation_failure_recovers",
+        "test_cg_day9_prepare_capacity_growth_and_failure_recovery",
+        "test_cg_day9_reuse_after_all_terminal_classes",
+        "test_cg_day9_underprepared_growth_and_dimension_alternation",
+        "test_cg_day10_one_shot_allocation_boundaries_retry_cleanly",
+        "test_cg_day10_reentrant_callback_and_context_isolation",
+        "test_iter_handle_invalid_prepare_calls_do_not_publish_state",
+        "test_gmres_handle_growth_allocation_failure_preserves_existing_workspace",
+        "test_minres_handle_growth_allocation_failure_preserves_existing_workspace",
+        "test_minres_day9_prepare_capacity_growth_and_failure_recovery",
+        "test_minres_day9_underprepared_growth_and_dimension_alternation",
+        "test_minres_empty_handle_preflight_skips_owner_allocation",
+        "test_cg_mf_basic",
+        "test_cg_mf_diagonal",
+        "test_iterative_public_scalar_alias",
+        "test_cg_mf_null",
+        "test_cg_mf_nos4",
+        "test_gmres_mf_basic",
+        "test_gmres_mf_right_precond",
+        "test_gmres_mf_unsymmetric",
+        "test_gmres_mf_null",
+        "test_gmres_mf_zero_dim",
+        "test_gmres_mf_error_propagation"
+      ],
+      "cg_named_cases": [
+        "test_s217_cg_tiny_rhs_not_false_success",
+        "test_s217_cg_nonfinite_computed_residual",
+        "test_s217_cg_nonfinite_initial_guess_precedes_zero_rhs",
+        "test_s217_cg_initial_convergence_skips_recurrence",
+        "test_s217_cg_mf_initial_convergence_skips_recurrence",
+        "test_s217_cg_postupdate_convergence_skips_recurrence",
+        "test_s217_cg_mf_postupdate_convergence_skips_recurrence",
+        "test_cg_assembled_contract_oracle",
+        "test_cg_assembled_contract_oracle_rejects_mutations",
+        "test_cg_day4_extreme_scale_initial_and_budget_ordering",
+        "test_cg_day4_postupdate_and_subnormal_ordering",
+        "test_cg_day4_postupdate_metric_failure_retains_completed_step",
+        "test_cg_day4_preconditioner_classification_probe",
+        "test_cg_day5_shared_option_validation",
+        "test_cg_day6_assembled_initial_recurrence_classification",
+        "test_cg_day6_assembled_completed_step_terminals",
+        "test_cg_day7_mf_initial_recurrence_classification",
+        "test_cg_day7_mf_completed_step_terminals",
+        "test_cg_day7_mf_callback_error_propagation",
+        "test_cg_day7_assembled_mf_differential",
+        "test_cg_2x2_spd",
+        "test_cg_3x3_tridiag",
+        "test_cg_identity",
+        "test_cg_zero_rhs",
+        "test_cg_default_opts",
+        "test_cg_laplacian_2d",
+        "test_cg_initial_guess",
+        "test_cg_1x1",
+        "test_cg_diagonal",
+        "test_cg_large_tridiag",
+        "test_cg_max_iter_exceeded",
+        "test_cg_exact_initial_guess",
+        "test_cg_diagonal_preconditioner",
+        "test_cg_precond_laplacian",
+        "test_cg_nos4",
+        "test_cg_bcsstk04",
+        "test_cg_suitesparse_initial_guess",
+        "test_cg_tight_tolerance",
+        "test_cg_loose_tolerance",
+        "test_cg_residual_accuracy",
+        "test_cg_nonsymmetric_behavior",
+        "test_cg_indefinite_behavior",
+        "test_cg_vs_cholesky_tridiag",
+        "test_cg_vs_cholesky_nos4",
+        "test_cg_vs_cholesky_bcsstk04",
+        "test_cg_verbose_mode",
+        "test_cg_null_inputs",
+        "test_cg_nonsquare",
+        "test_cg_result_struct",
+        "test_cg_null_result",
+        "test_gmres_vs_cg_nos4",
+        "test_cg_public_handle_validation_reuse_and_on_demand",
+        "test_cg_handle_workspace_allocation_failure_recovers",
+        "test_cg_day9_prepare_capacity_growth_and_failure_recovery",
+        "test_cg_day9_reuse_after_all_terminal_classes",
+        "test_cg_day9_underprepared_growth_and_dimension_alternation",
+        "test_cg_day10_one_shot_allocation_boundaries_retry_cleanly",
+        "test_cg_day10_reentrant_callback_and_context_isolation",
+        "test_cg_mf_basic",
+        "test_cg_mf_diagonal",
+        "test_cg_mf_null",
+        "test_cg_mf_nos4"
+      ],
+      "shared_or_other_cases": [
+        "test_s217_gmres_tiny_rhs_not_false_success",
+        "test_s217_gmres_nonfinite_rhs",
+        "test_s217_gmres_nonfinite_computed_residual",
+        "test_s217_nonfinite_preconditioned_norms",
+        "test_s217_matrix_free_entry_validation",
+        "test_gmres_null_inputs",
+        "test_gmres_nonsquare",
+        "test_gmres_on_spd",
+        "test_gmres_2x2_nonsymmetric",
+        "test_gmres_3x3_nonsymmetric",
+        "test_gmres_identity",
+        "test_gmres_zero_rhs",
+        "test_gmres_4x4_unsymmetric",
+        "test_gmres_1x1",
+        "test_gmres_default_opts",
+        "test_gmres_large_unsymmetric",
+        "test_gmres_exact_initial_guess",
+        "test_gmres_max_iter_exceeded",
+        "test_gmres_arnoldi_correctness",
+        "test_gmres_restart_comparison",
+        "test_gmres_unrestarted",
+        "test_gmres_lucky_breakdown",
+        "test_gmres_small_krylov",
+        "test_gmres_diagonal_preconditioner",
+        "test_gmres_precond_large",
+        "test_gmres_verbose_mode",
+        "test_gmres_restart_1",
+        "test_gmres_initial_guess",
+        "test_gmres_west0067",
+        "test_gmres_steam1",
+        "test_gmres_orsirr_1",
+        "test_gmres_restart_comparison_suitesparse",
+        "test_gmres_restart_comparison_steam1",
+        "test_gmres_vs_lu_west0067",
+        "test_gmres_vs_lu_steam1",
+        "test_gmres_right_precond_diag",
+        "test_gmres_right_precond_ilu_nos4",
+        "test_gmres_right_precond_default",
+        "test_gmres_right_vs_left_residual",
+        "test_not_converged_strerror",
+        "test_gmres_public_handle_prepare_reuse_and_growth",
+        "test_minres_public_handle_prepare_reuse_and_growth",
+        "test_iter_handle_owner_allocation_failure_leaves_handle_empty",
+        "test_iter_handle_invalid_prepare_calls_do_not_publish_state",
+        "test_gmres_handle_growth_allocation_failure_preserves_existing_workspace",
+        "test_minres_handle_growth_allocation_failure_preserves_existing_workspace",
+        "test_minres_day9_prepare_capacity_growth_and_failure_recovery",
+        "test_minres_day9_underprepared_growth_and_dimension_alternation",
+        "test_minres_empty_handle_preflight_skips_owner_allocation",
+        "test_iterative_public_scalar_alias",
+        "test_gmres_mf_basic",
+        "test_gmres_mf_right_precond",
+        "test_gmres_mf_unsymmetric",
+        "test_gmres_mf_null",
+        "test_gmres_mf_zero_dim",
+        "test_gmres_mf_error_propagation"
+      ],
+      "local_helper_includes": [
+        "test_framework.h",
+        "test_solver_helpers.h",
+        "test_cg_contract_helpers.h",
+        "test_cg_scale_mf_helpers.h",
+        "test_iterative_handle_helpers.h"
+      ]
+    },
+    {
+      "owner": "tests/test_stagnation.c",
+      "cases": [
+        "test_cg_stagnation_disabled_by_default",
+        "test_cg_no_stagnation_well_conditioned",
+        "test_cg_stagnation_detected",
+        "test_cg_stagnation_saves_iterations",
+        "test_cg_stagnation_window_zero_disabled",
+        "test_minres_no_stagnation_well_conditioned",
+        "test_minres_stagnation_detected",
+        "test_minres_stagnation_disabled_by_default",
+        "test_gmres_no_stagnation_well_conditioned",
+        "test_gmres_stagnation_small_restart",
+        "test_gmres_stagnation_disabled_default",
+        "test_bicgstab_no_stagnation_well_conditioned",
+        "test_bicgstab_stagnation_detected",
+        "test_bicgstab_stagnation_disabled_default",
+        "test_stagnation_result_field_init",
+        "test_stagnation_null_opts_safe",
+        "test_cg_residual_history_basic",
+        "test_cg_residual_history_null_disabled",
+        "test_cg_residual_history_short_buffer",
+        "test_gmres_residual_history",
+        "test_minres_residual_history",
+        "test_bicgstab_residual_history",
+        "test_residual_history_count_matches_iters",
+        "test_cg_callback_invoked",
+        "test_gmres_callback_invoked",
+        "test_minres_callback_invoked",
+        "test_bicgstab_callback_invoked",
+        "test_callback_null_uses_default",
+        "test_callback_progress_fields",
+        "test_cg_breakdown_singular",
+        "test_cg_breakdown_semidefinite",
+        "test_cg_no_breakdown_spd",
+        "test_cg_breakdown_flag_init",
+        "test_gmres_lucky_breakdown",
+        "test_gmres_lucky_breakdown_identity",
+        "test_gmres_identity_multi_entry_convergence",
+        "test_gmres_no_breakdown_general",
+        "test_minres_lanczos_breakdown_diagonal",
+        "test_minres_no_breakdown_tridiag",
+        "test_minres_breakdown_singular",
+        "test_bicgstab_breakdown_singular",
+        "test_bicgstab_no_breakdown_well_conditioned",
+        "test_bicgstab_breakdown_permutation",
+        "test_bicgstab_mf_breakdown_flag",
+        "test_all_solvers_same_spd_system",
+        "test_residual_history_matches_callback",
+        "test_stagnation_across_solvers_same_system"
+      ],
+      "cg_named_cases": [
+        "test_cg_stagnation_disabled_by_default",
+        "test_cg_no_stagnation_well_conditioned",
+        "test_cg_stagnation_detected",
+        "test_cg_stagnation_saves_iterations",
+        "test_cg_stagnation_window_zero_disabled",
+        "test_cg_residual_history_basic",
+        "test_cg_residual_history_null_disabled",
+        "test_cg_residual_history_short_buffer",
+        "test_cg_callback_invoked",
+        "test_cg_breakdown_singular",
+        "test_cg_breakdown_semidefinite",
+        "test_cg_no_breakdown_spd",
+        "test_cg_breakdown_flag_init"
+      ],
+      "shared_or_other_cases": [
+        "test_minres_no_stagnation_well_conditioned",
+        "test_minres_stagnation_detected",
+        "test_minres_stagnation_disabled_by_default",
+        "test_gmres_no_stagnation_well_conditioned",
+        "test_gmres_stagnation_small_restart",
+        "test_gmres_stagnation_disabled_default",
+        "test_bicgstab_no_stagnation_well_conditioned",
+        "test_bicgstab_stagnation_detected",
+        "test_bicgstab_stagnation_disabled_default",
+        "test_stagnation_result_field_init",
+        "test_stagnation_null_opts_safe",
+        "test_gmres_residual_history",
+        "test_minres_residual_history",
+        "test_bicgstab_residual_history",
+        "test_residual_history_count_matches_iters",
+        "test_gmres_callback_invoked",
+        "test_minres_callback_invoked",
+        "test_bicgstab_callback_invoked",
+        "test_callback_null_uses_default",
+        "test_callback_progress_fields",
+        "test_gmres_lucky_breakdown",
+        "test_gmres_lucky_breakdown_identity",
+        "test_gmres_identity_multi_entry_convergence",
+        "test_gmres_no_breakdown_general",
+        "test_minres_lanczos_breakdown_diagonal",
+        "test_minres_no_breakdown_tridiag",
+        "test_minres_breakdown_singular",
+        "test_bicgstab_breakdown_singular",
+        "test_bicgstab_no_breakdown_well_conditioned",
+        "test_bicgstab_breakdown_permutation",
+        "test_bicgstab_mf_breakdown_flag",
+        "test_all_solvers_same_spd_system",
+        "test_residual_history_matches_callback",
+        "test_stagnation_across_solvers_same_system"
+      ],
+      "local_helper_includes": [
+        "test_framework.h"
+      ]
+    },
+    {
+      "owner": "tests/test_block_solvers.c",
+      "cases": [
+        "test_matvec_block_null",
+        "test_matvec_block_matches_single",
+        "test_block_cg_null",
+        "test_block_cg_nrhs_zero",
+        "test_block_cg_single_rhs",
+        "test_block_cg_3rhs",
+        "test_s217_block_cg_nonfinite_column",
+        "test_s217_block_cg_computed_numeric_failure",
+        "test_s229_block_cg_nonfinite_tolerance_badarg",
+        "test_s217_block_cg_initial_convergence_skips_recurrence",
+        "test_s217_block_cg_postupdate_convergence_skips_recurrence",
+        "test_cg_day4_block_mixed_initial_and_budget",
+        "test_cg_day4_block_partial_breakdown_preserves_good_column",
+        "test_cg_day4_block_frozen_contract_discrepancy_probe",
+        "test_cg_day4_block_preconditioner_classification_probe",
+        "test_cg_day4_block_partial_numeric_failure_preserves_productive_step",
+        "test_cg_day4_block_metric_failure_retains_completed_step",
+        "test_cg_day5_block_aggregation_oracle_rejects_mutations",
+        "test_cg_day8_block_observability_and_stagnation",
+        "test_cg_day8_block_cancellation_retains_completed_state",
+        "test_cg_day8_block_late_recurrence_classification",
+        "test_cg_day8_block_matches_independent_scalar_columns",
+        "test_cg_day8_zero_rhs_count_validation_precedence",
+        "test_cg_day10_block_allocation_boundaries_retry_cleanly",
+        "test_block_cg_residuals",
+        "test_block_cg_iteration_count",
+        "test_block_gmres_null",
+        "test_block_gmres_nrhs_zero",
+        "test_block_gmres_single_rhs",
+        "test_block_gmres_3rhs",
+        "test_block_gmres_residuals",
+        "test_block_gmres_preconditioned",
+        "test_block_gmres_restart"
+      ],
+      "cg_named_cases": [
+        "test_block_cg_null",
+        "test_block_cg_nrhs_zero",
+        "test_block_cg_single_rhs",
+        "test_block_cg_3rhs",
+        "test_s217_block_cg_nonfinite_column",
+        "test_s217_block_cg_computed_numeric_failure",
+        "test_s229_block_cg_nonfinite_tolerance_badarg",
+        "test_s217_block_cg_initial_convergence_skips_recurrence",
+        "test_s217_block_cg_postupdate_convergence_skips_recurrence",
+        "test_cg_day4_block_mixed_initial_and_budget",
+        "test_cg_day4_block_partial_breakdown_preserves_good_column",
+        "test_cg_day4_block_frozen_contract_discrepancy_probe",
+        "test_cg_day4_block_preconditioner_classification_probe",
+        "test_cg_day4_block_partial_numeric_failure_preserves_productive_step",
+        "test_cg_day4_block_metric_failure_retains_completed_step",
+        "test_cg_day5_block_aggregation_oracle_rejects_mutations",
+        "test_cg_day8_block_observability_and_stagnation",
+        "test_cg_day8_block_cancellation_retains_completed_state",
+        "test_cg_day8_block_late_recurrence_classification",
+        "test_cg_day8_block_matches_independent_scalar_columns",
+        "test_cg_day8_zero_rhs_count_validation_precedence",
+        "test_cg_day10_block_allocation_boundaries_retry_cleanly",
+        "test_block_cg_residuals",
+        "test_block_cg_iteration_count"
+      ],
+      "shared_or_other_cases": [
+        "test_matvec_block_null",
+        "test_matvec_block_matches_single",
+        "test_block_gmres_null",
+        "test_block_gmres_nrhs_zero",
+        "test_block_gmres_single_rhs",
+        "test_block_gmres_3rhs",
+        "test_block_gmres_residuals",
+        "test_block_gmres_preconditioned",
+        "test_block_gmres_restart"
+      ],
+      "local_helper_includes": [
+        "test_framework.h",
+        "test_cg_block_contract_helpers.h"
+      ]
+    },
+    {
+      "owner": "tests/test_threads.c",
+      "cases": [
+        "test_independent_lu_threads",
+        "test_concurrent_solve_shared",
+        "test_concurrent_cholesky_solve",
+        "test_lu_solve_stress",
+        "test_cholesky_solve_stress",
+        "test_independent_stress",
+        "test_concurrent_norminf",
+        "test_concurrent_norminf_and_solve",
+        "test_independent_cg_handle_and_matrix_free_threads",
+        "test_concurrent_insert"
+      ],
+      "cg_named_cases": [
+        "test_independent_cg_handle_and_matrix_free_threads"
+      ],
+      "shared_or_other_cases": [
+        "test_independent_lu_threads",
+        "test_concurrent_solve_shared",
+        "test_concurrent_cholesky_solve",
+        "test_lu_solve_stress",
+        "test_cholesky_solve_stress",
+        "test_independent_stress",
+        "test_concurrent_norminf",
+        "test_concurrent_norminf_and_solve",
+        "test_concurrent_insert"
+      ],
+      "local_helper_includes": [
+        "test_framework.h",
+        "test_thread_helpers.h"
+      ]
+    },
+    {
+      "owner": "tests/test_cross_solver_oracle.c",
+      "cases": [
+        "test_spd_generated_rhs_lu_chol_qr_cg_agree"
+      ],
+      "cg_named_cases": [
+        "test_spd_generated_rhs_lu_chol_qr_cg_agree"
+      ],
+      "shared_or_other_cases": [],
+      "local_helper_includes": [
+        "test_framework.h",
+        "test_solver_helpers.h"
+      ]
+    },
+    {
+      "owner": "tests/test_minres.c",
+      "cases": [
+        "test_minres_day3_symmetric_contract_oracle",
+        "test_minres_day3_oracle_rejects_mutations",
+        "test_minres_day4_breakdown_and_scale_contract_oracle",
+        "test_minres_day4_cancellation_contract",
+        "test_minres_day4_block_contract",
+        "test_minres_day6_validation_precedence",
+        "test_minres_day6_initial_terminals_skip_recurrence",
+        "test_minres_day6_initial_preconditioner_classification",
+        "test_minres_day7_recurrence_and_final_verification",
+        "test_minres_day8_handle_reuse_after_terminal_classes",
+        "test_minres_day10_block_aggregate_matches_independent_columns",
+        "test_minres_day10_callback_history_and_cancellation_lifecycle",
+        "test_minres_day10_one_shot_and_block_allocation_sweeps",
+        "test_minres_day10_nested_distinct_handle_reentrancy",
+        "test_s217_minres_tiny_rhs_not_false_success",
+        "test_s217_minres_nonfinite_rhs",
+        "test_s217_minres_computed_numeric_failure",
+        "test_s217_minres_final_numeric_failure_clamps_iterations",
+        "test_s217_minres_zero_budget_skips_lanczos",
+        "test_s217_minres_zero_preconditioned_inner_product_breaks_down",
+        "test_minres_null_args",
+        "test_minres_non_square",
+        "test_minres_zero_rhs",
+        "test_minres_1x1",
+        "test_minres_1x1_negative",
+        "test_minres_spd_diagonal",
+        "test_minres_spd_tridiag",
+        "test_minres_spd_vs_cg",
+        "test_minres_already_converged",
+        "test_minres_indefinite_tridiag",
+        "test_minres_kkt_small",
+        "test_minres_kkt_medium",
+        "test_minres_vs_gmres_indefinite",
+        "test_minres_precond_ic_spd",
+        "test_minres_precond_ic_vs_cg",
+        "test_minres_precond_jacobi_indefinite",
+        "test_minres_precond_jacobi_large_kkt",
+        "test_minres_precond_ic_banded",
+        "test_minres_precond_identity",
+        "test_minres_precond_exact",
+        "test_minres_max_iter",
+        "test_minres_large_indefinite",
+        "test_minres_scaled_tolerance",
+        "test_minres_scaled_spd",
+        "test_minres_ill_conditioned",
+        "test_minres_early_lanczos_termination",
+        "test_minres_vs_ldlt_spd",
+        "test_minres_vs_ldlt_indefinite",
+        "test_minres_vs_ldlt_large_kkt",
+        "test_minres_vs_gmres_large",
+        "test_minres_block_null_args",
+        "test_minres_block_zero_nrhs",
+        "test_minres_block_single_rhs",
+        "test_minres_block_multi_rhs_spd",
+        "test_minres_block_multi_rhs_indefinite",
+        "test_minres_block_zero_rhs_column",
+        "test_minres_block_large",
+        "test_minres_block_precond_ic",
+        "test_minres_block_precond_jacobi_indefinite",
+        "test_minres_block_vs_sequential",
+        "test_minres_block_all_zero_rhs",
+        "test_minres_block_many_rhs",
+        "test_minres_block_non_square"
+      ],
+      "cg_named_cases": [
+        "test_minres_spd_vs_cg",
+        "test_minres_precond_ic_vs_cg"
+      ],
+      "shared_or_other_cases": [
+        "test_minres_day3_symmetric_contract_oracle",
+        "test_minres_day3_oracle_rejects_mutations",
+        "test_minres_day4_breakdown_and_scale_contract_oracle",
+        "test_minres_day4_cancellation_contract",
+        "test_minres_day4_block_contract",
+        "test_minres_day6_validation_precedence",
+        "test_minres_day6_initial_terminals_skip_recurrence",
+        "test_minres_day6_initial_preconditioner_classification",
+        "test_minres_day7_recurrence_and_final_verification",
+        "test_minres_day8_handle_reuse_after_terminal_classes",
+        "test_minres_day10_block_aggregate_matches_independent_columns",
+        "test_minres_day10_callback_history_and_cancellation_lifecycle",
+        "test_minres_day10_one_shot_and_block_allocation_sweeps",
+        "test_minres_day10_nested_distinct_handle_reentrancy",
+        "test_s217_minres_tiny_rhs_not_false_success",
+        "test_s217_minres_nonfinite_rhs",
+        "test_s217_minres_computed_numeric_failure",
+        "test_s217_minres_final_numeric_failure_clamps_iterations",
+        "test_s217_minres_zero_budget_skips_lanczos",
+        "test_s217_minres_zero_preconditioned_inner_product_breaks_down",
+        "test_minres_null_args",
+        "test_minres_non_square",
+        "test_minres_zero_rhs",
+        "test_minres_1x1",
+        "test_minres_1x1_negative",
+        "test_minres_spd_diagonal",
+        "test_minres_spd_tridiag",
+        "test_minres_already_converged",
+        "test_minres_indefinite_tridiag",
+        "test_minres_kkt_small",
+        "test_minres_kkt_medium",
+        "test_minres_vs_gmres_indefinite",
+        "test_minres_precond_ic_spd",
+        "test_minres_precond_jacobi_indefinite",
+        "test_minres_precond_jacobi_large_kkt",
+        "test_minres_precond_ic_banded",
+        "test_minres_precond_identity",
+        "test_minres_precond_exact",
+        "test_minres_max_iter",
+        "test_minres_large_indefinite",
+        "test_minres_scaled_tolerance",
+        "test_minres_scaled_spd",
+        "test_minres_ill_conditioned",
+        "test_minres_early_lanczos_termination",
+        "test_minres_vs_ldlt_spd",
+        "test_minres_vs_ldlt_indefinite",
+        "test_minres_vs_ldlt_large_kkt",
+        "test_minres_vs_gmres_large",
+        "test_minres_block_null_args",
+        "test_minres_block_zero_nrhs",
+        "test_minres_block_single_rhs",
+        "test_minres_block_multi_rhs_spd",
+        "test_minres_block_multi_rhs_indefinite",
+        "test_minres_block_zero_rhs_column",
+        "test_minres_block_large",
+        "test_minres_block_precond_ic",
+        "test_minres_block_precond_jacobi_indefinite",
+        "test_minres_block_vs_sequential",
+        "test_minres_block_all_zero_rhs",
+        "test_minres_block_many_rhs",
+        "test_minres_block_non_square"
+      ],
+      "local_helper_includes": [
+        "test_framework.h",
+        "test_minres_breakdown_helpers.h",
+        "test_minres_contract_helpers.h",
+        "test_minres_handle_reuse_helpers.h",
+        "test_minres_initialization_helpers.h",
+        "test_minres_lifecycle_helpers.h",
+        "test_minres_recurrence_helpers.h",
+        "test_solver_helpers.h"
+      ]
+    },
+    {
+      "owner": "tests/test_bicgstab.c",
+      "cases": [
+        "test_s217_bicgstab_tiny_rhs_not_false_success",
+        "test_s217_bicgstab_nonfinite_computed_residual",
+        "test_s217_bicgstab_nonfinite_entry",
+        "test_s217_bicgstab_halfstep_solution_overflow",
+        "test_s217_bicgstab_initial_convergence_skips_rho",
+        "test_s217_bicgstab_mf_initial_convergence_skips_rho",
+        "test_bicgstab_null_A",
+        "test_bicgstab_null_b",
+        "test_bicgstab_null_x",
+        "test_bicgstab_nonsquare",
+        "test_bicgstab_bad_opts_negative_maxiter",
+        "test_bicgstab_bad_opts_negative_tol",
+        "test_bicgstab_null_result",
+        "test_bicgstab_zero_size",
+        "test_bicgstab_zero_rhs",
+        "test_bicgstab_identity",
+        "test_bicgstab_diagonal",
+        "test_bicgstab_spd_tridiag",
+        "test_bicgstab_unsym_tridiag",
+        "test_bicgstab_1x1",
+        "test_bicgstab_already_converged",
+        "test_bicgstab_maxiter_zero",
+        "test_bicgstab_default_opts",
+        "test_bicgstab_larger_unsym",
+        "test_bicgstab_result_fields",
+        "test_bicgstab_3x3_known_solution",
+        "test_bicgstab_5x5_known_solution",
+        "test_bicgstab_vs_lu_direct",
+        "test_bicgstab_true_residual_matches",
+        "test_bicgstab_nonzero_initial_guess",
+        "test_bicgstab_ilu_precond",
+        "test_bicgstab_precond_fewer_iters",
+        "test_bicgstab_precond_known_solution",
+        "test_bicgstab_west0067",
+        "test_bicgstab_steam1",
+        "test_bicgstab_orsirr_1",
+        "test_bicgstab_vs_gmres_steam1",
+        "test_bicgstab_vs_gmres_tridiag",
+        "test_s103_bicgstab_nonsym_known_5_lu_reference",
+        "test_s103_bicgstab_steam1_ilu_vs_gmres30_reference",
+        "test_s103_bicgstab_small_budget_expected_nonconvergence",
+        "test_bicgstab_nan_inf_detection",
+        "test_bicgstab_nearly_singular",
+        "test_bicgstab_high_condition_number",
+        "test_bicgstab_random_initial_guess",
+        "test_bicgstab_near_solution_guess",
+        "test_bicgstab_zero_diagonal",
+        "test_bicgstab_err_numeric_strerror",
+        "test_bicgstab_mf_matches_matrix",
+        "test_bicgstab_mf_scaled_identity",
+        "test_bicgstab_mf_matvec_error",
+        "test_bicgstab_mf_null_callback",
+        "test_bicgstab_mf_zero_rhs",
+        "test_bicgstab_mf_preconditioned",
+        "test_bicgstab_mf_n_zero"
+      ],
+      "cg_named_cases": [],
+      "shared_or_other_cases": [
+        "test_s217_bicgstab_tiny_rhs_not_false_success",
+        "test_s217_bicgstab_nonfinite_computed_residual",
+        "test_s217_bicgstab_nonfinite_entry",
+        "test_s217_bicgstab_halfstep_solution_overflow",
+        "test_s217_bicgstab_initial_convergence_skips_rho",
+        "test_s217_bicgstab_mf_initial_convergence_skips_rho",
+        "test_bicgstab_null_A",
+        "test_bicgstab_null_b",
+        "test_bicgstab_null_x",
+        "test_bicgstab_nonsquare",
+        "test_bicgstab_bad_opts_negative_maxiter",
+        "test_bicgstab_bad_opts_negative_tol",
+        "test_bicgstab_null_result",
+        "test_bicgstab_zero_size",
+        "test_bicgstab_zero_rhs",
+        "test_bicgstab_identity",
+        "test_bicgstab_diagonal",
+        "test_bicgstab_spd_tridiag",
+        "test_bicgstab_unsym_tridiag",
+        "test_bicgstab_1x1",
+        "test_bicgstab_already_converged",
+        "test_bicgstab_maxiter_zero",
+        "test_bicgstab_default_opts",
+        "test_bicgstab_larger_unsym",
+        "test_bicgstab_result_fields",
+        "test_bicgstab_3x3_known_solution",
+        "test_bicgstab_5x5_known_solution",
+        "test_bicgstab_vs_lu_direct",
+        "test_bicgstab_true_residual_matches",
+        "test_bicgstab_nonzero_initial_guess",
+        "test_bicgstab_ilu_precond",
+        "test_bicgstab_precond_fewer_iters",
+        "test_bicgstab_precond_known_solution",
+        "test_bicgstab_west0067",
+        "test_bicgstab_steam1",
+        "test_bicgstab_orsirr_1",
+        "test_bicgstab_vs_gmres_steam1",
+        "test_bicgstab_vs_gmres_tridiag",
+        "test_s103_bicgstab_nonsym_known_5_lu_reference",
+        "test_s103_bicgstab_steam1_ilu_vs_gmres30_reference",
+        "test_s103_bicgstab_small_budget_expected_nonconvergence",
+        "test_bicgstab_nan_inf_detection",
+        "test_bicgstab_nearly_singular",
+        "test_bicgstab_high_condition_number",
+        "test_bicgstab_random_initial_guess",
+        "test_bicgstab_near_solution_guess",
+        "test_bicgstab_zero_diagonal",
+        "test_bicgstab_err_numeric_strerror",
+        "test_bicgstab_mf_matches_matrix",
+        "test_bicgstab_mf_scaled_identity",
+        "test_bicgstab_mf_matvec_error",
+        "test_bicgstab_mf_null_callback",
+        "test_bicgstab_mf_zero_rhs",
+        "test_bicgstab_mf_preconditioned",
+        "test_bicgstab_mf_n_zero"
+      ],
+      "local_helper_includes": [
+        "test_framework.h",
+        "test_solver_helpers.h"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "jobs": [
+        {
+          "key": "build-and-test",
+          "line": 27,
+          "runs_on": "ubuntu-latest",
+          "steps": 10
+        },
+        {
+          "key": "cmake-build-and-test",
+          "line": 84,
+          "runs_on": "ubuntu-latest",
+          "steps": 2
+        },
+        {
+          "key": "cg-contract",
+          "line": 93,
+          "runs_on": "ubuntu-latest",
+          "steps": 5
+        },
+        {
+          "key": "minres-contract",
+          "line": 134,
+          "runs_on": "ubuntu-latest",
+          "steps": 6
+        },
+        {
+          "key": "selected-index-width-64",
+          "line": 178,
+          "runs_on": "ubuntu-latest",
+          "steps": 6
+        },
+        {
+          "key": "package-contract",
+          "line": 222,
+          "runs_on": "ubuntu-latest",
+          "steps": 11
+        },
+        {
+          "key": "generated-report-freshness",
+          "line": 260,
+          "runs_on": "ubuntu-latest",
+          "steps": 7
+        },
+        {
+          "key": "hosted-performance-freshness",
+          "line": 466,
+          "runs_on": "ubuntu-latest",
+          "steps": 6
+        },
+        {
+          "key": "tsan",
+          "line": 571,
+          "runs_on": "ubuntu-latest",
+          "steps": 6
+        },
+        {
+          "key": "lint",
+          "line": 651,
+          "runs_on": "ubuntu-latest",
+          "steps": 3
+        },
+        {
+          "key": "deadcode",
+          "line": 665,
+          "runs_on": "ubuntu-24.04",
+          "steps": 6
+        },
+        {
+          "key": "coverage",
+          "line": 716,
+          "runs_on": "ubuntu-latest",
+          "steps": 5
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/macos-ci.yml",
+      "jobs": [
+        {
+          "key": "build-and-test",
+          "line": 29,
+          "runs_on": "macos-latest",
+          "steps": 10
+        },
+        {
+          "key": "selected-index-width-64",
+          "line": 119,
+          "runs_on": "macos-latest",
+          "steps": 6
+        },
+        {
+          "key": "cg-contract",
+          "line": 163,
+          "runs_on": "macos-latest",
+          "steps": 5
+        },
+        {
+          "key": "minres-contract",
+          "line": 204,
+          "runs_on": "macos-latest",
+          "steps": 6
+        },
+        {
+          "key": "install-and-pkgconfig",
+          "line": 254,
+          "runs_on": "macos-latest",
+          "steps": 3
+        },
+        {
+          "key": "cmake-install-export",
+          "line": 272,
+          "runs_on": "macos-latest",
+          "steps": 6
+        },
+        {
+          "key": "selected-comparison-freshness",
+          "line": 293,
+          "runs_on": "macos-latest",
+          "steps": 4
+        },
+        {
+          "key": "selected-performance-freshness",
+          "line": 446,
+          "runs_on": "macos-latest",
+          "steps": 6
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/sprint225-baseline.yml",
+      "jobs": [
+        {
+          "key": "collect-baseline",
+          "line": 10,
+          "runs_on": "macos-15-intel",
+          "steps": 4
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/sprint225-timing.yml",
+      "jobs": [
+        {
+          "key": "collect-pair",
+          "line": 14,
+          "runs_on": "macos-15-intel",
+          "steps": 3
+        },
+        {
+          "key": "canonical-refactor-csc-timing",
+          "line": 48,
+          "runs_on": "ubuntu-latest",
+          "steps": 4
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/windows-ci.yml",
+      "jobs": [
+        {
+          "key": "build-and-test",
+          "line": 33,
+          "runs_on": "windows-2022",
+          "steps": 5
+        },
+        {
+          "key": "selected-index-width-route",
+          "line": 84,
+          "runs_on": "windows-2022",
+          "steps": 5
+        },
+        {
+          "key": "cg-contract",
+          "line": 122,
+          "runs_on": "windows-2022",
+          "steps": 5
+        },
+        {
+          "key": "minres-contract",
+          "line": 175,
+          "runs_on": "windows-2022",
+          "steps": 6
+        },
+        {
+          "key": "powershell-validation",
+          "line": 236,
+          "runs_on": "windows-2022",
+          "steps": 2
+        },
+        {
+          "key": "selected-comparison-freshness",
+          "line": 246,
+          "runs_on": "windows-2022",
+          "steps": 6
+        },
+        {
+          "key": "selected-qr-incompatible-comparison-freshness",
+          "line": 287,
+          "runs_on": "windows-2022",
+          "steps": 6
+        },
+        {
+          "key": "install-and-downstream",
+          "line": 334,
+          "runs_on": "windows-2022",
+          "steps": 3
+        }
+      ]
+    }
+  ],
+  "structured_run_steps": [
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "build-and-test",
+      "step_index": 1,
+      "line": 34,
+      "shell": "bash",
+      "command": "python3 -m venv \"$RUNNER_TEMP/api-docs-reader-venv\"\n\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" -m pip install --disable-pip-version-check -r requirements-api-docs.txt\n\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_api_docs_workflow_reader.py\n\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_api_docs_workflow_policy_inputs.py\n\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_api_docs_workflow_policy.py\n\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_api_docs_workflow_differential.py\n\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_api_docs_local_only_guard.py\n\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_api_docs_workflow_mutations.py\n\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_sprint225_timing_workflow.py\n\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_check_refactor_csc_timing.py\n\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_check_refactor_csc_pair.py\n\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_check_refactor_csc_dedicated.py\nAPI_DOCS_PYTHON=\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" bash scripts/check_api_docs_local_only.sh\n"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "build-and-test",
+      "step_index": 2,
+      "line": 50,
+      "shell": "bash",
+      "command": "python3 tests/test_selected_comparison_workflow.py"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "build-and-test",
+      "step_index": 3,
+      "line": 53,
+      "shell": "bash",
+      "command": "python3 scripts/validate_external_baseline_evidence.py --schema tests/corpus/schemas/external_baseline_evidence_v1.json --self-test\npython3 tests/test_validate_external_baseline_evidence.py\npython3 tests/test_run_cholmod_pilot.py\n"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "build-and-test",
+      "step_index": 4,
+      "line": 59,
+      "shell": "bash",
+      "command": "make windows-powershell-guard"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "build-and-test",
+      "step_index": 5,
+      "line": 62,
+      "shell": "bash",
+      "command": "make test"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "build-and-test",
+      "step_index": 6,
+      "line": 65,
+      "shell": "bash",
+      "command": "make sanitize"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "build-and-test",
+      "step_index": 7,
+      "line": 68,
+      "shell": "bash",
+      "command": "make asan"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "build-and-test",
+      "step_index": 8,
+      "line": 77,
+      "shell": "bash",
+      "command": "make clean && make bench-build"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "build-and-test",
+      "step_index": 9,
+      "line": 80,
+      "shell": "bash",
+      "command": "make bench-fast"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "cmake-build-and-test",
+      "step_index": 1,
+      "line": 89,
+      "shell": "bash",
+      "command": "make quality-review-cmake"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "cg-contract",
+      "step_index": 1,
+      "line": 107,
+      "shell": "bash",
+      "command": "test \"$(git rev-parse HEAD)\" = \"$EXPECTED_SOURCE_SHA\"\ngcc --version\n"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "cg-contract",
+      "step_index": 2,
+      "line": 112,
+      "shell": "bash",
+      "command": "cmake -S . -B \"build/cg-contract-${{ matrix.index_bits }}\" \\\n  -DCMAKE_C_COMPILER=gcc \\\n  -DSPARSE_IDX_BITS=${{ matrix.index_bits }}\ncmake --build \"build/cg-contract-${{ matrix.index_bits }}\" --parallel 2 \\\n  --target test_iterative test_block_solvers test_threads\n"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "cg-contract",
+      "step_index": 3,
+      "line": 120,
+      "shell": "bash",
+      "command": "discovery=\"$(cmake -E chdir \"build/cg-contract-${{ matrix.index_bits }}\" \\\n  ctest -N -L '^cg_contract$')\"\nprintf '%s\\n' \"$discovery\"\nfor name in cg_contract_iterative cg_contract_block cg_contract_threads; do\n  printf '%s\\n' \"$discovery\" | grep -F \"$name\"\ndone\ntest \"$(printf '%s\\n' \"$discovery\" | sed -n 's/.*Total Tests: *//p')\" = 3\n"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "cg-contract",
+      "step_index": 4,
+      "line": 130,
+      "shell": "bash",
+      "command": "cmake -E chdir \"build/cg-contract-${{ matrix.index_bits }}\" ctest -V -L '^cg_contract$' --timeout 120"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "minres-contract",
+      "step_index": 1,
+      "line": 148,
+      "shell": "bash",
+      "command": "test \"$(git rev-parse HEAD)\" = \"$EXPECTED_SOURCE_SHA\"\ngcc --version\n"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "minres-contract",
+      "step_index": 2,
+      "line": 153,
+      "shell": "bash",
+      "command": "python3 tests/test_minres_contract_gate_registration.py"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "minres-contract",
+      "step_index": 3,
+      "line": 156,
+      "shell": "bash",
+      "command": "cmake -S . -B \"build/minres-contract-${{ matrix.index_bits }}\" \\\n  -DCMAKE_C_COMPILER=gcc \\\n  -DSPARSE_IDX_BITS=${{ matrix.index_bits }}\ncmake --build \"build/minres-contract-${{ matrix.index_bits }}\" --parallel 2 \\\n  --target test_minres test_iterative test_stagnation\n"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "minres-contract",
+      "step_index": 4,
+      "line": 164,
+      "shell": "bash",
+      "command": "discovery=\"$(cmake -E chdir \"build/minres-contract-${{ matrix.index_bits }}\" \\\n  ctest -N -L '^minres_contract$')\"\nprintf '%s\\n' \"$discovery\"\nfor name in minres_contract_core minres_contract_handles minres_contract_observability; do\n  printf '%s\\n' \"$discovery\" | grep -F \"$name\"\ndone\ntest \"$(printf '%s\\n' \"$discovery\" | sed -n 's/.*Total Tests: *//p')\" = 3\n"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "minres-contract",
+      "step_index": 5,
+      "line": 174,
+      "shell": "bash",
+      "command": "cmake -E chdir \"build/minres-contract-${{ matrix.index_bits }}\" ctest -V -L '^minres_contract$' --timeout 120"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "selected-index-width-64",
+      "step_index": 1,
+      "line": 190,
+      "shell": "bash",
+      "command": "test \"$(git rev-parse HEAD)\" = \"$EXPECTED_SOURCE_SHA\"\npython3 tests/test_idx_route_gate_registration.py\npython3 tests/test_installed_idx_route_harness.py\n"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "selected-index-width-64",
+      "step_index": 2,
+      "line": 196,
+      "shell": "bash",
+      "command": "set -o pipefail\nmkdir -p build/sprint231-gate-evidence\nbash tests/test_cmake_idx_width_functional.sh 2>&1 | tee build/sprint231-gate-evidence/functional.log\n"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "selected-index-width-64",
+      "step_index": 3,
+      "line": 202,
+      "shell": "bash",
+      "command": "set -o pipefail\nmkdir -p build/sprint231-gate-evidence\nbash tests/test_make_idx_width.sh 2>&1 | tee build/sprint231-gate-evidence/make-width.log\n"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "selected-index-width-64",
+      "step_index": 4,
+      "line": 208,
+      "shell": "bash",
+      "command": "python3 tests/test_installed_idx_route.py --work-root \"$RUNNER_TEMP/s231-installed\" --evidence-dir build/sprint231-installed-evidence"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "package-contract",
+      "step_index": 1,
+      "line": 227,
+      "shell": "bash",
+      "command": "sudo apt-get update\nsudo apt-get install -y cmake pkg-config\n"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "package-contract",
+      "step_index": 2,
+      "line": 232,
+      "shell": "bash",
+      "command": "bash tests/test_make_idx_width.sh"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "package-contract",
+      "step_index": 3,
+      "line": 235,
+      "shell": "bash",
+      "command": "bash tests/test_install.sh"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "package-contract",
+      "step_index": 4,
+      "line": 238,
+      "shell": "bash",
+      "command": "bash tests/test_cmake_install.sh"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "package-contract",
+      "step_index": 5,
+      "line": 241,
+      "shell": "bash",
+      "command": "bash tests/test_cmake_idx_width_install.sh"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "package-contract",
+      "step_index": 6,
+      "line": 244,
+      "shell": "bash",
+      "command": "bash tests/test_pkgconfig_idx_width_install.sh"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "package-contract",
+      "step_index": 7,
+      "line": 247,
+      "shell": "bash",
+      "command": "bash tests/test_installed_width_check.sh"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "package-contract",
+      "step_index": 8,
+      "line": 250,
+      "shell": "bash",
+      "command": "python3 tests/test_static_install_contract.py"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "package-contract",
+      "step_index": 9,
+      "line": 253,
+      "shell": "bash",
+      "command": "bash scripts/static_package_deferral_check.sh"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "package-contract",
+      "step_index": 10,
+      "line": 256,
+      "shell": "bash",
+      "command": "make package-manager-deferral-guard"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "generated-report-freshness",
+      "step_index": 1,
+      "line": 275,
+      "shell": "bash",
+      "command": "make report-index-oracle-freshness"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "generated-report-freshness",
+      "step_index": 2,
+      "line": 278,
+      "shell": "bash",
+      "command": "python3 - <<'PY'\nimport csv\nfrom pathlib import Path\n\noracle_path = Path(\"build/corpus/oracle/corpus.oracle.tsv\")\nmanifest_path = Path(\"build/corpus-reports/manifest.txt\")\nrows = list(csv.DictReader(oracle_path.open(newline=\"\"), delimiter=\"\\t\"))\nsolver_counts = {}\nstatus_counts = {}\nfor row in rows:\n    solver_counts[row[\"solver_family\"]] = solver_counts.get(row[\"solver_family\"], 0) + 1\n    status = row[\"comparison_status\"]\n    status_counts[status] = status_counts.get(status, 0) + 1\nmanifest = {}\nfor line in manifest_path.read_text(encoding=\"utf-8\").splitlines():\n    if \"=\" in line:\n        key, value = line.split(\"=\", 1)\n        manifest[key] = value\nprint(\n    \"sprint159-oracle-summary: \"\n    f\"total_rows={len(rows)} \"\n    f\"qr_rows={solver_counts.get('qr', 0)} \"\n    f\"partial_svd_rows={solver_counts.get('partial_svd', 0)} \"\n    f\"generated_reference_rows={solver_counts.get('unknown', 0)} \"\n    f\"pass_rows={status_counts.get('pass', 0)}\"\n)\nprint(\n    \"sprint159-oracle-summary: \"\n    f\"source_commit={manifest.get('source_commit', 'unknown')} \"\n    f\"source_branch={manifest.get('source_branch', 'unknown')} \"\n    f\"support_tier={manifest.get('support_tier', 'unknown')}\"\n)\nPY\n"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "generated-report-freshness",
+      "step_index": 4,
+      "line": 327,
+      "shell": "bash",
+      "command": "make report-index-comparison-freshness"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "generated-report-freshness",
+      "step_index": 5,
+      "line": 330,
+      "shell": "bash",
+      "command": "python3 - <<'PY'\nimport csv\nfrom pathlib import Path\n\ntargets = [\n    (\"qr-minnorm\", Path(\"build/comparison/qr_minnorm\"), 6),\n    (\"qr-compatible-ls\", Path(\"build/comparison/qr_compatible_ls\"), 6),\n    (\"qr-incompatible-ls\", Path(\"build/comparison/qr_incompatible_ls\"), 6),\n    (\"partial-svd-diag6-k2\", Path(\"build/comparison/partial_svd_diag6_k2\"), 10),\n    (\"lu-nonsym-square-5\", Path(\"build/comparison/lu_nonsym_square_5\"), 6),\n    (\"cholesky-spd-tridiag-5\", Path(\"build/comparison/cholesky_spd_tridiag_5\"), 6),\n]\nuploaded_files = [\n    \"project_observations.tsv\",\n    \"baseline_observations.tsv\",\n    \"dependency_status.tsv\",\n    \"study.tsv\",\n    \"summary.md\",\n    \"manifest.tsv\",\n]\ntotal_rows = 0\ntotal_pass_rows = 0\nfor label, directory, expected_rows in targets:\n    for filename in uploaded_files:\n        artifact_path = directory / filename\n        if not artifact_path.is_file():\n            raise SystemExit(f\"{label}: missing uploaded artifact {artifact_path}\")\n    study_path = directory / \"study.tsv\"\n    deps_path = directory / \"dependency_status.tsv\"\n    manifest_path = directory / \"manifest.tsv\"\n    study_rows = list(\n        csv.DictReader(study_path.open(encoding=\"utf-8\", newline=\"\"), delimiter=\"\\t\")\n    )\n    deps = list(\n        csv.DictReader(deps_path.open(encoding=\"utf-8\", newline=\"\"), delimiter=\"\\t\")\n    )\n    manifest = {\n        row[\"key\"]: row[\"value\"]\n        for row in csv.DictReader(\n            manifest_path.open(encoding=\"utf-8\", newline=\"\"), delimiter=\"\\t\"\n        )\n    }\n    status_counts = {}\n    for row in study_rows:\n        status_counts[row[\"status\"]] = status_counts.get(row[\"status\"], 0) + 1\n    dep_counts = {}\n    deferred_optional = []\n    for row in deps:\n        dep_counts[row[\"status\"]] = dep_counts.get(row[\"status\"], 0) + 1\n        if row[\"status\"] == \"defer\" and row[\"required\"] == \"no\":\n            deferred_optional.append(row[\"dependency\"])\n    pass_rows = status_counts.get(\"pass\", 0)\n    if len(study_rows) != expected_rows:\n        raise SystemExit(\n            f\"{label}: expected {expected_rows} selected rows, got {len(study_rows)}\"\n        )\n    if pass_rows < expected_rows:\n        raise SystemExit(f\"{label}: expected {expected_rows} pass rows, got {pass_rows}\")\n    for key in [\"source_commit\", \"source_branch\", \"platform\"]:\n        if not manifest.get(key):\n            raise SystemExit(f\"{label}: missing manifest {key}\")\n    total_rows += len(study_rows)\n    total_pass_rows += pass_rows\n    print(\n        \"sprint175-linux-comparison-summary: \"\n        f\"target={label} \"\n        f\"fixture={manifest.get('fixture_key', 'unknown')} \"\n        f\"selected_rows={len(study_rows)} \"\n        f\"pass_rows={pass_rows} \"\n        f\"dependency_pass={dep_counts.get('pass', 0)} \"\n        f\"dependency_defer={dep_counts.get('defer', 0)} \"\n        f\"deferred_optional={','.join(deferred_optional) if deferred_optional else 'none'}\"\n    )\n    print(\n        \"sprint175-linux-comparison-summary: \"\n        f\"target={label} \"\n        f\"source_commit={manifest.get('source_commit', 'unknown')} \"\n        f\"source_branch={manifest.get('source_branch', 'unknown')} \"\n        f\"platform={manifest.get('platform', 'unknown')}\"\n    )\nprint(\n    \"sprint175-linux-comparison-summary: \"\n    f\"selected_targets={len(targets)} \"\n    f\"total_selected_rows={total_rows} \"\n    f\"total_pass_rows={total_pass_rows}\"\n)\nPY\n"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "hosted-performance-freshness",
+      "step_index": 1,
+      "line": 487,
+      "shell": "bash",
+      "command": "cpu_model=\"$(awk -F': ' '/model name/ { print $2; exit }' /proc/cpuinfo 2>/dev/null || true)\"\nif [ -z \"$cpu_model\" ]; then\n  cpu_model=\"unknown\"\nfi\necho \"SPARSE_CANONICAL_CPU_MODEL=$cpu_model\" >> \"$GITHUB_ENV\"\n"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "hosted-performance-freshness",
+      "step_index": 2,
+      "line": 495,
+      "shell": "bash",
+      "command": "make bench-canonical-report"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "hosted-performance-freshness",
+      "step_index": 3,
+      "line": 498,
+      "shell": "bash",
+      "command": "python3 scripts/check_bench_canonical_freshness.py \\\n  --report-dir build/bench-reports/canonical \\\n  --mode hosted\n"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "hosted-performance-freshness",
+      "step_index": 4,
+      "line": 504,
+      "shell": "bash",
+      "command": "python3 - <<'PY'\nimport csv\nfrom pathlib import Path\n\nreport_dir = Path(\"build/bench-reports/canonical\")\nindex_path = report_dir / \"index.tsv\"\nmanifest_path = report_dir / \"manifest.txt\"\nrows = list(csv.DictReader(index_path.open(newline=\"\"), delimiter=\"\\t\"))\nselected = [row for row in rows if row[\"artifact\"] == \"bench_refactor_csc\"]\nif len(selected) != 1:\n    raise SystemExit(\n        f\"expected one selected bench_refactor_csc row, got {len(selected)}\"\n    )\nrow = selected[0]\nmanifest = {}\nfor line in manifest_path.read_text(encoding=\"utf-8\").splitlines():\n    if \"=\" in line:\n        key, value = line.split(\"=\", 1)\n        manifest[key] = value\nprint(\n    \"sprint168-performance-summary: \"\n    f\"artifact={row['artifact']} \"\n    f\"command={row['command']} \"\n    f\"fixture={row['fixture_or_workload']} \"\n    f\"repeat={row['repeat_semantics']} \"\n    f\"support_tier={row['support_tier']} \"\n    f\"claim_boundary={row['claim_boundary']}\"\n)\nprint(\n    \"sprint168-performance-summary: \"\n    f\"report_label={row['report_label']} \"\n    f\"runner_context={row['runner_context']} \"\n    f\"build_flags={row['build_flags']} \"\n    f\"cpu_model={row['cpu_model']} \"\n    f\"build_mode={row['build_mode']} \"\n    f\"omp_num_threads={row['omp_num_threads']}\"\n)\nprint(\n    \"sprint168-performance-summary: \"\n    f\"manifest_report_label={manifest.get('report_label', 'unknown')} \"\n    f\"manifest_claim_boundary={manifest.get('claim_boundary', 'unknown')} \"\n    \"non_claims=threshold_free_no_portable_performance_claim\"\n)\nprint(\n    \"sprint168-performance-summary: \"\n    \"uploaded_paths=\"\n    \"build/bench-reports/canonical/bench_refactor_csc.csv,\"\n    \"build/bench-reports/canonical/index.tsv,\"\n    \"build/bench-reports/canonical/manifest.txt\"\n)\nPY\n"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "tsan",
+      "step_index": 1,
+      "line": 576,
+      "shell": "bash",
+      "command": "make clean\nmake build/test_threads \\\n     CFLAGS=\"-std=c11 -Wall -Wextra -O1 -g -fsanitize=thread -fno-omit-frame-pointer -Iinclude\" \\\n     LDFLAGS=\"-fsanitize=thread -lpthread\"\n"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "tsan",
+      "step_index": 2,
+      "line": 583,
+      "shell": "bash",
+      "command": "./build/test_threads\n"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "tsan",
+      "step_index": 3,
+      "line": 604,
+      "shell": "bash",
+      "command": "sudo apt-get update\nsudo apt-get install -y libomp-dev clang\n"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "tsan",
+      "step_index": 4,
+      "line": 609,
+      "shell": "bash",
+      "command": "make clean\nmake build/test_eigs build/test_eigs_thick_restart \\\n     CC=clang \\\n     CFLAGS=\"-std=c11 -Wall -Wextra -O1 -g -fsanitize=thread -fno-omit-frame-pointer -DSPARSE_OPENMP -fopenmp -Iinclude\" \\\n     LDFLAGS=\"-fsanitize=thread -fopenmp -lm\"\n"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "tsan",
+      "step_index": 5,
+      "line": 630,
+      "shell": "bash",
+      "command": "./build/test_eigs\n./build/test_eigs_thick_restart\n"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "lint",
+      "step_index": 1,
+      "line": 656,
+      "shell": "bash",
+      "command": "sudo apt-get update\nsudo apt-get install -y clang-format clang-tidy cppcheck\n"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "lint",
+      "step_index": 2,
+      "line": 661,
+      "shell": "bash",
+      "command": "make quality-review-compile"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "deadcode",
+      "step_index": 1,
+      "line": 672,
+      "shell": "bash",
+      "command": "sudo apt-get update\nsudo apt-get install -y cppcheck clang-18 llvm-18-dev libclang-18-dev ninja-build\n"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "deadcode",
+      "step_index": 2,
+      "line": 677,
+      "shell": "bash",
+      "command": "git clone --depth=1 https://github.com/mgehre/xunused.git /tmp/xunused\ngit -C /tmp/xunused fetch --depth=1 origin \"$XUNUSED_REF\"\ngit -C /tmp/xunused checkout \"$XUNUSED_REF\"\nllvm_prefix=\"$(llvm-config-18 --prefix)\"\nllvm_cmake_dir=\"$(llvm-config-18 --cmakedir)\"\nclang_cmake_dir=\"$(dirname \"$llvm_cmake_dir\")/clang\"\ncmake -S /tmp/xunused -B /tmp/xunused/build -G Ninja \\\n  -DCMAKE_C_COMPILER=clang-18 \\\n  -DCMAKE_CXX_COMPILER=clang++-18 \\\n  -DCMAKE_PREFIX_PATH=\"$llvm_prefix\" \\\n  -DLLVM_DIR=\"$llvm_cmake_dir\" \\\n  -DClang_DIR=\"$clang_cmake_dir\"\ncmake --build /tmp/xunused/build --parallel\ncmake --install /tmp/xunused/build --prefix \"$HOME/.local\"\necho \"$HOME/.local/bin\" >> \"$GITHUB_PATH\"\n"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "deadcode",
+      "step_index": 3,
+      "line": 697,
+      "shell": "bash",
+      "command": "make deadcode-report"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "deadcode",
+      "step_index": 4,
+      "line": 700,
+      "shell": "bash",
+      "command": "make deadcode-check"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "coverage",
+      "step_index": 1,
+      "line": 721,
+      "shell": "bash",
+      "command": "sudo apt-get update && sudo apt-get install -y lcov bc"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "coverage",
+      "step_index": 2,
+      "line": 724,
+      "shell": "bash",
+      "command": "make coverage"
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "coverage",
+      "step_index": 4,
+      "line": 734,
+      "shell": "bash",
+      "command": "lcov --summary coverage/coverage-src.info 2>&1 | tail -5\n"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "build-and-test",
+      "step_index": 1,
+      "line": 61,
+      "shell": "bash",
+      "command": "python3 -m venv \"$RUNNER_TEMP/api-docs-reader-venv\"\n\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" -m pip install --disable-pip-version-check -r requirements-api-docs.txt\n\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_api_docs_workflow_reader.py\n\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_api_docs_workflow_policy_inputs.py\n\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_api_docs_workflow_policy.py\n\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_api_docs_workflow_differential.py\n\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_api_docs_local_only_guard.py\n\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_api_docs_workflow_mutations.py\n\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_sprint225_timing_workflow.py\n\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_check_refactor_csc_pair.py\n\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_check_refactor_csc_dedicated.py\nAPI_DOCS_PYTHON=\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" bash scripts/check_api_docs_local_only.sh\n"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "build-and-test",
+      "step_index": 2,
+      "line": 79,
+      "shell": "bash",
+      "command": "brew install gcc"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "build-and-test",
+      "step_index": 3,
+      "line": 87,
+      "shell": "bash",
+      "command": "brew install llvm cppcheck\necho \"$(brew --prefix llvm)/bin\" >> \"$GITHUB_PATH\"\n"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "build-and-test",
+      "step_index": 4,
+      "line": 93,
+      "shell": "bash",
+      "command": "make quality-review-compile"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "build-and-test",
+      "step_index": 5,
+      "line": 97,
+      "shell": "bash",
+      "command": "make quality-review-cmake"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "build-and-test",
+      "step_index": 6,
+      "line": 101,
+      "shell": "bash",
+      "command": "make CC=${{ matrix.cc }}"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "build-and-test",
+      "step_index": 7,
+      "line": 105,
+      "shell": "bash",
+      "command": "make CC=${{ matrix.cc }} test"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "build-and-test",
+      "step_index": 8,
+      "line": 109,
+      "shell": "bash",
+      "command": "make CC=${{ matrix.cc }} wall-check"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "build-and-test",
+      "step_index": 9,
+      "line": 112,
+      "shell": "bash",
+      "command": "make clean\nmake CC=${{ matrix.cc }} sanitize\n"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "selected-index-width-64",
+      "step_index": 1,
+      "line": 131,
+      "shell": "bash",
+      "command": "test \"$(git rev-parse HEAD)\" = \"$EXPECTED_SOURCE_SHA\"\npython3 tests/test_idx_route_gate_registration.py\npython3 tests/test_installed_idx_route_harness.py\n"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "selected-index-width-64",
+      "step_index": 2,
+      "line": 137,
+      "shell": "bash",
+      "command": "set -o pipefail\nmkdir -p build/sprint231-gate-evidence\nbash tests/test_cmake_idx_width_functional.sh 2>&1 | tee build/sprint231-gate-evidence/functional.log\n"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "selected-index-width-64",
+      "step_index": 3,
+      "line": 143,
+      "shell": "bash",
+      "command": "set -o pipefail\nmkdir -p build/sprint231-gate-evidence\nbash tests/test_make_idx_width.sh 2>&1 | tee build/sprint231-gate-evidence/make-width.log\n"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "selected-index-width-64",
+      "step_index": 4,
+      "line": 149,
+      "shell": "bash",
+      "command": "python3 tests/test_installed_idx_route.py --work-root \"$RUNNER_TEMP/s231-installed\" --evidence-dir build/sprint231-installed-evidence"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "cg-contract",
+      "step_index": 1,
+      "line": 177,
+      "shell": "bash",
+      "command": "test \"$(git rev-parse HEAD)\" = \"$EXPECTED_SOURCE_SHA\"\ncc --version\n"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "cg-contract",
+      "step_index": 2,
+      "line": 182,
+      "shell": "bash",
+      "command": "cmake -S . -B \"build/cg-contract-${{ matrix.index_bits }}\" \\\n  -DCMAKE_C_COMPILER=cc \\\n  -DSPARSE_IDX_BITS=${{ matrix.index_bits }}\ncmake --build \"build/cg-contract-${{ matrix.index_bits }}\" --parallel 2 \\\n  --target test_iterative test_block_solvers test_threads\n"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "cg-contract",
+      "step_index": 3,
+      "line": 190,
+      "shell": "bash",
+      "command": "discovery=\"$(cmake -E chdir \"build/cg-contract-${{ matrix.index_bits }}\" \\\n  ctest -N -L '^cg_contract$')\"\nprintf '%s\\n' \"$discovery\"\nfor name in cg_contract_iterative cg_contract_block cg_contract_threads; do\n  printf '%s\\n' \"$discovery\" | grep -F \"$name\"\ndone\ntest \"$(printf '%s\\n' \"$discovery\" | sed -n 's/.*Total Tests: *//p')\" = 3\n"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "cg-contract",
+      "step_index": 4,
+      "line": 200,
+      "shell": "bash",
+      "command": "cmake -E chdir \"build/cg-contract-${{ matrix.index_bits }}\" ctest -V -L '^cg_contract$' --timeout 120"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "minres-contract",
+      "step_index": 1,
+      "line": 218,
+      "shell": "bash",
+      "command": "test \"$(git rev-parse HEAD)\" = \"$EXPECTED_SOURCE_SHA\"\ncc --version\n"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "minres-contract",
+      "step_index": 2,
+      "line": 223,
+      "shell": "bash",
+      "command": "python3 tests/test_minres_contract_gate_registration.py"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "minres-contract",
+      "step_index": 3,
+      "line": 226,
+      "shell": "bash",
+      "command": "cmake -S . -B \"build/minres-contract-${{ matrix.index_bits }}\" \\\n  -DCMAKE_C_COMPILER=cc \\\n  -DSPARSE_IDX_BITS=${{ matrix.index_bits }}\ncmake --build \"build/minres-contract-${{ matrix.index_bits }}\" --parallel 2 \\\n  --target test_minres test_iterative test_stagnation\n"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "minres-contract",
+      "step_index": 4,
+      "line": 234,
+      "shell": "bash",
+      "command": "discovery=\"$(cmake -E chdir \"build/minres-contract-${{ matrix.index_bits }}\" \\\n  ctest -N -L '^minres_contract$')\"\nprintf '%s\\n' \"$discovery\"\nfor name in minres_contract_core minres_contract_handles minres_contract_observability; do\n  printf '%s\\n' \"$discovery\" | grep -F \"$name\"\ndone\ntest \"$(printf '%s\\n' \"$discovery\" | sed -n 's/.*Total Tests: *//p')\" = 3\n"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "minres-contract",
+      "step_index": 5,
+      "line": 244,
+      "shell": "bash",
+      "command": "cmake -E chdir \"build/minres-contract-${{ matrix.index_bits }}\" ctest -V -L '^minres_contract$' --timeout 120"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "install-and-pkgconfig",
+      "step_index": 1,
+      "line": 259,
+      "shell": "bash",
+      "command": "bash tests/test_install.sh"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "install-and-pkgconfig",
+      "step_index": 2,
+      "line": 262,
+      "shell": "bash",
+      "command": "bash tests/test_pkgconfig_idx_width_install.sh"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "cmake-install-export",
+      "step_index": 1,
+      "line": 277,
+      "shell": "bash",
+      "command": "bash tests/test_cmake_install.sh"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "cmake-install-export",
+      "step_index": 2,
+      "line": 280,
+      "shell": "bash",
+      "command": "bash tests/test_cmake_idx_width_install.sh"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "cmake-install-export",
+      "step_index": 3,
+      "line": 283,
+      "shell": "bash",
+      "command": "bash tests/test_installed_width_check.sh"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "cmake-install-export",
+      "step_index": 4,
+      "line": 286,
+      "shell": "bash",
+      "command": "python3 tests/test_static_install_contract.py"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "cmake-install-export",
+      "step_index": 5,
+      "line": 289,
+      "shell": "bash",
+      "command": "bash scripts/static_package_deferral_check.sh"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "selected-comparison-freshness",
+      "step_index": 1,
+      "line": 307,
+      "shell": "bash",
+      "command": "make report-index-comparison-freshness"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "selected-comparison-freshness",
+      "step_index": 2,
+      "line": 310,
+      "shell": "bash",
+      "command": "python3 - <<'PY'\nimport csv\nfrom pathlib import Path\n\ntargets = [\n    (\"qr-minnorm\", Path(\"build/comparison/qr_minnorm\"), 6),\n    (\"qr-compatible-ls\", Path(\"build/comparison/qr_compatible_ls\"), 6),\n    (\"qr-incompatible-ls\", Path(\"build/comparison/qr_incompatible_ls\"), 6),\n    (\"partial-svd-diag6-k2\", Path(\"build/comparison/partial_svd_diag6_k2\"), 10),\n    (\"lu-nonsym-square-5\", Path(\"build/comparison/lu_nonsym_square_5\"), 6),\n    (\"cholesky-spd-tridiag-5\", Path(\"build/comparison/cholesky_spd_tridiag_5\"), 6),\n]\nuploaded_files = [\n    \"project_observations.tsv\",\n    \"baseline_observations.tsv\",\n    \"dependency_status.tsv\",\n    \"study.tsv\",\n    \"summary.md\",\n    \"manifest.tsv\",\n]\ntotal_rows = 0\ntotal_pass_rows = 0\nfor label, directory, expected_rows in targets:\n    for filename in uploaded_files:\n        artifact_path = directory / filename\n        if not artifact_path.is_file():\n            raise SystemExit(f\"{label}: missing uploaded artifact {artifact_path}\")\n    study_path = directory / \"study.tsv\"\n    deps_path = directory / \"dependency_status.tsv\"\n    manifest_path = directory / \"manifest.tsv\"\n    study_rows = list(\n        csv.DictReader(study_path.open(encoding=\"utf-8\", newline=\"\"), delimiter=\"\\t\")\n    )\n    deps = list(\n        csv.DictReader(deps_path.open(encoding=\"utf-8\", newline=\"\"), delimiter=\"\\t\")\n    )\n    manifest = {\n        row[\"key\"]: row[\"value\"]\n        for row in csv.DictReader(\n            manifest_path.open(encoding=\"utf-8\", newline=\"\"), delimiter=\"\\t\"\n        )\n    }\n    status_counts = {}\n    for row in study_rows:\n        status_counts[row[\"status\"]] = status_counts.get(row[\"status\"], 0) + 1\n    dep_counts = {}\n    deferred_optional = []\n    for row in deps:\n        dep_counts[row[\"status\"]] = dep_counts.get(row[\"status\"], 0) + 1\n        if row[\"status\"] == \"defer\" and row[\"required\"] == \"no\":\n            deferred_optional.append(row[\"dependency\"])\n    pass_rows = status_counts.get(\"pass\", 0)\n    if len(study_rows) != expected_rows:\n        raise SystemExit(\n            f\"{label}: expected {expected_rows} selected rows, got {len(study_rows)}\"\n        )\n    if pass_rows < expected_rows:\n        raise SystemExit(f\"{label}: expected {expected_rows} pass rows, got {pass_rows}\")\n    for key in [\"source_commit\", \"source_branch\", \"platform\"]:\n        if not manifest.get(key):\n            raise SystemExit(f\"{label}: missing manifest {key}\")\n    total_rows += len(study_rows)\n    total_pass_rows += pass_rows\n    print(\n        \"sprint175-macos-comparison-summary: \"\n        f\"target={label} \"\n        f\"fixture={manifest.get('fixture_key', 'unknown')} \"\n        f\"selected_rows={len(study_rows)} \"\n        f\"pass_rows={pass_rows} \"\n        f\"dependency_pass={dep_counts.get('pass', 0)} \"\n        f\"dependency_defer={dep_counts.get('defer', 0)} \"\n        f\"deferred_optional={','.join(deferred_optional) if deferred_optional else 'none'}\"\n    )\n    print(\n        \"sprint175-macos-comparison-summary: \"\n        f\"target={label} \"\n        f\"source_commit={manifest.get('source_commit', 'unknown')} \"\n        f\"source_branch={manifest.get('source_branch', 'unknown')} \"\n        f\"platform={manifest.get('platform', 'unknown')}\"\n    )\nprint(\n    \"sprint175-macos-comparison-summary: \"\n    f\"selected_targets={len(targets)} \"\n    f\"total_selected_rows={total_rows} \"\n    f\"total_pass_rows={total_pass_rows}\"\n)\nPY\n"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "selected-performance-freshness",
+      "step_index": 1,
+      "line": 467,
+      "shell": "bash",
+      "command": "cpu_model=\"$(sysctl -n machdep.cpu.brand_string 2>/dev/null || true)\"\nif [ -z \"$cpu_model\" ]; then\n  cpu_model=\"unknown\"\nfi\necho \"SPARSE_CANONICAL_CPU_MODEL=$cpu_model\" >> \"$GITHUB_ENV\"\n"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "selected-performance-freshness",
+      "step_index": 2,
+      "line": 475,
+      "shell": "bash",
+      "command": "make bench-canonical-report"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "selected-performance-freshness",
+      "step_index": 3,
+      "line": 478,
+      "shell": "bash",
+      "command": "python3 scripts/check_bench_canonical_freshness.py \\\n  --report-dir build/bench-reports/canonical \\\n  --mode hosted\n"
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "selected-performance-freshness",
+      "step_index": 4,
+      "line": 484,
+      "shell": "bash",
+      "command": "python3 - <<'PY'\nimport csv\nfrom pathlib import Path\n\nreport_dir = Path(\"build/bench-reports/canonical\")\nindex_path = report_dir / \"index.tsv\"\nmanifest_path = report_dir / \"manifest.txt\"\nrows = list(csv.DictReader(index_path.open(newline=\"\"), delimiter=\"\\t\"))\nselected = [row for row in rows if row[\"artifact\"] == \"bench_refactor_csc\"]\nif len(selected) != 1:\n    raise SystemExit(\n        f\"expected one selected bench_refactor_csc row, got {len(selected)}\"\n    )\nrow = selected[0]\nmanifest = {}\nfor line in manifest_path.read_text(encoding=\"utf-8\").splitlines():\n    if \"=\" in line:\n        key, value = line.split(\"=\", 1)\n        manifest[key] = value\nprint(\n    \"sprint202-macos-performance-summary: \"\n    f\"artifact={row['artifact']} \"\n    f\"command={row['command']} \"\n    f\"fixture={row['fixture_or_workload']} \"\n    f\"repeat={row['repeat_semantics']} \"\n    f\"support_tier={row['support_tier']} \"\n    f\"claim_boundary={row['claim_boundary']}\"\n)\nprint(\n    \"sprint202-macos-performance-summary: \"\n    f\"report_label={row['report_label']} \"\n    f\"runner_context={row['runner_context']} \"\n    f\"build_flags={row['build_flags']} \"\n    f\"cpu_model={row['cpu_model']} \"\n    f\"build_mode={row['build_mode']} \"\n    f\"omp_num_threads={row['omp_num_threads']}\"\n)\nprint(\n    \"sprint202-macos-performance-summary: \"\n    f\"manifest_report_label={manifest.get('report_label', 'unknown')} \"\n    f\"manifest_claim_boundary={manifest.get('claim_boundary', 'unknown')} \"\n    \"non_claims=threshold_free_no_portable_performance_claim\"\n)\nprint(\n    \"sprint202-macos-performance-summary: \"\n    \"uploaded_paths=\"\n    \"build/bench-reports/canonical/bench_refactor_csc.csv,\"\n    \"build/bench-reports/canonical/index.tsv,\"\n    \"build/bench-reports/canonical/manifest.txt\"\n)\nPY\n"
+    },
+    {
+      "workflow": ".github/workflows/sprint225-baseline.yml",
+      "job": "collect-baseline",
+      "step_index": 1,
+      "line": 18,
+      "shell": "bash",
+      "command": "make clean\nmkdir -p build\nmake -s sprint225-build-config SPARSE_IDX_BITS=32 > build/sprint225-build-config.tsv\nmake build/bench_refactor_csc SPARSE_IDX_BITS=32\n"
+    },
+    {
+      "workflow": ".github/workflows/sprint225-baseline.yml",
+      "job": "collect-baseline",
+      "step_index": 2,
+      "line": 25,
+      "shell": "bash",
+      "command": "python3 scripts/collect_refactor_csc_timing.py --output-dir build/sprint225-baseline --build-config build/sprint225-build-config.tsv"
+    },
+    {
+      "workflow": ".github/workflows/sprint225-timing.yml",
+      "job": "collect-pair",
+      "step_index": 1,
+      "line": 31,
+      "shell": "bash",
+      "command": "python3 scripts/collect_refactor_csc_pair.py \\\n  --policy s225-v5 \\\n  --replica ${{ matrix.replica }} \\\n  --output-dir sprint225-pair-raw\n"
+    },
+    {
+      "workflow": ".github/workflows/sprint225-timing.yml",
+      "job": "canonical-refactor-csc-timing",
+      "step_index": 2,
+      "line": 68,
+      "shell": "bash",
+      "command": "python3 scripts/check_refactor_csc_pair.py \\\n  --policy s225-v5 \\\n  --bundle-root build/sprint225-paired-raw \\\n  --candidate-commit \"$(git rev-parse HEAD)\" \\\n  --run-id \"${{ github.run_id }}\" \\\n  --run-attempt \"${{ github.run_attempt }}\" \\\n  --output build/sprint225-timing-decision.json \\\n  ${{ github.event_name == 'pull_request' && '--unstable-exit-zero' || '' }}\n"
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job": "build-and-test",
+      "step_index": 1,
+      "line": 47,
+      "shell": "pwsh",
+      "command": "cmake -S . -B build -G \"Visual Studio 17 2022\" -A x64 -DSPARSE_IDX_BITS=32"
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job": "build-and-test",
+      "step_index": 2,
+      "line": 51,
+      "shell": "pwsh",
+      "command": "cmake --build build --config Release"
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job": "build-and-test",
+      "step_index": 3,
+      "line": 55,
+      "shell": "pwsh",
+      "command": "$ctestOutput = ctest --test-dir build -C Release -N\n$ctestOutput\n$line = $ctestOutput | Select-String \"Total Tests:\"\nif (-not $line) {\n  throw \"Could not find 'Total Tests:' in Windows ctest -N output.\"\n}\n$count = [int]($line.ToString().Split(':')[-1].Trim())\nWrite-Host \"Windows CTest registered tests: $count\"\nif ($count -ne [int]$env:EXPECTED_WINDOWS_CTEST_COUNT) {\n  throw \"Expected $env:EXPECTED_WINDOWS_CTEST_COUNT Windows CTest tests, got $count.\"\n}\nforeach ($name in @(\"test_idx_width\", \"test_idx_width_functional\", \"test_sparse_io\", \"test_csr\", \"test_chol_csc\")) {\n  if (-not ($ctestOutput | Select-String -Pattern (\"\\b\" + [regex]::Escape($name) + \"\\b\"))) {\n    throw \"Missing Sprint 231 portable route owner: $name\"\n  }\n}\nWrite-Host \"Sprint 231 Windows subset: explicit idx32 MSVC connected route, parser/CSC/factor owners; installed package job remains CMake-only.\"\nWrite-Host \"Windows reviewed CMake CTest surface includes promoted portable tests: test_threads, test_sprint4_integration, test_fuzz, test_cholmod_pilot_csc.\"\nWrite-Host \"Windows promoted-test proof remains CMake-first: ctest -N count plus full ctest on the hosted MSVC lane.\"\nWrite-Host \"Windows reviewed install validation remains CMake install/downstream scoped: sparse.pc is metadata-only inspection; no reviewed Makefile parity and no pkg-config execution parity.\"\n"
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job": "build-and-test",
+      "step_index": 4,
+      "line": 79,
+      "shell": "pwsh",
+      "command": "ctest --test-dir build -C Release --output-on-failure"
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job": "selected-index-width-route",
+      "step_index": 0,
+      "line": 91,
+      "shell": "pwsh",
+      "command": "git config --global core.autocrlf false"
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job": "selected-index-width-route",
+      "step_index": 2,
+      "line": 99,
+      "shell": "pwsh",
+      "command": "python tests/test_idx_route_gate_registration.py\nif ($LASTEXITCODE -ne 0) { throw \"Route registration guard failed.\" }\npython tests/test_windows_idx_route_harness.py\nif ($LASTEXITCODE -ne 0) { throw \"Windows route harness tests failed.\" }\n"
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job": "selected-index-width-route",
+      "step_index": 3,
+      "line": 107,
+      "shell": "pwsh",
+      "command": "python tests/test_windows_idx_route.py --work-root \"$env:RUNNER_TEMP/s231 windows route\" --evidence-dir build/sprint231-windows-evidence"
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job": "cg-contract",
+      "step_index": 1,
+      "line": 136,
+      "shell": "pwsh",
+      "command": "$actual = (git rev-parse HEAD).Trim()\nif ($actual -ne $env:EXPECTED_SOURCE_SHA) {\n  throw \"Expected exact head $env:EXPECTED_SOURCE_SHA, got $actual.\"\n}\n"
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job": "cg-contract",
+      "step_index": 2,
+      "line": 144,
+      "shell": "pwsh",
+      "command": "cmake -S . -B \"build/cg-contract-${{ matrix.index_bits }}\" `\n  -G \"Visual Studio 17 2022\" -A x64 `\n  -DSPARSE_IDX_BITS=${{ matrix.index_bits }}\ncmake --build \"build/cg-contract-${{ matrix.index_bits }}\" `\n  --config Release `\n  --target test_iterative test_block_solvers test_threads\n"
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job": "cg-contract",
+      "step_index": 3,
+      "line": 154,
+      "shell": "pwsh",
+      "command": "$buildDir = \"build/cg-contract-${{ matrix.index_bits }}\"\n$discovery = cmake -E chdir $buildDir ctest -C Release -N -L \"^cg_contract$\"\n$discovery\nforeach ($name in @(\"cg_contract_iterative\", \"cg_contract_block\", \"cg_contract_threads\")) {\n  if (-not ($discovery | Select-String -SimpleMatch $name)) {\n    throw \"Focused CG contract selector did not discover $name.\"\n  }\n}\n$line = $discovery | Select-String \"Total Tests:\"\nif (-not $line -or [int]($line.ToString().Split(':')[-1].Trim()) -ne 3) {\n  throw \"Expected exactly three focused CG contract tests.\"\n}\n"
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job": "cg-contract",
+      "step_index": 4,
+      "line": 170,
+      "shell": "pwsh",
+      "command": "cmake -E chdir \"build/cg-contract-${{ matrix.index_bits }}\" ctest -C Release -V -L \"^cg_contract$\" --timeout 120"
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job": "minres-contract",
+      "step_index": 1,
+      "line": 189,
+      "shell": "pwsh",
+      "command": "$actual = (git rev-parse HEAD).Trim()\nif ($actual -ne $env:EXPECTED_SOURCE_SHA) {\n  throw \"Expected exact head $env:EXPECTED_SOURCE_SHA, got $actual.\"\n}\n"
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job": "minres-contract",
+      "step_index": 2,
+      "line": 197,
+      "shell": "pwsh",
+      "command": "python tests/test_minres_contract_gate_registration.py"
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job": "minres-contract",
+      "step_index": 3,
+      "line": 201,
+      "shell": "pwsh",
+      "command": "cmake -S . -B \"build/minres-contract-${{ matrix.index_bits }}\" `\n  -G \"Visual Studio 17 2022\" -A x64 `\n  -DSPARSE_IDX_BITS=${{ matrix.index_bits }}\ncmake --build \"build/minres-contract-${{ matrix.index_bits }}\" `\n  --config Release `\n  --target test_minres test_iterative test_stagnation\n"
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job": "minres-contract",
+      "step_index": 4,
+      "line": 211,
+      "shell": "pwsh",
+      "command": "$buildDir = \"build/minres-contract-${{ matrix.index_bits }}\"\n$discovery = cmake -E chdir $buildDir ctest -C Release -N -L \"^minres_contract$\"\n$discovery\nforeach ($name in @(\"minres_contract_core\", \"minres_contract_handles\", \"minres_contract_observability\")) {\n  if (-not ($discovery | Select-String -SimpleMatch $name)) {\n    throw \"Focused MINRES contract selector did not discover $name.\"\n  }\n}\n$line = $discovery | Select-String \"Total Tests:\"\nif (-not $line -or [int]($line.ToString().Split(':')[-1].Trim()) -ne 3) {\n  throw \"Expected exactly three focused MINRES contract tests.\"\n}\n"
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job": "minres-contract",
+      "step_index": 5,
+      "line": 227,
+      "shell": "pwsh",
+      "command": "cmake -E chdir \"build/minres-contract-${{ matrix.index_bits }}\" ctest -C Release -V -L \"^minres_contract$\" --timeout 120"
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job": "powershell-validation",
+      "step_index": 1,
+      "line": 241,
+      "shell": "cmd",
+      "command": "python scripts/validate_windows_powershell.py --require-pwsh"
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job": "selected-comparison-freshness",
+      "step_index": 1,
+      "line": 257,
+      "shell": "pwsh",
+      "command": "cmake -S . -B build -G \"Visual Studio 17 2022\" -A x64"
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job": "selected-comparison-freshness",
+      "step_index": 2,
+      "line": 261,
+      "shell": "pwsh",
+      "command": "cmake --build build --config Release --target sparse_lu_ortho"
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job": "selected-comparison-freshness",
+      "step_index": 3,
+      "line": 265,
+      "shell": "cmd",
+      "command": "python scripts/run_external_comparison.py --target cholesky-spd-tridiag-5 --probe-build-system cmake --cmake-generator \"Visual Studio 17 2022\" --cmake-arch x64 --cmake-config Release --library build/Release/sparse_lu_ortho.lib"
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job": "selected-comparison-freshness",
+      "step_index": 4,
+      "line": 269,
+      "shell": "cmd",
+      "command": "python scripts/normalize_report_index.py --family comparison --require-generated comparison --check-freshness --selected-target cholesky-spd-tridiag-5"
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job": "selected-qr-incompatible-comparison-freshness",
+      "step_index": 1,
+      "line": 298,
+      "shell": "pwsh",
+      "command": "cmake -S . -B build -G \"Visual Studio 17 2022\" -A x64"
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job": "selected-qr-incompatible-comparison-freshness",
+      "step_index": 2,
+      "line": 302,
+      "shell": "pwsh",
+      "command": "cmake --build build --config Release --target sparse_lu_ortho"
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job": "selected-qr-incompatible-comparison-freshness",
+      "step_index": 3,
+      "line": 306,
+      "shell": "cmd",
+      "command": "python scripts/run_external_comparison.py --target qr-incompatible-ls --probe-build-system cmake --cmake-generator \"Visual Studio 17 2022\" --cmake-arch x64 --cmake-config Release --library build/Release/sparse_lu_ortho.lib"
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job": "selected-qr-incompatible-comparison-freshness",
+      "step_index": 4,
+      "line": 310,
+      "shell": "cmd",
+      "command": "python scripts/normalize_report_index.py --family comparison --require-generated comparison --check-freshness --selected-target qr-incompatible-ls --require-hosted-selected"
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job": "install-and-downstream",
+      "step_index": 1,
+      "line": 339,
+      "shell": "cmd",
+      "command": "python tests/test_static_install_contract.py"
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job": "install-and-downstream",
+      "step_index": 2,
+      "line": 343,
+      "shell": "pwsh",
+      "command": "$ErrorActionPreference = \"Stop\"\n\nfunction Invoke-Checked {\n  param(\n    [string]$Label,\n    [scriptblock]$Command\n  )\n\n  & $Command\n  if ($LASTEXITCODE -ne 0) {\n    throw \"$Label failed with exit code $LASTEXITCODE.\"\n  }\n}\n\n$prefix = Join-Path $env:RUNNER_TEMP \"sparse-install\"\n$build = \"build-install\"\n$basicConsumerBuild = \"build-basic-consumer\"\n$exampleBuild = \"build-installed-example\"\n$versionExactBuild = \"build-version-exact\"\n$versionMismatchBuild = \"build-version-mismatch\"\n$basicConsumerSrc = Join-Path $env:RUNNER_TEMP \"sparse-basic-consumer-src\"\n$versionExactSrc = Join-Path $env:RUNNER_TEMP \"sparse-version-exact-src\"\n$versionMismatchSrc = Join-Path $env:RUNNER_TEMP \"sparse-version-mismatch-src\"\n$version = (Get-Content VERSION -Raw).Trim()\n$sourceRoot = (Get-Location).Path\n\nInvoke-Checked \"CMake install configure\" {\n  cmake -S . -B $build -G \"Visual Studio 17 2022\" -A x64 `\n    -DCMAKE_INSTALL_PREFIX=\"$prefix\" -DCMAKE_INSTALL_LIBDIR=lib\n}\nInvoke-Checked \"CMake install build\" {\n  cmake --build $build --config Release\n}\nInvoke-Checked \"CMake install\" {\n  cmake --install $build --config Release\n}\n\nInvoke-Checked \"Installed static package contract\" {\n  python scripts/check_static_install_contract.py $prefix --mode cmake --platform windows --version $version\n}\n\n$staticLib = Join-Path $prefix \"lib/sparse_lu_ortho.lib\"\nif (-not (Test-Path $staticLib -PathType Leaf)) {\n  throw \"Expected installed static library at $staticLib.\"\n}\n\n$dlls = @(Get-ChildItem -Path $prefix -Recurse -Filter \"*.dll\" -File -ErrorAction SilentlyContinue)\nif ($dlls.Count -ne 0) {\n  throw \"Unexpected shared-library artifacts installed: $($dlls.FullName -join ', ')\"\n}\n\n$headers = @(Get-ChildItem -Path (Join-Path $prefix \"include/sparse\") -Filter \"*.h\" -File)\nif ($headers.Count -ne 19) {\n  throw \"Expected 19 installed headers, got $($headers.Count).\"\n}\n$versionHeader = Join-Path $prefix \"include/sparse/sparse_version.h\"\nif (-not (Test-Path $versionHeader -PathType Leaf)) {\n  throw \"Expected installed version header at $versionHeader.\"\n}\n$versionHeaderText = Get-Content -Path $versionHeader -Raw\nif ($versionHeaderText -notmatch '(?m)^#define SPARSE_BUILT_IDX_BITS 32\\r?$') {\n  throw \"Installed version header does not report the default 32-bit index width.\"\n}\n\nforeach ($packageFile in @(\n  \"lib/cmake/Sparse/SparseConfig.cmake\",\n  \"lib/cmake/Sparse/SparseConfigVersion.cmake\",\n  \"lib/cmake/Sparse/SparseTargets.cmake\",\n  \"lib/cmake/Sparse/SparseTargets-release.cmake\",\n  \"lib/pkgconfig/sparse.pc\"\n)) {\n  $path = Join-Path $prefix $packageFile\n  if (-not (Test-Path $path -PathType Leaf)) {\n    throw \"Expected installed package file at $path.\"\n  }\n}\n\n$cmakePackageDir = Join-Path $prefix \"lib/cmake/Sparse\"\n$targetsFile = Join-Path $cmakePackageDir \"SparseTargets.cmake\"\n$targetsReleaseFile = Join-Path $cmakePackageDir \"SparseTargets-release.cmake\"\n$targetsText = Get-Content -Path $targetsFile -Raw\n$targetsReleaseText = Get-Content -Path $targetsReleaseFile -Raw\n$cmakePackageText = (Get-ChildItem -Path $cmakePackageDir -File |\n  ForEach-Object { Get-Content -Path $_.FullName -Raw }) -join \"`n\"\nif (-not $targetsText.Contains('add_library(Sparse::sparse_lu_ortho STATIC IMPORTED)')) {\n  throw \"Installed CMake package target is not explicitly STATIC IMPORTED.\"\n}\nif (-not $targetsText.Contains('INTERFACE_INCLUDE_DIRECTORIES \"${_IMPORT_PREFIX}/include\"')) {\n  throw \"Installed CMake package target does not use install-prefix include metadata.\"\n}\nif (-not $targetsText.Contains('INTERFACE_COMPILE_DEFINITIONS \"SPARSE_PACKAGE_IDX_BITS=32\"')) {\n  throw \"Installed CMake package target does not propagate the default 32-bit index width.\"\n}\nif (-not $targetsReleaseText.Contains('IMPORTED_LOCATION_RELEASE') -or\n    -not $targetsReleaseText.Contains('${_IMPORT_PREFIX}/lib/sparse_lu_ortho.lib')) {\n  throw \"Installed CMake package target does not point at the installed static .lib.\"\n}\n$buildPath = (Resolve-Path $build).Path\n$cmakePackageTextLower = $cmakePackageText.ToLowerInvariant()\nforeach ($leakPath in @(\n  $sourceRoot,\n  ($sourceRoot -replace \"\\\\\", \"/\"),\n  $buildPath,\n  ($buildPath -replace \"\\\\\", \"/\")\n)) {\n  if ($leakPath -and $cmakePackageTextLower.Contains($leakPath.ToLowerInvariant())) {\n    throw \"Installed CMake package metadata leaked source/build path: $leakPath\"\n  }\n}\nif ($cmakePackageText -match \"SHARED IMPORTED|MODULE IMPORTED|IMPORTED_LOCATION[^\\s]*.*\\.(so|dylib|dll)\") {\n  throw \"Installed CMake package metadata unexpectedly contains shared-library imported metadata.\"\n}\nif ($cmakePackageText -match \"SOVERSION|IMPORTED_SONAME|INSTALL_NAME|MACOSX_RPATH|IMPORTED_IMPLIB|(^|[^\\w])RUNTIME([^\\w]|$)|COMPONENTS?\\s+.*(static|shared)|Sparse::.*shared\") {\n  throw \"Installed CMake package metadata unexpectedly contains unsupported loader or shared-selector metadata under the static-first package decision.\"\n}\n\n$pcFile = Join-Path $prefix \"lib/pkgconfig/sparse.pc\"\n$pcText = Get-Content -Path $pcFile -Raw\nif ($pcText -notmatch \"(?m)^Name: sparse\\r?$\") {\n  throw \"Installed sparse.pc does not name the sparse package.\"\n}\nif ($pcText -notmatch \"(?m)^Description: Static archive package metadata for sparse linear algebra\\r?$\") {\n  throw \"Installed sparse.pc does not describe static archive package metadata.\"\n}\nif ($pcText -notmatch \"(?m)^Version: $([regex]::Escape($version))\\r?$\") {\n  throw \"Installed sparse.pc does not report version $version.\"\n}\nif ($pcText -notmatch '(?m)^Cflags: -I\\$\\{includedir\\} -DSPARSE_PACKAGE_IDX_BITS=32\\r?$') {\n  throw \"Installed sparse.pc does not report the default 32-bit package width.\"\n}\nif ($pcText -notmatch '(?m)^Libs: -L\\$\\{libdir\\} -lsparse_lu_ortho -lm\\s*$') {\n  throw \"Installed sparse.pc does not describe the static archive link flags.\"\n}\nif ($pcText -match \"(?im)^Libs\\.private:|shared|soname|dylib|dll|abi|homebrew|apt|dnf|pacman|vcpkg|conan\") {\n  throw \"Installed sparse.pc unexpectedly contains unsupported package or ABI wording.\"\n}\nWrite-Host \"Windows sparse.pc validation is metadata-only: no pkg-config command execution is part of this lane.\"\n\nNew-Item -ItemType Directory -Force -Path $basicConsumerSrc | Out-Null\nSet-Content -Path (Join-Path $basicConsumerSrc \"CMakeLists.txt\") -Encoding utf8 -Value @(\n  \"cmake_minimum_required(VERSION 3.14)\",\n  \"project(sparse_basic_consumer C)\",\n  \"find_package(Sparse REQUIRED)\",\n  \"add_executable(basic_consumer main.c)\",\n  \"target_link_libraries(basic_consumer PRIVATE Sparse::sparse_lu_ortho)\"\n)\nSet-Content -Path (Join-Path $basicConsumerSrc \"main.c\") -Encoding utf8 -Value @(\n  '#include <sparse/sparse_types.h>',\n  '#include <sparse/sparse_matrix.h>',\n  '#include <limits.h>',\n  '#include <stdio.h>',\n  \"\",\n  'int main(void) {',\n  '    size_t archive_bits = sparse_idx_bits();',\n  '    if (sizeof(idx_t) * CHAR_BIT != SPARSE_BUILT_IDX_BITS ||',\n  '        archive_bits != SPARSE_BUILT_IDX_BITS) return 3;',\n  '    printf(\"index width: %zu\\n\", archive_bits);',\n  '    printf(\"sparse version: %s\\n\", SPARSE_VERSION_STRING);',\n  '    SparseMatrix *A = sparse_create(3, 3);',\n  '    if (!A) return 1;',\n  '    if (sparse_insert(A, 0, 0, 1.0) != SPARSE_OK) {',\n  '        sparse_free(A);',\n  '        return 2;',\n  '    }',\n  '    printf(\"nnz: %d\\n\", (int)sparse_nnz(A));',\n  '    sparse_free(A);',\n  '    printf(\"OK\\n\");',\n  '    return 0;',\n  '}'\n)\n\nInvoke-Checked \"Basic generated consumer configure\" {\n  cmake -S $basicConsumerSrc -B $basicConsumerBuild `\n    -G \"Visual Studio 17 2022\" -A x64 -DCMAKE_PREFIX_PATH=\"$prefix\"\n}\nInvoke-Checked \"Basic generated consumer build\" {\n  cmake --build $basicConsumerBuild --config Release\n}\n$basicConsumerExe = Join-Path (Join-Path $basicConsumerBuild \"Release\") \"basic_consumer.exe\"\n$basicConsumerOutput = & $basicConsumerExe 2>&1\n$basicConsumerText = $basicConsumerOutput -join \"`n\"\nif ($LASTEXITCODE -ne 0) {\n  throw \"Basic generated consumer exited with $LASTEXITCODE`: $basicConsumerText\"\n}\nif ($basicConsumerText -notmatch \"index width: 32\" -or\n    $basicConsumerText -notmatch \"sparse version:\" -or\n    $basicConsumerText -notmatch \"nnz: 1\" -or\n    $basicConsumerText -notmatch \"OK\") {\n  throw \"Basic generated consumer output was unexpected: $basicConsumerText\"\n}\nWrite-Host \"Windows generated downstream consumer passed through installed CMake package metadata.\"\n\nInvoke-Checked \"Installed example configure\" {\n  cmake -S examples/cmake_example -B $exampleBuild `\n    -G \"Visual Studio 17 2022\" -A x64 -DCMAKE_PREFIX_PATH=\"$prefix\"\n}\nInvoke-Checked \"Installed example build\" {\n  cmake --build $exampleBuild --config Release\n}\n$exampleExe = Join-Path (Join-Path $exampleBuild \"Release\") \"example.exe\"\n$output = & $exampleExe 2>&1\n$outputText = $output -join \"`n\"\nif ($LASTEXITCODE -ne 0) {\n  throw \"Installed CMake example exited with $LASTEXITCODE`: $outputText\"\n}\nif ($outputText -notmatch \"Sparse index width 32\" -or\n    $outputText -notmatch \"Sparse library version\" -or\n    $outputText -notmatch \"Solution:\" -or\n    $outputText -notmatch \"OK\") {\n  throw \"Installed CMake example output was unexpected: $outputText\"\n}\nWrite-Host \"Windows maintained downstream example passed through installed CMake package metadata.\"\n\nNew-Item -ItemType Directory -Force -Path $versionExactSrc | Out-Null\n$mainSource = ((Get-Location).Path -replace \"\\\\\", \"/\") + \"/examples/cmake_example/main.c\"\nSet-Content -Path (Join-Path $versionExactSrc \"CMakeLists.txt\") -Encoding utf8 -Value @(\n  \"cmake_minimum_required(VERSION 3.14)\",\n  \"project(sparse_version_exact C)\",\n  \"find_package(Sparse $version EXACT REQUIRED)\",\n  \"add_executable(version_exact `\"$mainSource`\")\",\n  \"target_link_libraries(version_exact PRIVATE Sparse::sparse_lu_ortho)\"\n)\n\nInvoke-Checked \"Exact version configure\" {\n  cmake -S $versionExactSrc -B $versionExactBuild `\n    -G \"Visual Studio 17 2022\" -A x64 -DCMAKE_PREFIX_PATH=\"$prefix\"\n}\nInvoke-Checked \"Exact version build\" {\n  cmake --build $versionExactBuild --config Release\n}\n$versionExactExe = Join-Path (Join-Path $versionExactBuild \"Release\") \"version_exact.exe\"\n$versionExactOutput = & $versionExactExe 2>&1\n$versionExactText = $versionExactOutput -join \"`n\"\nif ($LASTEXITCODE -ne 0) {\n  throw \"Exact version consumer exited with $LASTEXITCODE`: $versionExactText\"\n}\nif ($versionExactText -notmatch \"Sparse library version\" -or\n    $versionExactText -notmatch \"Solution:\" -or\n    $versionExactText -notmatch \"OK\") {\n  throw \"Exact version consumer output was unexpected: $versionExactText\"\n}\nWrite-Host \"Windows exact-version downstream consumer passed through installed CMake package metadata.\"\n\n$parts = $version.Split(\".\")\n$major = [int]$parts[0]\n$minor = [int]$parts[1]\n$patch = [int]$parts[2]\nif ($minor -gt 0) {\n  $mismatchVersion = \"$major.$($minor - 1).0\"\n} elseif ($patch -gt 0) {\n  $mismatchVersion = \"$major.$minor.$($patch - 1)\"\n} else {\n  throw \"Cannot construct lower same-major mismatch version for $version.\"\n}\n\nNew-Item -ItemType Directory -Force -Path $versionMismatchSrc | Out-Null\nSet-Content -Path (Join-Path $versionMismatchSrc \"CMakeLists.txt\") -Encoding utf8 -Value @(\n  \"cmake_minimum_required(VERSION 3.14)\",\n  \"project(sparse_version_mismatch C)\",\n  \"find_package(Sparse $mismatchVersion REQUIRED)\"\n)\n\ncmake -S $versionMismatchSrc -B $versionMismatchBuild `\n  -G \"Visual Studio 17 2022\" -A x64 -DCMAKE_PREFIX_PATH=\"$prefix\"\nif ($LASTEXITCODE -eq 0) {\n  throw \"Mismatched package version $mismatchVersion unexpectedly configured.\"\n}\nWrite-Host \"Windows mismatched-version CMake package consumer rejected $mismatchVersion as expected.\"\n$global:LASTEXITCODE = 0\n"
+    }
+  ],
+  "upload_steps": [
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "selected-index-width-64",
+      "step_index": 5,
+      "line": 211,
+      "action": "actions/upload-artifact@v4",
+      "inputs": {
+        "name": "sprint231-linux-route-${{ github.run_id }}-${{ github.run_attempt }}",
+        "path": "build/sprint231-gate-evidence\nbuild/sprint231-installed-evidence\n",
+        "retention-days": "14"
+      }
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "generated-report-freshness",
+      "step_index": 3,
+      "line": 314,
+      "action": "actions/upload-artifact@v4",
+      "inputs": {
+        "name": "sprint159-oracle-freshness",
+        "retention-days": "7",
+        "if-no-files-found": "error",
+        "path": "build/corpus/oracle/corpus.oracle.tsv\nbuild/corpus-reports/index.tsv\nbuild/corpus-reports/skips.tsv\nbuild/corpus-reports/manifest.txt\n"
+      }
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "generated-report-freshness",
+      "step_index": 6,
+      "line": 420,
+      "action": "actions/upload-artifact@v4",
+      "inputs": {
+        "name": "sprint175-linux-selected-comparison-freshness",
+        "retention-days": "7",
+        "if-no-files-found": "error",
+        "path": "build/comparison/qr_minnorm/project_observations.tsv\nbuild/comparison/qr_minnorm/baseline_observations.tsv\nbuild/comparison/qr_minnorm/dependency_status.tsv\nbuild/comparison/qr_minnorm/study.tsv\nbuild/comparison/qr_minnorm/summary.md\nbuild/comparison/qr_minnorm/manifest.tsv\nbuild/comparison/qr_compatible_ls/project_observations.tsv\nbuild/comparison/qr_compatible_ls/baseline_observations.tsv\nbuild/comparison/qr_compatible_ls/dependency_status.tsv\nbuild/comparison/qr_compatible_ls/study.tsv\nbuild/comparison/qr_compatible_ls/summary.md\nbuild/comparison/qr_compatible_ls/manifest.tsv\nbuild/comparison/qr_incompatible_ls/project_observations.tsv\nbuild/comparison/qr_incompatible_ls/baseline_observations.tsv\nbuild/comparison/qr_incompatible_ls/dependency_status.tsv\nbuild/comparison/qr_incompatible_ls/study.tsv\nbuild/comparison/qr_incompatible_ls/summary.md\nbuild/comparison/qr_incompatible_ls/manifest.tsv\nbuild/comparison/partial_svd_diag6_k2/project_observations.tsv\nbuild/comparison/partial_svd_diag6_k2/baseline_observations.tsv\nbuild/comparison/partial_svd_diag6_k2/dependency_status.tsv\nbuild/comparison/partial_svd_diag6_k2/study.tsv\nbuild/comparison/partial_svd_diag6_k2/summary.md\nbuild/comparison/partial_svd_diag6_k2/manifest.tsv\nbuild/comparison/lu_nonsym_square_5/project_observations.tsv\nbuild/comparison/lu_nonsym_square_5/baseline_observations.tsv\nbuild/comparison/lu_nonsym_square_5/dependency_status.tsv\nbuild/comparison/lu_nonsym_square_5/study.tsv\nbuild/comparison/lu_nonsym_square_5/summary.md\nbuild/comparison/lu_nonsym_square_5/manifest.tsv\nbuild/comparison/cholesky_spd_tridiag_5/project_observations.tsv\nbuild/comparison/cholesky_spd_tridiag_5/baseline_observations.tsv\nbuild/comparison/cholesky_spd_tridiag_5/dependency_status.tsv\nbuild/comparison/cholesky_spd_tridiag_5/study.tsv\nbuild/comparison/cholesky_spd_tridiag_5/summary.md\nbuild/comparison/cholesky_spd_tridiag_5/manifest.tsv\n"
+      }
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "hosted-performance-freshness",
+      "step_index": 5,
+      "line": 558,
+      "action": "actions/upload-artifact@v4",
+      "inputs": {
+        "name": "sprint168-selected-performance-freshness",
+        "retention-days": "7",
+        "if-no-files-found": "error",
+        "path": "build/bench-reports/canonical/bench_refactor_csc.csv\nbuild/bench-reports/canonical/index.tsv\nbuild/bench-reports/canonical/manifest.txt\n"
+      }
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "deadcode",
+      "step_index": 5,
+      "line": 703,
+      "action": "actions/upload-artifact@v4",
+      "inputs": {
+        "name": "deadcode-report",
+        "path": "build/deadcode/report.md\nbuild/deadcode/report.tsv\nbuild/deadcode/coverage-notes.txt\nbuild/deadcode/cppcheck.txt\nbuild/deadcode/xunused.txt\n"
+      }
+    },
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "coverage",
+      "step_index": 3,
+      "line": 727,
+      "action": "actions/upload-artifact@v4",
+      "inputs": {
+        "name": "coverage-report",
+        "path": "coverage/html/"
+      }
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "selected-index-width-64",
+      "step_index": 5,
+      "line": 152,
+      "action": "actions/upload-artifact@v4",
+      "inputs": {
+        "name": "sprint231-macos-route-${{ github.run_id }}-${{ github.run_attempt }}",
+        "path": "build/sprint231-gate-evidence\nbuild/sprint231-installed-evidence\n",
+        "retention-days": "14"
+      }
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "selected-comparison-freshness",
+      "step_index": 3,
+      "line": 400,
+      "action": "actions/upload-artifact@v4",
+      "inputs": {
+        "name": "sprint175-macos-selected-comparison-freshness",
+        "retention-days": "7",
+        "if-no-files-found": "error",
+        "path": "build/comparison/qr_minnorm/project_observations.tsv\nbuild/comparison/qr_minnorm/baseline_observations.tsv\nbuild/comparison/qr_minnorm/dependency_status.tsv\nbuild/comparison/qr_minnorm/study.tsv\nbuild/comparison/qr_minnorm/summary.md\nbuild/comparison/qr_minnorm/manifest.tsv\nbuild/comparison/qr_compatible_ls/project_observations.tsv\nbuild/comparison/qr_compatible_ls/baseline_observations.tsv\nbuild/comparison/qr_compatible_ls/dependency_status.tsv\nbuild/comparison/qr_compatible_ls/study.tsv\nbuild/comparison/qr_compatible_ls/summary.md\nbuild/comparison/qr_compatible_ls/manifest.tsv\nbuild/comparison/qr_incompatible_ls/project_observations.tsv\nbuild/comparison/qr_incompatible_ls/baseline_observations.tsv\nbuild/comparison/qr_incompatible_ls/dependency_status.tsv\nbuild/comparison/qr_incompatible_ls/study.tsv\nbuild/comparison/qr_incompatible_ls/summary.md\nbuild/comparison/qr_incompatible_ls/manifest.tsv\nbuild/comparison/partial_svd_diag6_k2/project_observations.tsv\nbuild/comparison/partial_svd_diag6_k2/baseline_observations.tsv\nbuild/comparison/partial_svd_diag6_k2/dependency_status.tsv\nbuild/comparison/partial_svd_diag6_k2/study.tsv\nbuild/comparison/partial_svd_diag6_k2/summary.md\nbuild/comparison/partial_svd_diag6_k2/manifest.tsv\nbuild/comparison/lu_nonsym_square_5/project_observations.tsv\nbuild/comparison/lu_nonsym_square_5/baseline_observations.tsv\nbuild/comparison/lu_nonsym_square_5/dependency_status.tsv\nbuild/comparison/lu_nonsym_square_5/study.tsv\nbuild/comparison/lu_nonsym_square_5/summary.md\nbuild/comparison/lu_nonsym_square_5/manifest.tsv\nbuild/comparison/cholesky_spd_tridiag_5/project_observations.tsv\nbuild/comparison/cholesky_spd_tridiag_5/baseline_observations.tsv\nbuild/comparison/cholesky_spd_tridiag_5/dependency_status.tsv\nbuild/comparison/cholesky_spd_tridiag_5/study.tsv\nbuild/comparison/cholesky_spd_tridiag_5/summary.md\nbuild/comparison/cholesky_spd_tridiag_5/manifest.tsv\n"
+      }
+    },
+    {
+      "workflow": ".github/workflows/macos-ci.yml",
+      "job": "selected-performance-freshness",
+      "step_index": 5,
+      "line": 538,
+      "action": "actions/upload-artifact@v4",
+      "inputs": {
+        "name": "sprint202-macos-selected-performance-freshness",
+        "retention-days": "7",
+        "if-no-files-found": "error",
+        "path": "build/bench-reports/canonical/bench_refactor_csc.csv\nbuild/bench-reports/canonical/index.tsv\nbuild/bench-reports/canonical/manifest.txt\n"
+      }
+    },
+    {
+      "workflow": ".github/workflows/sprint225-baseline.yml",
+      "job": "collect-baseline",
+      "step_index": 3,
+      "line": 28,
+      "action": "actions/upload-artifact@v4",
+      "inputs": {
+        "name": "sprint225-baseline-${{ github.run_id }}-${{ github.run_attempt }}",
+        "retention-days": "90",
+        "if-no-files-found": "error",
+        "path": "build/sprint225-baseline/"
+      }
+    },
+    {
+      "workflow": ".github/workflows/sprint225-timing.yml",
+      "job": "collect-pair",
+      "step_index": 2,
+      "line": 38,
+      "action": "actions/upload-artifact@v4",
+      "inputs": {
+        "name": "sprint225-pair-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.replica }}",
+        "retention-days": "90",
+        "if-no-files-found": "error",
+        "path": "sprint225-pair-raw/"
+      }
+    },
+    {
+      "workflow": ".github/workflows/sprint225-timing.yml",
+      "job": "canonical-refactor-csc-timing",
+      "step_index": 3,
+      "line": 80,
+      "action": "actions/upload-artifact@v4",
+      "inputs": {
+        "name": "sprint225-timing-${{ github.run_id }}-${{ github.run_attempt }}",
+        "retention-days": "90",
+        "if-no-files-found": "error",
+        "path": "build/sprint225-timing-decision.json"
+      }
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job": "selected-index-width-route",
+      "step_index": 4,
+      "line": 111,
+      "action": "actions/upload-artifact@v4",
+      "inputs": {
+        "name": "sprint231-windows-route-${{ github.run_id }}-${{ github.run_attempt }}",
+        "if-no-files-found": "error",
+        "path": "build/sprint231-windows-evidence\n",
+        "retention-days": "14"
+      }
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job": "selected-comparison-freshness",
+      "step_index": 5,
+      "line": 273,
+      "action": "actions/upload-artifact@v4",
+      "inputs": {
+        "name": "sprint190-windows-selected-comparison-cholesky",
+        "if-no-files-found": "error",
+        "path": "build/comparison/cholesky_spd_tridiag_5/project_observations.tsv\nbuild/comparison/cholesky_spd_tridiag_5/baseline_observations.tsv\nbuild/comparison/cholesky_spd_tridiag_5/dependency_status.tsv\nbuild/comparison/cholesky_spd_tridiag_5/study.tsv\nbuild/comparison/cholesky_spd_tridiag_5/summary.md\nbuild/comparison/cholesky_spd_tridiag_5/manifest.tsv\n"
+      }
+    },
+    {
+      "workflow": ".github/workflows/windows-ci.yml",
+      "job": "selected-qr-incompatible-comparison-freshness",
+      "step_index": 5,
+      "line": 314,
+      "action": "actions/upload-artifact@v4",
+      "inputs": {
+        "name": "sprint209-windows-selected-comparison-qr-incompatible",
+        "if-no-files-found": "error",
+        "path": "build/comparison/qr_incompatible_ls/project_observations.tsv\nbuild/comparison/qr_incompatible_ls/baseline_observations.tsv\nbuild/comparison/qr_incompatible_ls/dependency_status.tsv\nbuild/comparison/qr_incompatible_ls/study.tsv\nbuild/comparison/qr_incompatible_ls/summary.md\nbuild/comparison/qr_incompatible_ls/manifest.tsv\n"
+      }
+    }
+  ],
+  "policy_input_count": 168,
+  "suite_reference_candidates": [
+    {
+      "suite": "tests/test_api_docs_local_only_guard.py",
+      "literal_workflow_references": [
+        {
+          "workflow": ".github/workflows/ci.yml",
+          "job": "build-and-test",
+          "line": 34
+        },
+        {
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job": "build-and-test",
+          "line": 61
+        }
+      ],
+      "note": "Text references within structured run fields are inventory candidates, not proof of effective execution; indirect Make routes require separate review."
+    },
+    {
+      "suite": "tests/test_api_docs_workflow_differential.py",
+      "literal_workflow_references": [
+        {
+          "workflow": ".github/workflows/ci.yml",
+          "job": "build-and-test",
+          "line": 34
+        },
+        {
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job": "build-and-test",
+          "line": 61
+        }
+      ],
+      "note": "Text references within structured run fields are inventory candidates, not proof of effective execution; indirect Make routes require separate review."
+    },
+    {
+      "suite": "tests/test_api_docs_workflow_mutations.py",
+      "literal_workflow_references": [
+        {
+          "workflow": ".github/workflows/ci.yml",
+          "job": "build-and-test",
+          "line": 34
+        },
+        {
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job": "build-and-test",
+          "line": 61
+        }
+      ],
+      "note": "Text references within structured run fields are inventory candidates, not proof of effective execution; indirect Make routes require separate review."
+    },
+    {
+      "suite": "tests/test_api_docs_workflow_policy.py",
+      "literal_workflow_references": [
+        {
+          "workflow": ".github/workflows/ci.yml",
+          "job": "build-and-test",
+          "line": 34
+        },
+        {
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job": "build-and-test",
+          "line": 61
+        }
+      ],
+      "note": "Text references within structured run fields are inventory candidates, not proof of effective execution; indirect Make routes require separate review."
+    },
+    {
+      "suite": "tests/test_api_docs_workflow_policy_inputs.py",
+      "literal_workflow_references": [
+        {
+          "workflow": ".github/workflows/ci.yml",
+          "job": "build-and-test",
+          "line": 34
+        },
+        {
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job": "build-and-test",
+          "line": 61
+        }
+      ],
+      "note": "Text references within structured run fields are inventory candidates, not proof of effective execution; indirect Make routes require separate review."
+    },
+    {
+      "suite": "tests/test_api_docs_workflow_reader.py",
+      "literal_workflow_references": [
+        {
+          "workflow": ".github/workflows/ci.yml",
+          "job": "build-and-test",
+          "line": 34
+        },
+        {
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job": "build-and-test",
+          "line": 61
+        }
+      ],
+      "note": "Text references within structured run fields are inventory candidates, not proof of effective execution; indirect Make routes require separate review."
+    },
+    {
+      "suite": "tests/test_bench_canonical_freshness.py",
+      "literal_workflow_references": [],
+      "note": "Text references within structured run fields are inventory candidates, not proof of effective execution; indirect Make routes require separate review."
+    },
+    {
+      "suite": "tests/test_cg_contract_gate_registration.py",
+      "literal_workflow_references": [],
+      "note": "Text references within structured run fields are inventory candidates, not proof of effective execution; indirect Make routes require separate review."
+    },
+    {
+      "suite": "tests/test_idx_route_gate_registration.py",
+      "literal_workflow_references": [
+        {
+          "workflow": ".github/workflows/ci.yml",
+          "job": "selected-index-width-64",
+          "line": 190
+        },
+        {
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job": "selected-index-width-64",
+          "line": 131
+        },
+        {
+          "workflow": ".github/workflows/windows-ci.yml",
+          "job": "selected-index-width-route",
+          "line": 99
+        }
+      ],
+      "note": "Text references within structured run fields are inventory candidates, not proof of effective execution; indirect Make routes require separate review."
+    },
+    {
+      "suite": "tests/test_installed_idx_route_harness.py",
+      "literal_workflow_references": [
+        {
+          "workflow": ".github/workflows/ci.yml",
+          "job": "selected-index-width-64",
+          "line": 190
+        },
+        {
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job": "selected-index-width-64",
+          "line": 131
+        }
+      ],
+      "note": "Text references within structured run fields are inventory candidates, not proof of effective execution; indirect Make routes require separate review."
+    },
+    {
+      "suite": "tests/test_minres_contract_gate_registration.py",
+      "literal_workflow_references": [
+        {
+          "workflow": ".github/workflows/ci.yml",
+          "job": "minres-contract",
+          "line": 153
+        },
+        {
+          "workflow": ".github/workflows/macos-ci.yml",
+          "job": "minres-contract",
+          "line": 223
+        },
+        {
+          "workflow": ".github/workflows/windows-ci.yml",
+          "job": "minres-contract",
+          "line": 197
+        }
+      ],
+      "note": "Text references within structured run fields are inventory candidates, not proof of effective execution; indirect Make routes require separate review."
+    },
+    {
+      "suite": "tests/test_normalize_report_index.py",
+      "literal_workflow_references": [],
+      "note": "Text references within structured run fields are inventory candidates, not proof of effective execution; indirect Make routes require separate review."
+    },
+    {
+      "suite": "tests/test_selected_comparison_workflow.py",
+      "literal_workflow_references": [
+        {
+          "workflow": ".github/workflows/ci.yml",
+          "job": "build-and-test",
+          "line": 50
+        }
+      ],
+      "note": "Text references within structured run fields are inventory candidates, not proof of effective execution; indirect Make routes require separate review."
+    },
+    {
+      "suite": "tests/test_validate_external_baseline_evidence.py",
+      "literal_workflow_references": [
+        {
+          "workflow": ".github/workflows/ci.yml",
+          "job": "build-and-test",
+          "line": 53
+        }
+      ],
+      "note": "Text references within structured run fields are inventory candidates, not proof of effective execution; indirect Make routes require separate review."
+    },
+    {
+      "suite": "tests/test_validate_windows_powershell.py",
+      "literal_workflow_references": [],
+      "note": "Text references within structured run fields are inventory candidates, not proof of effective execution; indirect Make routes require separate review."
+    },
+    {
+      "suite": "tests/test_windows_idx_route_harness.py",
+      "literal_workflow_references": [
+        {
+          "workflow": ".github/workflows/windows-ci.yml",
+          "job": "selected-index-width-route",
+          "line": 99
+        }
+      ],
+      "note": "Text references within structured run fields are inventory candidates, not proof of effective execution; indirect Make routes require separate review."
+    }
+  ],
+  "public_type_inventory": [
+    {
+      "name": "sparse_iter_progress_t",
+      "line": 57,
+      "fields_in_order": [
+        "idx_t iteration",
+        "sparse_scalar_t residual_norm",
+        "const char *solver"
+      ]
+    },
+    {
+      "name": "sparse_iter_opts_t",
+      "line": 85,
+      "fields_in_order": [
+        "idx_t max_iter",
+        "sparse_scalar_t tol",
+        "int verbose",
+        "idx_t stagnation_window",
+        "sparse_scalar_t *residual_history",
+        "idx_t residual_history_len",
+        "sparse_iter_callback_fn callback",
+        "void *callback_ctx",
+        "sparse_progress_cb_t progress_cb",
+        "void *progress_user"
+      ]
+    },
+    {
+      "name": "sparse_iter_result_t",
+      "line": 182,
+      "fields_in_order": [
+        "idx_t iterations",
+        "sparse_scalar_t residual_norm",
+        "int converged",
+        "int stagnated",
+        "idx_t residual_history_count",
+        "int breakdown"
+      ]
+    },
+    {
+      "name": "sparse_iter_handle_t",
+      "line": 260,
+      "fields_in_order": [
+        "void *internal_state"
+      ]
+    }
+  ],
+  "c_move_candidates": [
+    {
+      "symbol": "sparse_iter_handle_prepare_cg",
+      "public": true,
+      "current_owner": "src/sparse_iterative.c",
+      "start_line": 124,
+      "end_line": 135,
+      "planned_owner": "src/sparse_cg_internal.c",
+      "lexical_call_candidates": [
+        "s49_iter_handle_ensure",
+        "sparse_iter_workspace_prepare_cg"
+      ]
+    },
+    {
+      "symbol": "sparse_solve_cg_with_workspace_internal",
+      "public": false,
+      "current_owner": "src/sparse_iterative.c",
+      "start_line": 224,
+      "end_line": 429,
+      "planned_owner": "src/sparse_cg_internal.c",
+      "lexical_call_candidates": [
+        "isfinite",
+        "iter_report",
+        "precond",
+        "progress_cb",
+        "reshist_make",
+        "reshist_record",
+        "s217_iter_numeric_result",
+        "s217_iter_relative_residual",
+        "s217_iter_vector_finite",
+        "s229_iter_cg_opts_valid",
+        "s229_iter_history_published_count",
+        "s229_iter_terminal_result",
+        "s29_iter_now_s",
+        "s85_iter_handle_trivial_system",
+        "s85_iter_result_reset",
+        "sparse_cols",
+        "sparse_iter_stag_check",
+        "sparse_iter_stag_free",
+        "sparse_iter_stag_init",
+        "sparse_iter_stag_record",
+        "sparse_iter_workspace_prepare_cg",
+        "sparse_matvec",
+        "sparse_rel_tol",
+        "sparse_rows",
+        "vec_axpy",
+        "vec_copy",
+        "vec_dot",
+        "vec_norm2"
+      ]
+    },
+    {
+      "symbol": "sparse_solve_cg",
+      "public": true,
+      "current_owner": "src/sparse_iterative.c",
+      "start_line": 431,
+      "end_line": 439,
+      "planned_owner": "src/sparse_cg_internal.c",
+      "lexical_call_candidates": [
+        "sparse_iter_handle_free",
+        "sparse_solve_cg_with_handle"
+      ]
+    },
+    {
+      "symbol": "sparse_solve_cg_with_handle",
+      "public": true,
+      "current_owner": "src/sparse_iterative.c",
+      "start_line": 441,
+      "end_line": 451,
+      "planned_owner": "src/sparse_cg_internal.c",
+      "lexical_call_candidates": [
+        "s49_iter_handle_ensure",
+        "sparse_solve_cg_with_workspace_internal"
+      ]
+    },
+    {
+      "symbol": "sparse_solve_cg_mf",
+      "public": true,
+      "current_owner": "src/sparse_iterative.c",
+      "start_line": 457,
+      "end_line": 667,
+      "planned_owner": "src/sparse_cg_internal.c",
+      "lexical_call_candidates": [
+        "isfinite",
+        "iter_report",
+        "matvec",
+        "precond",
+        "progress_cb",
+        "reshist_make",
+        "reshist_record",
+        "s217_iter_numeric_result",
+        "s217_iter_relative_residual",
+        "s217_iter_vector_finite",
+        "s229_iter_cg_opts_valid",
+        "s229_iter_history_published_count",
+        "s229_iter_terminal_result",
+        "s29_iter_now_s",
+        "s85_iter_handle_trivial_system",
+        "s85_iter_result_reset",
+        "sparse_iter_stag_check",
+        "sparse_iter_stag_free",
+        "sparse_iter_stag_init",
+        "sparse_iter_stag_record",
+        "sparse_iter_workspace_free",
+        "sparse_iter_workspace_init",
+        "sparse_iter_workspace_prepare_cg",
+        "sparse_rel_tol",
+        "vec_axpy",
+        "vec_copy",
+        "vec_dot",
+        "vec_norm2"
+      ]
+    }
+  ],
+  "normalizer_cli_options": [
+    "--corpus-root",
+    "--build-root",
+    "--output",
+    "--family",
+    "--include-generated",
+    "--no-generated",
+    "--require-generated",
+    "--check",
+    "--check-freshness",
+    "--selected-target",
+    "--require-hosted-selected",
+    "--strict-generated",
+    "--advisory-ok",
+    "--format"
+  ],
+  "normalizer_tsv_fields": [
+    "row_id",
+    "report_family",
+    "subfamily",
+    "native_row_id",
+    "row_origin",
+    "row_meaning",
+    "status",
+    "status_reason",
+    "support_tier",
+    "claim_scope",
+    "non_claims",
+    "generator_command",
+    "source_commit",
+    "source_branch",
+    "generated_at_utc",
+    "platform",
+    "compiler",
+    "configuration",
+    "artifact_path",
+    "freshness_status",
+    "freshness_reason",
+    "skip_or_defer_reason"
+  ],
+  "normalizer_cli_output_contract": {
+    "supported_format": [
+      "tsv"
+    ],
+    "json_output": false,
+    "success_exit": 0,
+    "validation_exit": 1,
+    "argument_error_exit": 2,
+    "note": "Neighboring external evidence tools handle JSON. Detailed frozen CLI goldens belong to Day 2."
+  }
+}

@@ -92,6 +92,76 @@ Support cross-link rules:
 - link to planning artifacts only when historical context explains a current
   limitation, compatibility decision, or validation boundary
 
+## C and Evidence-Tool Ownership with CI Inventory
+
+Sprint 232's affected ownership contract is declared in
+[`build-metadata/ci_suites.json`](../build-metadata/ci_suites.json), with an
+independent discovery scope and schema. The
+[catalog maintenance guide](../build-metadata/CI_SUITE_CATALOG.md) owns the
+supported execution language and addition/rename/removal procedure. Review
+workflow, job, suite, matrix and artifact identities together; matching a total
+or printing a test name does not establish execution.
+
+| Surface | Current owner | Platform interpretation |
+| --- | --- | --- |
+| Scalar CG implementation | `src/sparse_cg_internal.c`, shared internal contracts in `src/sparse_iterative_internal.h` | Make and CMake include the same implementation; focused jobs select 32/64-bit GCC, Apple Clang or MSVC configurations. |
+| Focused scalar CG tests | `tests/test_cg_contract.c` and its declared helpers; `cg_contract_iterative` resolves to that executable | Block/thread owners retain their own aliases. Full Windows CMake discovery also checks the built CG aliases in Release. |
+| Report normalization | `scripts/normalize_report_index.py` entry point and `scripts/report_index_*.py` owners | Maintained CLI, import compatibility, fields and rejection rules remain frozen contracts. |
+| CI declarations and execution checks | `check_ci_suite_catalog.py`, `ci_suite_execution.py`, `ci_suite_linux.py`, `ci_suite_portable.py` | Static ownership, dependency and invocation checks; hosted execution is a separate evidence obligation. |
+
+Required shared Python suites and the local-only guard run in Linux and the
+enforced macOS Apple Clang matrix cell, using the isolated environment pinned
+by `requirements-api-docs.txt`. The Homebrew GCC cell remains supplemental C
+coverage; it does not substitute for the Apple Clang suite step. The stdlib-only
+canonical Make caller retains its own maintained interpreter path. Windows
+retains selected native CMake/MSVC and installed-CMake consumers; Unix Make and
+pkg-config execution parity are not claimed for Windows. Windows-specific
+installed-route harness callers stay in their declared Windows jobs. The full
+shared Python suite is required on Linux and Apple Clang only; this is not a
+promotion of every Python suite to a Windows execution contract.
+
+For a local dependency/registration reproduction from the repository root:
+
+```sh
+SPARSE_CI_VENV=$(mktemp -d "${TMPDIR:-/tmp}/sparse-ci.XXXXXX")
+python3 -m venv "$SPARSE_CI_VENV"
+"$SPARSE_CI_VENV/bin/python" -m pip install -r requirements-api-docs.txt
+"$SPARSE_CI_VENV/bin/python" scripts/check_ci_suite_catalog.py
+"$SPARSE_CI_VENV/bin/python" tests/test_ci_suite_catalog.py
+"$SPARSE_CI_VENV/bin/python" tests/test_sprint232_compatibility.py
+API_DOCS_PYTHON="$SPARSE_CI_VENV/bin/python" bash scripts/check_api_docs_local_only.sh
+```
+
+The workflow step remains the full Python caller list. For focused C owner
+reproduction, use the maintained `make cg-contract-gate` with a fresh
+`BUILDDIR` and explicit `SPARSE_IDX_BITS`, or configure a separate CMake tree,
+build `test_cg_contract test_block_solvers test_threads`, then run
+`check_ctest_discovery.py --label cg_contract --require-built` and CTest's
+`cg_contract` label. Repeat at 32 and 64 bits in distinct trees. Use CTest from
+its build directory, or `cmake -E chdir`, for releases before `--test-dir`.
+Do not clean retained historical evidence to reproduce a current check.
+
+The Linux/macOS Python steps verify the candidate revision and require fresh
+source-bound receipt directories. Their compact failure artifacts retain only
+source identity and inventory/adversarial decisions, before Make cleanup.
+These are not generated API publication or external numerical evidence.
+Historical sprint passes and local dirty-tree receipts do not establish an
+exact final-candidate hosted pass. In particular, a static catalog result with
+`hosted_execution_verified=false` cannot close a hosted acceptance gate.
+
+For final Sprint 232 reconciliation, use the
+[closure packet](planning/EPIC_21/SPRINT_232/artifacts/day14-closure-handoff.md).
+Its content manifest identifies the local working-tree inputs separately from
+the base commit. Before claiming a published candidate, record its actual Git
+SHA, verify that its code/configuration inputs match the manifest, and reconcile
+the named job/matrix results and retained artifact contents at that SHA. A branch
+name, artifact listing, older successful base commit or local receipt is not an
+exact-head hosted result. Changes to tested inputs require the affected gates
+to run again; changes only to closure notes do not invalidate unchanged C proof.
+Retained local logs under `build/` are ignored files: reviewers need those bytes
+with matching hashes or independent reruns. Missing results stay pending, and
+the selected findings remain open until their final acceptance evidence exists.
+
 ## Epic 17 and Epic 18 Evidence Ownership
 
 Epic 17 and Epic 18 closed selected evidence gaps and deliberately retained

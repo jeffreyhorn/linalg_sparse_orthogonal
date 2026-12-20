@@ -70,15 +70,11 @@ def test_current_windows_workflow_structural_validation() -> None:
     assert len(selected_steps()) == len(validator.STEP_REQUIREMENTS)
 
 
-def test_windows_ctest_count_drift_fails_clearly() -> None:
-    drifted = read_workflow().replace(
-        'EXPECTED_WINDOWS_CTEST_COUNT: "69"',
-        'EXPECTED_WINDOWS_CTEST_COUNT: "68"',
-        1,
-    )
+def test_windows_ctest_inventory_command_missing_fails_clearly() -> None:
+    drifted = read_workflow().replace(validator.WINDOWS_CTEST_INVENTORY_COMMAND, "echo no inventory", 1)
     assert_raises_with(
         lambda: validator.validate_workflow_structure(drifted),
-        "must pin EXPECTED_WINDOWS_CTEST_COUNT to 69",
+        "must check the declared CTest identity inventory",
     )
 
 
@@ -1066,7 +1062,7 @@ if __name__ == "__main__":
     test_route_receipts_cannot_broaden_artifact_ownership()
     test_route_receipts_do_not_allow_report_freshness_commands()
     test_current_windows_workflow_structural_validation()
-    test_windows_ctest_count_drift_fails_clearly()
+    test_windows_ctest_inventory_command_missing_fails_clearly()
     test_shell_drift_fails_clearly()
     test_command_anchor_drift_fails_clearly()
     test_unowned_powershell_step_fails_clearly()

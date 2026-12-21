@@ -13,10 +13,34 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from check_ci_suite_catalog import check_catalog, discover_suites
-from ci_suite_execution import commands
+from ci_suite_execution import commands, PROTECTED_MAKE_ENV, validate_make_environment
 
 
 class CatalogTests(unittest.TestCase):
+    def test_make_control_names_cannot_change_execution(self):
+        for name in PROTECTED_MAKE_ENV:
+            for spelling in (name, name.lower()):
+                with self.subTest(name=spelling), self.assertRaisesRegex(ValueError, "CI_EXEC_ENVIRONMENT"):
+                    validate_make_environment({"env": {spelling: "-n"}})
+            bindings = [f"{name}=-n", f"export {name}=-n", f"export SAFE=1 {name}=-n"]
+            # Dotted Make variables are valid environment keys, but not POSIX
+            # inline assignment words; test that channel for identifiers only.
+            if name.isidentifier():
+                bindings.append(f"SAFE=1 {name.lower()}=-n make bench-canonical-report-freshness-tests")
+            for binding in bindings:
+                with self.subTest(binding=binding), self.assertRaisesRegex(ValueError, "CI_EXEC_ENVIRONMENT"):
+                    commands(binding, "posix", {})
+        for binding in ('echo "MAKEFLAGS=-n" >> "$GITHUB_ENV"',
+                        '$env:makeflags = "-n"', 'export GNUMAKEFLAGS=-i',
+                        'echo "MAKEFLAGS<<EOF" >> "$GITHUB_ENV"'):
+            with self.subTest(binding=binding), self.assertRaisesRegex(ValueError, "CI_EXEC_ENVIRONMENT"):
+                validate_make_environment({"run": binding})
+        # Protected dotted names are literal, not regular-expression wildcards.
+        commands("XSHELLFLAGS=kept\nmake bench-canonical-report-freshness-tests", "posix", {})
+        validate_make_environment({"env": {"BUILD_TAG": "review"},
+                                   "run": "echo TEST_MAKEFLAGS=kept"})
+        validate_make_environment({"run": 'echo "SPARSE_CANONICAL_CPU_MODEL=$cpu_model" >> "$GITHUB_ENV"'})
+
     def test_execution_overrides_and_failure_masking_are_rejected(self):
         command = "python3 tests/test_report_index_inputs.py"
         prefixes = ["exec true", "command exit 0", "builtin exit 0", "set -n",
@@ -430,6 +454,37 @@ class ExecutionTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.control(lambda: self.linux(lambda job, _: self.block(job).update(
                     env={name: "1"})), "CI_EXEC_ENVIRONMENT")
+
+    def test_make_overrides_reject_at_workflow_job_and_step_scope(self):
+        cases = [(self.linux, "workflow", "build-and-test", "MAKEFLAGS", "-n"),
+                 (self.linux, "job", "build-and-test", "MAKEFLAGS", "-i"),
+                 (self.linux, "job", "lint", "MAKEFLAGS", "-n"),
+                 (self.linux, "step", "cmake-build-and-test", ".SHELLFLAGS", "-nc"),
+                 (self.macos, "job", "build-and-test", "GNUMAKEFLAGS", "-n"),
+                 (self.macos, "step", "build-and-test", "makeflags", "-n")]
+        for edit_platform, scope, job_id, name, value in cases:
+            def edit(_, raw):
+                job = raw["jobs"][job_id]
+                target = raw if scope == "workflow" else job
+                if scope == "step":
+                    target = next(step for step in job["steps"] if step.get("run", "").startswith("make quality-review"))
+                target.setdefault("env", {})[name] = value
+            with self.subTest(platform=edit_platform.__name__, scope=scope, job=job_id, name=name):
+                self.control(lambda: edit_platform(edit), "CI_EXEC_ENVIRONMENT")
+
+    def test_make_overrides_in_setup_or_suite_scripts_reject_and_restore(self):
+        for edit_platform in (self.linux, self.macos):
+            def edit(job, _):
+                step = next(step for step in job["steps"] if "test_ci_suite_catalog.py" in step.get("run", ""))
+                step["run"] = "export MAKEFLAGS=-n\n" + step["run"]
+            with self.subTest(platform=edit_platform.__name__):
+                self.control(lambda: edit_platform(edit), "CI_EXEC_ENVIRONMENT")
+        for binding in ('echo "MAKEFLAGS=-n" >> "$GITHUB_ENV"',
+                        'printf "MAKE%s=-n" FLAGS >> "$GITHUB_ENV"'):
+            def setup(_, raw):
+                raw["jobs"]["lint"]["steps"].append({"name": "injected Make setup", "run": binding})
+            with self.subTest(binding=binding):
+                self.control(lambda: self.linux(setup), "CI_EXEC_ENVIRONMENT")
 
     def test_declared_nonexecution_modes_cannot_satisfy_runtime_routes(self):
         for owner, argument, rule in (("tests/test_report_index_inputs.py", "--help", "INTERPRETER"),

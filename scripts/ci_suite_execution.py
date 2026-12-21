@@ -12,8 +12,10 @@ import itertools
 import re
 import shlex
 
+PROTECTED_MAKE_ENV = ("MAKEFLAGS", "MFLAGS", "GNUMAKEFLAGS", "MAKEFILES", "MAKEOVERRIDES",
+                      "MAKE", "MAKELEVEL", "MAKE_RESTARTS", "MAKESHELL", "SHELL", ".SHELLFLAGS")
 PROTECTED_ENV = ("PATH", "PYTHONPATH", "PYTHONHOME", "PYTHONOPTIMIZE",
-                 "BASH_ENV", "ENV", "SHELLOPTS", "BASHOPTS", "PSMODULEPATH")
+                 "BASH_ENV", "ENV", "SHELLOPTS", "BASHOPTS", "PSMODULEPATH") + PROTECTED_MAKE_ENV
 
 
 def fail(rule, detail):
@@ -167,7 +169,7 @@ def commands(text, shell, cell):
             fail("COMMAND", "unsupported shell indirection or function override")
         if re.search(r"\bGITHUB_(?:ENV|PATH)\b", line):
             fail("ENVIRONMENT", "unresolved cross-step environment mutation")
-        environment_names = "|".join(PROTECTED_ENV)
+        environment_names = "|".join(re.escape(name) for name in PROTECTED_ENV)
         if re.match(r"^(?:export\s+)?(?:" + environment_names + r")\s*=|^\$env:(?:"
                     + environment_names + r")\s*=", line, re.I):
             fail("ENVIRONMENT", "interpreter environment is shadowed")
@@ -193,7 +195,7 @@ def commands(text, shell, cell):
         if shell == "posix":
             index = 0
             while index < len(args) and re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", args[index]):
-                if args[index].split("=", 1)[0] in PROTECTED_ENV:
+                if args[index].split("=", 1)[0].upper() in PROTECTED_ENV:
                     fail("ENVIRONMENT", "interpreter environment is shadowed")
                 index += 1
             command_args = args[index:]
@@ -221,7 +223,7 @@ def commands(text, shell, cell):
             if executable in {"exec", "command", "builtin", "enable", "readonly", "declare", "typeset",
                            "hash", "cd", "pushd", "popd", ".", "source", "eval", "trap", "alias", "!"}:
                 fail("COMMAND", "unsupported shell execution override")
-            if executable == "export" and any(arg.split("=", 1)[0] in PROTECTED_ENV for arg in command_args[1:]):
+            if executable == "export" and any(arg.split("=", 1)[0].upper() in PROTECTED_ENV for arg in command_args[1:]):
                 fail("ENVIRONMENT", "interpreter environment is shadowed")
             if executable == "set" and tuple(command_args[1:]) not in {
                     ("-e",), ("-u",), ("-eu",), ("-ue",), ("-euo", "pipefail"),
@@ -258,11 +260,36 @@ def raw_uploads(job):
             for step in job.get("steps", []) if step.get("uses", "").startswith("actions/upload-artifact@")]
 
 
+def validate_make_environment(scope, forbid_cross_step=False):
+    """Make controls may not turn declared execution into printing or ignoring."""
+    for name in scope.get("env", {}):
+        if name.upper() in PROTECTED_MAKE_ENV:
+            fail("ENVIRONMENT", "protected Make environment override: " + name)
+    # Include literal assignments exported through GITHUB_ENV or written by
+    # setup steps that have no suite route of their own. Other environment
+    # configuration (for example the maintained LLVM PATH setup) stays allowed.
+    names = "|".join(re.escape(name) for name in PROTECTED_MAKE_ENV)
+    script = scope.get("run", "")
+    if re.search(r"(?<![A-Za-z0-9_.])(?:" + names + r")\s*(?:=|<<)", script, re.I):
+        fail("ENVIRONMENT", "protected Make control binding in workflow script")
+    if forbid_cross_step and re.search(r"\bGITHUB_ENV\b", script):
+        fail("ENVIRONMENT", "unresolved cross-step environment mutation in required job")
+
+
 def validate_jobs(records, raw, registry):
     for workflow in registry["workflows"]:
         path = workflow["path"]
+        validate_make_environment(raw[path])
+        required_jobs = {route["job_id"] for suite in registry["suites"] for route in suite["routes"]
+                         if route["workflow"] == path}
         for declared in workflow["jobs"]:
             actual = raw[path]["jobs"][declared["id"]]
+            validate_make_environment(actual)
+            required = declared["id"] in required_jobs or any(
+                re.match(r"make\s+quality-review(?:\b|-)", step.get("run", "").strip())
+                for step in actual.get("steps", []))
+            for step in actual.get("steps", []):
+                validate_make_environment(step, forbid_cross_step=required)
             if declared["runner"] != actual.get("runs-on", "reusable-job"):
                 fail("RUNNER", f"{path}:{declared['id']}")
             if declared["matrix"] != actual.get("strategy", {}).get("matrix", {}):

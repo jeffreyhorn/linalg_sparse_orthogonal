@@ -79,6 +79,18 @@ startup hooks and Python assertion-disabling environment overrides are forbidden
 Executable names are limited to the maintained native tools and pinned Python
 caller; unknown shell directives and PowerShell argument expressions reject.
 
+Make execution controls are protected names, regardless of their values:
+`MAKEFLAGS`, `MFLAGS`, `GNUMAKEFLAGS`, `MAKEFILES`, `MAKEOVERRIDES`, `MAKE`,
+`MAKELEVEL`, `MAKE_RESTARTS`, `MAKESHELL`, `SHELL` and `.SHELLFLAGS`.
+Workflow/job/step environment declarations and literal script bindings reject,
+including exports through `GITHUB_ENV` and setup steps outside suite routes.
+This also covers the reviewed Make and CMake jobs, whose own steps may have no
+Python-suite route. Name checks include case variants and treat dots literally;
+unrelated names such as `TEST_MAKEFLAGS` remain ordinary configuration.
+Required suite and reviewed Make jobs also reject unresolved `GITHUB_ENV`
+mutation, so computed names and multiline exports cannot bypass the check.
+The unrelated canonical CPU metadata collectors retain their existing scope.
+
 Direct suite arguments and focused CTest runtime options are checked independently
 of the route's command string. Changing both workflow and declaration to request
 help, discovery or exclusion of tests cannot turn that mode into runtime proof.

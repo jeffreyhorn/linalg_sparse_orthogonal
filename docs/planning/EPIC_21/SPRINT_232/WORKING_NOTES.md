@@ -637,3 +637,22 @@ An independent Linux baseline requires shared main-job callers, both focused CG/
 Validation passes on the final checker: all 35 catalog groups, targeted parser/platform controls, the unchanged live 87-route catalog, CG registration guard, support-documentation guard, seven real-process controls and whitespace checks. Raw logs, pre-repair false positives and final source/receipt fingerprints are retained under ignored `build/pr257-execution-review/`. Intermediate setup/fixture corrections remain separate from the final run: the literal API-doc interpreter assignment is parsed as a command prefix, and shared CTest declarations are mutated consistently.
 
 No C/header files changed, so the conditional full C format/lint/test sequence is not repeated. This is static execution-contract hardening, not new hosted acceptance. Original Day 14 candidate/results remain historical; the new published source still requires its hosted checks and retained-receipt inspection. R21-06/10 final acceptance, release and performance approval remain separate.
+
+
+## PR #257 follow-up — Protect Make execution controls
+
+**Date:** 2026-12-21
+
+Fetched all pages of inline comments and reviews. Summary `6449546670` identifies the Make environment gap without a new inline thread; both original allocation-failure comments already have direct fix replies and are resolved.
+
+Before repair, both the main Linux job and reviewed Make compile job can carry `MAKEFLAGS=-n` and still receive a successful static execution-contract result. Independent tiny Make controls confirm that `-n` exits zero without executing a recipe and `-i` exits zero after a recipe fails. Removing each override restores ordinary execution and failure propagation.
+
+The shared protected-name policy now includes `MAKEFLAGS`, `MFLAGS`, `GNUMAKEFLAGS`, `MAKEFILES`, `MAKEOVERRIDES`, `MAKE`, `MAKELEVEL`, `MAKE_RESTARTS`, `MAKESHELL`, `SHELL` and `.SHELLFLAGS`, regardless of value. Workflow/job/step environment declarations are checked across all declared jobs, including the reviewed Make/CMake jobs without Python suite routes. Required callers and prerequisites reject protected shell bindings and exports, with consistent casing and literal treatment of dotted names.
+
+Literal workflow-script bindings and multiline environment exports also reject. Required suite and reviewed Make jobs prohibit unresolved `GITHUB_ENV` mutation, covering computed Make-control names in setup steps. The existing unrelated canonical CPU metadata collectors remain accepted. This does not attempt to infer the behavior of arbitrary external programs or grant hosted execution acceptance.
+
+Regression controls cover every protected name, case variants, shell assignment/export forms, Linux workflow/main/compile/CMake scopes, macOS job/Make-step scopes, routed script exports and both literal and computed setup exports. Each workflow mutation rejects and passes after restoration. Benign `TEST_MAKEFLAGS`, `XSHELLFLAGS` and ordinary configuration remain accepted. An initial fixture incorrectly expected a dotted name to be a valid POSIX inline assignment; that form is now tested through its valid environment-key channel, while all ordinary identifier prefixes retain their assignment checks.
+
+The final full 38-group catalog suite, three focused regression groups, unchanged live 87-route catalog, CG registration guard, support-docs guard and whitespace checks pass. Raw receipts, pre-repair false positives, real Make failure/success controls and final source fingerprints are retained under ignored `build/pr257-make-env-review/`; superseded attempts remain separate.
+
+No C/header files changed, so the conditional full C format/lint/test sequence is not repeated. Original Day 14 inputs/results remain historical. The new published head requires its own hosted results and receipt inspection; R21-06/10 final acceptance, release and performance approval remain separate.

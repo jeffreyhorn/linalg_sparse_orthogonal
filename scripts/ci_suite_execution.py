@@ -12,6 +12,9 @@ import itertools
 import re
 import shlex
 
+PROTECTED_ENV = ("PATH", "PYTHONPATH", "PYTHONHOME", "PYTHONOPTIMIZE",
+                 "BASH_ENV", "ENV", "SHELLOPTS", "BASHOPTS", "PSMODULEPATH")
+
 
 def fail(rule, detail):
     raise ValueError(f"CI_EXEC_{rule}: {detail}")
@@ -132,6 +135,18 @@ def without_heredoc_bodies(text):
     return "\n".join(output)
 
 
+def without_powershell_failure_guards(text):
+    """Only the maintained terminating source/native-exit guards may branch."""
+    pattern = (r'(?im)^[ \t]*if\s+\((?:\$LASTEXITCODE\s+-ne\s+0|'
+               r'\$actual\s+-ne\s+\$env:EXPECTED_SOURCE_SHA)\)\s*\{\s*'
+               r'throw\s+("[^"\n`]*"|\x27[^\x27\n]*\x27)\s*\}[ \t]*(?=\n|$)')
+    def remove(match):
+        if "$(" in match[1]:
+            fail("COMMAND", "command interpolation in a failure guard")
+        return ""
+    return re.sub(pattern, remove, text)
+
+
 def commands(text, shell, cell):
     """Return top-level simple commands only, excluding nested/inert invocations."""
     if shell not in {"posix", "powershell"}:
@@ -139,7 +154,11 @@ def commands(text, shell, cell):
     if shell == "posix":
         text = without_heredoc_bodies(text)
     text = re.sub(r"\\\r?\n|`\r?\n", " ", text)
-    output, depth = [], 0
+    if shell == "powershell" and re.search(r"<#|#>|@['\"]|['\"]@", text):
+        fail("COMMAND", "PowerShell block comments and here-strings are unsupported")
+    if shell == "powershell":
+        text = without_powershell_failure_guards(text)
+    output = []
     for original in text.splitlines():
         line = original.strip()
         if not line or line.startswith("#"):
@@ -148,40 +167,89 @@ def commands(text, shell, cell):
             fail("COMMAND", "unsupported shell indirection or function override")
         if re.search(r"\bGITHUB_(?:ENV|PATH)\b", line):
             fail("ENVIRONMENT", "unresolved cross-step environment mutation")
-        if re.match(r"^(?:export\s+)?(?:PATH|PYTHONPATH|PYTHONHOME)\s*=|^\$env:(?:PATH|PYTHONPATH|PYTHONHOME)\s*=", line, re.I):
+        environment_names = "|".join(PROTECTED_ENV)
+        if re.match(r"^(?:export\s+)?(?:" + environment_names + r")\s*=|^\$env:(?:"
+                    + environment_names + r")\s*=", line, re.I):
             fail("ENVIRONMENT", "interpreter environment is shadowed")
         if shell == "powershell":
-            if re.match(r"^(?:if|foreach|while|switch|function)\b", line, re.I):
-                depth += line.count("{") - line.count("}")
-                continue
-            if line.startswith("}"):
-                depth += line.count("{") - line.count("}")
-                continue
+            if re.match(r"^(?:if|else|elseif|foreach|for|while|switch|function|try|catch|trap)\b", line, re.I):
+                fail("COMMAND", "unsupported PowerShell control flow")
         else:
-            if re.match(r"^(?:if|for|while|until|case|function)\b", line):
-                depth += 1
-                if re.search(r"\b(?:fi|done|esac)\s*$", line):
-                    depth -= 1
-                continue
-            if re.match(r"^(?:fi|done|esac)\b", line):
-                depth -= 1
-                continue
-        if depth:
-            continue
+            if re.match(r"^(?:if|elif|else|for|while|until|case|function|fi|done|esac)\b", line):
+                fail("COMMAND", "unsupported POSIX control flow")
         # Source-provenance assignments may contain unrelated Git expressions;
         # they are not executable suite commands or environment setup evidence.
         if re.match(r"^\$\w+\s*=", line):
-            continue
-        if re.match(r"^(?:exit|return|false)\b", line):
+            if shell == "powershell" and re.fullmatch(r"\$actual = \(git rev-parse HEAD\)\.Trim\(\)", line):
+                continue
+            fail("COMMAND", "unsupported shell assignment")
+        if re.match(r"^(?:exit|return|false)\b", line, re.I if shell == "powershell" else 0):
             break
         if "${{" in line and not re.search(r"\$\{\{\s*matrix\.", line):
-            continue
+            fail("EXPRESSION", "unsupported executable expression")
         expanded = expand(line, cell)
         args = tokens(expanded)
+        command_args = args
+        if shell == "posix":
+            index = 0
+            while index < len(args) and re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", args[index]):
+                if args[index].split("=", 1)[0] in PROTECTED_ENV:
+                    fail("ENVIRONMENT", "interpreter environment is shadowed")
+                index += 1
+            command_args = args[index:]
+        executable = (command_args[0].casefold() if command_args and shell == "powershell"
+                      else command_args[0] if command_args else "")
+        if executable in {"exit", "return", "false"}:
+            break
+        allowed_executables = {
+            "posix": {"$RUNNER_TEMP/api-docs-reader-venv/bin/python", "bash", "cc", "cmake",
+                      "gcc", "git", "make", "mkdir", "python3", "test", "cat", "echo",
+                      "true", ":", "set", "export"},
+            "powershell": {"cmake", "git", "python", "python3"},
+        }
+        if command_args and executable not in allowed_executables[shell]:
+            fail("COMMAND", "unsupported executable or shell directive")
+        if shell == "powershell" and any(any(char in arg for char in "(){}") for arg in command_args):
+            fail("COMMAND", "PowerShell command expressions are unsupported")
+        if shell == "powershell" and executable in {
+                "set-alias", "new-alias", "invoke-expression", "iex", "set-item", "new-item",
+                "set-variable", "set-location", "push-location", "pop-location", "import-module"}:
+            fail("COMMAND", "unsupported PowerShell execution override")
+        if "$" in executable and executable != "$RUNNER_TEMP/api-docs-reader-venv/bin/python":
+            fail("COMMAND", "dynamic executable is unsupported")
+        if shell == "posix" and command_args:
+            if executable in {"exec", "command", "builtin", "enable", "readonly", "declare", "typeset",
+                           "hash", "cd", "pushd", "popd", ".", "source", "eval", "trap", "alias", "!"}:
+                fail("COMMAND", "unsupported shell execution override")
+            if executable == "export" and any(arg.split("=", 1)[0] in PROTECTED_ENV for arg in command_args[1:]):
+                fail("ENVIRONMENT", "interpreter environment is shadowed")
+            if executable == "set" and tuple(command_args[1:]) not in {
+                    ("-e",), ("-u",), ("-eu",), ("-ue",), ("-euo", "pipefail"),
+                    ("-eu", "-o", "pipefail"), ("-o", "errexit"),
+                    ("-o", "nounset"), ("-o", "pipefail")}:
+                fail("FAILURE", "unsupported shell option change")
         if any(arg in {";", "&&", "||", "|", "&", "{", "}", "(", ")"} for arg in args):
             fail("COMMAND", "unsupported control operators in required step")
         output.append((expanded, args))
     return output
+
+
+def validate_shell(step):
+    """Only known runner wrappers establish execution and failure propagation."""
+    shell = tuple(tokens(step.effective_shell))
+    if step.shell_family == "posix":
+        allowed = {
+            ("bash",), ("sh",), ("bash", "-e", "{0}"), ("sh", "-e", "{0}"),
+            ("bash", "-eo", "pipefail", "{0}"),
+            ("bash", "-e", "-o", "pipefail", "{0}"),
+            ("bash", "--noprofile", "--norc", "-e", "-o", "pipefail", "{0}"),
+        }
+    elif step.shell_family == "powershell":
+        allowed = {("pwsh",), ("powershell",)}
+    else:
+        fail("SHELL", "unsupported required runner")
+    if shell not in allowed:
+        fail("FAILURE", "unsupported shell wrapper; execution/failure propagation unproven")
 
 
 def raw_uploads(job):
@@ -231,6 +299,9 @@ def preceding_commands(workflow, job, raw_job, index, cell):
             continue
         if step.working_directory and step.working_directory.value not in {".", "${{ github.workspace }}"}:
             continue
+        validate_shell(step)
+        if any(name.upper() in PROTECTED_ENV for name in dict(workflow.env + job.env + step.env)):
+            fail("ENVIRONMENT", "setup interpreter environment is shadowed")
         result.extend(commands(step.run_value.value, step.shell_family, cell))
     return result
 
@@ -241,9 +312,13 @@ def validate_environment(root, route, environment, prior, expected, workflow, jo
         interpreter = environment["interpreter_by_platform"].get(route["platform"])
         if not interpreter:
             fail("INTERPRETER", route["id"])
-        if kind == "direct_python" and expected[:2] != [interpreter, route["owner"]]:
-            fail("INTERPRETER", route["id"])
-        if kind == "direct_shell" and expected[:3] != ["API_DOCS_PYTHON=" + interpreter, "bash", route["owner"]]:
+        if kind == "direct_python":
+            wanted = [interpreter, route["owner"]]
+            if route["owner"] == "tests/test_sprint232_adversarial.py":
+                wanted += ["--report", f"build/sprint232-{route['platform']}-evidence/adversarial.json"]
+            if expected != wanted:
+                fail("INTERPRETER", "unsupported suite execution arguments: " + route["id"])
+        if kind == "direct_shell" and expected != ["API_DOCS_PYTHON=" + interpreter, "bash", route["owner"]]:
             fail("INTERPRETER", route["id"])
     for requirement in environment["requirements"]:
         lines = {line.strip() for line in (root / requirement["path"]).read_text().splitlines()
@@ -319,6 +394,10 @@ def validate_indirection(root, route, prior, args, cell):
     label = args[args.index("-L") + 1]
     if not re.fullmatch(r"\^[a-z_]+\$", label):
         fail("CTEST", "label must be exact")
+    runtime = ["ctest"] + (["-C", "Release"] if route["platform"] == "windows" else [])
+    runtime += ["-V", "-L", label, "--timeout", "120"]
+    if args[4:] != runtime:
+        fail("CTEST", "unsupported CTest runtime options or test filters")
     try:
         inventory = declared_inventory(root, label=label[1:-1])
     except ValueError as error:
@@ -389,10 +468,11 @@ def validate_execution(root, records, registry):
             step = job.steps[index]
             if step.run_value is None or step.working_directory and step.working_directory.value not in {".", "${{ github.workspace }}"}:
                 fail("STEP", "required step is not a repository-root run")
+            validate_shell(step)
             if any(str(part.get("continue-on-error", "false")) != "false" for part in [raw_job, raw_step]):
                 fail("FAILURE", "required route ignores failures")
             effective_env = dict(workflow.env + job.env + step.env)
-            if any(name in effective_env for name in ("PYTHONPATH", "PYTHONHOME", "PATH")):
+            if any(name.upper() in PROTECTED_ENV for name in effective_env):
                 fail("ENVIRONMENT", "required interpreter environment is shadowed")
             cells = [cell for cell in expand_matrix(raw_job.get("strategy", {}).get("matrix", {}))
                      if all(cell.get(k) == v for k, v in route["matrix_selector"].items())]

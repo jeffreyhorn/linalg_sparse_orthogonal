@@ -618,3 +618,22 @@ The regression corpus exercises nine body variants, restored real invocations, q
 Validation passes: the final full 28-test catalog suite, focused parser/platform controls, the live 87-route execution contract, CG registration guard, re-executed Make allocation gate (57 iterative and 65 CG cases), support-docs guard and whitespace checks. Real Bash controls confirm that ordinary and CR-bearing delimiter payloads remain inert. Final receipts are retained in ignored `build/pr257-heredoc-review/`; superseded attempts remain separate.
 
 No C/header files changed, so the conditional full C format/lint/test sequence is not repeated. This revision changes the registry execution checker and requires its new published head's hosted checks; original Day 14 manifest/result identities remain historical. No broader shell interpretation, hosted acceptance or R21-06/10 closure is claimed.
+
+
+## PR #257 follow-up — Execution, failure propagation and Linux coverage
+
+**Date:** 2026-12-21
+
+Fetched all pages of inline comments, reviews and PR conversation comments. Review summary `6445912903` reports new critical execution-validation gaps but has no associated inline comment. Both original allocation-failure threads are already resolved and have direct fix replies; no unrelated duplicate reply is posted to them.
+
+Before repair, four isolated catalog mutations incorrectly report execution-contract success: a suite after `exec true`, a suite after `set -n`, disabled `errexit`, and removal of both a suite's Linux route and workflow caller while its macOS route remains. The retained pre-repair observations identify these false positives. Real-process controls independently show early exit/parse-only modes skipping a marker, disabled `errexit` concealing `false`, and Python help/CTest discovery exiting successfully without test execution.
+
+The checker now admits only the maintained runner wrappers, executable names, safe shell-option changes and literal suite runtime arguments. It validates prerequisite wrappers too, normalizes executable words and leading environment assignments, rejects command/lookup overrides and unsupported dynamic expressions/control flow, and prohibits startup-hook, assertion-disabling and interpreter-resolution environment overrides (including case variants). POSIX branches reject. PowerShell permits only the maintained terminating source/native-exit guards and source-identity assignment; command interpolation, other assignments, block comments, here-strings and argument expressions reject. This deliberately tightens the supported language rather than guessing that arbitrary shell text executes safely.
+
+Direct Python/shell suite arguments and CTest runtime options are checked independently of editable route strings. Coordinated workflow/declaration edits to use help, discovery or test exclusion cannot establish a runtime owner. The existing adversarial report destination remains an explicit supported argument. Shared CTest mutation fixtures update every corresponding declaration so rejection proves runtime semantics, rather than an unrelated missing-command mismatch.
+
+An independent Linux baseline requires shared main-job callers, both focused CG/MINRES widths and the installed-route job. The Windows harness is the named Windows-only exception. Removing a declaration together with a caller, or dropping one focused width, does not redefine coverage. Reviewed workflow renames and properly registered new shared suites retain their existing positive controls.
+
+Validation passes on the final checker: all 35 catalog groups, targeted parser/platform controls, the unchanged live 87-route catalog, CG registration guard, support-documentation guard, seven real-process controls and whitespace checks. Raw logs, pre-repair false positives and final source/receipt fingerprints are retained under ignored `build/pr257-execution-review/`. Intermediate setup/fixture corrections remain separate from the final run: the literal API-doc interpreter assignment is parsed as a command prefix, and shared CTest declarations are mutated consistently.
+
+No C/header files changed, so the conditional full C format/lint/test sequence is not repeated. This is static execution-contract hardening, not new hosted acceptance. Original Day 14 candidate/results remain historical; the new published source still requires its hosted checks and retained-receipt inspection. R21-06/10 final acceptance, release and performance approval remain separate.

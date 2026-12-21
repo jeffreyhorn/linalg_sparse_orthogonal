@@ -17,6 +17,33 @@ from ci_suite_execution import commands
 
 
 class CatalogTests(unittest.TestCase):
+    def test_execution_overrides_and_failure_masking_are_rejected(self):
+        command = "python3 tests/test_report_index_inputs.py"
+        prefixes = ["exec true", "command exit 0", "builtin exit 0", "set -n",
+                    "set -en", "set +o errexit", "set +ex", "set +e", "!",
+                    "export BASH_ENV=ignored", "export SAFE=1 PYTHONOPTIMIZE=1",
+                    "hash -p /usr/bin/true python3", "${{ 'exec' }} true",
+                    "if true; then\nexec true\nfi", "SAFE=1 exec true", "SAFE=1 set +e"]
+        for prefix in prefixes:
+            with self.subTest(prefix=prefix), self.assertRaisesRegex(ValueError, "CI_EXEC_"):
+                commands(prefix + "\n" + command, "posix", {})
+        for prefix in ("set -e", "set -eu", "set -euo pipefail", "set -o pipefail"):
+            self.assertIn(command.split(), [args for _, args in commands(prefix + "\n" + command, "posix", {})])
+        for script in (f"<#\n{command}\n#>", f"$data = @'\n{command}\n'@"):
+            with self.subTest(script=script), self.assertRaisesRegex(ValueError, "CI_EXEC_COMMAND"):
+                commands(script, "powershell", {})
+        self.assertNotIn(command.split(), [args for _, args in commands(
+            "Exit 0\n" + command, "powershell", {})])
+        self.assertNotIn(command.split(), [args for _, args in commands(
+            "e''xit 0\n" + command, "posix", {})])
+        for prefix in ("if ($true) { Exit 0 }", "$ignored = $(exit 0)",
+                       'if ($LASTEXITCODE -ne 0) { throw "$(exit 0)" }',
+                       "S''et-Alias python Write-Host", "iex 'exit 0'", "Break", "git (Exit 0)"):
+            with self.subTest(prefix=prefix), self.assertRaisesRegex(ValueError, "CI_EXEC_COMMAND"):
+                commands(prefix + "\n" + command, "powershell", {})
+        self.assertIn(command.split(), [args for _, args in commands(
+            command + '\nif ($LASTEXITCODE -ne 0) { throw "failed: $LASTEXITCODE" }', "powershell", {})])
+
     def test_heredoc_bodies_do_not_supply_executable_commands(self):
         command = "python3 tests/test_report_index_inputs.py"
         target = command.split()
@@ -27,7 +54,6 @@ class CatalogTests(unittest.TestCase):
             f"cat <<-EOF\n\t{command}\n\tEOF\n",
             f"cat <<\\\nEOF\n{command}\nEOF\n",
             f"cat <<FIRST <<'SECOND'\n{command}\nFIRST\n{command}\nSECOND\n",
-            f"if false; then\ncat <<EOF\nfi\n{command}\nEOF\nfi\n",
             f"cat <<'EOF'\nunmatched ' quote and a trailing \\\n{command}\nEOF\n",
             f"cat <<EOF\nEOF\r\n{command}\nEOF\n",
         ]
@@ -37,7 +63,8 @@ class CatalogTests(unittest.TestCase):
                 restored = script + command + "\n"
                 self.assertIn(target, [args for _, args in commands(restored, "posix", {})])
         for script in (f"cat <<EOF\n{command}\n", "cat <<\n", "cat <<<payload\n",
-                       f"cat <<--EOF\n{command}\n-EOF\n", f"cat <<EOF\r\n{command}\nEOF\n"):
+                       f"cat <<--EOF\n{command}\n-EOF\n", f"cat <<EOF\r\n{command}\nEOF\n",
+                       f"if false; then\ncat <<EOF\nfi\n{command}\nEOF\nfi\n"):
             with self.subTest(script=script), self.assertRaisesRegex(ValueError, "CI_EXEC_COMMAND"):
                 commands(script, "posix", {})
         self.assertIn(target, [args for _, args in commands(
@@ -338,6 +365,99 @@ class ExecutionTests(unittest.TestCase):
                         self.assertEqual(step["run"].count(command), 1)
                         step["run"] = step["run"].replace(command, replacement)
                     self.control(lambda: edit_platform(edit), "CI_EXEC_COMMAND")
+
+    def test_required_suites_cannot_be_skipped_or_have_failures_masked(self):
+        command = self.route("tests/test_report_index_inputs.py")["invocation"]["command"]
+        for edit_platform in (self.linux, self.macos):
+            for prefix in ("exec true", "set -n", "set +o errexit", "set +ex"):
+                def edit(job, _):
+                    step = next(step for step in job["steps"] if command in step.get("run", ""))
+                    step["run"] = step["run"].replace(command, prefix + "\n" + command)
+                with self.subTest(platform=edit_platform.__name__, prefix=prefix):
+                    self.control(lambda: edit_platform(edit), "CI_EXEC_(COMMAND|FAILURE)")
+
+    def test_required_and_setup_shell_wrappers_must_execute_fail_fast(self):
+        command = self.route("tests/test_report_index_inputs.py")["invocation"]["command"]
+        for edit_platform in (self.linux, self.macos):
+            for shell in ("bash -e -n {0}", "bash -e {0} || true", "bash -e -c true {0}"):
+                def edit(job, _):
+                    step = next(step for step in job["steps"] if command in step.get("run", ""))
+                    step["shell"] = shell
+                with self.subTest(platform=edit_platform.__name__, shell=shell):
+                    self.control(lambda: edit_platform(edit), "CI_EXEC_FAILURE")
+        # Preceding setup commands cannot be borrowed from a parse-only step.
+        def setup(job, _):
+            index = next(i for i, step in enumerate(job["steps"]) if command in step.get("run", ""))
+            job["steps"].insert(index, {"name": "inert setup", "shell": "bash -e -n {0}",
+                                       "run": "python3 -m venv ignored"})
+        self.control(lambda: self.linux(setup), "CI_EXEC_FAILURE")
+
+    def test_linux_coverage_cannot_disappear_with_its_declaration(self):
+        for owner, bits in (("tests/test_report_index_inputs.py", None),
+                            ("tests/test_cg_contract.c", "64"),
+                            ("tests/test_installed_idx_route_harness.py", None)):
+            def edit():
+                suite = next(suite for suite in self.registry["suites"] if suite["owner"] == owner)
+                removed = [route for route in suite["routes"] if route["platform"] == "linux"
+                           and (bits is None or route["matrix_selector"].get("index_bits") == bits)]
+                self.assertTrue(removed)
+                suite["routes"] = [route for route in suite["routes"] if route not in removed]
+                if bits is None:
+                    def remove(_, raw):
+                        for route in removed:
+                            step = next(step for step in raw["jobs"][route["job_id"]]["steps"]
+                                        if step.get("name") == route["step_name"])
+                            step["run"] = step["run"].replace(route["invocation"]["command"], "")
+                    self.linux(remove)
+            with self.subTest(owner=owner, bits=bits):
+                self.control(edit, "CI_EXEC_LINUX_COVERAGE")
+
+    def test_windows_inert_or_early_exit_blocks_cannot_own_suites(self):
+        path = self.root / ".github/workflows/windows-ci.yml"
+        command = "python tests/test_cg_contract_gate_registration.py"
+        for prefix in ("if ($true) { Exit 0 }", "$ignored = $(Exit 0)", "<#\n" + command + "\n#>"):
+            def edit():
+                raw = yaml.load(path.read_text(), Loader=yaml.BaseLoader)
+                step = next(step for step in raw["jobs"]["cg-contract"]["steps"]
+                            if command in step.get("run", ""))
+                step["run"] = step["run"].replace(command, prefix + "\n" + command)
+                path.write_text(yaml.safe_dump(raw, sort_keys=False))
+            with self.subTest(prefix=prefix):
+                self.control(edit, "CI_EXEC_COMMAND")
+
+    def test_shell_startup_and_assertion_environment_cannot_be_overridden(self):
+        for name in ("BASH_ENV", "ENV", "SHELLOPTS", "BASHOPTS", "PYTHONOPTIMIZE", "Path", "PSModulePath"):
+            with self.subTest(name=name):
+                self.control(lambda: self.linux(lambda job, _: self.block(job).update(
+                    env={name: "1"})), "CI_EXEC_ENVIRONMENT")
+
+    def test_declared_nonexecution_modes_cannot_satisfy_runtime_routes(self):
+        for owner, argument, rule in (("tests/test_report_index_inputs.py", "--help", "INTERPRETER"),
+                                       ("tests/test_cg_contract.c", "--show-only=json-v1", "CTEST"),
+                                       ("tests/test_cg_contract.c", "--help", "CTEST"),
+                                       ("tests/test_cg_contract.c", "-E .*", "CTEST")):
+            def edit():
+                suite = next(suite for suite in self.registry["suites"] if suite["owner"] == owner)
+                routes = [route for route in suite["routes"] if route["platform"] == "linux"]
+                keys = {(route["workflow"], route["job_id"], route["step_name"],
+                         route["invocation"]["command"]) for route in routes}
+                def rewrite(_, raw):
+                    for job_id, step_name, command in {
+                            (route["job_id"], route["step_name"], route["invocation"]["command"])
+                            for route in routes}:
+                        step = next(step for step in raw["jobs"][job_id]["steps"] if step.get("name") == step_name)
+                        step["run"] = step["run"].replace(command, command + " " + argument)
+                self.linux(rewrite)
+                # CTest calls are shared by several executable owners. Update
+                # every corresponding declaration so rejection proves runtime
+                # semantics, rather than an unrelated declaration mismatch.
+                for candidate in self.registry["suites"]:
+                    for route in candidate["routes"]:
+                        if (route["workflow"], route["job_id"], route["step_name"],
+                                route["invocation"]["command"]) in keys:
+                            route["invocation"]["command"] += " " + argument
+            with self.subTest(owner=owner, argument=argument):
+                self.control(edit, "CI_EXEC_" + rule)
 
     def test_false_job_step_and_failure_ignoring_steps_fail(self):
         for target, key, value in [("job", "if", "false"), ("step", "if", "false"),

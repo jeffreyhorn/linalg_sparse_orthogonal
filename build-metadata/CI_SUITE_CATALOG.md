@@ -44,6 +44,13 @@ stale references and unregistered additions fail. Every job also declares its
 runner, matrix and upload step identities/actions/inputs, preserving publication
 scope without a manually edited total.
 
+Required Linux ownership also has an independent baseline in
+`scripts/ci_suite_linux.py`: shared suites retain their main Linux caller,
+focused CG/MINRES owners retain both index widths, and the installed-route
+harness retains its selected Linux job. The native Windows harness is the named
+Windows-only exception. Deleting a Linux route together with its workflow caller
+does not redefine this baseline, even if a macOS route remains.
+
 Suite `owner` is the executable source/script, with supporting implementation,
 helper or fixture files declared separately. Discovery covers the affected CG,
 retained iterative/block/thread, MINRES registration, normalizer, API-doc,
@@ -61,6 +68,21 @@ POSIX here-document input is excluded before command matching, including quoted,
 multiple and tab-stripping delimiters. Commands printed as here-document data
 cannot satisfy a required route. Unterminated or unsupported delimiter forms and
 here-strings reject; arbitrary shell evaluation remains outside this checker.
+
+Runner shells and shell-option changes use explicit supported forms. Parse-only
+wrappers, failure-swallowing templates, disabled `errexit`, execution overrides,
+dynamic executable names and unsupported control flow cannot establish a route
+or its prerequisites. POSIX branches reject; PowerShell accepts only the
+maintained terminating source/native-exit guards, with no command interpolation.
+PowerShell block comments, here-strings and other assignments reject. Shell
+startup hooks and Python assertion-disabling environment overrides are forbidden.
+Executable names are limited to the maintained native tools and pinned Python
+caller; unknown shell directives and PowerShell argument expressions reject.
+
+Direct suite arguments and focused CTest runtime options are checked independently
+of the route's command string. Changing both workflow and declaration to request
+help, discovery or exclusion of tests cannot turn that mode into runtime proof.
+The adversarial suite's scoped report output remains an explicit supported option.
 
 ## Supported execution language
 

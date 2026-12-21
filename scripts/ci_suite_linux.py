@@ -14,6 +14,33 @@ def bounded_timeout(value, limit):
 def validate_linux(root, workflows, registry):
     from ci_suite_execution import commands, fail
 
+    # This baseline is independent of route declarations: deleting a caller
+    # together with its declaration must not redefine required Linux coverage.
+    focused = {
+        "tests/test_cg_contract.c": "cg-contract",
+        "tests/test_block_solvers.c": "cg-contract",
+        "tests/test_threads.c": "cg-contract",
+        "tests/test_cg_contract_gate_registration.py": "cg-contract",
+        "tests/test_ctest_discovery.py": "cg-contract",
+        "tests/test_iterative.c": "minres-contract",
+        "tests/test_minres_contract_gate_registration.py": "minres-contract",
+    }
+    for suite in registry["suites"]:
+        owner = suite["owner"]
+        if owner == "tests/test_windows_idx_route_harness.py":
+            continue  # Explicit native-Windows-only exception.
+        if owner in focused:
+            required = [(focused[owner], {"index_bits": bits}) for bits in ("32", "64")]
+        else:
+            job_id = ("selected-index-width-64" if owner == "tests/test_installed_idx_route_harness.py"
+                      else "build-and-test")
+            required = [(job_id, {})]
+        for job_id, selector in required:
+            routes = [route for route in suite["routes"] if route["platform"] == "linux"
+                      and route["job_id"] == job_id and route["matrix_selector"] == selector]
+            if len(routes) != 1:
+                fail("LINUX_COVERAGE", f"{owner}: required {job_id} {selector}")
+
     paths = {route["workflow"] for suite in registry["suites"] for route in suite["routes"]
              if route["platform"] == "linux"}
     if len(paths) != 1:

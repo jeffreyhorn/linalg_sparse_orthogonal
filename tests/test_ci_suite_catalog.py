@@ -13,9 +13,36 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from check_ci_suite_catalog import check_catalog, discover_suites
+from ci_suite_execution import commands
 
 
 class CatalogTests(unittest.TestCase):
+    def test_heredoc_bodies_do_not_supply_executable_commands(self):
+        command = "python3 tests/test_report_index_inputs.py"
+        target = command.split()
+        cases = [
+            f"cat <<EOF\n{command}\nEOF\n",
+            f"cat <<'EOF'\n{command}\nEOF\n",
+            f'cat <<"EOF"\n{command}\nEOF\n',
+            f"cat <<-EOF\n\t{command}\n\tEOF\n",
+            f"cat <<\\\nEOF\n{command}\nEOF\n",
+            f"cat <<FIRST <<'SECOND'\n{command}\nFIRST\n{command}\nSECOND\n",
+            f"if false; then\ncat <<EOF\nfi\n{command}\nEOF\nfi\n",
+            f"cat <<'EOF'\nunmatched ' quote and a trailing \\\n{command}\nEOF\n",
+            f"cat <<EOF\nEOF\r\n{command}\nEOF\n",
+        ]
+        for script in cases:
+            with self.subTest(script=script):
+                self.assertNotIn(target, [args for _, args in commands(script, "posix", {})])
+                restored = script + command + "\n"
+                self.assertIn(target, [args for _, args in commands(restored, "posix", {})])
+        for script in (f"cat <<EOF\n{command}\n", "cat <<\n", "cat <<<payload\n",
+                       f"cat <<--EOF\n{command}\n-EOF\n", f"cat <<EOF\r\n{command}\nEOF\n"):
+            with self.subTest(script=script), self.assertRaisesRegex(ValueError, "CI_EXEC_COMMAND"):
+                commands(script, "posix", {})
+        self.assertIn(target, [args for _, args in commands(
+            "echo '<<EOF' # <<IGNORED\n" + command, "posix", {})])
+
     def setUp(self):
         load = lambda name: json.loads((ROOT / "build-metadata" / name).read_text())
         self.registry = load("ci_suites.json")
@@ -299,6 +326,18 @@ class ExecutionTests(unittest.TestCase):
             with self.subTest(replacement=replacement):
                 self.control(lambda: self.linux(lambda job, _: self.block(job).update(
                     run=self.block(job)["run"].replace(command, replacement))), "CI_EXEC_COMMAND")
+
+    def test_required_linux_and_macos_invocations_cannot_be_heredoc_payload(self):
+        command = self.route("tests/test_report_index_inputs.py")["invocation"]["command"]
+        for edit_platform in (self.linux, self.macos):
+            for replacement in (f"cat <<'NO_TESTS'\n{command}\nNO_TESTS",
+                                f"cat <<-NO_TESTS\n\t{command}\n\tNO_TESTS"):
+                with self.subTest(platform=edit_platform.__name__, replacement=replacement):
+                    def edit(job, _):
+                        step = next(step for step in job["steps"] if command in step.get("run", ""))
+                        self.assertEqual(step["run"].count(command), 1)
+                        step["run"] = step["run"].replace(command, replacement)
+                    self.control(lambda: edit_platform(edit), "CI_EXEC_COMMAND")
 
     def test_false_job_step_and_failure_ignoring_steps_fail(self):
         for target, key, value in [("job", "if", "false"), ("step", "if", "false"),

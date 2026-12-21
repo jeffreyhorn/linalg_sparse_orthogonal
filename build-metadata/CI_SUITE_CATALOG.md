@@ -57,6 +57,11 @@ bash/pwsh invocations, with the supported line continuations and matrix expansio
 Arbitrary shell indirection, functions, path/environment mutation and control
 operators reject instead of being guessed executable.
 
+POSIX here-document input is excluded before command matching, including quoted,
+multiple and tab-stripping delimiters. Commands printed as here-document data
+cannot satisfy a required route. Unterminated or unsupported delimiter forms and
+here-strings reject; arbitrary shell evaluation remains outside this checker.
+
 ## Supported execution language
 
 Literal matrix axes and include/exclude combinations are expanded and checked

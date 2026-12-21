@@ -603,3 +603,18 @@ Fetched all pages of inline review comments, review summaries and PR conversatio
 Fresh native checks pass: the Make allocation gate executes all 57 retained iterative cases and all 65 current CG cases; fresh idx32 and idx64 CMake builds each select the exact five allocation-failure identities and pass all five. Structured CTest discovery confirms the moved CG owner and both labels. The registration guard, full 26-group CI catalog suite and whitespace checks pass. Logs and discovery/control receipts are retained under ignored `build/pr257-review-1/`.
 
 No C/header files changed in this revision, so the conditional full format/lint/test sequence is not repeated; the affected build/selection paths and Python guard are executed directly. The original Day 14 candidate manifest remains historical evidence for its recorded inputs. These build/guard edits require the new published commit's hosted checks; prior manifest matching and earlier hosted results are not relabeled as proof for this revision. R21-06/10 final acceptance remains pending.
+
+
+## PR #257 follow-up — Exclude here-document input from CI execution proof
+
+**Date:** 2026-12-21
+
+Fetched every page of inline comments and review summaries and checked all review-thread states. The new here-document finding appears in review summary `6444671488`, without a new inline comment. The allocation label thread is resolved; the Make allocation-gate thread remains open despite the implemented and previously replied-to fix in `1402efd6`. That two-owner prerequisite/recipe is retained and its registration and runtime are checked again.
+
+A real Bash reproduction prints a here-document containing a command but never executes that command. The old checker nevertheless counts it as an executable invocation. POSIX command extraction now removes here-document bodies before command matching and before joining command continuations. It handles ordinary/quoted delimiters, tab stripping, multiple documents and nested control-flow bodies. Unsupported operators/delimiters and unterminated documents reject. Actual invocations after a completed document remain available. Terminators are compared without stripping carriage returns from body data; unsupported carriage returns in command lines reject rather than changing shell interpretation.
+
+The regression corpus exercises nine body variants, restored real invocations, quoted operator text/comments, malformed/unsupported inputs and a CR-bearing delimiter lookalike. Linux and Apple Clang workflow mutations replace a required suite invocation with quoted or tab-stripping here-document data; each rejects with `CI_EXEC_COMMAND`, and each restoration passes. The initial regression setup incorrectly assumed the Linux step name on macOS; selecting the unique step containing the declared invocation fixes that setup failure without weakening the checker.
+
+Validation passes: the final full 28-test catalog suite, focused parser/platform controls, the live 87-route execution contract, CG registration guard, re-executed Make allocation gate (57 iterative and 65 CG cases), support-docs guard and whitespace checks. Real Bash controls confirm that ordinary and CR-bearing delimiter payloads remain inert. Final receipts are retained in ignored `build/pr257-heredoc-review/`; superseded attempts remain separate.
+
+No C/header files changed, so the conditional full C format/lint/test sequence is not repeated. This revision changes the registry execution checker and requires its new published head's hosted checks; original Day 14 manifest/result identities remain historical. No broader shell interpretation, hosted acceptance or R21-06/10 closure is claimed.

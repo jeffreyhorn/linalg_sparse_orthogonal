@@ -83,10 +83,61 @@ def tokens(command):
         fail("COMMAND", str(error))
 
 
+def without_heredoc_bodies(text):
+    """Keep shell commands while excluding literal here-document input lines.
+
+    Scan physical body lines before joining command continuations. Quoted and
+    tab-stripping delimiters are supported; ambiguous forms fail closed.
+    """
+    pending, output, continued = [], [], ""
+    for physical in text.splitlines(keepends=True):
+        line = physical.removesuffix("\n")
+        if pending:
+            delimiter, strip_tabs = pending[0]
+            if (line.lstrip("\t") if strip_tabs else line) == delimiter:
+                pending.pop(0)
+            continue
+        if "\r" in line:
+            fail("COMMAND", "unsupported carriage return in shell command")
+        continued += line
+        if physical.endswith("\n") and continued.endswith("\\"):
+            continued = continued[:-1]
+            continue
+        lexer = shlex.shlex(continued, posix=False, punctuation_chars="<>-")
+        lexer.whitespace_split = True
+        lexer.commenters = "#"
+        try:
+            args = list(lexer)
+        except ValueError as error:
+            fail("COMMAND", str(error))
+        for index, arg in enumerate(args):
+            if arg.startswith("<<") and arg not in {"<<", "<<-"}:
+                fail("COMMAND", "unsupported here-document operator or here-string")
+            if arg not in {"<<", "<<-"}:
+                continue
+            if index + 1 == len(args):
+                fail("COMMAND", "missing here-document delimiter")
+            raw = args[index + 1]
+            if not (re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", raw)
+                    or (len(raw) >= 2 and raw[0] in {"'", '"'} and raw[-1] == raw[0])):
+                fail("COMMAND", "unsupported here-document delimiter")
+            delimiter = shlex.split(raw)
+            if len(delimiter) != 1:
+                fail("COMMAND", "ambiguous here-document delimiter")
+            pending.append((delimiter[0], arg == "<<-"))
+        output.append(continued)
+        continued = ""
+    if pending or continued:
+        fail("COMMAND", "unterminated here-document or command continuation")
+    return "\n".join(output)
+
+
 def commands(text, shell, cell):
     """Return top-level simple commands only, excluding nested/inert invocations."""
     if shell not in {"posix", "powershell"}:
         fail("SHELL", shell)
+    if shell == "posix":
+        text = without_heredoc_bodies(text)
     text = re.sub(r"\\\r?\n|`\r?\n", " ", text)
     output, depth = [], 0
     for original in text.splitlines():

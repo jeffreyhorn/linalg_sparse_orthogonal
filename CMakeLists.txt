@@ -265,6 +265,7 @@ set_tests_properties(test_matmul PROPERTIES LABELS "matmul;allocation_failure")
 add_sparse_test(test_iterative)
 add_sparse_test(test_cg_contract)
 set_tests_properties(test_iterative PROPERTIES LABELS "iterative;allocation_failure")
+set_tests_properties(test_cg_contract PROPERTIES LABELS "iterative;allocation_failure")
 add_sparse_test(test_ilu)
 add_sparse_test(test_omp)
 

@@ -588,3 +588,18 @@ No commit, push, PR creation, merge, release or performance acceptance was perfo
 ## Retrospective and publication preparation
 
 The requested [Sprint 232 retrospective](RETROSPECTIVE.md) now records the six-item outcome, ownership changes, compatibility and local quality evidence, lessons and residual handoff in the established sprint format. All relative retrospective links, candidate identity, Day 14 packet/raw hashes and all 419 Day 13 receipt hashes were verified before publication. No tested behavior input changed; prior local C gates remain source-bound evidence rather than new executions. Publication is authorized separately from the Day 14 checkpoint above. The resulting commit and PR will identify the published snapshot; hosted checks, receipt inspection and R21-06/10 final acceptance remain pending.
+
+
+## PR #257 review — Preserve allocation-failure execution coverage
+
+**Date:** 2026-12-21
+
+Fetched all pages of inline review comments, review summaries and PR conversation comments with `gh`. The two inline requests are `discussion_r4991263951` (the moved CG owner lost its CTest allocation label) and `discussion_r4991263966` (the maintained Make allocation gate omitted the moved owner).
+
+- Added `iterative;allocation_failure` labels to the raw `test_cg_contract` CTest owner, retaining the existing labels on `test_iterative`. Focused CG aliases keep their existing selection semantics.
+- Added the CG executable to both the prerequisites and execution recipe of `iterative-allocation-failure-gate`, preserving CG/GMRES/MINRES recovery coverage and failure propagation.
+- Extended the already hosted CG registration guard to require both raw-owner labels and the Make gate's two prerequisites and executions. Three isolated missing-label/prerequisite/recipe mutations reject, and each restoration passes.
+
+Fresh native checks pass: the Make allocation gate executes all 57 retained iterative cases and all 65 current CG cases; fresh idx32 and idx64 CMake builds each select the exact five allocation-failure identities and pass all five. Structured CTest discovery confirms the moved CG owner and both labels. The registration guard, full 26-group CI catalog suite and whitespace checks pass. Logs and discovery/control receipts are retained under ignored `build/pr257-review-1/`.
+
+No C/header files changed in this revision, so the conditional full format/lint/test sequence is not repeated; the affected build/selection paths and Python guard are executed directly. The original Day 14 candidate manifest remains historical evidence for its recorded inputs. These build/guard edits require the new published commit's hosted checks; prior manifest matching and earlier hosted results are not relabeled as proof for this revision. R21-06/10 final acceptance remains pending.

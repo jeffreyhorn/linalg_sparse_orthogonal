@@ -38,6 +38,21 @@ def main() -> None:
     ):
         require_contains(makefile, needle, owner=MAKEFILE)
 
+    require_contains(
+        makefile,
+        "iterative-allocation-failure-gate: $(BUILDDIR)/test_iterative $(BUILDDIR)/test_cg_contract\n"
+        '\t@echo "=== Running iterative allocation-failure regression gate ==="\n'
+        "\t@$(BUILDDIR)/test_iterative\n"
+        "\t@$(BUILDDIR)/test_cg_contract\n",
+        owner=MAKEFILE,
+    )
+    for name in ("test_iterative", "test_cg_contract"):
+        require_contains(
+            cmake,
+            f'set_tests_properties({name} PROPERTIES LABELS "iterative;allocation_failure")',
+            owner=CMAKE,
+        )
+
     for name in (
         "cg_contract_iterative",
         "cg_contract_block",

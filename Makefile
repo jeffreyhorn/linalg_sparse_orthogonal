@@ -444,9 +444,10 @@ test: $(TEST_BINS)
 	@echo "All tests passed."
 
 .PHONY: iterative-allocation-failure-gate
-iterative-allocation-failure-gate: $(BUILDDIR)/test_iterative
+iterative-allocation-failure-gate: $(BUILDDIR)/test_iterative $(BUILDDIR)/test_cg_contract
 	@echo "=== Running iterative allocation-failure regression gate ==="
 	@$(BUILDDIR)/test_iterative
+	@$(BUILDDIR)/test_cg_contract
 	@echo "iterative-allocation-failure-gate: passed"
 
 .PHONY: cg-contract-gate

@@ -22,6 +22,17 @@ def fail(rule, detail):
     raise ValueError(f"CI_EXEC_{rule}: {detail}")
 
 
+def shell_function_override(name, value=""):
+    return (name.upper().startswith("BASH_FUNC_")
+            or bool(re.match(r"^\s*\(\s*\)\s*\{", str(value))))
+
+
+def validate_shell_environment(scope):
+    for name, value in scope.get("env", {}).items():
+        if shell_function_override(name, value):
+            fail("ENVIRONMENT", "exported shell function override: " + name)
+
+
 def expand_matrix(matrix):
     axes = {key: values for key, values in matrix.items() if key not in {"include", "exclude"}}
     for key, values in axes.items():
@@ -173,6 +184,8 @@ def commands(text, shell, cell):
         if re.match(r"^(?:export\s+)?(?:" + environment_names + r")\s*=|^\$env:(?:"
                     + environment_names + r")\s*=", line, re.I):
             fail("ENVIRONMENT", "interpreter environment is shadowed")
+        if re.match(r"^(?:export\s+)?BASH_FUNC_|^\$env:BASH_FUNC_", line, re.I):
+            fail("ENVIRONMENT", "exported shell function override")
         if shell == "powershell":
             if re.match(r"^(?:if|else|elseif|foreach|for|while|switch|function|try|catch|trap)\b", line, re.I):
                 fail("COMMAND", "unsupported PowerShell control flow")
@@ -195,7 +208,8 @@ def commands(text, shell, cell):
         if shell == "posix":
             index = 0
             while index < len(args) and re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", args[index]):
-                if args[index].split("=", 1)[0].upper() in PROTECTED_ENV:
+                name, value = args[index].split("=", 1)
+                if name.upper() in PROTECTED_ENV or shell_function_override(name, value):
                     fail("ENVIRONMENT", "interpreter environment is shadowed")
                 index += 1
             command_args = args[index:]
@@ -223,8 +237,12 @@ def commands(text, shell, cell):
             if executable in {"exec", "command", "builtin", "enable", "readonly", "declare", "typeset",
                            "hash", "cd", "pushd", "popd", ".", "source", "eval", "trap", "alias", "!"}:
                 fail("COMMAND", "unsupported shell execution override")
-            if executable == "export" and any(arg.split("=", 1)[0].upper() in PROTECTED_ENV for arg in command_args[1:]):
-                fail("ENVIRONMENT", "interpreter environment is shadowed")
+            if executable == "export":
+                for arg in command_args[1:]:
+                    name, _, value = arg.partition("=")
+                    if (name.upper() in PROTECTED_ENV or shell_function_override(name, value)
+                            or arg.startswith("-") and "f" in arg):
+                        fail("ENVIRONMENT", "interpreter environment or shell function is shadowed")
             if executable == "set" and tuple(command_args[1:]) not in {
                     ("-e",), ("-u",), ("-eu",), ("-ue",), ("-euo", "pipefail"),
                     ("-eu", "-o", "pipefail"), ("-o", "errexit"),
@@ -280,16 +298,19 @@ def validate_jobs(records, raw, registry):
     for workflow in registry["workflows"]:
         path = workflow["path"]
         validate_make_environment(raw[path])
+        validate_shell_environment(raw[path])
         required_jobs = {route["job_id"] for suite in registry["suites"] for route in suite["routes"]
                          if route["workflow"] == path}
         for declared in workflow["jobs"]:
             actual = raw[path]["jobs"][declared["id"]]
             validate_make_environment(actual)
+            validate_shell_environment(actual)
             required = declared["id"] in required_jobs or any(
                 re.match(r"make\s+quality-review(?:\b|-)", step.get("run", "").strip())
                 for step in actual.get("steps", []))
             for step in actual.get("steps", []):
                 validate_make_environment(step, forbid_cross_step=required)
+                validate_shell_environment(step)
             if declared["runner"] != actual.get("runs-on", "reusable-job"):
                 fail("RUNNER", f"{path}:{declared['id']}")
             if declared["matrix"] != actual.get("strategy", {}).get("matrix", {}):
@@ -384,6 +405,94 @@ def validate_environment(root, route, environment, prior, expected, workflow, jo
             fail("PROVENANCE", "candidate comparison may ignore failures")
 
 
+def cmake_options(arguments, build=False):
+    """Normalize the maintained CMake vocabulary, never first-match options."""
+    result, index = {}, 0
+    valued = {"--build", "--config", "--parallel"} if build else {"-S", "-B", "-G", "-A"}
+    while index < len(arguments):
+        arg = arguments[index]
+        index += 1
+        if not build and arg.startswith("-D"):
+            definition = arg[2:]
+            if not definition:
+                if index == len(arguments):
+                    fail("BUILD", "missing CMake cache definition")
+                definition = arguments[index]
+                index += 1
+            match = re.fullmatch(r"([A-Za-z_][A-Za-z0-9_]*)(?::([A-Za-z_]+))?=(.*)", definition)
+            types = {"SPARSE_IDX_BITS": {"", "STRING"}, "CMAKE_C_COMPILER": {"", "STRING", "FILEPATH"}}
+            if not match or match[1] not in types or (match[2] or "").upper() not in types[match[1]]:
+                fail("BUILD", "unsupported CMake cache definition")
+            key, value = "-D" + match[1], match[3]
+            if not value or match[1] == "SPARSE_IDX_BITS" and value not in {"32", "64"}:
+                fail("BUILD", "unsupported CMake cache value")
+        elif build and arg == "--target":
+            key, targets = arg, []
+            while index < len(arguments) and not arguments[index].startswith("-"):
+                target = arguments[index]
+                if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", target) or target in targets:
+                    fail("BUILD", "invalid or duplicate CMake target")
+                targets.append(target)
+                index += 1
+            if not targets:
+                fail("BUILD", "missing CMake targets")
+            value = tuple(targets)
+        elif arg in valued:
+            key = arg
+            if index == len(arguments):
+                fail("BUILD", "missing CMake option value")
+            value = arguments[index]
+            index += 1
+            if not value or value.startswith("-"):
+                fail("BUILD", "invalid CMake option value")
+        elif not build and arg[:2] in valued and len(arg) > 2:
+            key, value = arg[:2], arg[2:]
+            if value.startswith("="):
+                fail("BUILD", "unsupported CMake option spelling")
+        else:
+            fail("BUILD", "unsupported CMake option: " + arg)
+        if key in result:
+            fail("BUILD", "duplicate CMake option: " + key)
+        if key == "--parallel" and not re.fullmatch(r"[1-9][0-9]*", value):
+            fail("BUILD", "unsupported CMake parallelism")
+        result[key] = value
+    return result
+
+
+def validate_cmake_history(route, prior, build, owner, cell):
+    expected = {"-S": ".", "-B": build, "-DSPARSE_IDX_BITS": cell.get("index_bits")}
+    expected_build = {"--config": "Release"} if route["platform"] == "windows" else {}
+    for setting in route["environment_record"]["setup"]:
+        args = tokens(expand(setting, cell))
+        is_build = args[:1] == ["--config"]
+        destination = expected_build if is_build else expected
+        for key, value in cmake_options(args, build=is_build).items():
+            if key in destination and destination[key] != value:
+                fail("BUILD", "conflicting declared CMake setup")
+            destination[key] = value
+    configured, built = None, False
+    for _, args in prior:
+        if args[:1] != ["cmake"] or args[1:] == ["--version"]:
+            continue
+        is_build = args[1:2] == ["--build"]
+        options = cmake_options(args[1:], build=is_build)
+        if not is_build:
+            if options != expected:
+                fail("BUILD", "configure differs from the declared source, tree or lane")
+            configured, built = options, False
+        else:
+            if (options.get("--build") != build or configured != expected
+                    or owner not in options.get("--target", ())):
+                fail("BUILD", "build lacks its matching lane configuration and owner")
+            actual_build = {key: value for key, value in options.items()
+                            if key not in {"--build", "--target", "--parallel"}}
+            if actual_build != expected_build:
+                fail("BUILD", "build configuration differs from the runtime lane")
+            built = True
+    if not built:
+        fail("BUILD", "runtime requires a build after the final matching configure")
+
+
 def validate_indirection(root, route, prior, args, cell):
     invocation = route["invocation"]
     if len(invocation["via"]) != 1:
@@ -452,16 +561,7 @@ def validate_indirection(root, route, prior, args, cell):
     owner = route["owner"].removeprefix("tests/").removesuffix(".c")
     if via["path"] != "CMakeLists.txt" or inventory.get(via["selector"]) != owner or via["callee"] != owner:
         fail("CTEST", "wrong alias or executable owner")
-    build = args[3]
-    configure = [a for _, a in prior if a[:3] == ["cmake", "-S", "."] and sequence(["-B", build], a)]
-    builds = [a for _, a in prior if a[:3] == ["cmake", "--build", build] and "--target" in a
-              and owner in a[a.index("--target") + 1:]]
-    if not configure or not builds or f"-DSPARSE_IDX_BITS={cell.get('index_bits')}" not in configure[-1]:
-        fail("BUILD", route["id"])
-    for setting in route["environment_record"]["setup"]:
-        wanted = tokens(expand(setting, cell))
-        if not any(sequence(wanted, a) for a in configure + builds):
-            fail("BUILD", f"missing {setting}")
+    validate_cmake_history(route, prior, args[3], owner, cell)
 
 
 def validate_execution(root, records, registry):

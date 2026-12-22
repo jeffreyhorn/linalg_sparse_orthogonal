@@ -13,10 +13,44 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from check_ci_suite_catalog import check_catalog, discover_suites
-from ci_suite_execution import commands, PROTECTED_MAKE_ENV, validate_make_environment
+from ci_suite_execution import (commands, PROTECTED_MAKE_ENV, validate_make_environment,
+                                validate_shell_environment, cmake_options)
 
 
 class CatalogTests(unittest.TestCase):
+    def test_exported_shell_function_encodings_are_not_environment_data(self):
+        for name, value in (("BASH_FUNC_python3%%", "() { exit 0; }"),
+                            ("BASH_FUNC_python3()", "unused"),
+                            ("bash_func_make%%", "unused"),
+                            ("python3", "() { exit 0; }")):
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "CI_EXEC_ENVIRONMENT"):
+                validate_shell_environment({"env": {name: value}})
+        for text in ('export BASH_FUNC_python3="() { exit 0; }"',
+                     'export SAFE=1 BASH_FUNC_python3="() { exit 0; }"',
+                     'SAFE=1 BASH_FUNC_python3="() { exit 0; }" python3 ignored',
+                     'export python3="() { exit 0; }"', 'export -f python3'):
+            with self.subTest(text=text), self.assertRaisesRegex(ValueError, "CI_EXEC_ENVIRONMENT"):
+                commands(text, "posix", {})
+        validate_shell_environment({"env": {"CC": "cc", "BASH_FUNCTION_DATA": "ordinary data"}})
+
+    def test_cmake_options_are_unique_after_spelling_normalization(self):
+        base = ["-S", ".", "-B", "build/focus-64", "-DCMAKE_C_COMPILER=gcc", "-DSPARSE_IDX_BITS=64"]
+        aliases = ["-S.", "-Bbuild/focus-64", "-D", "CMAKE_C_COMPILER:FILEPATH=gcc",
+                   "-D", "SPARSE_IDX_BITS:STRING=64"]
+        self.assertEqual(cmake_options(base), cmake_options(aliases))
+        for suffix in (["-DSPARSE_IDX_BITS=32"], ["-DSPARSE_IDX_BITS:STRING=32"],
+                       ["-D", "SPARSE_IDX_BITS:STRING=32"], ["-DSPARSE_IDX_BITS=64"],
+                       ["-DCMAKE_C_COMPILER:FILEPATH=cc"], ["-Bother"], ["-S", "other"],
+                       ["-G", "Ninja", "-G", "Unix Makefiles"], ["-A", "x64", "-A", "ARM64"],
+                       ["-C", "override.cmake"], ["-U", "SPARSE_IDX_BITS"]):
+            with self.subTest(suffix=suffix), self.assertRaisesRegex(ValueError, "CI_EXEC_BUILD"):
+                cmake_options(base + suffix)
+        build = ["--build", "build/focus-64", "--config", "Release", "--parallel", "2", "--target", "test_cg_contract"]
+        for suffix in (["--config", "Debug"], ["--build", "other"], ["--parallel", "1"],
+                       ["--target", "other"], ["--", "-n"]):
+            with self.subTest(suffix=suffix), self.assertRaisesRegex(ValueError, "CI_EXEC_BUILD"):
+                cmake_options(build + suffix, build=True)
+
     def test_make_control_names_cannot_change_execution(self):
         for name in PROTECTED_MAKE_ENV:
             for spelling in (name, name.lower()):
@@ -454,6 +488,75 @@ class ExecutionTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.control(lambda: self.linux(lambda job, _: self.block(job).update(
                     env={name: "1"})), "CI_EXEC_ENVIRONMENT")
+
+    def test_shell_function_overrides_reject_in_every_environment_scope(self):
+        for platform, scope, job_id, name in (("linux", "workflow", "build-and-test", "BASH_FUNC_python3%%"),
+                ("linux", "job", "build-and-test", "BASH_FUNC_python3%%"),
+                ("linux", "step", "build-and-test", "BASH_FUNC_python3()"),
+                ("linux", "job", "lint", "BASH_FUNC_make%%"),
+                ("macos", "job", "build-and-test", "BASH_FUNC_python3%%"),
+                ("macos", "step", "build-and-test", "python3")):
+            def edit(job, raw):
+                target = raw if scope == "workflow" else raw["jobs"][job_id]
+                if scope == "step":
+                    target = next(step for step in job["steps"] if "test_ci_suite_catalog.py" in step.get("run", ""))
+                target.setdefault("env", {})[name] = "() { exit 0; }"
+            with self.subTest(platform=platform, scope=scope, name=name):
+                self.control(lambda: (self.linux if platform == "linux" else self.macos)(edit), "CI_EXEC_ENVIRONMENT")
+
+    def test_duplicate_cmake_cache_options_cannot_weaken_width_lanes(self):
+        for filename in ("ci.yml", "macos-ci.yml", "windows-ci.yml"):
+            for suffix in ("-DSPARSE_IDX_BITS=32", "-DSPARSE_IDX_BITS:STRING=32",
+                           "-D SPARSE_IDX_BITS:STRING=32"):
+                def edit():
+                    path = self.root / ".github/workflows" / filename
+                    raw = yaml.load(path.read_text(), Loader=yaml.BaseLoader)
+                    step = next(step for step in raw["jobs"]["cg-contract"]["steps"]
+                                if "-DSPARSE_IDX_BITS=" in step.get("run", ""))
+                    before = "-DSPARSE_IDX_BITS=${{ matrix.index_bits }}"
+                    self.assertEqual(step["run"].count(before), 1)
+                    step["run"] = step["run"].replace(before, before + " " + suffix)
+                    path.write_text(yaml.safe_dump(raw, sort_keys=False))
+                with self.subTest(filename=filename, suffix=suffix):
+                    self.control(edit, "CI_EXEC_BUILD")
+
+    def test_cmake_witnesses_cannot_borrow_configuration_or_ignore_reconfigure(self):
+        def duplicate_config():
+            path = self.root / ".github/workflows/windows-ci.yml"
+            raw = yaml.load(path.read_text(), Loader=yaml.BaseLoader)
+            step = next(step for step in raw["jobs"]["cg-contract"]["steps"]
+                        if "--config Release" in step.get("run", "") and "cmake --build" in step["run"])
+            step["run"] = step["run"].replace("--config Release", "--config Release --config Debug")
+            path.write_text(yaml.safe_dump(raw, sort_keys=False))
+        self.control(duplicate_config, "CI_EXEC_BUILD")
+        for mode in ("reordered-override", "late-configure", "tree-alias"):
+            def edit(job, raw):
+                step = next(step for step in raw["jobs"]["cg-contract"]["steps"]
+                            if "-DSPARSE_IDX_BITS=" in step.get("run", ""))
+                configure, build = step["run"].split("cmake --build", 1)
+                if mode == "late-configure":
+                    step["run"] += "\n" + configure
+                else:
+                    override = configure.replace("-DSPARSE_IDX_BITS=${{ matrix.index_bits }}", "-DSPARSE_IDX_BITS=32")
+                    if mode == "reordered-override":
+                        before = 'cmake -S . -B "build/cg-contract-${{ matrix.index_bits }}"'
+                        after = 'cmake -B "build/cg-contract-${{ matrix.index_bits }}" -S .'
+                        self.assertIn(before, override)
+                        override = override.replace(before, after)
+                    else:
+                        override = override.replace('"build/cg-contract-', '"./build/cg-contract-')
+                    step["run"] = configure + "\n" + override + "\ncmake --build" + build
+            with self.subTest(mode=mode):
+                self.control(lambda: self.linux(edit), "CI_EXEC_BUILD")
+
+    def test_unique_typed_cmake_cache_options_remain_supported(self):
+        def edit(job, raw):
+            step = next(step for step in raw["jobs"]["cg-contract"]["steps"]
+                        if "-DSPARSE_IDX_BITS=" in step.get("run", ""))
+            step["run"] = step["run"].replace("-DCMAKE_C_COMPILER=gcc", "-D CMAKE_C_COMPILER:FILEPATH=gcc")
+            step["run"] = step["run"].replace("-DSPARSE_IDX_BITS=", "-D SPARSE_IDX_BITS:STRING=")
+        self.linux(edit)
+        self.check()
 
     def test_make_overrides_reject_at_workflow_job_and_step_scope(self):
         cases = [(self.linux, "workflow", "build-and-test", "MAKEFLAGS", "-n"),

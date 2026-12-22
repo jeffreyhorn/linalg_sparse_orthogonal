@@ -656,3 +656,20 @@ Regression controls cover every protected name, case variants, shell assignment/
 The final full 38-group catalog suite, three focused regression groups, unchanged live 87-route catalog, CG registration guard, support-docs guard and whitespace checks pass. Raw receipts, pre-repair false positives, real Make failure/success controls and final source fingerprints are retained under ignored `build/pr257-make-env-review/`; superseded attempts remain separate.
 
 No C/header files changed, so the conditional full C format/lint/test sequence is not repeated. Original Day 14 inputs/results remain historical. The new published head requires its own hosted results and receipt inspection; R21-06/10 final acceptance, release and performance approval remain separate.
+
+
+## PR #257 follow-up — Shell-function imports and effective CMake lanes
+
+**Date:** 2026-12-21
+
+Fetched every page of inline comments and review summaries. Summary `6451095270` contains the two new findings without new inline comments; the two original allocation-failure threads already have direct fix replies and are resolved.
+
+Both gaps reproduce before repair. The catalog accepts a `BASH_FUNC_python3%%` environment binding whose function exits the Bash step before the Python suite. A real child-shell control confirms zero exit with no suite marker; removing the binding restores ordinary execution. It also accepts an idx64 configure containing a later `-DSPARSE_IDX_BITS:STRING=32`. A small CMake project confirms that the later definition selects 32, and a restored single definition selects 64. These controls do not modify repository CMake/C sources or claim new numerical coverage.
+
+Shell environment validation now reserves every `BASH_FUNC_` name regardless of suffix/value at workflow, job and step scope, and rejects literal legacy function initializers. Normalized inline bindings and function exports also reject. The modern `%%` encoding is demonstrated on the local shell; alternate encodings are conservatively prohibited rather than claimed to execute identically on every shell. Ordinary compiler configuration and unrelated environment data remain accepted.
+
+Focused CMake proof now parses a bounded option vocabulary. Compact/separated cache definitions and supported types normalize to variable identity, so duplicates reject even with the same value. Configure source/build-tree, generator/architecture and build configuration/parallelism/target options are unique; unknown hooks and native passthroughs cannot establish a witness. The expected width comes independently from the matrix cell. Configuration must match the declared source/tree/compiler or generator and precede an owner build with the runtime configuration; a later configure requires a new build. Reordered overrides, alternate tree spellings and unrelated witnesses reject instead of being skipped by a prefix search. Valid unique typed/separated definitions still pass.
+
+Verification passes on final inputs: all 44 catalog groups, six focused groups, the unchanged live 87-route catalog, CG registration, support-docs and whitespace checks. Mutation/restoration controls cover exported-function scopes, all three platform configure styles, typed/separated conflicting definitions, build configuration, reordered/late configuration and tree aliases. Independent real Bash/CMake controls qualify the failure and restored-success interpretations. Raw observations, logs and source fingerprints are retained under ignored `build/pr257-shell-cmake-review/`.
+
+No C/header files changed; the conditional full C format/lint/test sequence is not repeated. Original Day 14 inputs/results remain historical, and this static qualification does not assert new hosted compiler execution. The published head still requires its hosted results and receipt inspection before final R21-06/10 acceptance or any release decision.

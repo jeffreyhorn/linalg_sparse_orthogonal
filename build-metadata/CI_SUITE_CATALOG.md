@@ -91,6 +91,11 @@ Required suite and reviewed Make jobs also reject unresolved `GITHUB_ENV`
 mutation, so computed names and multiline exports cannot bypass the check.
 The unrelated canonical CPU metadata collectors retain their existing scope.
 
+Shell-function imports are forbidden at workflow, job and step scope. Every
+`BASH_FUNC_` name is reserved regardless of suffix or value; literal legacy
+function initializers and function exports reject too. Command-name checks alone
+cannot prove a Python call when a shell function can replace that command.
+
 Direct suite arguments and focused CTest runtime options are checked independently
 of the route's command string. Changing both workflow and declaration to request
 help, discovery or exclusion of tests cannot turn that mode into runtime proof.
@@ -123,6 +128,19 @@ The checker resolves the two maintained forms of runner indirection:
   with matching configure/build directory, compiler/configuration and index
   width before execution. Compile-only/discovery commands, disabled aliases and
   unsupported conditional registration fail.
+
+Focused CMake proof parses options rather than searching for matching text.
+Compact/separated `-D` definitions and supported cache types normalize to one
+variable name; duplicate definitions reject even when their values agree.
+Repeated source/build-tree, generator, architecture and build configuration,
+parallelism or target options also reject. Unknown cache/preload/passthrough
+options cannot supply a build witness.
+
+Each focused configure must match the declared source, tree, compiler/generator
+and independent matrix width. Its corresponding build must follow it, include
+the owner and use the runtime configuration (Release on Windows). A later
+configure invalidates earlier build evidence; alternate tree spellings and
+unrelated configurations cannot borrow a matching earlier command.
 
 Focused discovery itself uses `check_ctest_discovery.py --label ... --require-built`.
 It derives exact alias names and owners from maintained CMake label declarations,

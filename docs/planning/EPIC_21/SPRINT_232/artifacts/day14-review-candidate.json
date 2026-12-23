@@ -1,5 +1,5 @@
 {
-  "candidate_id": "s232-sha256:b3feac75cf28c7f9201ed0465c0afda2525b514b7780b51bc561eb1658e8c779",
+  "candidate_id": "s232-sha256:138f11ec9d6b22574b713b8a1f773b2a6fdaffa7d32f00dcd3f454eec8681835",
   "kind": "Review follow-up Git-visible source delta; not hosted execution acceptance",
   "scope": "Same pinned base and exclusions as the preserved Day14 manifest. Review fixes and current maintainer instructions are included; closure narratives and Day14 artifact envelopes are excluded. Ignored raw evidence is bound separately.",
   "historical_manifest": "day14-candidate.json",
@@ -606,11 +606,22 @@
         "mode": "100644"
       },
       "tests/test_windows_idx_route.py": {
-        "sha256": "4b08c380106f87aaf67dc41fa7bb3d100c61bf34f757ce16c96ab11f173b6082",
-        "bytes": 16077,
+        "sha256": "b6096bb2af3a875c11f9a6431af6348f29e50bf25c49b954b3ddfc5cbf5fe793",
+        "bytes": 16143,
+        "mode": "100644"
+      },
+      "tests/test_windows_idx_route_harness.py": {
+        "sha256": "47aaf66ce06b53499a6bd3a6272ff8ebd781b65b96301e798e35e44ec78f04af",
+        "bytes": 9685,
         "mode": "100644"
       }
     },
     "deleted_paths": []
+  },
+  "previous_review_snapshot": {
+    "commit": "5677a4d60b3ed35872d4542e5ed43334c38cae47",
+    "candidate_id": "s232-sha256:b3feac75cf28c7f9201ed0465c0afda2525b514b7780b51bc561eb1658e8c779",
+    "manifest_path": "docs/planning/EPIC_21/SPRINT_232/artifacts/day14-review-candidate.json",
+    "note": "Prior manifest and qualification remain available in this immutable Git snapshot."
   }
 }

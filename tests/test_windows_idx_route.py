@@ -83,14 +83,14 @@ def inventory(prefix):
 
 
 def missing_archive_diagnostic(output):
+    output = "\n".join(line for line in output.splitlines()
+                       if not re.match(r"^(?:\$\s|>\s|\+\s|echo\s)", line.strip(), re.I))
     imported = re.search(r"The imported target[^\r\n]+references the file\s+['\"]([^'\"]+)['\"]"
                          r"\s+but this file does not exist", output, re.I)
     if imported and PureWindowsPath(imported[1]).name.casefold() == "sparse_lu_ortho.lib":
         return True
     for line in output.splitlines():
         text = line.strip()
-        if re.match(r"^(?:\$\s|>\s|\+\s|echo\s)", text, re.I):
-            continue
         match = re.search(r"\bLNK(?:1104|1181):\s*cannot open (?:input )?file\s+(['\"])([^'\"]+)\1", text, re.I)
         if match and PureWindowsPath(match[2]).name.casefold() == "sparse_lu_ortho.lib":
             return True

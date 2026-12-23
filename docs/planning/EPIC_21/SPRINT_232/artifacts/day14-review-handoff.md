@@ -11,16 +11,18 @@ merge, release, performance or external-evidence acceptance.
 ## Source identity
 
 The current content identifier is
-`s232-sha256:b3feac75cf28c7f9201ed0465c0afda2525b514b7780b51bc561eb1658e8c779`.
-The manifest covers 118 changed/new Git-visible inputs and no deletions relative
+`s232-sha256:138f11ec9d6b22574b713b8a1f773b2a6fdaffa7d32f00dcd3f454eec8681835`.
+The manifest covers 119 changed/new Git-visible inputs and no deletions relative
 to base `4a726b9d093982cf4e470f3507fe21ec1f2e74f7`. It uses the original verifier's
 unchanged exclusions: the sprint plan, notes, retrospective and Day 14 artifact
 envelopes are excluded; unchanged tracked inputs come from the base. This is a
 source-content delta, not a release archive or a published Git SHA.
 
-Eight listed inputs differ from the original Day 14 candidate: the Make/CMake
+Ten listed inputs differ from the original Day 14 candidate: the Make/CMake
 allocation-gate registration, CI execution/Linux policy and catalog tests,
-registration guard, catalog guide, and the current maintainer-guide pointers.
+registration guard, catalog guide, current maintainer-guide pointers, and the
+Windows installed-route diagnostic classifier and harness. The harness was
+unchanged from the pinned base before this follow-up, adding one path to the delta.
 The qualification record lists their exact hashes and evidence. No production
 C/header input changed during the review fixes.
 
@@ -59,9 +61,14 @@ Matching content explicitly leaves hosted execution and sprint acceptance false.
 ## Qualification and remaining acceptance
 
 The qualification separates fresh review checks from historical C quality proof.
-Fresh checks cover the complete CI catalog, CG registration, the actual two-owner
-Make allocation gate, both-width CMake allocation-failure selection/execution,
-documentation and candidate-verifier controls. Existing Day 13 full C quality,
+The preceding review qualification at
+`5677a4d60b3ed35872d4542e5ed43334c38cae47` covers the complete CI catalog, CG
+registration, Make and both-width CMake allocation gates, documentation and
+candidate-verifier controls. Those inputs remain unchanged except for the Windows
+diagnostic classifier and harness. Fresh checks for this follow-up cover that
+harness, Unix diagnostic parity, Sprint 232 adversarial and frozen compatibility
+suites, live catalog validation, documentation and candidate identity. Existing
+Day 13 full C quality,
 sanitizer, ABI and numerical records retain their original source identities;
 they are not relabeled as new executions. The review qualification does not
 assert a fresh full-library idx64 or all-platform execution.

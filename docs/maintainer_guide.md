@@ -150,7 +150,11 @@ exact final-candidate hosted pass. In particular, a static catalog result with
 `hosted_execution_verified=false` cannot close a hosted acceptance gate.
 
 For final Sprint 232 reconciliation, use the
-[closure packet](planning/EPIC_21/SPRINT_232/artifacts/day14-closure-handoff.md).
+[current review handoff](planning/EPIC_21/SPRINT_232/artifacts/day14-review-handoff.md),
+[review candidate manifest](planning/EPIC_21/SPRINT_232/artifacts/day14-review-candidate.json)
+and [review qualification record](planning/EPIC_21/SPRINT_232/artifacts/day14-review-qualification.json).
+The original Day 14 manifest remains historical and is expected to reject
+review-modified heads. Use the review manifest for current acceptance checks.
 Its content manifest identifies the local working-tree inputs separately from
 the base commit. Before claiming a published candidate, record its actual Git
 SHA, verify that its code/configuration inputs match the manifest, and reconcile

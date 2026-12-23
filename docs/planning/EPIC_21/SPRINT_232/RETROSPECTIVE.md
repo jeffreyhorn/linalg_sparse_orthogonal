@@ -21,16 +21,23 @@ planned day is ten hours. The item allocation totals 140 hours; these are
 estimates, not measured labor or elapsed calendar time.
 
 The branch began at merged PR #256, commit
-`4a726b9d093982cf4e470f3507fe21ec1f2e74f7`. Local qualification binds the
-implementation to content identifier
+`4a726b9d093982cf4e470f3507fe21ec1f2e74f7`. The original Day 14 qualification bound
+the implementation to historical content identifier
 `s232-sha256:aebf9281cbe26a0569fd1f176f44c9753eb8f99ff15577a927e19a8a2a0c6496`.
-The [candidate manifest](artifacts/day14-candidate.json) covers 118 changed/new
+The [historical candidate manifest](artifacts/day14-candidate.json) covers 118 changed/new
 Git-visible inputs, with no deletions, relative to that pinned base. Unchanged
 tracked content comes from the base. Explicit exclusions cover closure
 narratives and Day 14 packet files; ignored runtime evidence is hashed separately.
 This content identifier is not a published commit or release archive.
 
-The publication commit must match that manifest using the
+For current PR acceptance after the review fixes, use the
+[review candidate manifest](artifacts/day14-review-candidate.json) and
+[source-bound review qualification](artifacts/day14-review-qualification.json).
+The [current review handoff](artifacts/day14-review-handoff.md) owns the runnable
+acceptance instructions. The original manifest and machine records remain
+historical; their earlier results are not relabeled as results for the review fixes.
+
+The current publication commit must match the review manifest using the
 [candidate verifier](artifacts/day14-verify-candidate.py). Its matching result
 does not establish hosted execution. The [Day 14 handoff](artifacts/day14-closure-handoff.md),
 [verification record](artifacts/day14-verification.json),
@@ -174,7 +181,8 @@ remain in force.
 
 ## Actions and Residual Handoff
 
-1. Compare the immutable publication snapshot with the candidate manifest and
+1. Compare the immutable publication snapshot with the
+   [current review candidate manifest](artifacts/day14-review-candidate.json) and
    retain the resulting identity report separately from execution proof.
 2. Reconcile the published candidate's 19 selected hosted cells with the
    declared matrix. Inspect actual source checkout, compiler, width, test

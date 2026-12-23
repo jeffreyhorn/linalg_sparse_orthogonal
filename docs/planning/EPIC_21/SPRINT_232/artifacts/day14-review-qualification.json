@@ -1,0 +1,446 @@
+{
+  "date": "2026-12-23",
+  "branch": "sprint-232",
+  "review_comment_id": 5019767757,
+  "status": "local review-source qualification; published Git comparison and hosted acceptance are separate",
+  "candidate_id": "s232-sha256:b3feac75cf28c7f9201ed0465c0afda2525b514b7780b51bc561eb1658e8c779",
+  "candidate_manifest": {
+    "path": "docs/planning/EPIC_21/SPRINT_232/artifacts/day14-review-candidate.json",
+    "sha256": "d83e6aea8443fa64c04cceae689da0f36bb93ea0d206ed432c1de4bf0b7776b3",
+    "bytes": 25531
+  },
+  "base_commit": "4a726b9d093982cf4e470f3507fe21ec1f2e74f7",
+  "review_source_parent": "7f6adb7e7f1c3a2ec6da801870faf3eeb14166f0",
+  "qualified_snapshot": "working-tree source content identified by the manifest; no self-referential publication SHA",
+  "publication_instructions": "day14-review-handoff.md; run the unchanged verifier with --manifest day14-review-candidate.json --commit FULL_PUBLICATION_SHA and a fresh --output receipt",
+  "candidate_inputs": 118,
+  "candidate_deletions": 0,
+  "historical_comparison": {
+    "historical_candidate_id": "s232-sha256:aebf9281cbe26a0569fd1f176f44c9753eb8f99ff15577a927e19a8a2a0c6496",
+    "changed_inputs": {
+      "CMakeLists.txt": {
+        "historical": {
+          "sha256": "4ff665010df12ae8f324283112b9f1af63ec691005e8a9f7ffe65a882e674905",
+          "bytes": 23015,
+          "mode": "100644"
+        },
+        "current": {
+          "sha256": "5506db85cbcbcae709ed53e7909a212e437136eb6759bb64012d0783f5d993ba",
+          "bytes": 23103,
+          "mode": "100644"
+        }
+      },
+      "Makefile": {
+        "historical": {
+          "sha256": "3ba2cff4e44d6023171cd1509ff42597182a4d0c80cb92469186dadde930ebae",
+          "bytes": 58165,
+          "mode": "100644"
+        },
+        "current": {
+          "sha256": "aca9794c802e82f8675ecabd329d80df1f2aee604810aa3a95007bdb03738299",
+          "bytes": 58225,
+          "mode": "100644"
+        }
+      },
+      "build-metadata/CI_SUITE_CATALOG.md": {
+        "historical": {
+          "sha256": "2bb431b1db08d98edb66512664a6b2ae340d5d07b3481f9f642477aaecbb41f0",
+          "bytes": 8588,
+          "mode": "100644"
+        },
+        "current": {
+          "sha256": "65413d2706f845f566f91a14afb116f464dd931da45b858280d6155378e7d962",
+          "bytes": 12320,
+          "mode": "100644"
+        }
+      },
+      "docs/maintainer_guide.md": {
+        "historical": {
+          "sha256": "d7eddf0812c3b10fe672dd4785eabbf14babe8f1123b4b4a4dc7bf8591a66bd8",
+          "bytes": 143967,
+          "mode": "100644"
+        },
+        "current": {
+          "sha256": "fb71dcab5c0bdca4b215e17e62ce3705e52e7d47ef989670256102ce312d9ac3",
+          "bytes": 144327,
+          "mode": "100644"
+        }
+      },
+      "scripts/ci_suite_execution.py": {
+        "historical": {
+          "sha256": "4510e77208fdd1e1cecb8168f9f4f546effe7c143bf57007cc4bb05769c62f1b",
+          "bytes": 20381,
+          "mode": "100644"
+        },
+        "current": {
+          "sha256": "b50fa3b6977298cd50ca9383a930785ab0f487c4173affbd33c406a8de4f902c",
+          "bytes": 34209,
+          "mode": "100644"
+        }
+      },
+      "scripts/ci_suite_linux.py": {
+        "historical": {
+          "sha256": "44760ab93f94d680104a09a6a69b8534da693ad3f96879bea4354ed3b01f472e",
+          "bytes": 7299,
+          "mode": "100644"
+        },
+        "current": {
+          "sha256": "b1c3e9e539ff90591ef6b45e269260bb9c443e660ae91ac62aac53d9bb0810ec",
+          "bytes": 8738,
+          "mode": "100644"
+        }
+      },
+      "tests/test_cg_contract_gate_registration.py": {
+        "historical": {
+          "sha256": "302ec34bf29a6ab9d390f6ceb4b7de5853e6729c3c7ea5b3e0f66938833a7089",
+          "bytes": 4388,
+          "mode": "100644"
+        },
+        "current": {
+          "sha256": "81e7c1e2b57b5f427d8fa32b6479d53fb109ef8cf3d7092454d78ac7db961438",
+          "bytes": 4962,
+          "mode": "100644"
+        }
+      },
+      "tests/test_ci_suite_catalog.py": {
+        "historical": {
+          "sha256": "55911efd3c11f2469f694dbbdf03da38a5dc7572ef4626b2c4cdf7c004760db2",
+          "bytes": 26618,
+          "mode": "100644"
+        },
+        "current": {
+          "sha256": "080e68a38ff85c9fe10b80a10e01256088120df306d0695b351257b349c9a85f",
+          "bytes": 48087,
+          "mode": "100644"
+        }
+      }
+    },
+    "unchanged_inputs": 110,
+    "exclusions_unchanged": true
+  },
+  "preserved_historical_packet": [
+    {
+      "path": "docs/planning/EPIC_21/SPRINT_232/artifacts/day14-candidate.json",
+      "sha256": "57dd0227c3c2ce2da90a0fc405fb06933b6aa1e44035096cc1417cae8e14a42b",
+      "bytes": 25284
+    },
+    {
+      "path": "docs/planning/EPIC_21/SPRINT_232/artifacts/day14-verification.json",
+      "sha256": "b1f32bb95c9476a4c311b52366892e649d7a1a9e6fc4883e6ef0ae7eee17fffd",
+      "bytes": 8320
+    },
+    {
+      "path": "docs/planning/EPIC_21/SPRINT_232/artifacts/day14-finding-closure.json",
+      "sha256": "4d3f603582fa04462f91b412af4b4367dcbc1e259f5609ce7de33ac8d1e8b96b",
+      "bytes": 3525
+    },
+    {
+      "path": "docs/planning/EPIC_21/SPRINT_232/artifacts/day14-hosted-matrix.json",
+      "sha256": "958af9471822d43e5eade6befbae38592b32e5ea3d7bb52a52dccfa5f600bea5",
+      "bytes": 72810
+    },
+    {
+      "path": "docs/planning/EPIC_21/SPRINT_232/artifacts/day14-verify-candidate.py",
+      "sha256": "977aeb9b8e647aac6c84fb36f3b50a46a05a07d82ce2a123074551338b43855f",
+      "bytes": 5747
+    }
+  ],
+  "fresh_checks": [
+    {
+      "command": "build/sprint231-day10-workflow-venv/bin/python tests/test_ci_suite_catalog.py",
+      "result": "PASS",
+      "tests": 44,
+      "seconds": 523.244,
+      "receipt": "catalog-tests.log"
+    },
+    {
+      "command": "build/sprint231-day10-workflow-venv/bin/python scripts/check_ci_suite_catalog.py --output build/pr257-candidate-refresh/catalog.json",
+      "result": "PASS",
+      "validated_routes": 87,
+      "receipt": "catalog.json"
+    },
+    {
+      "command": "make BUILDDIR=build/pr257-review-1/make iterative-allocation-failure-gate",
+      "result": "PASS",
+      "owner_tests": {
+        "test_iterative": 57,
+        "test_cg_contract": 65
+      },
+      "cg_recovery_executed": true,
+      "receipt": "make-allocation.log"
+    },
+    {
+      "commands": [
+        "cmake -S . -B build/pr257-candidate-refresh/cmake-32 -DSPARSE_IDX_BITS=32",
+        "cmake --build build/pr257-candidate-refresh/cmake-32 --target test_iterative test_cg_contract test_matmul test_ldlt test_etree --parallel 3",
+        "cmake -E chdir build/pr257-candidate-refresh/cmake-32 ctest -L allocation_failure --output-on-failure"
+      ],
+      "result": "PASS",
+      "index_bits": 32,
+      "tests": 5,
+      "owners": [
+        "test_matmul",
+        "test_iterative",
+        "test_cg_contract",
+        "test_ldlt_linked_list_allocation_failure_gate",
+        "test_etree"
+      ],
+      "receipts": [
+        "cmake-32.log",
+        "ctest-32.log"
+      ]
+    },
+    {
+      "commands": [
+        "cmake -S . -B build/pr257-candidate-refresh/cmake-64 -DSPARSE_IDX_BITS=64",
+        "cmake --build build/pr257-candidate-refresh/cmake-64 --target test_iterative test_cg_contract test_matmul test_ldlt test_etree --parallel 3",
+        "cmake -E chdir build/pr257-candidate-refresh/cmake-64 ctest -L allocation_failure --output-on-failure"
+      ],
+      "result": "PASS",
+      "index_bits": 64,
+      "tests": 5,
+      "owners": [
+        "test_matmul",
+        "test_iterative",
+        "test_cg_contract",
+        "test_ldlt_linked_list_allocation_failure_gate",
+        "test_etree"
+      ],
+      "receipts": [
+        "cmake-64.log",
+        "ctest-64.log"
+      ]
+    },
+    {
+      "command": "API_DOCS_PYTHON=\"$PWD/build/sprint231-day10-workflow-venv/bin/python\" make api-docs-freshness",
+      "result": "PASS",
+      "receipt": "api-docs.log"
+    },
+    {
+      "command": "make support-docs-guard",
+      "result": "PASS",
+      "receipt": "support-docs.log"
+    },
+    {
+      "command": "python3 tests/test_external_baseline_claim_docs.py",
+      "result": "PASS",
+      "tests": 5,
+      "receipt": "claim-docs.log"
+    },
+    {
+      "command": "python3 tests/test_cg_contract_gate_registration.py",
+      "result": "PASS",
+      "receipt": "registration.log"
+    },
+    {
+      "command": "unchanged day14-verify-candidate.py CLI controls",
+      "result": "PASS",
+      "cases": 7,
+      "receipt": "identity-controls.json"
+    }
+  ],
+  "identity_controls": [
+    {
+      "case": "historical-publication-match",
+      "exit_code": 0,
+      "rule": "S232_CANDIDATE_MATCH"
+    },
+    {
+      "case": "historical-rejects-review-source",
+      "exit_code": 1,
+      "rule": "S232_CANDIDATE_MISMATCH"
+    },
+    {
+      "case": "current-worktree-match",
+      "exit_code": 0,
+      "rule": "S232_CANDIDATE_MATCH"
+    },
+    {
+      "case": "current-rejects-pre-guide-snapshot",
+      "exit_code": 1,
+      "rule": "S232_CANDIDATE_MISMATCH"
+    },
+    {
+      "case": "rejects-valid-fingerprint-source-tampering",
+      "exit_code": 1,
+      "rule": "S232_CANDIDATE_MISMATCH"
+    },
+    {
+      "case": "rejects-report-reuse",
+      "exit_code": 2,
+      "prior_report_preserved": true
+    },
+    {
+      "case": "restored-current-match",
+      "exit_code": 0,
+      "rule": "S232_CANDIDATE_MATCH"
+    }
+  ],
+  "historical_full_library_proof": {
+    "record": {
+      "path": "docs/planning/EPIC_21/SPRINT_232/artifacts/day13-verification.json",
+      "sha256": "9fff7260f4c9410336c35c0594bf45a6fbba70a739916065ce9d30f18276c89a",
+      "bytes": 160708
+    },
+    "scope": "Original-source C format/lint/test, full CTest, ABI, sanitizer and numerical proof remain historical. Production C/header inputs are unchanged relative to the historical candidate. Changed Make/CMake registration is freshly qualified by the focused gates above. No new full-library or native Windows execution is claimed."
+  },
+  "hosted_declaration_bindings": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "49b0372cc1e0993803fc04ad09992c8c5edb1effbf16eead3c3c7fb0cf6e8cbf",
+      "bytes": 35426,
+      "mode": "100644"
+    },
+    {
+      "path": ".github/workflows/macos-ci.yml",
+      "sha256": "fcdc19e4c8f0968a2c03627cb1f485980a31089a484a171ff970543e21a6d5a2",
+      "bytes": 27756,
+      "mode": "100644"
+    },
+    {
+      "path": ".github/workflows/windows-ci.yml",
+      "sha256": "76edf38b968a165e92c49537f5d94f8b045645e4cd4aee0c50f2720971afa5de",
+      "bytes": 29409,
+      "mode": "100644"
+    },
+    {
+      "path": "build-metadata/ci_suites.json",
+      "sha256": "506791f71b1b540b80a554aa658fbe1229209ad2d632c909f77c9a4768bbb14f",
+      "bytes": 125723,
+      "mode": "100644"
+    }
+  ],
+  "hosted_matrix": {
+    "record": {
+      "path": "docs/planning/EPIC_21/SPRINT_232/artifacts/day14-hosted-matrix.json",
+      "sha256": "958af9471822d43e5eade6befbae38592b32e5ea3d7bb52a52dccfa5f600bea5",
+      "bytes": 72810
+    },
+    "reuse": "declaration inventory only; old no-PR/no-run observations and old manifest-selection instruction are historical",
+    "selected_cells": 19,
+    "current_pr": 257,
+    "current_published_hosted_results": "pending independent reconciliation at the eventual publication SHA"
+  },
+  "raw_receipts": [
+    {
+      "path": "build/pr257-candidate-refresh/api-docs.log",
+      "sha256": "120392e7c121ee56792ba5e060c2738e87e1cdee754dbb4c1ac7b8072dd0752f",
+      "bytes": 1838
+    },
+    {
+      "path": "build/pr257-candidate-refresh/catalog-tests.log",
+      "sha256": "5fa694f929571d73586a403996f9f1590bc542f96b6e1806a89cfaf327d9a48a",
+      "bytes": 7518
+    },
+    {
+      "path": "build/pr257-candidate-refresh/catalog.json",
+      "sha256": "45641f0a4c5c8f9fdeb6a6f0832a2b8318af8f27802e74a6fc5b7f26d09e1649",
+      "bytes": 12593
+    },
+    {
+      "path": "build/pr257-candidate-refresh/catalog.log",
+      "sha256": "38b20805c01849be29e39fc841697573003f57465148bff177afb2826f99aade",
+      "bytes": 98
+    },
+    {
+      "path": "build/pr257-candidate-refresh/claim-docs.log",
+      "sha256": "f4a39ec6bb1b72772ebd9a2cf43d4106c170306f28e0892e6c44607a63c87663",
+      "bytes": 103
+    },
+    {
+      "path": "build/pr257-candidate-refresh/cmake-32.log",
+      "sha256": "cf5353131c9c3ea9ebf576b61f94b499c2a054922d7f938f5a9c97ecdcf44099",
+      "bytes": 27790
+    },
+    {
+      "path": "build/pr257-candidate-refresh/cmake-64.log",
+      "sha256": "847efbff531dcf055161bdb17f5c4050b0cfc85981a8dba6eae63263c33ef747",
+      "bytes": 27790
+    },
+    {
+      "path": "build/pr257-candidate-refresh/ctest-32.log",
+      "sha256": "0593eb036ce1f46b321e257c9fbcc84649cd32335aa256df00803a113b27636b",
+      "bytes": 1128
+    },
+    {
+      "path": "build/pr257-candidate-refresh/ctest-64.log",
+      "sha256": "c3aedfb3bd133560446a9b9c1787492177d5accf93cfb53722c86db3836d09c1",
+      "bytes": 1128
+    },
+    {
+      "path": "build/pr257-candidate-refresh/current-rejects-pre-guide-snapshot.json",
+      "sha256": "497f13950ba29d53d4a0538d6e40a21d2443f40dcae159ecefd48a89a473129d",
+      "bytes": 499
+    },
+    {
+      "path": "build/pr257-candidate-refresh/current-worktree-match.json",
+      "sha256": "8cdddc3ba17324c8e4da9347c00e057a5d32e448836eabcc8061ed899f7ae43d",
+      "bytes": 423
+    },
+    {
+      "path": "build/pr257-candidate-refresh/historical-publication-match.json",
+      "sha256": "4eb755ba655daf98e90c5774a380f21843de77df29af88819a20fdd793526e98",
+      "bytes": 461
+    },
+    {
+      "path": "build/pr257-candidate-refresh/historical-rejects-review-source.json",
+      "sha256": "e67b1b96a94371d1ddbbf908444a8dd6fb69ef5017af9de824cf250e9b761ee6",
+      "bytes": 706
+    },
+    {
+      "path": "build/pr257-candidate-refresh/identity-controls.json",
+      "sha256": "d3b4dca64220d0fb1776dfa6d158c6baec5e504b168bfdf1ab1b2dea51cd68dc",
+      "bytes": 4829
+    },
+    {
+      "path": "build/pr257-candidate-refresh/make-allocation.log",
+      "sha256": "a803c7c0e64fb576b5c6671eeafad984bc9bccd2d5a8621f4d996feadfd8d3b1",
+      "bytes": 8984
+    },
+    {
+      "path": "build/pr257-candidate-refresh/registration.log",
+      "sha256": "7dd074b28e0b30996001bde7f4fd4f138297e6eddda7ab6c332eb0ea53b2c531",
+      "bytes": 38
+    },
+    {
+      "path": "build/pr257-candidate-refresh/rejects-valid-fingerprint-source-tampering.json",
+      "sha256": "04dd0344912879d3fd238b8c067f8a93d37b992a438b662d71aa9ba0c0e4ef95",
+      "bytes": 466
+    },
+    {
+      "path": "build/pr257-candidate-refresh/restored-current-match.json",
+      "sha256": "8cdddc3ba17324c8e4da9347c00e057a5d32e448836eabcc8061ed899f7ae43d",
+      "bytes": 423
+    },
+    {
+      "path": "build/pr257-candidate-refresh/source-delta.json",
+      "sha256": "2f1bbf8171e364d26188a4c62cf74ce641c8ecdb1afbf2077742c4c961f17361",
+      "bytes": 2775
+    },
+    {
+      "path": "build/pr257-candidate-refresh/support-docs.log",
+      "sha256": "62be2a570e20eaf80747515e0322df278a7a4ba6043f4c738c39eb8d9428b2e3",
+      "bytes": 38
+    },
+    {
+      "path": "build/pr257-candidate-refresh/tampered-manifest.json",
+      "sha256": "de03c213213bdadb267908fa77a3cbe7b4f51cd67a2a113f62a872677430f1a7",
+      "bytes": 20931
+    }
+  ],
+  "raw_receipt_scope": "Ignored local build/ files are not distributed in this PR. Hashes allow comparison if supplied; reviewers must obtain raw bytes or rerun checks. The qualification does not authenticate execution independently.",
+  "hosted_execution_verified": false,
+  "sprint_acceptance_granted": false,
+  "findings_closed": [],
+  "findings_pending_final_acceptance": [
+    "R21-06",
+    "R21-10"
+  ],
+  "not_claimed": [
+    "new full-library C quality execution",
+    "new all-platform or native Windows results",
+    "release readiness",
+    "performance approval",
+    "hosted execution from static validation"
+  ]
+}

@@ -8,6 +8,11 @@ Record inspected source identities, actual commands, dependencies, expected and 
 
 ## Current sprint status
 
+Current acceptance instructions use the [review candidate manifest](artifacts/day14-review-candidate.json),
+[review qualification](artifacts/day14-review-qualification.json) and
+[review handoff](artifacts/day14-review-handoff.md). The original Day 14 manifest
+and machine records below remain historical; they do not bind the review-modified head.
+
 **Days 1–13 complete:** ownership inventory, compatibility freeze, scalar CG implementation/test extraction, local C ownership closure, normalizer ownership/compatibility and static CI execution-contract enforcement are locally verified. Day 1's inherited guard failure is repaired in Day 2; INSTALL claim-boundary wording is repaired in Day 8, with original failure receipts retained. Day 10 adds adversarial evidence/diagnostic closure and fresh installed-package checks. Day 11 adds Linux source/resource/receipt enforcement and omission controls. Day 12 adds Apple Clang shared-suite wiring and portable C/Windows discovery reconciliation. Day 13 adds integrated quality/compatibility gates and a repaired Make helper isolation contract. Day 14 local reconciliation and handoff are prepared; its final hosted acceptance remains pending. All declared routes are registered and statically checked; actual hosted execution and exact final-source acceptance remain unverified. R21-06/10 remains open.
 
 The sprint's 10-hour daily figures are planning estimates, not measured elapsed work. This record reports completed tasks and observations rather than claiming 10 hours of execution.
@@ -673,3 +678,15 @@ Focused CMake proof now parses a bounded option vocabulary. Compact/separated ca
 Verification passes on final inputs: all 44 catalog groups, six focused groups, the unchanged live 87-route catalog, CG registration, support-docs and whitespace checks. Mutation/restoration controls cover exported-function scopes, all three platform configure styles, typed/separated conflicting definitions, build configuration, reordered/late configuration and tree aliases. Independent real Bash/CMake controls qualify the failure and restored-success interpretations. Raw observations, logs and source fingerprints are retained under ignored `build/pr257-shell-cmake-review/`.
 
 No C/header files changed; the conditional full C format/lint/test sequence is not repeated. Original Day 14 inputs/results remain historical, and this static qualification does not assert new hosted compiler execution. The published head still requires its hosted results and receipt inspection before final R21-06/10 acceptance or any release decision.
+
+## PR #257 follow-up — Refresh the source-bound acceptance packet
+
+**Date:** 2026-12-23
+
+Inline comment `5019767757` identifies seven review-modified inputs that no longer match the original Day 14 candidate. The original manifest and machine qualification/finding/hosted-matrix records are preserved byte-for-byte. The unchanged verifier still accepts that historical manifest at original publication `254115d99f95745ff60935540832b9a00317bb98` and rejects it at review source `7f6adb7e7f1c3a2ec6da801870faf3eeb14166f0`.
+
+The new `artifacts/day14-review-candidate.json` uses the same pinned base and exclusions. It binds 118 changed/new inputs with no deletions to content identifier `s232-sha256:b3feac75cf28c7f9201ed0465c0afda2525b514b7780b51bc561eb1658e8c779`. Eight inputs differ from the historical candidate: the seven reviewed inputs plus the maintainer guide's current acceptance pointers. The review handoff and qualification record distinguish fresh source qualification from historical full-library C proof. Current maintainer, retrospective and handoff instructions now select this follow-up manifest; old machine records remain explicitly historical.
+
+Fresh checks pass: all 44 catalog regression groups (523.244 seconds), the live static catalog's 87 validated routes, CG gate registration, the actual Make allocation gate (57 iterative and 65 CG tests, including workspace-allocation recovery), and five allocation-failure CTests at each index width in distinct newly configured trees. API documentation freshness, support-docs and five external-claim documentation tests also pass. Seven unchanged-verifier CLI controls cover historical/current matches, stale snapshots, valid-fingerprint source tampering, output-reuse rejection and restored success. Source deltas and raw logs are retained under ignored `build/pr257-candidate-refresh/`; their hashes are recorded in `artifacts/day14-review-qualification.json`.
+
+Only documentation and qualification artifacts change in this follow-up; no C/header files change, so the conditional full C format/lint/test sequence is not repeated. The new manifest identifies source content rather than its own publication SHA. After committing, compare the immutable publication with that manifest and retain the separate identity receipt. The historical hosted matrix remains a declaration inventory only: actual publication jobs and raw artifacts still require inspection. Hosted execution and sprint acceptance remain false, and R21-06/10 remain open.

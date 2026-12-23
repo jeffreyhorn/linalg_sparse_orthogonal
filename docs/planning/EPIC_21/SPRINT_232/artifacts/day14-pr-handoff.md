@@ -2,6 +2,9 @@
 
 Prepared text only; no PR has been created by the Day 14 work.
 
+This is the historical Day 14 draft. PR #257 now exists; its current source
+identity and acceptance instructions are in the [review handoff](day14-review-handoff.md).
+
 **Proposed title:** Sprint 232: isolate CG and normalizer owners with checked CI inventory
 
 ## Proposed description
@@ -35,7 +38,8 @@ shared ABI, release or broad platform promotion is included.
 
 ## Outstanding review checklist
 
-- [ ] Compare the published Git snapshot with `day14-candidate.json`.
+- [ ] Compare the current published Git snapshot with `day14-review-candidate.json`;
+  retain `day14-candidate.json` as the original checkpoint.
 - [ ] Verify selected job/matrix/source/test outcomes and scoped artifacts/logs
   using `day14-hosted-matrix.json`.
 - [ ] Keep explicit-head jobs and default PR-merge consumer jobs distinct.

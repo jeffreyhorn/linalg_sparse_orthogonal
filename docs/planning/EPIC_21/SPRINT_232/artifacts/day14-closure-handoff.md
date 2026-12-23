@@ -2,10 +2,16 @@
 
 Date: 2026-12-19. Branch: `sprint-232`.
 
+**Current acceptance after PR #257 review fixes:** use the
+[review handoff](day14-review-handoff.md), [review manifest](day14-review-candidate.json)
+and [qualification record](day14-review-qualification.json). The Day 14 observations
+below describe the original checkpoint, including its then-unpublished state.
+They do not supply current hosted results.
+
 **Local implementation and qualification are verified. Sprint acceptance remains
 pending exact published-candidate hosted evidence. R21-06/10 remain open.**
 
-The selected local candidate is recorded in
+The historical Day 14 local candidate is recorded in
 [day14-candidate.json](day14-candidate.json). Its `s232-sha256:` identifier hashes
 the Git-visible content delta against base commit
 `4a726b9d093982cf4e470f3507fe21ec1f2e74f7`; it is not a new Git commit. The
@@ -100,11 +106,12 @@ consumer/install jobs using default PR merge checkout are supporting
 merge-context results. A workflow run's head metadata alone cannot relabel their
 compiled source as exact-head proof.
 
-For a subsequently published candidate, first compare its immutable Git snapshot:
+For the current review candidate, compare its immutable Git snapshot with the
+follow-up manifest, preserving the historical manifest above:
 
 ```sh
 python3 docs/planning/EPIC_21/SPRINT_232/artifacts/day14-verify-candidate.py \
-  --manifest docs/planning/EPIC_21/SPRINT_232/artifacts/day14-candidate.json \
+  --manifest docs/planning/EPIC_21/SPRINT_232/artifacts/day14-review-candidate.json \
   --commit FULL_PUBLISHED_GIT_SHA \
   --output build/sprint232-new-published-identity.json
 ```

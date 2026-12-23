@@ -1,0 +1,452 @@
+{
+  "date": "2026-12-23",
+  "branch": "sprint-232",
+  "review_comment_id": 5036175909,
+  "status": "local diagnostic-classifier qualification; hosted acceptance remains pending",
+  "candidate_id": "s232-sha256:138f11ec9d6b22574b713b8a1f773b2a6fdaffa7d32f00dcd3f454eec8681835",
+  "candidate_manifest": {
+    "path": "docs/planning/EPIC_21/SPRINT_232/artifacts/day14-review-candidate.json",
+    "sha256": "ad02bcf040ddc299cda7c3f030e6f4b3e7a2a784087c2317ef86158fd4876463",
+    "bytes": 26111
+  },
+  "base_commit": "4a726b9d093982cf4e470f3507fe21ec1f2e74f7",
+  "review_source_parent": "5677a4d60b3ed35872d4542e5ed43334c38cae47",
+  "qualified_snapshot": "working-tree source content; verify the eventual publication separately with --commit FULL_SHA",
+  "publication_instructions": "day14-review-handoff.md",
+  "candidate_inputs": 119,
+  "candidate_deletions": 0,
+  "source_delta_since_previous_review": {
+    "tests/test_windows_idx_route_harness.py": {
+      "previous": null,
+      "current": {
+        "sha256": "47aaf66ce06b53499a6bd3a6272ff8ebd781b65b96301e798e35e44ec78f04af",
+        "bytes": 9685,
+        "mode": "100644"
+      }
+    },
+    "tests/test_windows_idx_route.py": {
+      "previous": {
+        "sha256": "4b08c380106f87aaf67dc41fa7bb3d100c61bf34f757ce16c96ab11f173b6082",
+        "bytes": 16077,
+        "mode": "100644"
+      },
+      "current": {
+        "sha256": "b6096bb2af3a875c11f9a6431af6348f29e50bf25c49b954b3ddfc5cbf5fe793",
+        "bytes": 16143,
+        "mode": "100644"
+      }
+    }
+  },
+  "historical_comparison": {
+    "historical_candidate_id": "s232-sha256:aebf9281cbe26a0569fd1f176f44c9753eb8f99ff15577a927e19a8a2a0c6496",
+    "changed_inputs": {
+      "CMakeLists.txt": {
+        "historical": {
+          "sha256": "4ff665010df12ae8f324283112b9f1af63ec691005e8a9f7ffe65a882e674905",
+          "bytes": 23015,
+          "mode": "100644"
+        },
+        "current": {
+          "sha256": "5506db85cbcbcae709ed53e7909a212e437136eb6759bb64012d0783f5d993ba",
+          "bytes": 23103,
+          "mode": "100644"
+        }
+      },
+      "Makefile": {
+        "historical": {
+          "sha256": "3ba2cff4e44d6023171cd1509ff42597182a4d0c80cb92469186dadde930ebae",
+          "bytes": 58165,
+          "mode": "100644"
+        },
+        "current": {
+          "sha256": "aca9794c802e82f8675ecabd329d80df1f2aee604810aa3a95007bdb03738299",
+          "bytes": 58225,
+          "mode": "100644"
+        }
+      },
+      "build-metadata/CI_SUITE_CATALOG.md": {
+        "historical": {
+          "sha256": "2bb431b1db08d98edb66512664a6b2ae340d5d07b3481f9f642477aaecbb41f0",
+          "bytes": 8588,
+          "mode": "100644"
+        },
+        "current": {
+          "sha256": "65413d2706f845f566f91a14afb116f464dd931da45b858280d6155378e7d962",
+          "bytes": 12320,
+          "mode": "100644"
+        }
+      },
+      "docs/maintainer_guide.md": {
+        "historical": {
+          "sha256": "d7eddf0812c3b10fe672dd4785eabbf14babe8f1123b4b4a4dc7bf8591a66bd8",
+          "bytes": 143967,
+          "mode": "100644"
+        },
+        "current": {
+          "sha256": "fb71dcab5c0bdca4b215e17e62ce3705e52e7d47ef989670256102ce312d9ac3",
+          "bytes": 144327,
+          "mode": "100644"
+        }
+      },
+      "scripts/ci_suite_execution.py": {
+        "historical": {
+          "sha256": "4510e77208fdd1e1cecb8168f9f4f546effe7c143bf57007cc4bb05769c62f1b",
+          "bytes": 20381,
+          "mode": "100644"
+        },
+        "current": {
+          "sha256": "b50fa3b6977298cd50ca9383a930785ab0f487c4173affbd33c406a8de4f902c",
+          "bytes": 34209,
+          "mode": "100644"
+        }
+      },
+      "scripts/ci_suite_linux.py": {
+        "historical": {
+          "sha256": "44760ab93f94d680104a09a6a69b8534da693ad3f96879bea4354ed3b01f472e",
+          "bytes": 7299,
+          "mode": "100644"
+        },
+        "current": {
+          "sha256": "b1c3e9e539ff90591ef6b45e269260bb9c443e660ae91ac62aac53d9bb0810ec",
+          "bytes": 8738,
+          "mode": "100644"
+        }
+      },
+      "tests/test_cg_contract_gate_registration.py": {
+        "historical": {
+          "sha256": "302ec34bf29a6ab9d390f6ceb4b7de5853e6729c3c7ea5b3e0f66938833a7089",
+          "bytes": 4388,
+          "mode": "100644"
+        },
+        "current": {
+          "sha256": "81e7c1e2b57b5f427d8fa32b6479d53fb109ef8cf3d7092454d78ac7db961438",
+          "bytes": 4962,
+          "mode": "100644"
+        }
+      },
+      "tests/test_ci_suite_catalog.py": {
+        "historical": {
+          "sha256": "55911efd3c11f2469f694dbbdf03da38a5dc7572ef4626b2c4cdf7c004760db2",
+          "bytes": 26618,
+          "mode": "100644"
+        },
+        "current": {
+          "sha256": "080e68a38ff85c9fe10b80a10e01256088120df306d0695b351257b349c9a85f",
+          "bytes": 48087,
+          "mode": "100644"
+        }
+      },
+      "tests/test_windows_idx_route.py": {
+        "historical": {
+          "sha256": "4b08c380106f87aaf67dc41fa7bb3d100c61bf34f757ce16c96ab11f173b6082",
+          "bytes": 16077,
+          "mode": "100644"
+        },
+        "current": {
+          "sha256": "b6096bb2af3a875c11f9a6431af6348f29e50bf25c49b954b3ddfc5cbf5fe793",
+          "bytes": 16143,
+          "mode": "100644"
+        }
+      },
+      "tests/test_windows_idx_route_harness.py": {
+        "historical": null,
+        "current": {
+          "sha256": "47aaf66ce06b53499a6bd3a6272ff8ebd781b65b96301e798e35e44ec78f04af",
+          "bytes": 9685,
+          "mode": "100644"
+        }
+      }
+    },
+    "unchanged_inputs": 109,
+    "exclusions_unchanged": true
+  },
+  "previous_review_qualification": {
+    "commit": "5677a4d60b3ed35872d4542e5ed43334c38cae47",
+    "path": "docs/planning/EPIC_21/SPRINT_232/artifacts/day14-review-qualification.json",
+    "sha256": "321899978128d6bcbb92fd9fab9a87528b90813ab089fd3d30df71255eea3f9e",
+    "bytes": 15763,
+    "candidate_id": "s232-sha256:b3feac75cf28c7f9201ed0465c0afda2525b514b7780b51bc561eb1658e8c779",
+    "scope": "Prior 44 catalog tests, seven identity controls, Make and both-width CMake allocation gates and documentation checks retain their original source identity. The relevant build/CI/catalog/maintainer inputs are unchanged. Changed Windows classifier and harness receive fresh checks above; no prior hosted Windows observation is promoted."
+  },
+  "regression": {
+    "before_fix": "New imported-target trace regression failed for all five echo/trace prefixes",
+    "before_receipt": "before.log",
+    "after_fix": "Genuine multiline imported-target diagnostics pass. Echoed-only or echoed plus unrelated linker failures reject; a real diagnostic after a trace remains accepted. Hosted audit agrees with the driver."
+  },
+  "fresh_checks": [
+    {
+      "command": "python3 tests/test_windows_idx_route_harness.py",
+      "result": "PASS",
+      "tests": 10,
+      "receipt": "windows-harness-final.log"
+    },
+    {
+      "command": "python3 tests/test_installed_idx_route_harness.py",
+      "result": "PASS",
+      "tests": 8,
+      "receipt": "unix-harness.log"
+    },
+    {
+      "command": "build/sprint231-day10-workflow-venv/bin/python tests/test_sprint232_adversarial.py --report build/pr257-archive-trace-review/adversarial.json",
+      "result": "PASS",
+      "tests": 6,
+      "receipt": "adversarial.log"
+    },
+    {
+      "command": "build/sprint231-day10-workflow-venv/bin/python tests/test_sprint232_compatibility.py",
+      "result": "PASS",
+      "tests": 8,
+      "receipt": "compatibility.log"
+    },
+    {
+      "command": "build/sprint231-day10-workflow-venv/bin/python scripts/check_ci_suite_catalog.py --output build/pr257-archive-trace-review/catalog.json",
+      "result": "PASS",
+      "validated_routes": 87,
+      "receipt": "catalog.json"
+    },
+    {
+      "command": "make support-docs-guard",
+      "result": "PASS",
+      "receipt": "support-docs.log"
+    },
+    {
+      "command": "unchanged candidate verifier CLI",
+      "result": "PASS",
+      "controls": 3,
+      "receipt": "identity-controls.json"
+    }
+  ],
+  "identity_controls": [
+    {
+      "case": "previous-published-match",
+      "command": [
+        "/usr/local/opt/python@3.14/bin/python3.14",
+        "docs/planning/EPIC_21/SPRINT_232/artifacts/day14-verify-candidate.py",
+        "--manifest",
+        "build/pr257-archive-trace-review/previous-review-candidate.json",
+        "--output",
+        "build/pr257-archive-trace-review/final-previous-published-match.json",
+        "--commit",
+        "5677a4d60b3ed35872d4542e5ed43334c38cae47"
+      ],
+      "exit_code": 0,
+      "rule": "S232_CANDIDATE_MATCH"
+    },
+    {
+      "case": "current-rejects-previous-head",
+      "command": [
+        "/usr/local/opt/python@3.14/bin/python3.14",
+        "docs/planning/EPIC_21/SPRINT_232/artifacts/day14-verify-candidate.py",
+        "--manifest",
+        "docs/planning/EPIC_21/SPRINT_232/artifacts/day14-review-candidate.json",
+        "--output",
+        "build/pr257-archive-trace-review/final-current-rejects-previous-head.json",
+        "--commit",
+        "5677a4d60b3ed35872d4542e5ed43334c38cae47"
+      ],
+      "exit_code": 1,
+      "rule": "S232_CANDIDATE_MISMATCH"
+    },
+    {
+      "case": "current-restored-match",
+      "command": [
+        "/usr/local/opt/python@3.14/bin/python3.14",
+        "docs/planning/EPIC_21/SPRINT_232/artifacts/day14-verify-candidate.py",
+        "--manifest",
+        "docs/planning/EPIC_21/SPRINT_232/artifacts/day14-review-candidate.json",
+        "--output",
+        "build/pr257-archive-trace-review/final-current-restored-match.json"
+      ],
+      "exit_code": 0,
+      "rule": "S232_CANDIDATE_MATCH"
+    }
+  ],
+  "preserved_historical_packet": [
+    {
+      "path": "docs/planning/EPIC_21/SPRINT_232/artifacts/day14-candidate.json",
+      "sha256": "57dd0227c3c2ce2da90a0fc405fb06933b6aa1e44035096cc1417cae8e14a42b",
+      "bytes": 25284
+    },
+    {
+      "path": "docs/planning/EPIC_21/SPRINT_232/artifacts/day14-verification.json",
+      "sha256": "b1f32bb95c9476a4c311b52366892e649d7a1a9e6fc4883e6ef0ae7eee17fffd",
+      "bytes": 8320
+    },
+    {
+      "path": "docs/planning/EPIC_21/SPRINT_232/artifacts/day14-finding-closure.json",
+      "sha256": "4d3f603582fa04462f91b412af4b4367dcbc1e259f5609ce7de33ac8d1e8b96b",
+      "bytes": 3525
+    },
+    {
+      "path": "docs/planning/EPIC_21/SPRINT_232/artifacts/day14-hosted-matrix.json",
+      "sha256": "958af9471822d43e5eade6befbae38592b32e5ea3d7bb52a52dccfa5f600bea5",
+      "bytes": 72810
+    },
+    {
+      "path": "docs/planning/EPIC_21/SPRINT_232/artifacts/day14-verify-candidate.py",
+      "sha256": "977aeb9b8e647aac6c84fb36f3b50a46a05a07d82ce2a123074551338b43855f",
+      "bytes": 5747
+    }
+  ],
+  "historical_full_library_proof": {
+    "record": {
+      "path": "docs/planning/EPIC_21/SPRINT_232/artifacts/day13-verification.json",
+      "sha256": "9fff7260f4c9410336c35c0594bf45a6fbba70a739916065ce9d30f18276c89a",
+      "bytes": 160708
+    },
+    "scope": "Original-source C format/lint/test, full CTest, ABI, sanitizer and numerical proof remain historical. Production C/header inputs are unchanged relative to the historical candidate. Changed Make/CMake registration is freshly qualified by the focused gates above. No new full-library or native Windows execution is claimed."
+  },
+  "hosted_declaration_bindings": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "49b0372cc1e0993803fc04ad09992c8c5edb1effbf16eead3c3c7fb0cf6e8cbf",
+      "bytes": 35426,
+      "mode": "100644"
+    },
+    {
+      "path": ".github/workflows/macos-ci.yml",
+      "sha256": "fcdc19e4c8f0968a2c03627cb1f485980a31089a484a171ff970543e21a6d5a2",
+      "bytes": 27756,
+      "mode": "100644"
+    },
+    {
+      "path": ".github/workflows/windows-ci.yml",
+      "sha256": "76edf38b968a165e92c49537f5d94f8b045645e4cd4aee0c50f2720971afa5de",
+      "bytes": 29409,
+      "mode": "100644"
+    },
+    {
+      "path": "build-metadata/ci_suites.json",
+      "sha256": "506791f71b1b540b80a554aa658fbe1229209ad2d632c909f77c9a4768bbb14f",
+      "bytes": 125723,
+      "mode": "100644"
+    }
+  ],
+  "hosted_matrix": {
+    "record": {
+      "path": "docs/planning/EPIC_21/SPRINT_232/artifacts/day14-hosted-matrix.json",
+      "sha256": "958af9471822d43e5eade6befbae38592b32e5ea3d7bb52a52dccfa5f600bea5",
+      "bytes": 72810
+    },
+    "reuse": "declaration inventory only; old no-PR/no-run observations and old manifest-selection instruction are historical",
+    "selected_cells": 19,
+    "current_pr": 257,
+    "current_published_hosted_results": "pending independent reconciliation at the eventual publication SHA"
+  },
+  "raw_receipts": [
+    {
+      "path": "build/pr257-archive-trace-review/adversarial.json",
+      "sha256": "31c8d8e68aebfba26b900894384d4ad5134e5e7ec29804b0789d290b22cff3e9",
+      "bytes": 18372
+    },
+    {
+      "path": "build/pr257-archive-trace-review/adversarial.log",
+      "sha256": "1b97f088eea5932b393d4028a10f328b60d6652ec9916f0bfaea5deb8ebd2165",
+      "bytes": 105
+    },
+    {
+      "path": "build/pr257-archive-trace-review/before.log",
+      "sha256": "712a20d3cc60ac99cdedd3b0d5d15ac73dc0547cfa43e4dd9c9787074d9db7e6",
+      "bytes": 3407
+    },
+    {
+      "path": "build/pr257-archive-trace-review/catalog.json",
+      "sha256": "45641f0a4c5c8f9fdeb6a6f0832a2b8318af8f27802e74a6fc5b7f26d09e1649",
+      "bytes": 12593
+    },
+    {
+      "path": "build/pr257-archive-trace-review/catalog.log",
+      "sha256": "38b20805c01849be29e39fc841697573003f57465148bff177afb2826f99aade",
+      "bytes": 98
+    },
+    {
+      "path": "build/pr257-archive-trace-review/compatibility.log",
+      "sha256": "ef2af26acea9c2868a9948536f801ba4ac9afd5313126feb07f8d2f910b5f64f",
+      "bytes": 106
+    },
+    {
+      "path": "build/pr257-archive-trace-review/current-identity.json",
+      "sha256": "b743600a3442bad9dcad8c499ee585b7c0005269c1cc5ba6ddd162aa997cb85a",
+      "bytes": 423
+    },
+    {
+      "path": "build/pr257-archive-trace-review/current-rejects-previous-head.json",
+      "sha256": "e9eb65f6bd9768dcd7dda051f0951e88256bd76f9f99c5024fc2942fe38f467f",
+      "bytes": 553
+    },
+    {
+      "path": "build/pr257-archive-trace-review/current-restored-match.json",
+      "sha256": "b743600a3442bad9dcad8c499ee585b7c0005269c1cc5ba6ddd162aa997cb85a",
+      "bytes": 423
+    },
+    {
+      "path": "build/pr257-archive-trace-review/final-current-rejects-previous-head.json",
+      "sha256": "e9eb65f6bd9768dcd7dda051f0951e88256bd76f9f99c5024fc2942fe38f467f",
+      "bytes": 553
+    },
+    {
+      "path": "build/pr257-archive-trace-review/final-current-restored-match.json",
+      "sha256": "b743600a3442bad9dcad8c499ee585b7c0005269c1cc5ba6ddd162aa997cb85a",
+      "bytes": 423
+    },
+    {
+      "path": "build/pr257-archive-trace-review/final-previous-published-match.json",
+      "sha256": "ead8ce58bcda4df1d2965193f469156dba6fa941862f5161d3372182d43d1311",
+      "bytes": 461
+    },
+    {
+      "path": "build/pr257-archive-trace-review/identity-controls.json",
+      "sha256": "cc4fd99c720d587483a89bc11f42e817b531a8e269c2ec65513f2a70936b6c97",
+      "bytes": 1497
+    },
+    {
+      "path": "build/pr257-archive-trace-review/previous-published-match.json",
+      "sha256": "ead8ce58bcda4df1d2965193f469156dba6fa941862f5161d3372182d43d1311",
+      "bytes": 461
+    },
+    {
+      "path": "build/pr257-archive-trace-review/previous-review-candidate.json",
+      "sha256": "d83e6aea8443fa64c04cceae689da0f36bb93ea0d206ed432c1de4bf0b7776b3",
+      "bytes": 25531
+    },
+    {
+      "path": "build/pr257-archive-trace-review/source-delta.json",
+      "sha256": "13a029397ae0c6f0e526b6c5595d3c2347df759a08762bf87410b188f518df12",
+      "bytes": 578
+    },
+    {
+      "path": "build/pr257-archive-trace-review/support-docs.log",
+      "sha256": "62be2a570e20eaf80747515e0322df278a7a4ba6043f4c738c39eb8d9428b2e3",
+      "bytes": 38
+    },
+    {
+      "path": "build/pr257-archive-trace-review/unix-harness.log",
+      "sha256": "1065d6c1869979319fcc8f1366d377adb3e675432bb1e0cbb9d93c228860aa45",
+      "bytes": 106
+    },
+    {
+      "path": "build/pr257-archive-trace-review/windows-harness-final.log",
+      "sha256": "78e2157f33307116d67e932868681cafa97cc3296f101158eab9a1bd7d825d9d",
+      "bytes": 109
+    },
+    {
+      "path": "build/pr257-archive-trace-review/windows-harness.log",
+      "sha256": "4e9426885b87053ec2ba46e0e37500a30f5566f23dbbf1c7f5d3a6baad1eaff3",
+      "bytes": 109
+    }
+  ],
+  "raw_receipt_scope": "Ignored build/ files are not distributed with the PR; hashes allow comparison when bytes are supplied, or reviewers can rerun. Static/unit qualification is not native MSVC execution.",
+  "hosted_execution_verified": false,
+  "sprint_acceptance_granted": false,
+  "findings_closed": [],
+  "findings_pending_final_acceptance": [
+    "R21-06",
+    "R21-10"
+  ],
+  "not_claimed": [
+    "new native Windows execution",
+    "new full-library C checks",
+    "new hosted artifact acceptance",
+    "release or performance approval"
+  ]
+}

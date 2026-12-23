@@ -26,15 +26,42 @@ jobs:
   build-and-test:
     name: Linux supplemental runtime and bench-fast path
     runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      EXPECTED_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      PYTHONUNBUFFERED: '1'
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0 # The differential guard reads its frozen baseline commit.
 
+      - name: Verify Sprint 232 Linux source and fresh receipts
+        id: s232_source
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
+          test ! -e build/sprint232-linux-evidence
+          mkdir -p build/sprint232-linux-evidence
+          git rev-parse HEAD > build/sprint232-linux-evidence/source.txt
+
       - name: Validate structured API docs workflow reader
+        timeout-minutes: 15
         run: |
           python3 -m venv "$RUNNER_TEMP/api-docs-reader-venv"
           "$RUNNER_TEMP/api-docs-reader-venv/bin/python" -m pip install --disable-pip-version-check -r requirements-api-docs.txt
+          "$RUNNER_TEMP/api-docs-reader-venv/bin/python" -c "import sys, yaml; assert yaml.__version__ == '6.0.3'; print(sys.executable, yaml.__version__)"
+          "$RUNNER_TEMP/api-docs-reader-venv/bin/python" scripts/check_ci_suite_catalog.py --output build/sprint232-linux-evidence/catalog.json
+          "$RUNNER_TEMP/api-docs-reader-venv/bin/python" tests/test_api_docs_coverage.py
+          "$RUNNER_TEMP/api-docs-reader-venv/bin/python" tests/test_api_docs_routing.py
+          make bench-canonical-report-freshness-tests
+          "$RUNNER_TEMP/api-docs-reader-venv/bin/python" tests/test_ci_suite_catalog.py
+          "$RUNNER_TEMP/api-docs-reader-venv/bin/python" tests/test_external_baseline_claim_docs.py
+          "$RUNNER_TEMP/api-docs-reader-venv/bin/python" tests/test_normalize_report_index.py
+          "$RUNNER_TEMP/api-docs-reader-venv/bin/python" tests/test_report_index_cli.py
+          "$RUNNER_TEMP/api-docs-reader-venv/bin/python" tests/test_report_index_inputs.py
+          "$RUNNER_TEMP/api-docs-reader-venv/bin/python" tests/test_report_index_modules.py
+          "$RUNNER_TEMP/api-docs-reader-venv/bin/python" tests/test_sprint232_compatibility.py
+          "$RUNNER_TEMP/api-docs-reader-venv/bin/python" tests/test_sprint232_adversarial.py --report build/sprint232-linux-evidence/adversarial.json
           "$RUNNER_TEMP/api-docs-reader-venv/bin/python" tests/test_api_docs_workflow_reader.py
           "$RUNNER_TEMP/api-docs-reader-venv/bin/python" tests/test_api_docs_workflow_policy_inputs.py
           "$RUNNER_TEMP/api-docs-reader-venv/bin/python" tests/test_api_docs_workflow_policy.py
@@ -51,6 +78,7 @@ jobs:
         run: python3 tests/test_selected_comparison_workflow.py
 
       - name: Validate optional external baseline evidence preflight
+        timeout-minutes: 5
         run: |
           python3 scripts/validate_external_baseline_evidence.py --schema tests/corpus/schemas/external_baseline_evidence_v1.json --self-test
           python3 tests/test_validate_external_baseline_evidence.py
@@ -59,13 +87,28 @@ jobs:
       - name: Run Windows PowerShell ownership guard
         run: make windows-powershell-guard
 
+      - name: Retain Sprint 232 Linux check diagnostics
+        if: failure() && steps.s232_source.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sprint232-linux-checks-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/sprint232-linux-evidence/source.txt
+            build/sprint232-linux-evidence/catalog.json
+            build/sprint232-linux-evidence/adversarial.json
+          retention-days: 7
+          if-no-files-found: error
+
       - name: Run supplemental direct runtime path
+        timeout-minutes: 20
         run: make test
 
       - name: Run supplemental UBSan path
+        timeout-minutes: 20
         run: make sanitize
 
       - name: Run supplemental ASan path
+        timeout-minutes: 20
         run: make asan
 
       # Build all benchmark binaries (compile coverage for slow benches) +
@@ -83,11 +126,31 @@ jobs:
   cmake-build-and-test:
     name: Linux enforced reviewed CMake parity path
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      EXPECTED_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Verify reviewed Linux CMake source
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
 
       - name: Run enforced reviewed CMake parity path
         run: make quality-review-cmake
+
+      - name: Retain reviewed Linux CMake failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sprint232-linux-cmake-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/quality-review-cmake/Testing/Temporary/LastTest.log
+            build/quality-review-cmake/Testing/Temporary/LastTestsFailed.log
+            build/quality-review-cmake/CMakeFiles/CMakeConfigureLog.yaml
+          retention-days: 7
+          if-no-files-found: warn
 
   cg-contract:
     name: Linux GCC CG contract (idx${{ matrix.index_bits }})
@@ -108,6 +171,8 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
           gcc --version
+          python3 tests/test_cg_contract_gate_registration.py
+          python3 tests/test_ctest_discovery.py
 
       - name: Configure and build focused GCC CG contract owners
         run: |
@@ -115,17 +180,10 @@ jobs:
             -DCMAKE_C_COMPILER=gcc \
             -DSPARSE_IDX_BITS=${{ matrix.index_bits }}
           cmake --build "build/cg-contract-${{ matrix.index_bits }}" --parallel 2 \
-            --target test_iterative test_block_solvers test_threads
+            --target test_cg_contract test_block_solvers test_threads
 
       - name: Prove focused GCC CG contract discovery
-        run: |
-          discovery="$(cmake -E chdir "build/cg-contract-${{ matrix.index_bits }}" \
-            ctest -N -L '^cg_contract$')"
-          printf '%s\n' "$discovery"
-          for name in cg_contract_iterative cg_contract_block cg_contract_threads; do
-            printf '%s\n' "$discovery" | grep -F "$name"
-          done
-          test "$(printf '%s\n' "$discovery" | sed -n 's/.*Total Tests: *//p')" = 3
+        run: python3 scripts/check_ctest_discovery.py --build-root "build/cg-contract-${{ matrix.index_bits }}" --label cg_contract --require-built
 
       - name: Execute focused GCC CG contract with fixture diagnostics
         run: cmake -E chdir "build/cg-contract-${{ matrix.index_bits }}" ctest -V -L '^cg_contract$' --timeout 120
@@ -162,14 +220,7 @@ jobs:
             --target test_minres test_iterative test_stagnation
 
       - name: Prove focused GCC MINRES contract discovery
-        run: |
-          discovery="$(cmake -E chdir "build/minres-contract-${{ matrix.index_bits }}" \
-            ctest -N -L '^minres_contract$')"
-          printf '%s\n' "$discovery"
-          for name in minres_contract_core minres_contract_handles minres_contract_observability; do
-            printf '%s\n' "$discovery" | grep -F "$name"
-          done
-          test "$(printf '%s\n' "$discovery" | sed -n 's/.*Total Tests: *//p')" = 3
+        run: python3 scripts/check_ctest_discovery.py --build-root "build/minres-contract-${{ matrix.index_bits }}" --label minres_contract --require-built
 
       - name: Execute focused GCC MINRES contract with fixture diagnostics
         run: cmake -E chdir "build/minres-contract-${{ matrix.index_bits }}" ctest -V -L '^minres_contract$' --timeout 120
@@ -650,8 +701,16 @@ jobs:
   lint:
     name: Linux enforced reviewed Makefile compile-quality path
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      EXPECTED_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Verify reviewed Linux Make source
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
 
       - name: Install tools
         run: |

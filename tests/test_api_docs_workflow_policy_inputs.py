@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import sys
+import yaml
 import tempfile
 import unittest
 from pathlib import Path
@@ -13,6 +14,8 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 from api_docs_workflow_policy_inputs import read_policy_inputs  # noqa: E402
+from api_docs_workflow_reader import read_workflows
+from check_ci_suite_catalog import declared_uploads
 from test_api_docs_local_only_guard import run_guard, write_fixture  # noqa: E402
 
 
@@ -40,7 +43,14 @@ class PolicyInputTests(unittest.TestCase):
 
     def test_real_workflow_inventory(self):
         inputs = read_policy_inputs(REPO_ROOT)
-        self.assertEqual(len(inputs), 168)
+        records = read_workflows(REPO_ROOT)
+        expected = {(record.path, job.key, step.step_index) for record in records
+                    for job in record.jobs for step in job.steps}
+        expected |= {(record.path, job.key, None) for record in records for job in record.jobs
+                     if job.uses is not None}
+        identities = [(item.workflow_path, item.job_key, item.step_index) for item in inputs]
+        self.assertEqual(set(identities), expected)
+        self.assertEqual(len(identities), len(set(identities)))
         preflight_steps = [
             item for item in inputs
             if item.workflow_path.name == "ci.yml"
@@ -58,7 +68,14 @@ class PolicyInputTests(unittest.TestCase):
             if item.action_identity is not None
             and item.action_identity.value == "actions/upload-artifact@v4"
         ]
-        self.assertEqual(len(uploads), 15)
+        raw = {record.path: yaml.load(record.path.read_text(), Loader=yaml.BaseLoader)
+               for record in records}
+        actual = {}
+        for item in uploads:
+            name = raw[item.workflow_path]["jobs"][item.job_key]["steps"][item.step_index].get("name", "")
+            actual[(item.workflow_path.relative_to(REPO_ROOT).as_posix(), item.job_key, name)] = (
+                item.action_identity.value, {key: value.value for key, value in item.with_inputs})
+        self.assertEqual(actual, declared_uploads())
         self.assertTrue(all(len(item.path_inputs) == 1 for item in uploads))
         self.assertTrue(all(item.path_inputs[0].entries for item in uploads))
         self.assertTrue(all(

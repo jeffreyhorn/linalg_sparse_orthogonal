@@ -1,0 +1,13 @@
+{
+  "ReportIndexError": "class",
+  "expected_int": "(row: 'dict[str, str]', field: 'str') -> 'int'",
+  "selected_comparison_artifact_diagnostic": "(selected_targets: 'list[dict[str, str]]', target_keys: 'set[str] | None' = None) -> 'str'",
+  "selected_comparison_artifacts": "(selected_targets: 'list[dict[str, str]]', target_keys: 'set[str] | None' = None) -> 'tuple[str, ...]'",
+  "selected_comparison_expected_rows": "(selected_targets: 'list[dict[str, str]]', target_keys: 'set[str] | None' = None) -> 'int'",
+  "selected_comparison_generated_rows": "(rows: 'list[dict[str, str]]', selected_artifacts: 'set[str] | None' = None) -> 'list[dict[str, str]]'",
+  "selected_comparison_row_ids": "(selected_targets: 'list[dict[str, str]]', target_keys: 'set[str] | None' = None) -> 'set[str]'",
+  "selected_oracle_expected_rows": "(selected_targets: 'list[dict[str, str]]') -> 'int'",
+  "selected_oracle_fixture_keys": "(selected_targets: 'list[dict[str, str]]') -> 'set[str]'",
+  "selected_report_targets": "(corpus_root: 'Path') -> 'list[dict[str, str]]'",
+  "split_manifest_values": "(value: 'str') -> 'list[str]'"
+}

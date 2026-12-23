@@ -1,0 +1,1130 @@
+{
+  "date": "2026-12-19",
+  "base_commit": "4a726b9d093982cf4e470f3507fe21ec1f2e74f7",
+  "branch": "sprint-232",
+  "status": "Day 12 complete locally",
+  "source_state": "Uncommitted inputs identified by hashes; not a published exact-candidate hosted result",
+  "environment": {
+    "platform": "macOS-15.7.9-x86_64-i386-64bit-Mach-O",
+    "python": "3.14.5",
+    "policy_interpreter": "build/sprint231-day10-workflow-venv/bin/python",
+    "requirement": "PyYAML==6.0.3",
+    "dependency_setup": "existing isolated environment revalidated offline locally; CI creates a fresh pinned venv",
+    "native_tool_identity_receipts": [
+      "build/sprint232-day12-evidence/compiler.log",
+      "build/sprint232-day12-evidence/cmake.log"
+    ],
+    "native_msvc_execution": false,
+    "hosted_linux_or_macos_execution": false
+  },
+  "inventory": {
+    "stage": "static_execution_contract",
+    "execution_contract_verified": true,
+    "hosted_execution_verified": false,
+    "workflows_observed": 5,
+    "jobs_observed": 31,
+    "suites_observed": 30,
+    "required_routes_observed": 87,
+    "linux_required_routes": 36,
+    "macos_required_routes": 36,
+    "windows_required_routes": 15,
+    "new_macos_routes": 14,
+    "new_jobs": 0,
+    "new_compact_uploads": 1,
+    "planned_routes": [],
+    "counts_are_not_acceptance_criteria": true
+  },
+  "scope": {
+    "shared_python": "Linux and enforced Apple Clang cell with pinned environment; canonical Make caller stdlib-only",
+    "homebrew_gcc": "supplemental C coverage; no shared Python or enforced Apple Clang promotion",
+    "windows": "full MSVC Release CMake subset idx32, focused and selected explicit 32/64 matrices; installed CMake consumers remain separate",
+    "windows_make_or_pkgconfig_execution_parity": false,
+    "thread_option": "Existing SPARSE_MUTEX-disabled cases retain their conditional skip",
+    "resource_limits": "macOS job 90 minutes; managed Apple Clang Python step 30 minutes; existing focused limits unchanged"
+  },
+  "tests": {
+    "catalog": {
+      "command": "build/sprint231-day10-workflow-venv/bin/python tests/test_ci_suite_catalog.py -v",
+      "exit_code": 0,
+      "groups": 26,
+      "linux_omission_restored_controls": 27,
+      "macos_omission_restored_controls": 27,
+      "receipt": "build/sprint232-day12-evidence/catalog-tests.log"
+    },
+    "targeted_portable": {
+      "command": "build/sprint231-day10-workflow-venv/bin/python -m unittest discover -s tests -p test_ci_suite_catalog.py -k portable_environment -k shared_macos -k undeclared_suite -v",
+      "exit_code": 0,
+      "groups": 3,
+      "receipt": "build/sprint232-day12-evidence/portable-controls-initial.log"
+    },
+    "macos_python_block_replay": [
+      {
+        "workflow_command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" -c \"import sys, yaml; assert yaml.__version__ == '6.0.3'; print(sys.executable, yaml.__version__)\"",
+        "local_command": "/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day10-workflow-venv/bin/python -c \"import sys, yaml; assert yaml.__version__ == '6.0.3'; print(sys.executable, yaml.__version__)\"",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/-c.log"
+      },
+      {
+        "workflow_command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" scripts/check_ci_suite_catalog.py --output build/sprint232-macos-evidence/catalog.json",
+        "local_command": "/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day10-workflow-venv/bin/python scripts/check_ci_suite_catalog.py --output build/sprint232-day12-evidence/catalog.json",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/check_ci_suite_catalog.py.log"
+      },
+      {
+        "workflow_command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_api_docs_coverage.py",
+        "local_command": "/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day10-workflow-venv/bin/python tests/test_api_docs_coverage.py",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/test_api_docs_coverage.py.log"
+      },
+      {
+        "workflow_command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_api_docs_routing.py",
+        "local_command": "/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day10-workflow-venv/bin/python tests/test_api_docs_routing.py",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/test_api_docs_routing.py.log"
+      },
+      {
+        "workflow_command": "make bench-canonical-report-freshness-tests",
+        "local_command": "make bench-canonical-report-freshness-tests",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/canonical-make.log"
+      },
+      {
+        "workflow_command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_external_baseline_claim_docs.py",
+        "local_command": "/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day10-workflow-venv/bin/python tests/test_external_baseline_claim_docs.py",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/test_external_baseline_claim_docs.py.log"
+      },
+      {
+        "workflow_command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_normalize_report_index.py",
+        "local_command": "/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day10-workflow-venv/bin/python tests/test_normalize_report_index.py",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/test_normalize_report_index.py.log"
+      },
+      {
+        "workflow_command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_report_index_cli.py",
+        "local_command": "/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day10-workflow-venv/bin/python tests/test_report_index_cli.py",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/test_report_index_cli.py.log"
+      },
+      {
+        "workflow_command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_report_index_inputs.py",
+        "local_command": "/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day10-workflow-venv/bin/python tests/test_report_index_inputs.py",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/test_report_index_inputs.py.log"
+      },
+      {
+        "workflow_command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_report_index_modules.py",
+        "local_command": "/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day10-workflow-venv/bin/python tests/test_report_index_modules.py",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/test_report_index_modules.py.log"
+      },
+      {
+        "workflow_command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_sprint232_compatibility.py",
+        "local_command": "/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day10-workflow-venv/bin/python tests/test_sprint232_compatibility.py",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/test_sprint232_compatibility.py.log"
+      },
+      {
+        "workflow_command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_sprint232_adversarial.py --report build/sprint232-macos-evidence/adversarial.json",
+        "local_command": "/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day10-workflow-venv/bin/python tests/test_sprint232_adversarial.py --report build/sprint232-day12-evidence/adversarial.json",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/test_sprint232_adversarial.py.log"
+      },
+      {
+        "workflow_command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_api_docs_workflow_reader.py",
+        "local_command": "/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day10-workflow-venv/bin/python tests/test_api_docs_workflow_reader.py",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/test_api_docs_workflow_reader.py.log"
+      },
+      {
+        "workflow_command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_api_docs_workflow_policy_inputs.py",
+        "local_command": "/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day10-workflow-venv/bin/python tests/test_api_docs_workflow_policy_inputs.py",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/test_api_docs_workflow_policy_inputs.py.log"
+      },
+      {
+        "workflow_command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_api_docs_workflow_policy.py",
+        "local_command": "/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day10-workflow-venv/bin/python tests/test_api_docs_workflow_policy.py",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/test_api_docs_workflow_policy.py.log"
+      },
+      {
+        "workflow_command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_api_docs_workflow_differential.py",
+        "local_command": "/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day10-workflow-venv/bin/python tests/test_api_docs_workflow_differential.py",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/test_api_docs_workflow_differential.py.log"
+      },
+      {
+        "workflow_command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_api_docs_local_only_guard.py",
+        "local_command": "/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day10-workflow-venv/bin/python tests/test_api_docs_local_only_guard.py",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/test_api_docs_local_only_guard.py.log"
+      },
+      {
+        "workflow_command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_api_docs_workflow_mutations.py",
+        "local_command": "/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day10-workflow-venv/bin/python tests/test_api_docs_workflow_mutations.py",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/test_api_docs_workflow_mutations.py.log"
+      },
+      {
+        "workflow_command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_sprint225_timing_workflow.py",
+        "local_command": "/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day10-workflow-venv/bin/python tests/test_sprint225_timing_workflow.py",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/test_sprint225_timing_workflow.py.log"
+      },
+      {
+        "workflow_command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_check_refactor_csc_timing.py",
+        "local_command": "/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day10-workflow-venv/bin/python tests/test_check_refactor_csc_timing.py",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/test_check_refactor_csc_timing.py.log"
+      },
+      {
+        "workflow_command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_check_refactor_csc_dedicated.py",
+        "local_command": "/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day10-workflow-venv/bin/python tests/test_check_refactor_csc_dedicated.py",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/test_check_refactor_csc_dedicated.py.log"
+      },
+      {
+        "workflow_command": "API_DOCS_PYTHON=\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" bash scripts/check_api_docs_local_only.sh",
+        "local_command": "API_DOCS_PYTHON=/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day10-workflow-venv/bin/python bash scripts/check_api_docs_local_only.sh",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/local-only.log"
+      },
+      {
+        "workflow_command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_selected_comparison_workflow.py",
+        "local_command": "/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day10-workflow-venv/bin/python tests/test_selected_comparison_workflow.py",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/test_selected_comparison_workflow.py.log"
+      },
+      {
+        "workflow_command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" scripts/validate_external_baseline_evidence.py --schema tests/corpus/schemas/external_baseline_evidence_v1.json --self-test",
+        "local_command": "/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day10-workflow-venv/bin/python scripts/validate_external_baseline_evidence.py --schema tests/corpus/schemas/external_baseline_evidence_v1.json --self-test",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/validate_external_baseline_evidence.py.log"
+      },
+      {
+        "workflow_command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_validate_external_baseline_evidence.py",
+        "local_command": "/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day10-workflow-venv/bin/python tests/test_validate_external_baseline_evidence.py",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/test_validate_external_baseline_evidence.py.log"
+      },
+      {
+        "workflow_command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_run_cholmod_pilot.py",
+        "local_command": "/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day10-workflow-venv/bin/python tests/test_run_cholmod_pilot.py",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/test_run_cholmod_pilot.py.log"
+      },
+      {
+        "workflow_command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_ci_suite_catalog.py",
+        "local_command": "build/sprint231-day10-workflow-venv/bin/python tests/test_ci_suite_catalog.py",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/catalog-tests.log",
+        "execution_note": "separate full catalog run"
+      },
+      {
+        "workflow_command": "\"$RUNNER_TEMP/api-docs-reader-venv/bin/python\" tests/test_check_refactor_csc_pair.py",
+        "local_command": "build/sprint231-day10-workflow-venv/bin/python tests/test_check_refactor_csc_pair.py",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/paired-fixtures.log",
+        "execution_note": "separate regression run; paired fixture requires disposable Git worktree access"
+      }
+    ],
+    "native_CG": [
+      {
+        "command": [
+          "make",
+          "CC=cc",
+          "BUILDDIR=/var/folders/fw/8vs_6b6d407_pchh720y5h280000gn/T/s232-day12-native-ofy4fy0w/make-32",
+          "SPARSE_IDX_BITS=32",
+          "cg-contract-gate"
+        ],
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/native-32-0.log",
+        "width": 32,
+        "scope": "native macOS Apple Clang; isolated Make tree or existing CMake cache with unchanged C inputs"
+      },
+      {
+        "command": [
+          "cmake",
+          "--build",
+          "build/sprint232-day4-cmake-32",
+          "--parallel",
+          "2",
+          "--target",
+          "test_cg_contract",
+          "test_block_solvers",
+          "test_threads"
+        ],
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/native-32-1.log",
+        "width": 32,
+        "scope": "native macOS Apple Clang; isolated Make tree or existing CMake cache with unchanged C inputs"
+      },
+      {
+        "command": [
+          "python3",
+          "scripts/check_ctest_discovery.py",
+          "--build-root",
+          "build/sprint232-day4-cmake-32",
+          "--label",
+          "cg_contract",
+          "--require-built"
+        ],
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/native-32-2.log",
+        "width": 32,
+        "scope": "native macOS Apple Clang; isolated Make tree or existing CMake cache with unchanged C inputs"
+      },
+      {
+        "command": [
+          "cmake",
+          "-E",
+          "chdir",
+          "build/sprint232-day4-cmake-32",
+          "ctest",
+          "--output-on-failure",
+          "-L",
+          "^cg_contract$",
+          "--timeout",
+          "120"
+        ],
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/native-32-3.log",
+        "width": 32,
+        "scope": "native macOS Apple Clang; isolated Make tree or existing CMake cache with unchanged C inputs"
+      },
+      {
+        "command": [
+          "make",
+          "CC=cc",
+          "BUILDDIR=/var/folders/fw/8vs_6b6d407_pchh720y5h280000gn/T/s232-day12-native-ofy4fy0w/make-64",
+          "SPARSE_IDX_BITS=64",
+          "cg-contract-gate"
+        ],
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/native-64-0.log",
+        "width": 64,
+        "scope": "native macOS Apple Clang; isolated Make tree or existing CMake cache with unchanged C inputs"
+      },
+      {
+        "command": [
+          "cmake",
+          "--build",
+          "build/sprint232-day4-cmake-64",
+          "--parallel",
+          "2",
+          "--target",
+          "test_cg_contract",
+          "test_block_solvers",
+          "test_threads"
+        ],
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/native-64-1.log",
+        "width": 64,
+        "scope": "native macOS Apple Clang; isolated Make tree or existing CMake cache with unchanged C inputs"
+      },
+      {
+        "command": [
+          "python3",
+          "scripts/check_ctest_discovery.py",
+          "--build-root",
+          "build/sprint232-day4-cmake-64",
+          "--label",
+          "cg_contract",
+          "--require-built"
+        ],
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/native-64-2.log",
+        "width": 64,
+        "scope": "native macOS Apple Clang; isolated Make tree or existing CMake cache with unchanged C inputs"
+      },
+      {
+        "command": [
+          "cmake",
+          "-E",
+          "chdir",
+          "build/sprint232-day4-cmake-64",
+          "ctest",
+          "--output-on-failure",
+          "-L",
+          "^cg_contract$",
+          "--timeout",
+          "120"
+        ],
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/native-64-3.log",
+        "width": 64,
+        "scope": "native macOS Apple Clang; isolated Make tree or existing CMake cache with unchanged C inputs"
+      }
+    ],
+    "cmake_width_identity": [
+      {
+        "width": 32,
+        "cache": "build/sprint232-day4-cmake-32/CMakeCache.txt",
+        "compiler": "CMAKE_C_COMPILER:FILEPATH=/usr/bin/cc",
+        "selected_compile_commands": [
+          {
+            "directory": "/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint232-day4-cmake-32",
+            "command": "/usr/bin/cc -DSPARSE_IDX_BITS=32 -I/Users/jeff/experiments/linalg_sparse_orthogonal/src -I/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint232-day4-cmake-32/include -I/Users/jeff/experiments/linalg_sparse_orthogonal/include -O3 -DNDEBUG -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wdouble-promotion -Wformat=2 -Wno-unused-parameter -o CMakeFiles/sparse_lu_ortho.dir/src/sparse_cg_internal.c.o -c /Users/jeff/experiments/linalg_sparse_orthogonal/src/sparse_cg_internal.c",
+            "file": "/Users/jeff/experiments/linalg_sparse_orthogonal/src/sparse_cg_internal.c",
+            "output": "CMakeFiles/sparse_lu_ortho.dir/src/sparse_cg_internal.c.o"
+          },
+          {
+            "directory": "/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint232-day4-cmake-32",
+            "command": "/usr/bin/cc -DSPARSE_IDX_BITS=32 -I/Users/jeff/experiments/linalg_sparse_orthogonal/tests -I/Users/jeff/experiments/linalg_sparse_orthogonal/src -I/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint232-day4-cmake-32/include -I/Users/jeff/experiments/linalg_sparse_orthogonal/include -O3 -DNDEBUG -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wdouble-promotion -Wformat=2 -Wno-unused-parameter -o CMakeFiles/test_cg_contract.dir/tests/test_cg_contract.c.o -c /Users/jeff/experiments/linalg_sparse_orthogonal/tests/test_cg_contract.c",
+            "file": "/Users/jeff/experiments/linalg_sparse_orthogonal/tests/test_cg_contract.c",
+            "output": "CMakeFiles/test_cg_contract.dir/tests/test_cg_contract.c.o"
+          }
+        ]
+      },
+      {
+        "width": 64,
+        "cache": "build/sprint232-day4-cmake-64/CMakeCache.txt",
+        "compiler": "CMAKE_C_COMPILER:FILEPATH=/usr/bin/cc",
+        "selected_compile_commands": [
+          {
+            "directory": "/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint232-day4-cmake-64",
+            "command": "/usr/bin/cc -DSPARSE_IDX_BITS=64 -I/Users/jeff/experiments/linalg_sparse_orthogonal/src -I/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint232-day4-cmake-64/include -I/Users/jeff/experiments/linalg_sparse_orthogonal/include -O3 -DNDEBUG -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wdouble-promotion -Wformat=2 -Wno-unused-parameter -o CMakeFiles/sparse_lu_ortho.dir/src/sparse_cg_internal.c.o -c /Users/jeff/experiments/linalg_sparse_orthogonal/src/sparse_cg_internal.c",
+            "file": "/Users/jeff/experiments/linalg_sparse_orthogonal/src/sparse_cg_internal.c",
+            "output": "CMakeFiles/sparse_lu_ortho.dir/src/sparse_cg_internal.c.o"
+          },
+          {
+            "directory": "/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint232-day4-cmake-64",
+            "command": "/usr/bin/cc -DSPARSE_IDX_BITS=64 -I/Users/jeff/experiments/linalg_sparse_orthogonal/tests -I/Users/jeff/experiments/linalg_sparse_orthogonal/src -I/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint232-day4-cmake-64/include -I/Users/jeff/experiments/linalg_sparse_orthogonal/include -O3 -DNDEBUG -std=c11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wdouble-promotion -Wformat=2 -Wno-unused-parameter -o CMakeFiles/test_cg_contract.dir/tests/test_cg_contract.c.o -c /Users/jeff/experiments/linalg_sparse_orthogonal/tests/test_cg_contract.c",
+            "file": "/Users/jeff/experiments/linalg_sparse_orthogonal/tests/test_cg_contract.c",
+            "output": "CMakeFiles/test_cg_contract.dir/tests/test_cg_contract.c.o"
+          }
+        ]
+      }
+    ],
+    "cli_source_controls": [
+      {
+        "case": "omitted",
+        "command": [
+          "/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day10-workflow-venv/bin/python",
+          "/Users/jeff/experiments/linalg_sparse_orthogonal/scripts/check_ci_suite_catalog.py",
+          "--root",
+          "/var/folders/fw/8vs_6b6d407_pchh720y5h280000gn/T/s232-execution-jpyrlozc/repo",
+          "--output",
+          "/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint232-day12-evidence/cli-omitted.json"
+        ],
+        "exit_code": 1,
+        "decision_written": false,
+        "diagnostic": "ci-suite-catalog: CI_EXEC_COMMAND: missing/ambiguous executable command: test_report_index_inputs:ci:build-and-test:default:Validate structured API docs workflow reader-macos-apple\n"
+      },
+      {
+        "case": "echo-only",
+        "command": [
+          "/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day10-workflow-venv/bin/python",
+          "/Users/jeff/experiments/linalg_sparse_orthogonal/scripts/check_ci_suite_catalog.py",
+          "--root",
+          "/var/folders/fw/8vs_6b6d407_pchh720y5h280000gn/T/s232-execution-jpyrlozc/repo",
+          "--output",
+          "/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint232-day12-evidence/cli-echo-only.json"
+        ],
+        "exit_code": 1,
+        "decision_written": false,
+        "diagnostic": "ci-suite-catalog: CI_EXEC_COMMAND: missing/ambiguous executable command: test_report_index_inputs:ci:build-and-test:default:Validate structured API docs workflow reader-macos-apple\n"
+      },
+      {
+        "case": "restored",
+        "command": [
+          "/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint231-day10-workflow-venv/bin/python",
+          "/Users/jeff/experiments/linalg_sparse_orthogonal/scripts/check_ci_suite_catalog.py",
+          "--root",
+          "/var/folders/fw/8vs_6b6d407_pchh720y5h280000gn/T/s232-execution-jpyrlozc/repo",
+          "--output",
+          "/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint232-day12-evidence/cli-restored.json"
+        ],
+        "exit_code": 0,
+        "decision_written": true,
+        "diagnostic": ""
+      },
+      {
+        "case": "source-positive",
+        "exit_code": 0,
+        "source_receipt_unchanged": true,
+        "wrong_destination_absent": true
+      },
+      {
+        "case": "source-reuse",
+        "exit_code": 1,
+        "source_receipt_unchanged": true,
+        "wrong_destination_absent": true
+      },
+      {
+        "case": "source-wrong-source",
+        "exit_code": 1,
+        "source_receipt_unchanged": true,
+        "wrong_destination_absent": true
+      }
+    ],
+    "windows_consumer_parse": {
+      "command": [
+        "/private/tmp/pr256-pwsh-7.7.1/pwsh",
+        "-NoProfile",
+        "-NonInteractive",
+        "-File",
+        "/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint232-day12-evidence/parse-windows-consumer.ps1",
+        "-Source",
+        "/Users/jeff/experiments/linalg_sparse_orthogonal/build/sprint232-day12-evidence/windows-consumer-discovery.ps1"
+      ],
+      "exit_code": 0,
+      "scope": "PowerShell syntax only; not MSVC/Windows execution"
+    },
+    "additional_checks": [
+      {
+        "command": "make docs-check",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/docs-check.log"
+      },
+      {
+        "command": "make support-docs-guard",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/support-docs-guard-final.log"
+      },
+      {
+        "command": "PATH=/private/tmp/pr256-pwsh-7.7.1:$PATH POWERSHELL_TELEMETRY_OPTOUT=1 POWERSHELL_UPDATECHECK=Off make windows-powershell-guard",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/powershell-post-guide.log"
+      },
+      {
+        "command": "python3 tests/test_selected_comparison_workflow.py",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/selected-workflow.log"
+      },
+      {
+        "command": "python3 tests/test_idx_route_gate_registration.py",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/installed-registration.log"
+      },
+      {
+        "command": "python3 tests/test_installed_idx_route_harness.py",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/installed-harness.log"
+      },
+      {
+        "command": "python3 tests/test_windows_idx_route_harness.py",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/windows-harness.log"
+      },
+      {
+        "command": "python3 scripts/check_library_sources.py",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/library-sources.log"
+      },
+      {
+        "command": "python3 tests/test_cg_contract_gate_registration.py",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/cg-registration.log"
+      },
+      {
+        "command": "python3 tests/test_ctest_discovery.py",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/discovery-tests.log"
+      },
+      {
+        "command": "python3 tests/test_external_baseline_claim_docs.py",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/claim-docs-final.log"
+      },
+      {
+        "command": "git diff --check",
+        "exit_code": 0,
+        "receipt": "build/sprint232-day12-evidence/whitespace.log"
+      }
+    ]
+  },
+  "preservation": {
+    "Day11_raw_receipts_unchanged": 74,
+    "selected_C_header_normalizer_fixture_Linux_build_inputs_unchanged": 30,
+    "C_or_header_modified_today": false,
+    "frozen_goldens_recaptured": false,
+    "historical_receipts_merged": false
+  },
+  "C_quality": {
+    "full_format_lint_test_and_sanitizers_rerun": false,
+    "reason": "No maintained C/header changes. Day5 full results historical; Day12 adds isolated Make and existing-cache CMake focused CG runtime at both widths."
+  },
+  "source_file_sha256": {
+    ".github/workflows/ci.yml": "49b0372cc1e0993803fc04ad09992c8c5edb1effbf16eead3c3c7fb0cf6e8cbf",
+    ".github/workflows/macos-ci.yml": "fcdc19e4c8f0968a2c03627cb1f485980a31089a484a171ff970543e21a6d5a2",
+    ".github/workflows/sprint225-baseline.yml": "504a38eabca1b4263c18e5b3c87ca3fdfa74c05148b0690c51125ba45d34ede0",
+    ".github/workflows/sprint225-timing.yml": "6696c07c186d7469d9c29634f94f61a65aef18d2eadc1234dd942b1553fbb73f",
+    ".github/workflows/windows-ci.yml": "76edf38b968a165e92c49537f5d94f8b045645e4cd4aee0c50f2720971afa5de",
+    "CMakeLists.txt": "4ff665010df12ae8f324283112b9f1af63ec691005e8a9f7ffe65a882e674905",
+    "INSTALL.md": "113364b15a3e5470e19998a1eef0beb2c7ddd7a0c5a8f02bd1489eeb6940c512",
+    "Makefile": "3ba2cff4e44d6023171cd1509ff42597182a4d0c80cb92469186dadde930ebae",
+    "build-metadata/CI_SUITE_CATALOG.md": "2bb431b1db08d98edb66512664a6b2ae340d5d07b3481f9f642477aaecbb41f0",
+    "build-metadata/ci_suite_completeness.json": "390f45e0ef60bf89e92b4c46f0223f44cc61e3806e5d1625138c3b5c36d0e8d6",
+    "build-metadata/ci_suite_scope.json": "ae8967db3114374cd2b5b1c1d1105db34d4f76c513f226c59f66c7303851a4f3",
+    "build-metadata/ci_suites.json": "506791f71b1b540b80a554aa658fbe1229209ad2d632c909f77c9a4768bbb14f",
+    "build-metadata/ci_suites.schema.json": "acfa6a68cd95b2bfcbbc5b29c86b79271a5d91f881d839f0623dec4cde8461f1",
+    "docs/maintainer_guide.md": "adccd0acc76302c56e03368a0e60c72322dd139afdb95a58b2035038b682fae7",
+    "docs/planning/EPIC_21/SPRINT_231/artifacts/day11-audit-hosted-receipts.py": "f2857d8a778e5a03503453440ec58d02d424f88b8a5927fb7d32ae5b866af0ca",
+    "docs/planning/EPIC_21/SPRINT_231/artifacts/day12-audit-windows-receipts.py": "648a6917d95de505e9428dd183a32199cbc1837d41bd645473d657156e72ea49",
+    "docs/planning/EPIC_21/SPRINT_232/WORKING_NOTES.md": "cff26579577f3c922e2c51f73f59402c62358cdb9137e7d0167748e34fd122c1",
+    "docs/planning/EPIC_21/SPRINT_232/artifacts/day10-adversarial-contracts.md": "ef37ca1a3d25a8ed0f5e707be7960b9fb7bb2796a78fdb60603cbe5b7a28240d",
+    "docs/planning/EPIC_21/SPRINT_232/artifacts/day11-linux-ci-wiring.md": "e439ab5236ee1f6ebceff48f767e08dc0af6cae1e771a2f92ba2b9cbb55772f5",
+    "docs/planning/EPIC_21/SPRINT_232/artifacts/day12-portable-ci-ownership.md": "3e28682c953602d133804e60eade557e181436aa9f0f119cf70affe8491abb20",
+    "docs/planning/EPIC_21/SPRINT_232/artifacts/day5-normalizer-module-map.json": "472555230220f82f87f31c14695f0b57bc57ed764a6c439dbbb3b0507ff6604c",
+    "docs/planning/EPIC_21/SPRINT_232/artifacts/day6-parser-compatibility.json": "9b4458c4aacf1b0ce83ca2d55a586fb71c5fa1849c4e63589558c09c4a52fd5c",
+    "docs/planning/EPIC_21/SPRINT_232/artifacts/day7-module-ownership.json": "cc73e53803c1eda6e231078eae0a4c44cb5769cb56b7c49498131d1c0299fefc",
+    "include/sparse_analysis.h": "756e137fb057330f205549cebff4c63ffa848a840b1c7f80578d63aa5fdfb067",
+    "include/sparse_bidiag.h": "57d7c3f84eb274142aafab84728240dd441fc6b972743dfb192101feaea501c8",
+    "include/sparse_cholesky.h": "2ae8b2133bb981d1b49dae57b1b3364f666a6c00540c20522f1aa7bbb9b54e60",
+    "include/sparse_csr.h": "eec499acc6e3f4a9540eb91e65ec110fc5dc38e343ac7134d61d676ea043d365",
+    "include/sparse_dense.h": "431e9f33067f23f9f66ad04d9d86b2996994bbd3e9166d7a5ecd966d631730e5",
+    "include/sparse_eigs.h": "68281c439630cc865c20155ecba114aa40a3e937bcf64b77646739db3c03b1aa",
+    "include/sparse_ic.h": "602f1426d979f1bc0aded3ec2c8ea058bef9367eb2e548d8d4d07a6768fc1f27",
+    "include/sparse_ilu.h": "2e9ab8908c4bb553ba87db641406ea2b3928ffa08d5031841ad45dd41a670ffd",
+    "include/sparse_iterative.h": "a701b1674ded1d8071a14fa393ba3d0369f3be620de61038271e3ea42ff1ae77",
+    "include/sparse_ldlt.h": "082fa1db7750cf8628164cf326285c71ca597521ed9fddac7d4124a807fb374c",
+    "include/sparse_lu.h": "8b39050c75246f2e6fa6317626f11a9614518a675224b47c54c0b6e1b2c7edbb",
+    "include/sparse_lu_csr.h": "076ac913800949ef58339fde1c1b3f992255aefe8686d20e1837d6e541a0f943",
+    "include/sparse_matrix.h": "359bb23dcabc1adf66b9370aa504ab96d3cc2d98244bd921c1345d855fc7ac8b",
+    "include/sparse_qr.h": "0f95ac9948ccad8a7f0ca3c7b5b2d09c2a484c509a1de7fa0424d427748a4337",
+    "include/sparse_reorder.h": "8096de4d7c9aa235bf2ccddcf06e433830ff61aacbfd4317c9159954066495af",
+    "include/sparse_svd.h": "8a1d6f0cf68ea627e902b0f51e39bb60e4496ed4d3c125141219d6e60628d800",
+    "include/sparse_types.h": "798254579f8b9f0c377a8530b7ce30150e4586678bd01cf66515e74014f068f2",
+    "include/sparse_vector.h": "8dcf09b435f560e27589654d83031287a6def72d3a80e5e84424967c7f2bc339",
+    "requirements-api-docs.txt": "0969da99a0bc2a1b71ed50584560f4588a37567ac63af3ddbaf3c4617ca5621a",
+    "scripts/api_docs_workflow_policy.py": "d9b8e852bc4bb6bd7d564ce59b170702b6973a34bf5eb3f6f10370575ae4d6c0",
+    "scripts/api_docs_workflow_policy_inputs.py": "1061905641097d9b3d1c17898f7463f78fea3fb8f4b06049004a1caadc2b9882",
+    "scripts/api_docs_workflow_reader.py": "9c2dc6171080aab13205769e8f38e2d3fee944db9c79e44b960ba711738eae78",
+    "scripts/check_ci_suite_catalog.py": "8f9af486a4618787169eaf9160a24d5941b535cf52c23c0a65d2ea8a29bad78e",
+    "scripts/check_ctest_discovery.py": "de54793908e7ea3f069cfe6da9135e37f997e2ff249627938665a6c6d2e1d23f",
+    "scripts/ci_suite_execution.py": "4510e77208fdd1e1cecb8168f9f4f546effe7c143bf57007cc4bb05769c62f1b",
+    "scripts/ci_suite_linux.py": "44760ab93f94d680104a09a6a69b8534da693ad3f96879bea4354ed3b01f472e",
+    "scripts/ci_suite_portable.py": "592105268ac0a8ec220e9ef8fbb8f2fce40b013436f97bc3d89d668a42977e4c",
+    "scripts/normalize_report_index.py": "408425eb121aef5be2473ee6de6fcaa4b0bc91fa4c9846884199035e7b170531",
+    "scripts/report_index_cli.py": "7324407b344ef2f05dc30f90e07c1888393cdbcf08f95fc127f4a68e1ec612a5",
+    "scripts/report_index_contract.py": "2e7838e3b63722d81ac25b586b13cb6e4cc985b245a2bbf6672dac61f9b73c30",
+    "scripts/report_index_corpus.py": "0d5d15a9072ace2b163d4303937f4e0833c94bf9c55472bbcf8b4d8f8c3831c2",
+    "scripts/report_index_freshness.py": "2a3e0b348b0b26ce8ea6d2ea8aff050d3b2e37ecd7e2dbb2285aa6200fca32c1",
+    "scripts/report_index_generated.py": "0bcafa77f41102cbf9e11ffe973dc64ff5342f8d78f5a653e7a965e3965971c9",
+    "scripts/report_index_hosted.py": "c794e27c87ffc6f7a3516e72163c73bb73c5c1a5d8d6ba0cade5c0c693fec91d",
+    "scripts/report_index_inputs.py": "49943c84b26810f6e44b27afaf42493a33c0a8f1b0387656e7f781cfd88b89b0",
+    "scripts/report_index_render.py": "a10d468cadb8aaef5decc12fdd1f074783bffea9794a56163d03fa467c75a393",
+    "scripts/report_index_row_model.py": "934be9682ec2674a1ede175a6f243c2d41ed04591cc14b841d9d47574c538496",
+    "scripts/report_index_rows.py": "4c49676485746a17b986ef3a9b9283410bf031019a05210c6069cf67adcf990a",
+    "scripts/report_index_selection.py": "1d50bd7d796c86bec2db23ac1b1923fc90e031a30f44ea6f93bcab76f6622c60",
+    "scripts/validate_windows_powershell.py": "51d2520a66fe6cb17b202d93f017d87f5b25475b818c98464482346e17ebd224",
+    "src/sparse_alloc_internal.c": "0ff21775470ffb320e669359d8264763984c9437c84b0f90c0e59675508469d9",
+    "src/sparse_alloc_internal.h": "c70549eb1a190ebf434241deed4f6324be6050daff0ded9eafa165e8a4b24282",
+    "src/sparse_analysis.c": "9e9e2198dd7f29cfd02fef226fc99c14221ceda56f3df984259db21cb576368d",
+    "src/sparse_analysis_internal.h": "885bf0c5b1bbe3e1343d27a71e7ecc79e001e5013a949c12ac1ef59049682027",
+    "src/sparse_bicgstab_internal.h": "e54f8dafdbb942fd1ad29f3e7c587bb4f9be14b116035d97a0cfb25a8e5de20f",
+    "src/sparse_bidiag.c": "92caaf963f50e818ee03232862fa18075381ff5cd1571495c3887c0303861af2",
+    "src/sparse_cg_internal.c": "2571c0948c742655f33f388998c4cb6ae80a29b7b60de519663c934c8e8745a1",
+    "src/sparse_chol_csc.c": "1b91c1080aeb744cde8ffab022acc920e99e9d5a432e61de15c5d958c932b22d",
+    "src/sparse_chol_csc_internal.h": "aadf067cb71d7eee4ddd692015a44fb462a736254087df46bf8943c7c07e0e94",
+    "src/sparse_chol_csc_supernodal.c": "61356337ed71c96d21db4be9ac12337b5690de06ba40ac72c3157a64e55bdd09",
+    "src/sparse_cholesky.c": "522461bb047a783d3c511307b740435a29560b5be9e81de153971eb0d4635f75",
+    "src/sparse_colamd.c": "6a544f521a9d5ebf70d45a87bd4ad01d05ad1444916437c4f6fb01b444af9617",
+    "src/sparse_colamd_internal.h": "69dea118355b91e2b9bd2f816c486784d4661595a256f9c26402eca4898de334",
+    "src/sparse_csr.c": "00f5aa357656019842da161029bbca3f96896f6e91ee187b6366dc84d8844b29",
+    "src/sparse_dense.c": "12c8ee1879e007cd537c09470d152aa259d2c125ede120a1e03351b9628d10b4",
+    "src/sparse_eigs.c": "2d1976e8c5069d990204de2e58f6323f711c01e7254d0f2d4c8c93f0ed40c9c8",
+    "src/sparse_eigs_dense_internal.c": "251cabd54d19022855eaf02a25a096623aa5be9157bb941f9f6d75404ddbe625",
+    "src/sparse_eigs_internal.h": "ca180bd813b5fc28aca1f1f458a45378de1eb13e38fe646a88ddea8bea85a7e4",
+    "src/sparse_eigs_lobpcg.c": "8246cd4318bf43c29cd7c191a009e04cc085bdadd6a4e806257e3c9210cccf91",
+    "src/sparse_eigs_selection_internal.c": "b79887e8cdb7d2acf8c5bd6044e75cf2ce7e2ad44c92268d1403c88000e10bbd",
+    "src/sparse_eigs_thick_restart.c": "1db72cf9c877f672ddf7c8112b6d89a0994b40f7ddfd96a8be66e6bb82a989cf",
+    "src/sparse_eigs_workspace_internal.c": "451cfd6833eb0c69699bc52864762504f5b25f87db32c3387d22bae2bf19af90",
+    "src/sparse_eigs_workspace_internal.h": "6ed7ede4d2b23fd1bdf7577c9064e2105106b4695baef2c66cb4ec5d8c94bcdd",
+    "src/sparse_errno_internal.h": "ead08c581d05bf53a5ec6b96653e20df0c81f06203f56b4205a89329d1dfd537",
+    "src/sparse_etree.c": "777dddea5407b8baab6270fa378851b88d0d74417cff7d30dc0e19456904f01b",
+    "src/sparse_factor_state_internal.c": "f46b2aa084e09a9b3cc9201efb3dbf67dc64306854949697d6f5934c255db547",
+    "src/sparse_graph.c": "58b2b0beb11c3487b53f9cca4785e5825ef2660d2dc8dbd7d43b24ec23cc6a5b",
+    "src/sparse_graph_bisect.c": "fa0f7fddaccf8e841c04e6d7865cd45d44a3bebe56986286a6c1bb96334db25b",
+    "src/sparse_graph_coarsen.c": "c4b0f622483d8efd94ef518add46d1efa46529cb6a741bfce0cbb52820a5fb1d",
+    "src/sparse_graph_core.c": "311e1bc296a195f7fd71c41a492a4670a50bbaa97ab01de22ab4d73648fc1473",
+    "src/sparse_graph_fm_buckets.h": "f8b696a1ad8e74c217efb18e40b35f16e9b8fc84b1041644228c91ebdb19c286",
+    "src/sparse_graph_internal.h": "8c7d9dd341d4c049c7ee3fd9e31ae892d918dce2704b7f4b9677d68e37e0f2f9",
+    "src/sparse_graph_refine.c": "184a936e2002888a900bee32dd51c0d4b376dea0945f85f0e65b2ad620a0d8aa",
+    "src/sparse_graph_separator.c": "8686d4fa52a6f77a7ba3d94931185f93d564757e4d62210db611f7ddc9dec4c1",
+    "src/sparse_ic.c": "fe5e1023aeb04c5394ec9c449f66d21ca3216f0c5942841a4351c4120d2b6dbd",
+    "src/sparse_ilu.c": "2ae4e23fd80d16dad0763bc2f77aa6f0da0b172eb6937d8d18df8e98affd739b",
+    "src/sparse_iterative.c": "6b872af8953b5106db5d7d1044059e4490132f3e494531f95b8c5b8c9cf3278c",
+    "src/sparse_iterative_block.c": "ae3029aa02707a3b9697536eec0ea59adc625ef2976cc7098f8a3f4726a98ff5",
+    "src/sparse_iterative_internal.h": "7e6380d54695613f6864fdad6421459de3cf291bfad6135fd8cbc0a9d4522675",
+    "src/sparse_iterative_minres.c": "f77e079a145413972dfc1dad2f7dc102fec9479d5d5bd93965c348fe7ce17087",
+    "src/sparse_iterative_workspace_internal.c": "fac1f69e364aa51fc94118d6ab2ee6952fab1631e85cb7c1940a3b17cc14abc6",
+    "src/sparse_iterative_workspace_internal.h": "5a1e8fd070938af7f5098b0e3b85b18ff127de9e315b090b4d0e51825935fee2",
+    "src/sparse_ldlt.c": "4d3c1b30e569a0c36dc1dae057d29a6a912b03fc494123f40c4f3ff673022b26",
+    "src/sparse_ldlt_csc.c": "f266a43f43a59d02c643772c7789ed184784ae5e58d5899459beed0fd9f54147",
+    "src/sparse_ldlt_csc_internal.h": "578bdd90a6d9a0dd8fe36fbe483909ba0f8a4a3a87cc0034d86c63549d6e2dff",
+    "src/sparse_ldlt_csc_rowadj.c": "7fd754a914a0453e0ef806e3f1c1e523d84cb60051b954259c43b48ddb37326a",
+    "src/sparse_ldlt_csc_supernodal.c": "52edb9aa8bb62257179f233cab97f6d501ef6db755a7924c9572ce942daf68c7",
+    "src/sparse_ldlt_dense.c": "c13e9a17ca1cb53d1ce328d6106833c5488ab3699af807a5a17c3ebf0506ffab",
+    "src/sparse_lu.c": "8241c5ab61fc7eaf5060e6a8b0749f7e086e76fef1c0fc0c9eca8276abda129b",
+    "src/sparse_lu_csr.c": "e1240b1516d70b5967c1fc04c38a434fc407b372b8a1260ee60f911b20fc4b51",
+    "src/sparse_lu_csr_internal.h": "d54118ec1a4b44f12fc381ba0f46b16013db6b4a2438bf0d11d63a4c6e09155f",
+    "src/sparse_lu_csr_struct.c": "37977458a49828d56324d45aaa29ec7bfd078819cac74a06cb053b7b1b5ae093",
+    "src/sparse_matrix.c": "286766ef80ae2101f6cadaeedebdcf7dc566ff8232922ab69ca3c45daea01747",
+    "src/sparse_matrix_build_internal.c": "3d38f3ca3a08ef4cc008963cd3496ab9428e2b7c644c0a0035a1ce52147bbba6",
+    "src/sparse_matrix_internal.h": "0e2c6dd342900c9f4be0e9ea2c766d73ae22a7505a72b8820bb22653a8a8feaf",
+    "src/sparse_matrix_io.c": "900964b9b0ae37a52f2e3defeaa8dd435b01158464e8eb9968b87047f590f788",
+    "src/sparse_matrix_state_internal.h": "3b96cef862da94becfec039be6281f6da68f0a492fa9302229ab73eef4f43770",
+    "src/sparse_qr.c": "b875ed909cb2eccc2079f730f758a5d492ba4929670481e5975d146715e95112",
+    "src/sparse_qr_householder.c": "852a0ee79aaf71fb98213df12bb8f2adc65089447ef93ad1d528bac225826baa",
+    "src/sparse_qr_internal.h": "d047d37d27b9cbf91d132095a51053abb62e87a26af068abbb1e6fbe778f6646",
+    "src/sparse_reorder.c": "22e26caa88eb08e3ca5b704277e65e7766572e487c964d7b8649fdf62ff90bf4",
+    "src/sparse_reorder_amd_qg.c": "7bc482cd873943b345a8683f15b765f6699b70b884f0bf230b0b1f9cddc7d3bd",
+    "src/sparse_reorder_amd_qg_internal.h": "8a84364212d823c42ca4b39f489282ba7b5faf304a873cc73e6cd8f0778f9acc",
+    "src/sparse_reorder_nd.c": "8eb9909f18cf3c479bb82186498d26a5a038eff989b7e67364fa655703a34086",
+    "src/sparse_reorder_nd_internal.h": "c6f3aac96c8d95717b23d39cbdb3e27d44e0be1b28bf23c733869eec0e612b8d",
+    "src/sparse_svd.c": "6635767940eeb7f6d4013ca56fdc6bb1ef0b4afa67c18b32f66a214133221b60",
+    "src/sparse_svd_internal.h": "01597e66d948f1ec75664b580d550a467efd8f477528324fea4cec5c872c19d7",
+    "src/sparse_svd_partial.c": "1cc13c976d80a88913d89e10b753364d1c23795cf6128f04c783dc5fcb8fb853",
+    "src/sparse_types.c": "6f6e2fc929ebaa1034bce9afe23b215fdf6b3999020dc0a5b9844f9e46029fbc",
+    "src/sparse_vector.c": "30e8bb780589110a59de13eccc9f32a822dc2be413b885e2be783dc4757252e0",
+    "tests/arithmetic_contract_fixture.h": "c4bb1dbe77527bfb545af5f83e940440c3e26c11b48b3b7756b59d41bf9a1f3b",
+    "tests/fixtures/sprint232_adversarial/missing-archive-diagnostics.json": "ca1af517f614934d2f7135230d34d639d1ed0f0372e14541c620b3e17385aa50",
+    "tests/fixtures/sprint232_parser/README.md": "260047d229a9c844363df6d7d9f8620a566f957b7b68b5284f43c069b73a8f9d",
+    "tests/fixtures/sprint232_parser/cases.json": "efa9d25ccebc470b6bd7c0e6a495b64c2794a839ef16f1c5fb2a8c78ebbb7c65",
+    "tests/fixtures/sprint232_parser/manifest.json": "9da78c366b741d56dac0f545cee9da375ff1daef9588a45c77ba97910e09bf2b",
+    "tests/installed_idx_route_consumer/main.c": "b45503deae83b9600d6597fcc63c821433b050a6eacdb475c83af74aa9ca09d4",
+    "tests/smoke_test.c": "d1e04262ca1e8effee3edb3ef1f01a04ce568902f325b751b18e9a2353db10e8",
+    "tests/test_api_docs_workflow_differential.py": "cd885eda17eea02b7017349600f6d0fc3ef85ffc30bb3f696e9cf7a5f063f668",
+    "tests/test_api_docs_workflow_policy_inputs.py": "938aa91319cf6108ee6d48da7420f5fea032f0f571e71041a0ec30e24054f844",
+    "tests/test_api_docs_workflow_reader.py": "63175495351aa92ccabbbd82fc2afa4b63cf0e43a734fd1dd971d7f2262a74ad",
+    "tests/test_bicgstab.c": "ce9048edcbc5c23997a559508ec33f55669d324c43d072d64fe6e39c35103a32",
+    "tests/test_bicgstab_block.c": "6f4223219bfab31a507bdffda5f8fa80367783c96203efa39318111f8f4b5e0b",
+    "tests/test_bidiag.c": "e1ea25627848babf1a08a333636e00105d5f62ed56536f772c2d96a9d68850b5",
+    "tests/test_bidiag_helpers.h": "bd188c0939599ab2b99523f137be1796d604101b0d0e2f56adf12f3e224dfd7a",
+    "tests/test_block_solvers.c": "721df1fcb18f0017876f082e812d109dea04183cc82844febc5f99a7b0519665",
+    "tests/test_cg_block_contract_helpers.h": "11f2df5bc9de01da898964a06b2743ba8fc26635078c402ce74b44d300810414",
+    "tests/test_cg_contract.c": "e68ded903f2a6dd964b49cda21db3a0f31ed5b21a33d24227d90466cc9aed955",
+    "tests/test_cg_contract_gate_registration.py": "302ec34bf29a6ab9d390f6ceb4b7de5853e6729c3c7ea5b3e0f66938833a7089",
+    "tests/test_cg_contract_helpers.h": "ae040854749aa2923c142fe770c9275f36f9b10cd41a8f73f3b22c0f04103c8b",
+    "tests/test_cg_frozen_invariants.h": "8f8a917abeeefbfbb534496ea935c4438851e031fd4a08a11c43ecf88db03fa3",
+    "tests/test_cg_handle_helpers.h": "f3cf041cbc370444a3cbdfe1e1cfd0e27ca837415c8c9fb2666dd312eac2f3d7",
+    "tests/test_cg_scale_mf_helpers.h": "b283b9cd8593b1c3b74a3297e8511f285c690fddf157397b9574e82750a54102",
+    "tests/test_chol_csc.c": "ef8db4b34c1a12e35483dc6ff755f04fdb3515943478878cb776291224fafa69",
+    "tests/test_chol_csc_bounds_helpers.h": "74792c0f5f251865dba73d8b2a2fe3e0ea117b6bccbcb396c940fd66ffaef1a8",
+    "tests/test_chol_csc_supernodal.c": "f8c8a7f35ae776992895f76f2861d2876f0a13a57819b990777fc5797dd8d2c1",
+    "tests/test_chol_csc_supernodal_helpers.h": "520c64472ebabe5a8e3a43752746bf986451ff1252487a545ea4dafb7a8217b3",
+    "tests/test_cholesky.c": "50ede01211a0ae11336af1a5c27144983435344be458696e2a7d733f3127d48c",
+    "tests/test_cholmod_pilot_csc.c": "0054a8ac9269f5f5144ca1484be3ebc8c508a64ebae2321795ca37ab81df04f4",
+    "tests/test_ci_suite_catalog.py": "55911efd3c11f2469f694dbbdf03da38a5dc7572ef4626b2c4cdf7c004760db2",
+    "tests/test_colamd.c": "b95c59fbbf80ad013d1ac480bd24fa38590be6b9e745200fb24f60ba6241d51a",
+    "tests/test_cross_solver_oracle.c": "bc1d7875407ff1df75952be9d2220f18602976d0f83cc0748e7b9dabdb906e26",
+    "tests/test_csc_bounds_helpers.h": "b0466af5c30bc094938d5ae3154221f1715c3c033a9cd2f7f473a89ed76d6370",
+    "tests/test_csr.c": "8e0921b857104bb42725893f16715ffd48086d0339c68b7c21c53655caedb573",
+    "tests/test_ctest_discovery.py": "3fd7048ea17d0902ea6073d8b4eb708fc8835040cdb28a600d2297f1cebfe12d",
+    "tests/test_dense.c": "ec802f1e869d5ef796fec9d04c3f992f7efc0db88ffffee6d628d40a83ff699a",
+    "tests/test_direct_csc_dispatch.c": "3144db05c5de2951bb4fe29f3cac2023801e742661871d087c2fe93318fc23d0",
+    "tests/test_direct_csc_regression.c": "1982edb4bc24038f3fc312306bb6dbad7e7c069c3da3b82161ad537c4ff0bbad",
+    "tests/test_direct_solver_helpers.h": "651ce959f465eab44e6d6ccdfba29e2ad7a6f0abd191810cc62ae53e4903425f",
+    "tests/test_edge_cases.c": "f2f64da637818909f3937da8c6935a0986b622856f08a61b05222898c626d3b9",
+    "tests/test_eigs.c": "fc3d9650bba9320dd3f5a676131c63add49baf145d1b49f592298d00d0807228",
+    "tests/test_eigs_lobpcg.c": "a5c98a86514b56f15edc16fbc71aca1e28b137497f62ab95e702777fd9ca675c",
+    "tests/test_eigs_thick_restart.c": "c717002a7e620697a5c7294a06c523f7229f119c162838852efe22b9ad4227ba",
+    "tests/test_etree.c": "51cd87f874ec7ee7a2ee82c2522ffc5e7a3b0866255e9b672dd100de031f4e6e",
+    "tests/test_framework.h": "7b3962ec5f52706d618b6ea678e106a2941a19ecd3a78e2d52f5ccd170774560",
+    "tests/test_framework_optin.c": "f1377cbc07995d3af3108c487387f1c6bebbfc298bb27627e378d670bcb4c1d9",
+    "tests/test_fuzz.c": "8c8f662ba6468082d1485501df3e79018bc888e10b2fb20832486cc1b9826609",
+    "tests/test_graph.c": "7568edaf48e4c73e3cda1274b527f5de66d948b80c7bac09171f612d4a12970c",
+    "tests/test_graph_fixtures.h": "b71c9bb4c2d1c183aead1c537eebcbedc71cdbd22ef0812a73582fe8bd9ac710",
+    "tests/test_graph_fm_buckets.c": "86a6a1217f1a8abb565026311c9853180eaa50d35bbfc1b927a074943ff77908",
+    "tests/test_ic.c": "bc4c19465c08fc484d8f41434cdfe25c524decb797ca613f1f7d7038a09232ea",
+    "tests/test_idx_route_corpus_helpers.h": "1deaf56a69f2916919af8fc66ddba5ea5028cc16c8587ebf916aa6bfbe87e83d",
+    "tests/test_idx_route_helpers.h": "b64f4fbf6494b23700e4d1b97c2037281a3ebdc2f9f0612da09d2b2f35e248b8",
+    "tests/test_idx_route_oracle_helpers.h": "9addbe084e20c03628d27e407e4d8d0800ba06189b4332280340b8f8e6a8640b",
+    "tests/test_idx_width.c": "5f57e68d29032aab1c4a0955e264e9a4f7b39827dc7ef864b7e84fdad2348699",
+    "tests/test_idx_width_functional.c": "e73d6365d318ce2a8f19f2bb8d2dee8b9330a286ae195f0486c44b2637d8883c",
+    "tests/test_ilu.c": "fdaa5e3d16dede1e3638585dfa101c529dac85d8b403decd2f59c72938af253a",
+    "tests/test_installed_idx_route.py": "7040d9bcec2a8b559012cfd00be1e9ebdfa38ea887cf9dfd92a5a224630b85da",
+    "tests/test_installed_idx_route_harness.py": "b79d994f9e5d6571489c0109ca5d83c0ddc809a66852450adb551cd5b8627b38",
+    "tests/test_integration.c": "33d93fd825727afd18f29bdceef9c71392b090273e432571afc6cc065eef7789",
+    "tests/test_integration_fixtures.h": "35c96394b985a3f1d11d37bd35c9a1ec810e36fdb92440f56c2930354d03f4d8",
+    "tests/test_iterative.c": "1bcbfe9791198b54e5477da7e89ac6ff65e4b1b15ad09b664d7871c4746c1346",
+    "tests/test_iterative_handle_helpers.h": "5bcf55d0bce3798b510fab52b59313d86610a71234e3dd2abcab720e6adf5e9e",
+    "tests/test_iterative_shared_helpers.h": "0acdb27fecfbe0c50f04ae2cd9bb09b691d07c2889a87b1efd94c335cd0b657f",
+    "tests/test_known_matrices.c": "35f5f7866c92382322bdf1af16d025748a299a1a8fde916583c8db62fbd8449b",
+    "tests/test_ldlt.c": "b7a38290c0174fd8db63099ea2f46e1d646d2d3df853570a6ea6ee73bed5a20a",
+    "tests/test_ldlt_backend_dispatch.c": "5c5b8a414292fb55abfbe5bf171faff6974d04b9999556ac8ee6e7e8c65ba30b",
+    "tests/test_ldlt_csc.c": "a2af354ecb67ac273fedfb6de0037aefc8261fb9e9946d8aed3f7f9123b0bab2",
+    "tests/test_ldlt_csc_fixtures.h": "cf13e0cb1a4e85659c5715bf23e5ab10d257d6c3664aeabab7d29c63c716bca6",
+    "tests/test_ldlt_csc_native_parity_helpers.h": "ec4788ab7e2f57baaf3ddb85febe8db2543d27aed3851ef74e64445c627eceda",
+    "tests/test_ldlt_csc_oracle_helpers.h": "4b40f1a4c85b1b053ed23d50f3ac1d890d6f4ecd0317e47a1b0e0d5d361aeb3f",
+    "tests/test_ldlt_csc_supernode_helpers.h": "aa28bfe95a0a1a123b5550b5971aa3f7b58484ca2c7c987669432aba115251da",
+    "tests/test_lu_csr.c": "c3d47581f4c0c3c5823713bca06331910de63079fef2b76e2b16ef0c0d7a0425",
+    "tests/test_matmul.c": "b65b70893cd674d5df35755c82af2af1a24007b37e2772b929c58c2d11d260f0",
+    "tests/test_minres.c": "4a8349424b4c59544ae293188e2048dacb0db64d0930eac9d708da4ecb3c7aa0",
+    "tests/test_minres_breakdown_helpers.h": "f2b679adc96a96fc2ebc7813ba1d4258390eec520e13f6e250cfd89414748f5a",
+    "tests/test_minres_contract_gate_registration.py": "954df96ae707018bb04688da5ea1b505cd4e37fe34f0d81196fbe025d33dcfbe",
+    "tests/test_minres_contract_helpers.h": "8a3578e02cf8e4ec63edd791f45c669ba8c84d302799bff0dd94719606497a12",
+    "tests/test_minres_handle_reuse_helpers.h": "e04b35c9ce59f7e5b5daf807bd308bd6cfe0c438d6dd412ff5eea5cb798bfe03",
+    "tests/test_minres_initialization_helpers.h": "cecfb4b27e665013ef81c64569277c7919e860672295b74d9d72a20887756e6f",
+    "tests/test_minres_lifecycle_helpers.h": "4849560a8eccef25cd819551445c2b03ecb7f344295f601cb69c676af526ac06",
+    "tests/test_minres_recurrence_helpers.h": "0dc36b73100d4fcecc195e565eb045acfee90dac8d4be620a8c600c991a919d5",
+    "tests/test_mm_metadata_helpers.h": "448c71e8f5cba368dfd00bcf0acfebf68110a0a34fd9d9da22bf04d310658b01",
+    "tests/test_omp.c": "96b58ec11db5ce339014b7a37dbe06fa2cb69446e94ae50eb2b0ee85279092b5",
+    "tests/test_qr.c": "9db57371974d4939e0798ffe4fa2e020db22df9fb2c16f3a74a730607101d0a3",
+    "tests/test_qr_corpus.c": "03a360bce85fe90b7beb7177e5984201b760ab78016852db2d2a7d0f9928023b",
+    "tests/test_qr_external_ref_helpers.h": "864777d29c6e3c2d4424e6ccca29a80d5c12f7ed1952ef0ae1d95a1bb7f21483",
+    "tests/test_qr_helpers.h": "b3d73e1dde8da9c398f5d34ead80e9c5c323f3fa16f41c8d8d7af482de6828c6",
+    "tests/test_qr_solve.c": "4e87d3b029bf2efcfe6eff19b98f818b4b49dcb5d108089effe813c2cde78530",
+    "tests/test_reorder.c": "577c6e4903180a38dffd5d4f79808e90d0bddb6eee9b01cc0bd7f220557e9507",
+    "tests/test_reorder_amd_qg.c": "7579916e68289a3f70e50d189c5581832761c78a5e3cfe53ac58a250dee5cd75",
+    "tests/test_reorder_nd.c": "393e68b73f768624ed8008804f24281690d1d273778f9745fa4e4be4b2e1d630",
+    "tests/test_report_index_cli.py": "6f7a367ca3a99b4340f567941f398aa22dc9d89f187baf23cf75385efc1e82a0",
+    "tests/test_report_index_inputs.py": "95c31c526eca5d242363481ee9f01cb420ca62a9ae5bd1fd1808dac2db72bccc",
+    "tests/test_report_index_modules.py": "03627cfba181f6354523e9cacb453691ca684097308fc3ee035523cb299f3c07",
+    "tests/test_solver_helpers.h": "4b5a7b399e6b72f12733b64f46222055dda212c184b3adbb485659d68df7d0e8",
+    "tests/test_sparse_arith.c": "370d8292dc6acd64c649b032b90342f11c9600ef5247ba0b560640eb99389754",
+    "tests/test_sparse_io.c": "f2034e7c51282ce90cd0cf378b4acc7eb308fb8ab678130ad8392ec1cee54333",
+    "tests/test_sparse_lu.c": "56c101aac07537b565b7d41716a5f8d51b01e04a699ce7ce304ee0402857a666",
+    "tests/test_sparse_matrix.c": "f6ef5d1bb0aa76b6c61144f99e956f8bb83d7293ca3403c42be7242246d44b33",
+    "tests/test_sparse_vector.c": "d232206131ef60113927baf1a4947b3daeae739c47e4b9800d627950cdc7939e",
+    "tests/test_sprint10_integration.c": "956e30ccb4ee32e722010caf5db7702163eb808ed54904c251f66fccb7e2d436",
+    "tests/test_sprint11_integration.c": "d234a01a4b132f8b275bf8124d04b6e0ec061a4b056984b5e5aa32e09251c9f6",
+    "tests/test_sprint12_integration.c": "1f1ef37342720620198a2ecbbaaaec132dbe473a7c11e97af02af1b842b813f1",
+    "tests/test_sprint13_integration.c": "fe27069f6713a565449d7f57988cef9ff5b7b752822f5e1985b947f5767c95c5",
+    "tests/test_sprint232_adversarial.py": "c1619425a8384fb38a4b341037e755d058b91674def8598e272649ac4ac006df",
+    "tests/test_sprint232_compatibility.py": "7a15f41783c130f8d75662cb52b1e85ce3096e093f0c27db1c07ff06724cc5de",
+    "tests/test_sprint29_integration.c": "33d4ad44143518a218aca7549d9d810d2870d0b9f646e442e944553661eff5d6",
+    "tests/test_sprint4_integration.c": "1499d0071abd7abf0847a5d140d6bda2b8e7b5e0d90660a6b9c60d636b57b0d4",
+    "tests/test_sprint5_integration.c": "15fc159604476aaf43ba25826454ec158b173dc49901bd57d69f803a02a0523a",
+    "tests/test_sprint6_integration.c": "9cea57abf672166cecf0c388a653b5d2ab9545512e2cddb82c9ded210b89f0b2",
+    "tests/test_sprint8_integration.c": "e6a73e2f69cef498ef977c880a88e83676acf15ec761d3117cb83a5dc76e3d58",
+    "tests/test_stagnation.c": "2e7c271c1af0250c41ed1dab8e4f1f8f6eb48683ceda8f0e695ef3f828b1486f",
+    "tests/test_suitesparse.c": "19026d67ff21a25bb6d282f343efc6f8e4d99e72cc33599888a4c9c5ad92713b",
+    "tests/test_svd.c": "633bdeb04c91f2eb82812802240a3d56731c0bd667bd384a7ca5c090a147663b",
+    "tests/test_svd_helpers.h": "c032d955466b84528ec623e977904065dc8ab5b10fc63b81c6848f1f9f0b4329",
+    "tests/test_svd_partial_corpus.c": "fa476688e347d91e3ce2db0012eebab3a8f4cc90cc77abba59ddb3893571dec2",
+    "tests/test_svd_partial_helpers.h": "35703dbe900b40f8b45284bdb29e5be5f1d61aaa844cd5da0206af05347306ad",
+    "tests/test_svd_partial_shared_helpers.h": "234f1abbc2283b6ed1431742311928b01347c4afe9daaf0dd0a2d559a9fa3f48",
+    "tests/test_svd_selected_helpers.h": "60fdce3b69a5d543af7d03792aff1321d2f0d9977bf59e064a35d0e75b28cb04",
+    "tests/test_thread_helpers.h": "b89a1e813150894b756c42d32c6c1714b360d8dfa63bc8908effc95780d60aa6",
+    "tests/test_threads.c": "0a4c2b053c910f7c19a398c42fc72c63c69958a56fcccf22bffecf23830ca70a",
+    "tests/test_validate_windows_powershell.py": "08e5968d84c3a95a5deff9b615d40d4bd30e2b25994c6221948333b4212251a6",
+    "tests/test_windows_idx_route.py": "4b08c380106f87aaf67dc41fa7bb3d100c61bf34f757ce16c96ab11f173b6082",
+    "tests/test_windows_idx_route_harness.py": "9dc89e64efe289982be5edec166f942d34ba1be51c673a3543c56c02937429fa"
+  },
+  "receipts": {
+    "build/sprint232-day12-evidence/-c.log": {
+      "sha256": "a0082d12e0b103a043093297d465b844e3b1c64489847b27781926ad5a2d38d5",
+      "bytes": 102
+    },
+    "build/sprint232-day12-evidence/adversarial.json": {
+      "sha256": "a03342a8aa8242e50a90852c3fc757194e9540639a81c0cadb12986b4590607a",
+      "bytes": 18372
+    },
+    "build/sprint232-day12-evidence/canonical-make.log": {
+      "sha256": "9094d797ee1a2089c68a44ce736f6c35d7e2ae4d9046d3d6d5ff99dbcab4a978",
+      "bytes": 2045
+    },
+    "build/sprint232-day12-evidence/catalog-complete.json": {
+      "sha256": "45641f0a4c5c8f9fdeb6a6f0832a2b8318af8f27802e74a6fc5b7f26d09e1649",
+      "bytes": 12593
+    },
+    "build/sprint232-day12-evidence/catalog-complete.log": {
+      "sha256": "38b20805c01849be29e39fc841697573003f57465148bff177afb2826f99aade",
+      "bytes": 98
+    },
+    "build/sprint232-day12-evidence/catalog-initial.json": {
+      "sha256": "45641f0a4c5c8f9fdeb6a6f0832a2b8318af8f27802e74a6fc5b7f26d09e1649",
+      "bytes": 12593
+    },
+    "build/sprint232-day12-evidence/catalog-initial.log": {
+      "sha256": "38b20805c01849be29e39fc841697573003f57465148bff177afb2826f99aade",
+      "bytes": 98
+    },
+    "build/sprint232-day12-evidence/catalog-tests.log": {
+      "sha256": "994c86d14c00c5ac88cb7736ee9a0971b16d4b0dd15ea8b0337a50f1e4fe10aa",
+      "bytes": 11400
+    },
+    "build/sprint232-day12-evidence/catalog.json": {
+      "sha256": "45641f0a4c5c8f9fdeb6a6f0832a2b8318af8f27802e74a6fc5b7f26d09e1649",
+      "bytes": 12593
+    },
+    "build/sprint232-day12-evidence/cg-registration.log": {
+      "sha256": "7dd074b28e0b30996001bde7f4fd4f138297e6eddda7ab6c332eb0ea53b2c531",
+      "bytes": 38
+    },
+    "build/sprint232-day12-evidence/check_ci_suite_catalog.py.log": {
+      "sha256": "38b20805c01849be29e39fc841697573003f57465148bff177afb2826f99aade",
+      "bytes": 98
+    },
+    "build/sprint232-day12-evidence/claim-docs-final.log": {
+      "sha256": "6b0e165e1809b57b951c376079270b078f11660287a16b742bba7d082c58fb33",
+      "bytes": 103
+    },
+    "build/sprint232-day12-evidence/cli-and-source-controls.json": {
+      "sha256": "fbabf65e5cbb7f217eae803cd7efbc0d95e30bd3f0a7a307eeb59edbf66b5ada",
+      "bytes": 2431
+    },
+    "build/sprint232-day12-evidence/cli-and-source-controls.log": {
+      "sha256": "2a915fe626034d3fa6cfed8c20b9b21e10b453e35be097b8e8fa7b257fda8abe",
+      "bytes": 49
+    },
+    "build/sprint232-day12-evidence/cli-echo-only.log": {
+      "sha256": "24c5ee3f40a8ca8ae87a8e3123d0fe10467c1be872df27ac72e0ae37c12f699a",
+      "bytes": 181
+    },
+    "build/sprint232-day12-evidence/cli-omitted.log": {
+      "sha256": "24c5ee3f40a8ca8ae87a8e3123d0fe10467c1be872df27ac72e0ae37c12f699a",
+      "bytes": 181
+    },
+    "build/sprint232-day12-evidence/cli-restored.json": {
+      "sha256": "45641f0a4c5c8f9fdeb6a6f0832a2b8318af8f27802e74a6fc5b7f26d09e1649",
+      "bytes": 12593
+    },
+    "build/sprint232-day12-evidence/cli-restored.log": {
+      "sha256": "38b20805c01849be29e39fc841697573003f57465148bff177afb2826f99aade",
+      "bytes": 98
+    },
+    "build/sprint232-day12-evidence/cmake-width-identity.json": {
+      "sha256": "228271a795ae52b024457ef484da7d553175599dfa6bee1463aafed2babcf32f",
+      "bytes": 3721
+    },
+    "build/sprint232-day12-evidence/cmake.log": {
+      "sha256": "4d92ce18ddf9889d463ac875608423312823ad89e7fd5178b02a21ea26a2bd3d",
+      "bytes": 90
+    },
+    "build/sprint232-day12-evidence/compiler.log": {
+      "sha256": "9a26484e95b3e45777ba0abbd80a742561571be36b156f098ba8ccb884206101",
+      "bytes": 158
+    },
+    "build/sprint232-day12-evidence/dependencies.log": {
+      "sha256": "a13374a87648c9d46822e10171acf588f4cb98bcec4f7125ade9b143a20a796a",
+      "bytes": 440
+    },
+    "build/sprint232-day12-evidence/discovery-tests.log": {
+      "sha256": "eb8c88bdf6d7bffd457b38469078be30b7e97db745e82c5f24162939bad78be2",
+      "bytes": 105
+    },
+    "build/sprint232-day12-evidence/docs-check.log": {
+      "sha256": "b0a03b1431b490f2cc288bea93f7ef8fc58a6ecee58550eb034e2498dd330d89",
+      "bytes": 313
+    },
+    "build/sprint232-day12-evidence/installed-harness.log": {
+      "sha256": "d2c6a9bc981a90f83741abca5675fff24e991855bfffa05d538f02e5aa9ee5cc",
+      "bytes": 106
+    },
+    "build/sprint232-day12-evidence/installed-registration.log": {
+      "sha256": "cfa3fe37168502addbf6359be15dddd59d12832736a268a62d419ce88d923f41",
+      "bytes": 80
+    },
+    "build/sprint232-day12-evidence/library-sources.log": {
+      "sha256": "58f3c15188e1c082c90b4f12319f6ccab9c9e713f6cae65ed3caaae6b98ed673",
+      "bytes": 45
+    },
+    "build/sprint232-day12-evidence/local-only.log": {
+      "sha256": "35dbaba334285437ffd679c1c9c81e93b6358b2e7a0fd23a1b03e31eb688812e",
+      "bytes": 1224
+    },
+    "build/sprint232-day12-evidence/native-32-0.log": {
+      "sha256": "b854cf6ab2417fe75bed154033eaf657a60738774090af76f27dec99e63db373",
+      "bytes": 34972
+    },
+    "build/sprint232-day12-evidence/native-32-1.log": {
+      "sha256": "0cac90425f69d6f1d855089e7b6b1abba0edfa5568126c6f67d27b3d3489ace9",
+      "bytes": 217
+    },
+    "build/sprint232-day12-evidence/native-32-2.log": {
+      "sha256": "159a30a4289cdeffdf81c1d54ad5e75dba45c1d473ab7facf71890da520d4013",
+      "bytes": 68
+    },
+    "build/sprint232-day12-evidence/native-32-3.log": {
+      "sha256": "8fcd576caeacf14ed393d5b2c455a40d7ac8662575703262f3c500d2691199c2",
+      "bytes": 618
+    },
+    "build/sprint232-day12-evidence/native-64-0.log": {
+      "sha256": "95e00ea71f88481878a922ab62410fe3b84283aa29d4567f05b5862c3efe31cf",
+      "bytes": 34972
+    },
+    "build/sprint232-day12-evidence/native-64-1.log": {
+      "sha256": "0cac90425f69d6f1d855089e7b6b1abba0edfa5568126c6f67d27b3d3489ace9",
+      "bytes": 217
+    },
+    "build/sprint232-day12-evidence/native-64-2.log": {
+      "sha256": "159a30a4289cdeffdf81c1d54ad5e75dba45c1d473ab7facf71890da520d4013",
+      "bytes": 68
+    },
+    "build/sprint232-day12-evidence/native-64-3.log": {
+      "sha256": "c92202ccef85f07a7a467ea995d6cd26c35cf9c0ea9476ac94a625e5940d81e7",
+      "bytes": 618
+    },
+    "build/sprint232-day12-evidence/native-commands.json": {
+      "sha256": "98e7b9bc5336043272ff3297fc7f8d88feb05144c2c77ead7c12bcb60d97ca3b",
+      "bytes": 3451
+    },
+    "build/sprint232-day12-evidence/native-run.log": {
+      "sha256": "8a00938ebdda1b7c1047e10508e09a46e78ddc97d5938172a51eca09223b10b7",
+      "bytes": 56
+    },
+    "build/sprint232-day12-evidence/paired-fixtures.log": {
+      "sha256": "434e29f86d044f9b6217a51e93a017ddf2359ec6229874fc190c384319251c79",
+      "bytes": 118
+    },
+    "build/sprint232-day12-evidence/parse-windows-consumer.ps1": {
+      "sha256": "580f64257a38fb051bfc05f42e49ab5a43e38fae6901dc49192222c68a5235b3",
+      "bytes": 327
+    },
+    "build/sprint232-day12-evidence/portable-controls-initial.log": {
+      "sha256": "2be7a437a2007e2f64b9a54d6f5e0b005d0a4908ac1edb4fae11026a8ebe49cb",
+      "bytes": 601
+    },
+    "build/sprint232-day12-evidence/powershell-guard-final.log": {
+      "sha256": "ac99fbad6ebb523c951b1e8eeb973d4eb5f2b58339bbbb89d276939876ca71df",
+      "bytes": 27316
+    },
+    "build/sprint232-day12-evidence/powershell-guard.log": {
+      "sha256": "ac99fbad6ebb523c951b1e8eeb973d4eb5f2b58339bbbb89d276939876ca71df",
+      "bytes": 27316
+    },
+    "build/sprint232-day12-evidence/powershell-post-guide.log": {
+      "sha256": "ac99fbad6ebb523c951b1e8eeb973d4eb5f2b58339bbbb89d276939876ca71df",
+      "bytes": 27316
+    },
+    "build/sprint232-day12-evidence/python-commands-complete.json": {
+      "sha256": "10da80222e091db446b37d0ec10a921e862fcdaec40b3d0da1af2e7942f7f1ac",
+      "bytes": 11198
+    },
+    "build/sprint232-day12-evidence/python-commands.json": {
+      "sha256": "71a7035d1b025b10d77a1ad397df1a69ae4cba07311319ac29462ed24a2a5fbc",
+      "bytes": 10418
+    },
+    "build/sprint232-day12-evidence/python-run.log": {
+      "sha256": "e95d850c448ed23c51813b8fc93dd169fb67f29dfd64e4b111b6afc2a6e8fd85",
+      "bytes": 836
+    },
+    "build/sprint232-day12-evidence/selected-workflow.log": {
+      "sha256": "8bd9fff5f442314b420d4cb3f932bf5909bfc01b310c00216c031e4bf067084e",
+      "bytes": 38
+    },
+    "build/sprint232-day12-evidence/start.json": {
+      "sha256": "8d570d86d484f77fb37d919950d50cc6ab2f9eede1fb505248799b4de85e4d93",
+      "bytes": 21472
+    },
+    "build/sprint232-day12-evidence/support-docs-guard-final.log": {
+      "sha256": "62be2a570e20eaf80747515e0322df278a7a4ba6043f4c738c39eb8d9428b2e3",
+      "bytes": 38
+    },
+    "build/sprint232-day12-evidence/support-docs-guard.log": {
+      "sha256": "62be2a570e20eaf80747515e0322df278a7a4ba6043f4c738c39eb8d9428b2e3",
+      "bytes": 38
+    },
+    "build/sprint232-day12-evidence/test_api_docs_coverage.py.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build/sprint232-day12-evidence/test_api_docs_local_only_guard.py.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build/sprint232-day12-evidence/test_api_docs_routing.py.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build/sprint232-day12-evidence/test_api_docs_workflow_differential.py.log": {
+      "sha256": "e9f32352cae4f147c8cbdba3b05d157e6565e51ad2522c32f3becb42e414b8f7",
+      "bytes": 244
+    },
+    "build/sprint232-day12-evidence/test_api_docs_workflow_mutations.py.log": {
+      "sha256": "78486b6d5254a9a3978060db191e500ed2822a6df21ef4e14ccd7f3dd5450a5e",
+      "bytes": 102
+    },
+    "build/sprint232-day12-evidence/test_api_docs_workflow_policy.py.log": {
+      "sha256": "d451486b82e1c90a58b662aef839f0431a53333f84c7c43f5bfddd4f853ab63d",
+      "bytes": 149
+    },
+    "build/sprint232-day12-evidence/test_api_docs_workflow_policy_inputs.py.log": {
+      "sha256": "b007774d7317113ac7a171e065482cff0a75855e2a3a0755050b419f20762457",
+      "bytes": 106
+    },
+    "build/sprint232-day12-evidence/test_api_docs_workflow_reader.py.log": {
+      "sha256": "98e637071ed680db4ff61e0b84e2b114ecfb1ab41ecd15f47b826d6fbff9e6f3",
+      "bytes": 119
+    },
+    "build/sprint232-day12-evidence/test_check_refactor_csc_dedicated.py.log": {
+      "sha256": "8856fb56e1a59736f2b6cd314f0bac0630e785545c260e3b1f1a30460aa6ea3c",
+      "bytes": 144
+    },
+    "build/sprint232-day12-evidence/test_check_refactor_csc_timing.py.log": {
+      "sha256": "a30f0dcca4094b010c481a08e9ed945213b1182a30db7e78e7daabfed1875795",
+      "bytes": 123
+    },
+    "build/sprint232-day12-evidence/test_external_baseline_claim_docs.py.log": {
+      "sha256": "9a760da539816d5802cc031e1cbc72dcfd9475e70018977496c24f67333a7fc6",
+      "bytes": 103
+    },
+    "build/sprint232-day12-evidence/test_normalize_report_index.py.log": {
+      "sha256": "9a975a94abb7799ddd9def32e4037db76d209185a5bb1930db7130b6edc14732",
+      "bytes": 32
+    },
+    "build/sprint232-day12-evidence/test_report_index_cli.py.log": {
+      "sha256": "e774e2077f7812e8a642dd1760f319b45a0b1297bb491644dffe7d09001235d5",
+      "bytes": 104
+    },
+    "build/sprint232-day12-evidence/test_report_index_inputs.py.log": {
+      "sha256": "09f1e47981275e43d4586544d1f338fe4593e674707fecbf398724aece9de89f",
+      "bytes": 106
+    },
+    "build/sprint232-day12-evidence/test_report_index_modules.py.log": {
+      "sha256": "cd18d28e0bc1f2b43c2b697b026ecb4349d5b4ee337a2d29c68d4327f9db4438",
+      "bytes": 106
+    },
+    "build/sprint232-day12-evidence/test_run_cholmod_pilot.py.log": {
+      "sha256": "2b6280bcef7e02f53996f1918192ca52750fdfdaab8acc12ff385ee5e1e4b502",
+      "bytes": 118
+    },
+    "build/sprint232-day12-evidence/test_selected_comparison_workflow.py.log": {
+      "sha256": "8bd9fff5f442314b420d4cb3f932bf5909bfc01b310c00216c031e4bf067084e",
+      "bytes": 38
+    },
+    "build/sprint232-day12-evidence/test_sprint225_timing_workflow.py.log": {
+      "sha256": "ca79dcdf51b9c5da7857508bc8d19bbe59c2caa461f0158153993999cb469bb6",
+      "bytes": 100
+    },
+    "build/sprint232-day12-evidence/test_sprint232_adversarial.py.log": {
+      "sha256": "5de30d3ff8997fd1406ed6b0bc7844822baf1387fcbcb37def26856ac43ec89e",
+      "bytes": 105
+    },
+    "build/sprint232-day12-evidence/test_sprint232_compatibility.py.log": {
+      "sha256": "8c8a43b369764e5f4f23f5ba7c665b0cc3d7fc90d03a8dab39b29380542f4c13",
+      "bytes": 106
+    },
+    "build/sprint232-day12-evidence/test_validate_external_baseline_evidence.py.log": {
+      "sha256": "7e7ddd91c15a410e9e4d12d54e11dfc2544f69dac9ba0d4dc28814e34b65e9a6",
+      "bytes": 167
+    },
+    "build/sprint232-day12-evidence/validate_external_baseline_evidence.py.log": {
+      "sha256": "7680e332bed63946c1d00374bfea7b4816ea197ab1d734d38bdf0c574658dac3",
+      "bytes": 46
+    },
+    "build/sprint232-day12-evidence/whitespace.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build/sprint232-day12-evidence/windows-consumer-discovery.ps1": {
+      "sha256": "c3254edf1aa124e6baced10a1626748236e40a5da4650836373eac8f628bfa65",
+      "bytes": 1668
+    },
+    "build/sprint232-day12-evidence/windows-consumer-parse.json": {
+      "sha256": "7e082640f9ece6bf49e571f82ca0c1e92bbda18468b4120a6ccaafa979061da5",
+      "bytes": 448
+    },
+    "build/sprint232-day12-evidence/windows-consumer-parse.log": {
+      "sha256": "48d8b01705b8d329895ed63f3a3061d67f63e21da86e716c86642cdf2254fa4e",
+      "bytes": 78
+    },
+    "build/sprint232-day12-evidence/windows-harness.log": {
+      "sha256": "4be2b5e10541fc0833a829a66d0c5baf477d000f980008663e9b759cf7f40e24",
+      "bytes": 107
+    }
+  },
+  "limits": [
+    "Local Apple Clang focused runtime and existing isolated venv replay are not hosted exact final-candidate acceptance",
+    "Windows guards and PowerShell parsing are not native Windows/MSVC execution",
+    "Focused both-width CG and selected installed configurations do not promote the full library matrix to all-platform 64-bit support",
+    "Mutex-disabled conditional thread cases are not proof of SPARSE_MUTEX behavior",
+    "Generated API pages remain ignored local output; no API publication or external/performance/release evidence promotion",
+    "Day13 integrated quality and Day14 closeout remain; R21-06/10 stays open"
+  ]
+}

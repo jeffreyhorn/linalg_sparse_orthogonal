@@ -1,0 +1,252 @@
+{
+  "date": "2026-12-19",
+  "branch": "sprint-232",
+  "base_commit": "4a726b9d093982cf4e470f3507fe21ec1f2e74f7",
+  "status": "Day 7 complete locally",
+  "source_state": "Uncommitted Sprint 232 working changes identified by hashes; not a published hosted candidate",
+  "ownership": {
+    "new_modules": 8,
+    "internal_modules_including_existing_owners": 11,
+    "original_definitions_preserved_once": 68,
+    "definitions_moved_from_Day6_facade": 52,
+    "facade_original_definition": "main",
+    "facade_lines": 372,
+    "largest_internal_module_lines": 547,
+    "all_original_bodies_signatures_defaults_AST_equivalent": true,
+    "all_25_constant_expressions_unchanged": true,
+    "compatible_exports_share_owner_objects": true,
+    "dependency_graph": "acyclic; no internal facade import",
+    "selected_output": "unchanged 22-field TSV"
+  },
+  "checks": [
+    {
+      "command": "python3 tests/test_report_index_modules.py",
+      "exit_code": 0,
+      "result": "8 boundary tests passed"
+    },
+    {
+      "command": "python3 tests/test_report_index_inputs.py",
+      "exit_code": 0,
+      "result": "8 groups; existing 38 parser cases passed"
+    },
+    {
+      "command": "python3 tests/test_report_index_cli.py",
+      "exit_code": 0,
+      "result": "6 groups passed"
+    },
+    {
+      "command": "python3 tests/test_normalize_report_index.py",
+      "exit_code": 0,
+      "result": "full regression passed"
+    },
+    {
+      "command": "python3 tests/test_bench_canonical_freshness.py",
+      "exit_code": 0,
+      "result": "35 downstream checks passed"
+    },
+    {
+      "command": "python3 tests/test_selected_comparison_workflow.py",
+      "exit_code": 0,
+      "result": "passed"
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p 'test_report_index*.py'",
+      "exit_code": 0,
+      "result": "22 tests passed together; shared import/error lifetime preserved"
+    },
+    {
+      "command": "build/sprint231-day10-workflow-venv/bin/python tests/test_sprint232_compatibility.py",
+      "exit_code": 0,
+      "result": "8 groups; 18 frozen CLI/evidence cases and 11 imported signatures passed"
+    },
+    {
+      "command": "python3 -m scripts.normalize_report_index --no-generated --check",
+      "exit_code": 0,
+      "result": "114 rows ok"
+    },
+    {
+      "command": "python3 scripts/normalize_report_index.py --no-generated --output build/sprint232-day7-evidence/source-index.tsv",
+      "exit_code": 0,
+      "result": "114 rows; 22 columns"
+    },
+    {
+      "command": "absolute-path normalizer --no-generated --check from /private/tmp",
+      "exit_code": 0,
+      "result": "114 rows ok"
+    },
+    {
+      "command": "python3 build/sprint232-day7-evidence/audit-extraction.py",
+      "exit_code": 0,
+      "result": "68 equivalent unique definitions, 25 equivalent constant expressions, exports and graph passed"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "result": "passed"
+    }
+  ],
+  "new_boundary_controls": [
+    "single approved implementation owner and compatible exports",
+    "no reverse facade dependencies or import cycles",
+    "passive imports in both namespaces with shared domain error",
+    "exact TSV quoting/field order/bytes and no input mutation",
+    "stable sort without changing caller list",
+    "read-only duplicate-row/selected-identity rejection",
+    "blocked/deferred/stale states retained",
+    "duplicate-row rejection before output overwrite"
+  ],
+  "test_lifetime_adjustment": "Input passive-import test runs in a fresh interpreter so reloading a shared leaf cannot replace the error class underneath cached validators.",
+  "resolved_draft_failures": [
+    {
+      "stage": "new module test syntax",
+      "cause": "unmatched closing parenthesis in AST traversal",
+      "resolution": "removed extra parenthesis; individual and combined final suites passed",
+      "receipt": "build/sprint232-day7-evidence/draft-module-test-syntax-failure.log"
+    }
+  ],
+  "fixture_discipline": {
+    "Day2_fixtures_changed": false,
+    "Day6_parser_fixtures_changed": false,
+    "goldens_recaptured": false,
+    "Day6_historical_raw_receipts_unchanged": 14
+  },
+  "C_quality": {
+    "C_or_header_changed_on_Day7": false,
+    "C_quality_rerun": false,
+    "reason": "Python/documentation extraction only; Day 5 passing C and both-width sanitizer results remain historical."
+  },
+  "source_file_sha256": {
+    ".github/workflows/ci.yml": "23082195f981e5a00fad1187d0d04bacdf5d25773614a74f5155a6b0c7a735e3",
+    ".github/workflows/macos-ci.yml": "91ea20b3d1d10dcda0ac0b3e3ab84917217d180bb10da9acfa9207d4321ec89d",
+    ".github/workflows/windows-ci.yml": "cce1856d5750ef6105d1f09c2ca1d8e2fa9af3a1aab74c24efaec44ffc7bd0a3",
+    "CMakeLists.txt": "4ff665010df12ae8f324283112b9f1af63ec691005e8a9f7ffe65a882e674905",
+    "Makefile": "3ba2cff4e44d6023171cd1509ff42597182a4d0c80cb92469186dadde930ebae",
+    "docs/planning/EPIC_21/SPRINT_232/artifacts/day5-normalizer-module-map.json": "472555230220f82f87f31c14695f0b57bc57ed764a6c439dbbb3b0507ff6604c",
+    "docs/planning/EPIC_21/SPRINT_232/artifacts/day6-parser-compatibility.json": "9b4458c4aacf1b0ce83ca2d55a586fb71c5fa1849c4e63589558c09c4a52fd5c",
+    "docs/planning/EPIC_21/SPRINT_232/artifacts/day7-module-ownership.json": "cc73e53803c1eda6e231078eae0a4c44cb5769cb56b7c49498131d1c0299fefc",
+    "scripts/check_ctest_discovery.py": "16e16ccd37cac8cf1e615b36bb57312e58b510555ec0f133f7294c79565af369",
+    "scripts/normalize_report_index.py": "408425eb121aef5be2473ee6de6fcaa4b0bc91fa4c9846884199035e7b170531",
+    "scripts/report_index_cli.py": "7324407b344ef2f05dc30f90e07c1888393cdbcf08f95fc127f4a68e1ec612a5",
+    "scripts/report_index_contract.py": "2e7838e3b63722d81ac25b586b13cb6e4cc985b245a2bbf6672dac61f9b73c30",
+    "scripts/report_index_corpus.py": "0d5d15a9072ace2b163d4303937f4e0833c94bf9c55472bbcf8b4d8f8c3831c2",
+    "scripts/report_index_freshness.py": "2a3e0b348b0b26ce8ea6d2ea8aff050d3b2e37ecd7e2dbb2285aa6200fca32c1",
+    "scripts/report_index_generated.py": "0bcafa77f41102cbf9e11ffe973dc64ff5342f8d78f5a653e7a965e3965971c9",
+    "scripts/report_index_hosted.py": "c794e27c87ffc6f7a3516e72163c73bb73c5c1a5d8d6ba0cade5c0c693fec91d",
+    "scripts/report_index_inputs.py": "49943c84b26810f6e44b27afaf42493a33c0a8f1b0387656e7f781cfd88b89b0",
+    "scripts/report_index_render.py": "a10d468cadb8aaef5decc12fdd1f074783bffea9794a56163d03fa467c75a393",
+    "scripts/report_index_row_model.py": "934be9682ec2674a1ede175a6f243c2d41ed04591cc14b841d9d47574c538496",
+    "scripts/report_index_rows.py": "4c49676485746a17b986ef3a9b9283410bf031019a05210c6069cf67adcf990a",
+    "scripts/report_index_selection.py": "1d50bd7d796c86bec2db23ac1b1923fc90e031a30f44ea6f93bcab76f6622c60",
+    "scripts/validate_windows_powershell.py": "51d2520a66fe6cb17b202d93f017d87f5b25475b818c98464482346e17ebd224",
+    "src/sparse_cg_internal.c": "2571c0948c742655f33f388998c4cb6ae80a29b7b60de519663c934c8e8745a1",
+    "src/sparse_iterative.c": "6b872af8953b5106db5d7d1044059e4490132f3e494531f95b8c5b8c9cf3278c",
+    "src/sparse_iterative_internal.h": "7e6380d54695613f6864fdad6421459de3cf291bfad6135fd8cbc0a9d4522675",
+    "tests/fixtures/sprint232_parser/README.md": "260047d229a9c844363df6d7d9f8620a566f957b7b68b5284f43c069b73a8f9d",
+    "tests/fixtures/sprint232_parser/cases.json": "efa9d25ccebc470b6bd7c0e6a495b64c2794a839ef16f1c5fb2a8c78ebbb7c65",
+    "tests/fixtures/sprint232_parser/manifest.json": "9da78c366b741d56dac0f545cee9da375ff1daef9588a45c77ba97910e09bf2b",
+    "tests/test_cg_contract.c": "e68ded903f2a6dd964b49cda21db3a0f31ed5b21a33d24227d90466cc9aed955",
+    "tests/test_cg_contract_gate_registration.py": "a89d1dcb3d1f7332b08d1fda3a65ae9600feebcba3750e360e452a7cd4849df0",
+    "tests/test_cg_contract_helpers.h": "ae040854749aa2923c142fe770c9275f36f9b10cd41a8f73f3b22c0f04103c8b",
+    "tests/test_cg_frozen_invariants.h": "8f8a917abeeefbfbb534496ea935c4438851e031fd4a08a11c43ecf88db03fa3",
+    "tests/test_cg_handle_helpers.h": "f3cf041cbc370444a3cbdfe1e1cfd0e27ca837415c8c9fb2666dd312eac2f3d7",
+    "tests/test_cg_scale_mf_helpers.h": "b283b9cd8593b1c3b74a3297e8511f285c690fddf157397b9574e82750a54102",
+    "tests/test_ctest_discovery.py": "9889f50486cf7daea856acf3e18c118f17035a0575e51d341f4920f6f077083d",
+    "tests/test_iterative.c": "1bcbfe9791198b54e5477da7e89ac6ff65e4b1b15ad09b664d7871c4746c1346",
+    "tests/test_iterative_handle_helpers.h": "5bcf55d0bce3798b510fab52b59313d86610a71234e3dd2abcab720e6adf5e9e",
+    "tests/test_iterative_shared_helpers.h": "0acdb27fecfbe0c50f04ae2cd9bb09b691d07c2889a87b1efd94c335cd0b657f",
+    "tests/test_minres_contract_gate_registration.py": "b2c25b913ebb579a6a7bc2387764abae094f347d36ba768ba1b925d308b2c476",
+    "tests/test_report_index_cli.py": "6f7a367ca3a99b4340f567941f398aa22dc9d89f187baf23cf75385efc1e82a0",
+    "tests/test_report_index_inputs.py": "95c31c526eca5d242363481ee9f01cb420ca62a9ae5bd1fd1808dac2db72bccc",
+    "tests/test_report_index_modules.py": "03627cfba181f6354523e9cacb453691ca684097308fc3ee035523cb299f3c07",
+    "tests/test_sprint232_compatibility.py": "7a15f41783c130f8d75662cb52b1e85ce3096e093f0c27db1c07ff06724cc5de",
+    "tests/test_validate_windows_powershell.py": "08e5968d84c3a95a5deff9b615d40d4bd30e2b25994c6221948333b4212251a6"
+  },
+  "frozen_Day2_manifest_sha256": "e80901c3ff6c03aeb1667537302305d10c4c7522b7bfc2abdfb49c303b405719",
+  "parser_fixture_manifest_sha256": "9da78c366b741d56dac0f545cee9da375ff1daef9588a45c77ba97910e09bf2b",
+  "receipts": {
+    "build/sprint232-day7-evidence/audit-extraction.py": {
+      "sha256": "df03c4e497d2daa23332775b23021c318f6e88ce08da4e90a903a6fc69496f74",
+      "bytes": 4752
+    },
+    "build/sprint232-day7-evidence/canonical-freshness.log": {
+      "sha256": "9094d797ee1a2089c68a44ce736f6c35d7e2ae4d9046d3d6d5ff99dbcab4a978",
+      "bytes": 2045
+    },
+    "build/sprint232-day7-evidence/cli-tests.log": {
+      "sha256": "212e38424a9b5be9fedcdf691338516218a67fadfa3ce396fdb80599eb6268a1",
+      "bytes": 104
+    },
+    "build/sprint232-day7-evidence/combined-module-tests.log": {
+      "sha256": "759bac75a31fc830962c75f775fbfa64c4dde80d66b340b3e454074e5288655c",
+      "bytes": 121
+    },
+    "build/sprint232-day7-evidence/compatibility.log": {
+      "sha256": "c6602023fa3e01b5254cd15a60bcc7393b1ae54c1563d0972ff6e5f12e13d556",
+      "bytes": 106
+    },
+    "build/sprint232-day7-evidence/contract-before.py": {
+      "sha256": "c124e54ad89e9798c021f2645da19a6c35c6459b19366e8aa052606b0428fd30",
+      "bytes": 385
+    },
+    "build/sprint232-day7-evidence/draft-module-test-syntax-failure.log": {
+      "sha256": "2a89278704d86fc02fc52babe1dcbe9a03224bed54c470b22b63772b55cc6b95",
+      "bytes": 272
+    },
+    "build/sprint232-day7-evidence/extraction-audit.json": {
+      "sha256": "cc73e53803c1eda6e231078eae0a4c44cb5769cb56b7c49498131d1c0299fefc",
+      "bytes": 20820
+    },
+    "build/sprint232-day7-evidence/extraction-audit.log": {
+      "sha256": "0fd6a180b1c628949da3ee011745fd510a512a79b21d05786ba550f97f5811a6",
+      "bytes": 134
+    },
+    "build/sprint232-day7-evidence/finalize-receipt.py": {
+      "sha256": "2f46cffb5f52411213046733da68e6feb721e81c3e08bdbfc390bbbe31666f1b",
+      "bytes": 6373
+    },
+    "build/sprint232-day7-evidence/module-tests.log": {
+      "sha256": "7e0fc8e5d53d45ae5c6ec2ff992a1f10acbccc2b1ecd9a428fc06ca4aa4f284d",
+      "bytes": 106
+    },
+    "build/sprint232-day7-evidence/normalizer-before.py": {
+      "sha256": "10ef0d7b3e922c30845edafb40cd9b753c5f7a8f81ec4bd2b94648f7849354a9",
+      "bytes": 92986
+    },
+    "build/sprint232-day7-evidence/normalizer-regressions.log": {
+      "sha256": "9a975a94abb7799ddd9def32e4037db76d209185a5bb1930db7130b6edc14732",
+      "bytes": 32
+    },
+    "build/sprint232-day7-evidence/outside-cwd-check.log": {
+      "sha256": "958c538365fca8e2ca59ed125c0abde1b6d63879bb86d8204f1bb178b7540690",
+      "bytes": 36
+    },
+    "build/sprint232-day7-evidence/package-check.log": {
+      "sha256": "958c538365fca8e2ca59ed125c0abde1b6d63879bb86d8204f1bb178b7540690",
+      "bytes": 36
+    },
+    "build/sprint232-day7-evidence/parser-tests.log": {
+      "sha256": "d82da45111f6106cfc8eb75738960a76ebf6e7c45ef70b253fb0072f7f46773d",
+      "bytes": 106
+    },
+    "build/sprint232-day7-evidence/selected-workflow.log": {
+      "sha256": "8bd9fff5f442314b420d4cb3f932bf5909bfc01b310c00216c031e4bf067084e",
+      "bytes": 38
+    },
+    "build/sprint232-day7-evidence/source-index.tsv": {
+      "sha256": "c4fee305ab4236e725a2e3de329116d2e6806e71702d06aa346a18f45e0742e1",
+      "bytes": 104971
+    },
+    "build/sprint232-day7-evidence/source-render.log": {
+      "sha256": "b614841ac164b939bf16abc66539f4702be1163019a40b405ef8ac6cfd065a2f",
+      "bytes": 88
+    }
+  },
+  "limits": [
+    "Local macOS Python execution; no new native Windows/Linux or hosted acceptance",
+    "No external evidence promotion, new performance claim or release-ready status",
+    "Day 8 tool compatibility/declared CI inventory and later hosted gates still pending",
+    "R21-06/10 remains open",
+    "Original main orchestrates validation-before-output; renderer retains its existing row-list interface",
+    "JSON external-evidence schema and neighboring validator are outside this TSV normalizer extraction"
+  ]
+}

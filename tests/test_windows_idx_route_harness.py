@@ -20,6 +20,20 @@ class WindowsRouteHarnessTests(unittest.TestCase):
         self.assertFalse(missing_archive_diagnostic("C1189 unrelated compiler failure sparse_lu_ortho.lib"))
         self.assertFalse(missing_archive_diagnostic("LNK1181 cannot open unrelated.lib"))
 
+    def test_imported_target_diagnostic_ignores_command_traces(self):
+        diagnostic = ('The imported target Sparse references the file\n'
+                      '  "prefix with spaces/sparse_lu_ortho.lib"\n'
+                      'but this file does not exist')
+        self.assertTrue(missing_archive_diagnostic(diagnostic))
+        echoed = diagnostic.replace("\n", " ")
+        unrelated = "LNK1104: cannot open file 'unrelated.lib'"
+        for prefix in ("echo ", "$ ", "> ", "+ ", "  ECHO "):
+            with self.subTest(prefix=prefix):
+                trace = prefix + echoed
+                self.assertFalse(missing_archive_diagnostic(trace))
+                self.assertFalse(missing_archive_diagnostic(trace + "\n" + unrelated))
+                self.assertTrue(missing_archive_diagnostic(trace + "\n" + diagnostic))
+
     def test_hosted_audit_accepts_the_driver_archive_diagnostics(self):
         path = (Path(__file__).resolve().parents[1] / "docs/planning/EPIC_21/SPRINT_231/artifacts/"
                 "day12-audit-windows-receipts.py")
@@ -32,12 +46,16 @@ class WindowsRouteHarnessTests(unittest.TestCase):
                     "SparseConfig.cmake\n")
         for output in ("LINK : fatal error LNK1104: cannot open file 'sparse_lu_ortho.lib'",
                        "LINK : fatal error LNK1181: cannot open input file 'sparse_lu_ortho.lib'",
-                       "CMake Error: sparse_lu_ortho.lib does not exist"):
+                       "CMake Error: sparse_lu_ortho.lib does not exist",
+                       'The imported target Sparse references the file\n'
+                       '  "prefix with spaces/sparse_lu_ortho.lib"\nbut this file does not exist'):
             with self.subTest(output=output):
                 self.assertTrue(missing_archive_diagnostic(output))
                 audit.validate_negative_diagnostics(required + output)
         for output in ("", "LNK1104: cannot open file 'unrelated.lib'",
-                       "C1189: unrelated compiler failure sparse_lu_ortho.lib"):
+                       "C1189: unrelated compiler failure sparse_lu_ortho.lib",
+                       'echo The imported target Sparse references the file "sparse_lu_ortho.lib" '
+                       "but this file does not exist\nLNK1104: cannot open file 'unrelated.lib'"):
             with self.subTest(output=output), self.assertRaises(ValueError):
                 audit.validate_negative_diagnostics(required + output)
         with self.assertRaisesRegex(ValueError, "SPARSE_IDX_BITS"):

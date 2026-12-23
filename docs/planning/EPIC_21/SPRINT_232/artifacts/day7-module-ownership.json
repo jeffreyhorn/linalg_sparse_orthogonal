@@ -1,0 +1,581 @@
+{
+  "status": "Day 7 extraction locally audited; not hosted acceptance",
+  "base_snapshot_sha256": "10ef0d7b3e922c30845edafb40cd9b753c5f7a8f81ec4bd2b94648f7849354a9",
+  "leaf_snapshot_sha256": "c124e54ad89e9798c021f2645da19a6c35c6459b19366e8aa052606b0428fd30",
+  "original_definitions": [
+    {
+      "name": "selected_report_targets",
+      "owner": "scripts/report_index_selection.py",
+      "line": 36,
+      "AST_sha256": "dce9a7797fedaacdb5ac050f78ff23911bbbbd992a6a09c52ab1c204da13fd57",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "selected_targets_by_family",
+      "owner": "scripts/report_index_selection.py",
+      "line": 40,
+      "AST_sha256": "bfca6ef2df2f3467f395a016422fdffeb3c76cc3e010ae10b411ffb1f2028bcc",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "selected_oracle_contract",
+      "owner": "scripts/report_index_selection.py",
+      "line": 46,
+      "AST_sha256": "82641939a9d03a6772ca38e133af95faa0a92751f22feaed23ba5224d22672fd",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "selected_comparison_contracts",
+      "owner": "scripts/report_index_selection.py",
+      "line": 61,
+      "AST_sha256": "fba58a29e5c6ffd4d9541cffe685610738c7ccc3fb183b8abfba191e690db7f6",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "selected_oracle_expected_rows",
+      "owner": "scripts/report_index_selection.py",
+      "line": 91,
+      "AST_sha256": "400de6653abecf8ab32c9455b94827e5a928e787c9fc0ef91df4017228c25480",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "selected_oracle_fixture_keys",
+      "owner": "scripts/report_index_selection.py",
+      "line": 95,
+      "AST_sha256": "0f5e926486638ee1170ebef73d74671c2e9a2072912c6872b4f6053b05c7b8d5",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "selected_comparison_row_ids",
+      "owner": "scripts/report_index_selection.py",
+      "line": 99,
+      "AST_sha256": "2a68bc1717dce34085321c685eec58220bdf3cc4da63581c0b153ce8ba5e1dc1",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "selected_comparison_expected_rows",
+      "owner": "scripts/report_index_selection.py",
+      "line": 108,
+      "AST_sha256": "badcfb5593e39bd88d982048ccf3b9a984d1a95212d27f161036aad1ef862efc",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "selected_comparison_artifacts",
+      "owner": "scripts/report_index_selection.py",
+      "line": 117,
+      "AST_sha256": "c02c4afd5a5becd42b082c70462b0af5c94e8f6ddcaf750a042df140044ef28c",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "selected_comparison_subfamilies",
+      "owner": "scripts/report_index_selection.py",
+      "line": 126,
+      "AST_sha256": "1b808a0dc30e4e8936e44b169cd5dab98d42bf852aba0811f360cad706da15b4",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "selected_comparison_artifact_diagnostic",
+      "owner": "scripts/report_index_selection.py",
+      "line": 135,
+      "AST_sha256": "ae284917fc151f2e906f4e4a9463d775d578bd8cf5e315ab0431663e8afdf524",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "selected_comparison_required_file_diagnostics",
+      "owner": "scripts/report_index_selection.py",
+      "line": 141,
+      "AST_sha256": "ad7bebed06d6c52f882876a80e047e8ac48b6ab22c91070b9bce1347e495535e",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "selected_comparison_remediation",
+      "owner": "scripts/report_index_selection.py",
+      "line": 195,
+      "AST_sha256": "01f5a90977079b18402763ebed5cc700cccc30df4aa079f99f74a1281f41f103",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "write_tsv",
+      "owner": "scripts/report_index_render.py",
+      "line": 17,
+      "AST_sha256": "35158217ca4a6f23dc329b1caa2da75a7296449dd6bca6b32212eb3a3b839682",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "base_row",
+      "owner": "scripts/report_index_row_model.py",
+      "line": 31,
+      "AST_sha256": "3bd04279ca77a3a6049ab229004d7c9463714d44db7f5fbc1444670494f0f478",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "row_with_overrides",
+      "owner": "scripts/report_index_row_model.py",
+      "line": 59,
+      "AST_sha256": "d8d1b2b3a79d40b1eb6a51655e83e5462bee37cabc458ac3a7d981a65671d08f",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "contract_row",
+      "owner": "scripts/report_index_row_model.py",
+      "line": 67,
+      "AST_sha256": "4aa0ce78f1aafd0c30df1f5d57dbc434ca8151b6f2678abe9f46594e3b0931a9",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "corpus_fixture_rows",
+      "owner": "scripts/report_index_corpus.py",
+      "line": 26,
+      "AST_sha256": "c5248b276a74899d9908fbbf0937b2c335dac4b96baa84d1d968f672656d8119",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "corpus_generator_rows",
+      "owner": "scripts/report_index_corpus.py",
+      "line": 60,
+      "AST_sha256": "f30c5acd09a246fbd46afaab6e6fa339b64011dea419346c4a71af874d7f5e75",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "corpus_optional_rows",
+      "owner": "scripts/report_index_corpus.py",
+      "line": 90,
+      "AST_sha256": "b353abfa9290c031c4acbff3d8982345fb503ccc456d0b3c32320fe057bacb8c",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "corpus_expected_rows",
+      "owner": "scripts/report_index_corpus.py",
+      "line": 126,
+      "AST_sha256": "dc92da66d3a6179d70856d22954dd925fa840d50bd70107c32a887a15a08ae45",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "oracle_generated_rows",
+      "owner": "scripts/report_index_generated.py",
+      "line": 50,
+      "AST_sha256": "9182251431635f2b7c3ded322dd2cf8d13d755abca85dc105344b440f0ee3204",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "comparison_artifact_path_matches",
+      "owner": "scripts/report_index_selection.py",
+      "line": 205,
+      "AST_sha256": "2cb493e3073a4337f96a9ad9e8a0cceb50fa386c7b03d64ebdfde6c674668cad",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "validate_selected_hosted_metadata",
+      "owner": "scripts/report_index_hosted.py",
+      "line": 25,
+      "AST_sha256": "b276d3b5cab1bbbd2661a025c7b2073bd457922858d4553563e555472401d782",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "comparison_generated_rows",
+      "owner": "scripts/report_index_generated.py",
+      "line": 105,
+      "AST_sha256": "491e9e040bbb2be41815f812d1dda8d646699bdc4cc6767c76641b40ed4727a1",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "benchmark_generated_rows",
+      "owner": "scripts/report_index_generated.py",
+      "line": 194,
+      "AST_sha256": "7eb37f9d9330420e467518cf56b8255e35670f975edf5c382c77d58f662a74fa",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "sentinel_generated_rows",
+      "owner": "scripts/report_index_generated.py",
+      "line": 260,
+      "AST_sha256": "e0396604ce8582dde2747b9932b160bb5ac2e30caebdf0a40863b426638498ed",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "guardrail_generated_rows",
+      "owner": "scripts/report_index_generated.py",
+      "line": 347,
+      "AST_sha256": "db3945aaf92b9635d1c8782809853f6ab77ad1d546ae1badca69b7aae062659d",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "coverage_generated_rows",
+      "owner": "scripts/report_index_generated.py",
+      "line": 396,
+      "AST_sha256": "8cad00dca37757822a08e75848972547e8f7e6c41894c26bfb5290b2c4f77d72",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "deadcode_generated_rows",
+      "owner": "scripts/report_index_generated.py",
+      "line": 429,
+      "AST_sha256": "442981f9a80b6769274c40d6918dff9b4dd5362e35dd087c60509a12c2fff3d6",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "package_proof_owner_rows",
+      "owner": "scripts/report_index_generated.py",
+      "line": 477,
+      "AST_sha256": "d94ceb7a85b2b712845aa9f4ee6f39e39b52e672ed4aa935eb9d236be0980175",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "generated_artifact_row",
+      "owner": "scripts/report_index_row_model.py",
+      "line": 85,
+      "AST_sha256": "fa4361952f19f55bd05a72047af8d5500428584ff53d3b0ddcb8e694f1bb2f48",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "not_generated_row",
+      "owner": "scripts/report_index_row_model.py",
+      "line": 112,
+      "AST_sha256": "9e4c7ee43c187761adfe719c490e0dc8d53e289a5c5b4a9a2f9b5fe13f37dab3",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "selected_contracts",
+      "owner": "scripts/report_index_rows.py",
+      "line": 67,
+      "AST_sha256": "c2b7687c7cd53a9de6b823b60ef162045f49c3f6444838742e7c67244c50246b",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "emit_rows",
+      "owner": "scripts/report_index_rows.py",
+      "line": 78,
+      "AST_sha256": "e0032ac3ff36400656369243abef72d975410c776343b14ab54a9c5b910d031f",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "sort_rows",
+      "owner": "scripts/report_index_render.py",
+      "line": 31,
+      "AST_sha256": "4dd1d31a1f5043f6ca6e0ad55d0542086a4d8c15054a7cd4fed9bbea20a3973b",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "validate_unique_row_ids",
+      "owner": "scripts/report_index_row_model.py",
+      "line": 151,
+      "AST_sha256": "2862ef5ae5f3a1b37160cc66d098454ac14be0b40dff6284a7f899a131074309",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "freshness_policy",
+      "owner": "scripts/report_index_freshness.py",
+      "line": 68,
+      "AST_sha256": "8416b78a68c351758239d62d451f663b90b5f49a4bbe57b13f67fa077a155c16",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "is_required_family",
+      "owner": "scripts/report_index_freshness.py",
+      "line": 89,
+      "AST_sha256": "b0d9f7b49f5e63650d31157297f693a03697845fe9895c879bd3cea0bbd84670",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "oracle_artifact_detail",
+      "owner": "scripts/report_index_freshness.py",
+      "line": 93,
+      "AST_sha256": "18cb4935740add859ecfbcc92c00916bca20578cd329f85a662171eabad64947",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "oracle_manifest_detail",
+      "owner": "scripts/report_index_freshness.py",
+      "line": 98,
+      "AST_sha256": "3bfd233cf189d7acf6114e46831f1e8f66b9280b25288c38a9064437dba66c4a",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "stale_source_commit_reason",
+      "owner": "scripts/report_index_freshness.py",
+      "line": 103,
+      "AST_sha256": "76c1045ded82b39f36fdabcf86839c83f38c3340eaf639f59ef620372e16b67e",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "selected_oracle_policy_enabled",
+      "owner": "scripts/report_index_freshness.py",
+      "line": 125,
+      "AST_sha256": "e347e9d455a39e71f1cae99fc50c6a66e77e1f628636fa86e568c0c6535733bd",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "selected_oracle_generated_rows",
+      "owner": "scripts/report_index_freshness.py",
+      "line": 131,
+      "AST_sha256": "5ff70ea136ce66f6469e27aeb303640bdc55988a904b18eb9b0ee536e6952e08",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "selected_oracle_policy_diagnostics",
+      "owner": "scripts/report_index_freshness.py",
+      "line": 141,
+      "AST_sha256": "c1729e762185f7883337017b8400af4381e7761f9830922ab598579cd5d265ca",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "selected_comparison_policy_enabled",
+      "owner": "scripts/report_index_freshness.py",
+      "line": 210,
+      "AST_sha256": "62e29c378f734c2063ac8954f313ae8b431a6f72de7212f5e0db95fcb56a2bd4",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "selected_comparison_generated_rows",
+      "owner": "scripts/report_index_freshness.py",
+      "line": 216,
+      "AST_sha256": "33d7bddad1cbdc66cc7c5320ced3e2119ac97e541c707f5e73ff330f1bb28c6f",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "selected_comparison_policy_diagnostics",
+      "owner": "scripts/report_index_freshness.py",
+      "line": 235,
+      "AST_sha256": "c295e5eadf1fc01075b1ec59ad3fd80c816b7f34f1de4bb9e7b63bda66517a08",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "is_selected_required_generated_row",
+      "owner": "scripts/report_index_freshness.py",
+      "line": 337,
+      "AST_sha256": "ddae7bc7059f46afb19f649e388970b191fb7f202509f6131241cef2bd939b5d",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "freshness_severity",
+      "owner": "scripts/report_index_freshness.py",
+      "line": 358,
+      "AST_sha256": "032a4a01157208d85b977b62e7fb7c26bddefaf4bf81b81b753aa7fabb0c01c8",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "evaluate_freshness_state",
+      "owner": "scripts/report_index_freshness.py",
+      "line": 461,
+      "AST_sha256": "d73586cdbe00ee54558c2a583dc71552d2747cfa3ecf7494cd2b44248f74e51c",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "freshness_diagnostics",
+      "owner": "scripts/report_index_freshness.py",
+      "line": 473,
+      "AST_sha256": "22c46f320f8d783604a4b9c71d99b9bf5fec41df03269da6358001666a0ba8b4",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "main",
+      "owner": "scripts/normalize_report_index.py",
+      "line": 239,
+      "AST_sha256": "08a3b49c3c71e74b1f5087c7c0748b5e8302496a222da138c2ef90c6d7fb4b87",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "ReportIndexError",
+      "owner": "scripts/report_index_contract.py",
+      "line": 173,
+      "AST_sha256": "9181d2c384074bc79a9482cb5ea5ba1aef5b85ac6f1d2ebb0d781a2360d31450",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "read_tsv",
+      "owner": "scripts/report_index_inputs.py",
+      "line": 21,
+      "AST_sha256": "7da10f9f0fe5e554136205ddebd7291e961fdaaeb7f84313e8a253c7571dd588",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "split_manifest_values",
+      "owner": "scripts/report_index_inputs.py",
+      "line": 36,
+      "AST_sha256": "9ab25c5f89c1748c152c1e6b90b7ba96264352abae9f044a103b66e95e24146f",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "expected_int",
+      "owner": "scripts/report_index_inputs.py",
+      "line": 42,
+      "AST_sha256": "646f481fa35a62e65383bd1c953cbb0917bb0b26a3de1f9a2c3a6ac13aebc1aa",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "run_text",
+      "owner": "scripts/report_index_inputs.py",
+      "line": 60,
+      "AST_sha256": "54df25ce1d6e5647f3ac46e177929e5162ee2d8d53d9aba95b130de37bf92f0d",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "source_commit",
+      "owner": "scripts/report_index_inputs.py",
+      "line": 69,
+      "AST_sha256": "13235f44545bf5b633d54c19a22bea9934e7506263a90e300d7a95c4c4642da8",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "source_branch",
+      "owner": "scripts/report_index_inputs.py",
+      "line": 73,
+      "AST_sha256": "e478ffdfbe332d2ea9204b5c404dba6aed1c81f22818b4f28a457cf86a0adfbb",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "slug",
+      "owner": "scripts/report_index_inputs.py",
+      "line": 78,
+      "AST_sha256": "0c3eb6cfb6651693aa6c74c2b4fb336bbb395157e36ffe3d9460885ded116448",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "is_generated_artifact_pattern",
+      "owner": "scripts/report_index_inputs.py",
+      "line": 84,
+      "AST_sha256": "f84e8a76b2a31963b7bd153677f1397cadb168ff9b83b10784d07662a0f04d92",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "pattern_to_paths",
+      "owner": "scripts/report_index_inputs.py",
+      "line": 88,
+      "AST_sha256": "c5c89a91f90bcc2dd504d8987047e2004edee041cff9bc838541a102af237356",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "display_path",
+      "owner": "scripts/report_index_inputs.py",
+      "line": 118,
+      "AST_sha256": "8b592b1696d118b86ae6b0c046d16b5a1b7a89271d884038965f6c462eb8c21f",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "read_manifest",
+      "owner": "scripts/report_index_inputs.py",
+      "line": 125,
+      "AST_sha256": "cb1cb0eb16d527e50e815a63b70cf0314ad6fb5861e9b7c1fced4c371901957f",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "configuration_value",
+      "owner": "scripts/report_index_inputs.py",
+      "line": 137,
+      "AST_sha256": "3b19519336ff86b720761f37c99904c970491f8a917037d0c577143f2cec0260",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "configuration_field",
+      "owner": "scripts/report_index_inputs.py",
+      "line": 145,
+      "AST_sha256": "d5a3cf6ad614a0c3173e01cf58d118023dd2775613164bba4f00704c680e8787",
+      "body_signature_defaults_unchanged": true
+    },
+    {
+      "name": "configuration_fields",
+      "owner": "scripts/report_index_inputs.py",
+      "line": 150,
+      "AST_sha256": "cb6b0fbe04ccc2763dae50debdf98741cee0755badb7379d5285ad32d66f518e",
+      "body_signature_defaults_unchanged": true
+    }
+  ],
+  "definition_count": 68,
+  "contract_constant_count": 25,
+  "constant_expressions_unchanged": true,
+  "single_owner_and_facade_export_identity": true,
+  "internal_reverse_facade_imports": false,
+  "dependencies": {
+    "report_index_cli": [],
+    "report_index_contract": [],
+    "report_index_corpus": [
+      "report_index_inputs",
+      "report_index_row_model"
+    ],
+    "report_index_freshness": [
+      "report_index_contract",
+      "report_index_inputs",
+      "report_index_selection"
+    ],
+    "report_index_generated": [
+      "report_index_contract",
+      "report_index_hosted",
+      "report_index_inputs",
+      "report_index_row_model",
+      "report_index_selection"
+    ],
+    "report_index_hosted": [
+      "report_index_contract",
+      "report_index_inputs"
+    ],
+    "report_index_inputs": [
+      "report_index_contract"
+    ],
+    "report_index_render": [
+      "report_index_contract"
+    ],
+    "report_index_row_model": [
+      "report_index_contract",
+      "report_index_inputs"
+    ],
+    "report_index_rows": [
+      "report_index_corpus",
+      "report_index_generated",
+      "report_index_inputs",
+      "report_index_render",
+      "report_index_row_model"
+    ],
+    "report_index_selection": [
+      "report_index_contract",
+      "report_index_inputs"
+    ],
+    "normalize_report_index": [
+      "report_index_cli",
+      "report_index_contract",
+      "report_index_corpus",
+      "report_index_freshness",
+      "report_index_generated",
+      "report_index_hosted",
+      "report_index_inputs",
+      "report_index_render",
+      "report_index_row_model",
+      "report_index_rows",
+      "report_index_selection"
+    ]
+  },
+  "leaf_first_import_order": [
+    "report_index_cli",
+    "report_index_contract",
+    "report_index_inputs",
+    "report_index_row_model",
+    "report_index_corpus",
+    "report_index_selection",
+    "report_index_freshness",
+    "report_index_hosted",
+    "report_index_generated",
+    "report_index_render",
+    "report_index_rows",
+    "normalize_report_index"
+  ],
+  "line_counts": {
+    "scripts/report_index_cli.py": 19,
+    "scripts/report_index_contract.py": 174,
+    "scripts/report_index_corpus.py": 157,
+    "scripts/report_index_freshness.py": 539,
+    "scripts/report_index_generated.py": 547,
+    "scripts/report_index_hosted.py": 260,
+    "scripts/report_index_inputs.py": 151,
+    "scripts/report_index_render.py": 43,
+    "scripts/report_index_row_model.py": 157,
+    "scripts/report_index_rows.py": 188,
+    "scripts/report_index_selection.py": 213,
+    "scripts/normalize_report_index.py": 372
+  },
+  "historical_Day6_receipts_unchanged": 14,
+  "unchanged_selected_C_header_inputs": 11,
+  "limits": [
+    "Local source/import audit; no new external evidence freshness or performance acceptance",
+    "Original main stays in facade; all 52 other Day 6 facade definitions moved",
+    "JSON external-evidence schema is outside the TSV normalizer boundary"
+  ]
+}

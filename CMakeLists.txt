@@ -146,6 +146,7 @@ add_library(sparse_lu_ortho STATIC
     src/sparse_cholesky.c
     src/sparse_csr.c
     src/sparse_iterative.c
+    src/sparse_cg_internal.c
     src/sparse_iterative_block.c
     src/sparse_iterative_minres.c
     src/sparse_iterative_workspace_internal.c
@@ -262,7 +263,9 @@ add_sparse_test(test_matmul)
 add_sparse_test(test_cholmod_pilot_csc)
 set_tests_properties(test_matmul PROPERTIES LABELS "matmul;allocation_failure")
 add_sparse_test(test_iterative)
+add_sparse_test(test_cg_contract)
 set_tests_properties(test_iterative PROPERTIES LABELS "iterative;allocation_failure")
+set_tests_properties(test_cg_contract PROPERTIES LABELS "iterative;allocation_failure")
 add_sparse_test(test_ilu)
 add_sparse_test(test_omp)
 
@@ -334,7 +337,7 @@ add_sparse_test(test_reorder_amd_qg)
 # maintained owner executables so assertion diagnostics retain the public
 # entry point and fixture names while CI can discover and execute the bounded
 # corpus by label instead of relying on aggregate CTest counts.
-add_test(NAME cg_contract_iterative COMMAND test_iterative)
+add_test(NAME cg_contract_iterative COMMAND test_cg_contract)
 add_test(NAME cg_contract_block COMMAND test_block_solvers)
 if(TARGET test_threads)
     add_test(NAME cg_contract_threads COMMAND test_threads)

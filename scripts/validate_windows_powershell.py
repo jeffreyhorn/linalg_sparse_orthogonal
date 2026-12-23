@@ -42,7 +42,7 @@ WORKFLOW_SELECTED_QR_MARKER = "Sprint 209 adds one bounded selected QR incompati
 WINDOWS_RUNNER = "windows-2022"
 WINDOWS_SELECTED_ROUTE_JOB = "selected-index-width-route"
 WINDOWS_SELECTED_ROUTE_ARTIFACT = "sprint231-windows-route-${{ github.run_id }}-${{ github.run_attempt }}"
-EXPECTED_WINDOWS_CTEST_COUNT = 'EXPECTED_WINDOWS_CTEST_COUNT: "69"'
+WINDOWS_CTEST_INVENTORY_COMMAND = "python scripts/check_ctest_discovery.py --build-root build --configuration Release --require-built"
 FORBIDDEN_SELECTED_FRESHNESS = (
     "report-index-oracle-freshness",
     "report-index-comparison-freshness",
@@ -342,7 +342,7 @@ STEP_REQUIREMENTS = (
     StepRequirement(
         "build-and-test",
         "Inspect enforced Windows reviewed consumer CTest surface",
-        ("EXPECTED_WINDOWS_CTEST_COUNT", "Total Tests:"),
+        (WINDOWS_CTEST_INVENTORY_COMMAND, "Total Tests:"),
     ),
     StepRequirement(
         "build-and-test",
@@ -760,12 +760,11 @@ def validate_workflow_structure(
     if WORKFLOW_SELECTED_QR_MARKER not in text:
         raise ValidationError("windows workflow missing Sprint 209 selected QR comment")
     pass_msg("windows workflow selected QR comment")
-    if EXPECTED_WINDOWS_CTEST_COUNT not in text:
+    if WINDOWS_CTEST_INVENTORY_COMMAND not in text:
         raise ValidationError(
-            "windows workflow must pin EXPECTED_WINDOWS_CTEST_COUNT to 69 for "
-            "the reviewed CMake test surface"
+            "windows workflow must check the declared CTest identity inventory"
         )
-    pass_msg("windows workflow expected CTest count")
+    pass_msg("windows workflow declared CTest identity inventory")
 
     selected_lane = validate_windows_selected_cholesky_lane(text)
     selected_qr_lane = validate_windows_selected_qr_lane(text)

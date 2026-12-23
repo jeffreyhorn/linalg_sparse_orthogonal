@@ -1,0 +1,484 @@
+{
+  "baseline_day5_sha256": "8d24ef11d4612284b5bfec268979f8202c5928aa9163f1bdeaa7d88f0c105422",
+  "function_and_class_count": 68,
+  "all_bodies_signatures_defaults_AST_equivalent": true,
+  "owners": {
+    "selected_report_targets": "scripts/normalize_report_index.py",
+    "selected_targets_by_family": "scripts/normalize_report_index.py",
+    "selected_oracle_contract": "scripts/normalize_report_index.py",
+    "selected_comparison_contracts": "scripts/normalize_report_index.py",
+    "selected_oracle_expected_rows": "scripts/normalize_report_index.py",
+    "selected_oracle_fixture_keys": "scripts/normalize_report_index.py",
+    "selected_comparison_row_ids": "scripts/normalize_report_index.py",
+    "selected_comparison_expected_rows": "scripts/normalize_report_index.py",
+    "selected_comparison_artifacts": "scripts/normalize_report_index.py",
+    "selected_comparison_subfamilies": "scripts/normalize_report_index.py",
+    "selected_comparison_artifact_diagnostic": "scripts/normalize_report_index.py",
+    "selected_comparison_required_file_diagnostics": "scripts/normalize_report_index.py",
+    "selected_comparison_remediation": "scripts/normalize_report_index.py",
+    "write_tsv": "scripts/normalize_report_index.py",
+    "base_row": "scripts/normalize_report_index.py",
+    "row_with_overrides": "scripts/normalize_report_index.py",
+    "contract_row": "scripts/normalize_report_index.py",
+    "corpus_fixture_rows": "scripts/normalize_report_index.py",
+    "corpus_generator_rows": "scripts/normalize_report_index.py",
+    "corpus_optional_rows": "scripts/normalize_report_index.py",
+    "corpus_expected_rows": "scripts/normalize_report_index.py",
+    "oracle_generated_rows": "scripts/normalize_report_index.py",
+    "comparison_artifact_path_matches": "scripts/normalize_report_index.py",
+    "validate_selected_hosted_metadata": "scripts/normalize_report_index.py",
+    "comparison_generated_rows": "scripts/normalize_report_index.py",
+    "benchmark_generated_rows": "scripts/normalize_report_index.py",
+    "sentinel_generated_rows": "scripts/normalize_report_index.py",
+    "guardrail_generated_rows": "scripts/normalize_report_index.py",
+    "coverage_generated_rows": "scripts/normalize_report_index.py",
+    "deadcode_generated_rows": "scripts/normalize_report_index.py",
+    "package_proof_owner_rows": "scripts/normalize_report_index.py",
+    "generated_artifact_row": "scripts/normalize_report_index.py",
+    "not_generated_row": "scripts/normalize_report_index.py",
+    "selected_contracts": "scripts/normalize_report_index.py",
+    "emit_rows": "scripts/normalize_report_index.py",
+    "sort_rows": "scripts/normalize_report_index.py",
+    "validate_unique_row_ids": "scripts/normalize_report_index.py",
+    "freshness_policy": "scripts/normalize_report_index.py",
+    "is_required_family": "scripts/normalize_report_index.py",
+    "oracle_artifact_detail": "scripts/normalize_report_index.py",
+    "oracle_manifest_detail": "scripts/normalize_report_index.py",
+    "stale_source_commit_reason": "scripts/normalize_report_index.py",
+    "selected_oracle_policy_enabled": "scripts/normalize_report_index.py",
+    "selected_oracle_generated_rows": "scripts/normalize_report_index.py",
+    "selected_oracle_policy_diagnostics": "scripts/normalize_report_index.py",
+    "selected_comparison_policy_enabled": "scripts/normalize_report_index.py",
+    "selected_comparison_generated_rows": "scripts/normalize_report_index.py",
+    "selected_comparison_policy_diagnostics": "scripts/normalize_report_index.py",
+    "is_selected_required_generated_row": "scripts/normalize_report_index.py",
+    "freshness_severity": "scripts/normalize_report_index.py",
+    "evaluate_freshness_state": "scripts/normalize_report_index.py",
+    "freshness_diagnostics": "scripts/normalize_report_index.py",
+    "main": "scripts/normalize_report_index.py",
+    "read_tsv": "scripts/report_index_inputs.py",
+    "split_manifest_values": "scripts/report_index_inputs.py",
+    "expected_int": "scripts/report_index_inputs.py",
+    "run_text": "scripts/report_index_inputs.py",
+    "source_commit": "scripts/report_index_inputs.py",
+    "source_branch": "scripts/report_index_inputs.py",
+    "slug": "scripts/report_index_inputs.py",
+    "is_generated_artifact_pattern": "scripts/report_index_inputs.py",
+    "pattern_to_paths": "scripts/report_index_inputs.py",
+    "display_path": "scripts/report_index_inputs.py",
+    "read_manifest": "scripts/report_index_inputs.py",
+    "configuration_value": "scripts/report_index_inputs.py",
+    "configuration_field": "scripts/report_index_inputs.py",
+    "configuration_fields": "scripts/report_index_inputs.py",
+    "ReportIndexError": "scripts/report_index_contract.py"
+  },
+  "parser_cases": [
+    {
+      "id": "tsv-order-empty-fields",
+      "unchanged": true,
+      "observation": {
+        "result": [
+          {
+            "second": "",
+            "first": "value"
+          },
+          {
+            "second": "2",
+            "first": ""
+          }
+        ],
+        "field_order": [
+          [
+            "second",
+            "first"
+          ],
+          [
+            "second",
+            "first"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tsv-header-only",
+      "unchanged": true,
+      "observation": {
+        "result": [],
+        "field_order": []
+      }
+    },
+    {
+      "id": "tsv-blank-header-existing-behavior",
+      "unchanged": true,
+      "observation": {
+        "result": [],
+        "field_order": []
+      }
+    },
+    {
+      "id": "tsv-no-final-newline",
+      "unchanged": true,
+      "observation": {
+        "result": [
+          {
+            "a": "1",
+            "b": "2"
+          }
+        ],
+        "field_order": [
+          [
+            "a",
+            "b"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tsv-unclosed-quote-existing-csv-behavior",
+      "unchanged": true,
+      "observation": {
+        "result": [
+          {
+            "a": "1",
+            "b": "truncated"
+          }
+        ],
+        "field_order": [
+          [
+            "a",
+            "b"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tsv-crlf",
+      "unchanged": true,
+      "observation": {
+        "result": [
+          {
+            "a": "1",
+            "b": "2"
+          }
+        ],
+        "field_order": [
+          [
+            "a",
+            "b"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tsv-quoted-tab-and-newline",
+      "unchanged": true,
+      "observation": {
+        "result": [
+          {
+            "a": "x\ty",
+            "b": "line1\nline2"
+          }
+        ],
+        "field_order": [
+          [
+            "a",
+            "b"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tsv-empty-file",
+      "unchanged": true,
+      "observation": {
+        "error_type": "ReportIndexError",
+        "diagnostic": "<PATH>: empty TSV",
+        "cause_type": null
+      }
+    },
+    {
+      "id": "tsv-truncated-record",
+      "unchanged": true,
+      "observation": {
+        "error_type": "ReportIndexError",
+        "diagnostic": "<PATH>:2: expected 2 columns, got 1",
+        "cause_type": null
+      }
+    },
+    {
+      "id": "tsv-extra-column",
+      "unchanged": true,
+      "observation": {
+        "error_type": "ReportIndexError",
+        "diagnostic": "<PATH>:2: expected 2 columns, got 3",
+        "cause_type": null
+      }
+    },
+    {
+      "id": "tsv-duplicate-header",
+      "unchanged": true,
+      "observation": {
+        "error_type": "ReportIndexError",
+        "diagnostic": "<PATH>: duplicate header fields",
+        "cause_type": null
+      }
+    },
+    {
+      "id": "tsv-width-error-precedes-duplicate-header",
+      "unchanged": true,
+      "observation": {
+        "error_type": "ReportIndexError",
+        "diagnostic": "<PATH>:2: expected 2 columns, got 1",
+        "cause_type": null
+      }
+    },
+    {
+      "id": "tsv-empty-header-is-not-schema-validation",
+      "unchanged": true,
+      "observation": {
+        "result": [
+          {
+            "": "1",
+            "a": "2"
+          }
+        ],
+        "field_order": [
+          [
+            "",
+            "a"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tsv-preserve-spaces-and-unicode",
+      "unchanged": true,
+      "observation": {
+        "result": [
+          {
+            "a": "  x  ",
+            "b": "λ"
+          }
+        ],
+        "field_order": [
+          [
+            "a",
+            "b"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "manifest-duplicate-last-wins",
+      "unchanged": true,
+      "observation": {
+        "result": {
+          "a": "last",
+          "b": "x=y",
+          "empty": ""
+        }
+      }
+    },
+    {
+      "id": "manifest-empty",
+      "unchanged": true,
+      "observation": {
+        "result": {}
+      }
+    },
+    {
+      "id": "manifest-not-a-tsv-schema",
+      "unchanged": true,
+      "observation": {
+        "result": {
+          "#name": "value",
+          "": "empty-key"
+        }
+      }
+    },
+    {
+      "id": "split-none",
+      "unchanged": true,
+      "observation": {
+        "result": []
+      }
+    },
+    {
+      "id": "split-empty",
+      "unchanged": true,
+      "observation": {
+        "result": []
+      }
+    },
+    {
+      "id": "split-order-duplicates-and-spaces",
+      "unchanged": true,
+      "observation": {
+        "result": [
+          "a",
+          " b ",
+          "a"
+        ]
+      }
+    },
+    {
+      "id": "split-case-sensitive-sentinel",
+      "unchanged": true,
+      "observation": {
+        "result": [
+          "None"
+        ]
+      }
+    },
+    {
+      "id": "integer-positive-with-spaces",
+      "unchanged": true,
+      "observation": {
+        "result": 2
+      }
+    },
+    {
+      "id": "integer-missing-field",
+      "unchanged": true,
+      "observation": {
+        "error_type": "ReportIndexError",
+        "diagnostic": "selected_report_targets.tsv: target_id=picked: count must be a positive integer",
+        "cause_type": "ValueError"
+      }
+    },
+    {
+      "id": "integer-zero",
+      "unchanged": true,
+      "observation": {
+        "error_type": "ReportIndexError",
+        "diagnostic": "selected_report_targets.tsv: target_id=unknown: count must be a positive integer",
+        "cause_type": null
+      }
+    },
+    {
+      "id": "integer-negative",
+      "unchanged": true,
+      "observation": {
+        "error_type": "ReportIndexError",
+        "diagnostic": "selected_report_targets.tsv: target_id=unknown: count must be a positive integer",
+        "cause_type": null
+      }
+    },
+    {
+      "id": "integer-malformed",
+      "unchanged": true,
+      "observation": {
+        "error_type": "ReportIndexError",
+        "diagnostic": "selected_report_targets.tsv: target_id=unknown: count must be a positive integer",
+        "cause_type": "ValueError"
+      }
+    },
+    {
+      "id": "configuration-first-match",
+      "unchanged": true,
+      "observation": {
+        "result": "2"
+      }
+    },
+    {
+      "id": "configuration-no-trim",
+      "unchanged": true,
+      "observation": {
+        "result": ""
+      }
+    },
+    {
+      "id": "configuration-retains-encoding",
+      "unchanged": true,
+      "observation": {
+        "result": "x%3By"
+      }
+    },
+    {
+      "id": "configuration-empty-value",
+      "unchanged": true,
+      "observation": {
+        "result": ""
+      }
+    },
+    {
+      "id": "configuration-escape-order",
+      "unchanged": true,
+      "observation": {
+        "result": "note=%25%3B%0A;n=2"
+      }
+    },
+    {
+      "id": "configuration-empty-list",
+      "unchanged": true,
+      "observation": {
+        "result": ""
+      }
+    },
+    {
+      "id": "slug-ascii",
+      "unchanged": true,
+      "observation": {
+        "result": "a_b_2"
+      }
+    },
+    {
+      "id": "slug-empty",
+      "unchanged": true,
+      "observation": {
+        "result": "unknown"
+      }
+    },
+    {
+      "id": "generated-build-prefix",
+      "unchanged": true,
+      "observation": {
+        "result": true
+      }
+    },
+    {
+      "id": "generated-coverage-prefix",
+      "unchanged": true,
+      "observation": {
+        "result": true
+      }
+    },
+    {
+      "id": "generated-prefix-not-substring",
+      "unchanged": true,
+      "observation": {
+        "result": false
+      }
+    },
+    {
+      "id": "generated-prefix-is-literal",
+      "unchanged": true,
+      "observation": {
+        "result": false
+      }
+    }
+  ],
+  "parser_cases_total": 38,
+  "error_identity_shared": true,
+  "unchanged_C_header_inputs_from_day5": {
+    "src/sparse_cg_internal.c": "2571c0948c742655f33f388998c4cb6ae80a29b7b60de519663c934c8e8745a1",
+    "src/sparse_iterative.c": "6b872af8953b5106db5d7d1044059e4490132f3e494531f95b8c5b8c9cf3278c",
+    "src/sparse_iterative_internal.h": "7e6380d54695613f6864fdad6421459de3cf291bfad6135fd8cbc0a9d4522675",
+    "tests/test_cg_contract.c": "e68ded903f2a6dd964b49cda21db3a0f31ed5b21a33d24227d90466cc9aed955",
+    "tests/test_cg_contract_helpers.h": "ae040854749aa2923c142fe770c9275f36f9b10cd41a8f73f3b22c0f04103c8b",
+    "tests/test_cg_frozen_invariants.h": "8f8a917abeeefbfbb534496ea935c4438851e031fd4a08a11c43ecf88db03fa3",
+    "tests/test_cg_handle_helpers.h": "f3cf041cbc370444a3cbdfe1e1cfd0e27ca837415c8c9fb2666dd312eac2f3d7",
+    "tests/test_cg_scale_mf_helpers.h": "b283b9cd8593b1c3b74a3297e8511f285c690fddf157397b9574e82750a54102",
+    "tests/test_iterative.c": "1bcbfe9791198b54e5477da7e89ac6ff65e4b1b15ad09b664d7871c4746c1346",
+    "tests/test_iterative_handle_helpers.h": "5bcf55d0bce3798b510fab52b59313d86610a71234e3dd2abcab720e6adf5e9e",
+    "tests/test_iterative_shared_helpers.h": "0acdb27fecfbe0c50f04ae2cd9bb09b691d07c2889a87b1efd94c335cd0b657f"
+  },
+  "leaf_globals": {
+    "REPO_ROOT": "/Users/jeff/experiments/linalg_sparse_orthogonal",
+    "GENERATED_PREFIXES": [
+      "build/",
+      "coverage/"
+    ]
+  },
+  "scope": "Actual-host path tests and both import modes; Windows native execution not claimed"
+}

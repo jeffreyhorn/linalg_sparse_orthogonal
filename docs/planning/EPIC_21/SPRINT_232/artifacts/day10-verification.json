@@ -1,0 +1,1438 @@
+{
+  "date": "2026-12-19",
+  "base_commit": "4a726b9d093982cf4e470f3507fe21ec1f2e74f7",
+  "branch": "sprint-232",
+  "status": "Day 10 complete locally",
+  "source_state": "Uncommitted working-tree inputs identified by hashes; not a published hosted candidate",
+  "environment": {
+    "platform": "macOS-15.7.9-x86_64-i386-64bit-Mach-O",
+    "python": "3.14.5",
+    "policy_python": "build/sprint231-day10-workflow-venv/bin/python",
+    "yaml_pin": "6.0.3",
+    "native_installed_tool_identity_receipt": "build/sprint232-day10-evidence/installed-route/tool-identity.log"
+  },
+  "inventory": {
+    "stage": "static_execution_contract",
+    "execution_contract_verified": true,
+    "hosted_execution_verified": false,
+    "workflow_count_observed": 5,
+    "job_count_observed": 31,
+    "suite_count_observed": 30,
+    "required_routes_observed": 73,
+    "planned_routes": [],
+    "new_jobs_or_uploads": false,
+    "acceptance_uses_aggregate_totals": false
+  },
+  "adversarial_matrix": {
+    "groups": 6,
+    "observations": 41,
+    "hosted_provenance": 6,
+    "shape_selection_claims": 6,
+    "archive_diagnostics": 22,
+    "collector_subprocess": 3,
+    "receipt_isolation": 2,
+    "workflow_rule_location": 2,
+    "restored_controls_pass": true,
+    "report_reuse_exit": 2,
+    "report_reuse_preserves_hash": true
+  },
+  "inherited_defect": {
+    "pre_fix_receipt": "build/sprint232-day10-evidence/inherited-diagnostic-reproduction.json",
+    "issue": "Unrelated errors could satisfy missing-archive negative controls",
+    "repair": "Require qualified diagnostic for expected archive; collector also requires nonzero exit",
+    "historical_audits_modified": false,
+    "windows_audit_classifier_cases": 13,
+    "unix_audit_text_classifier": "not applicable; no corresponding audit function"
+  },
+  "tests": [
+    {
+      "command": "build/sprint231-day10-workflow-venv/bin/python tests/test_sprint232_adversarial.py --report build/sprint232-day10-evidence/adversarial-final-v2.json -v",
+      "exit_code": 0,
+      "receipt": "build/sprint232-day10-evidence/adversarial-final-v2.log",
+      "result": "6 groups; 41 stage-specific observations; passing restored controls"
+    },
+    {
+      "command": "build/sprint231-day10-workflow-venv/bin/python tests/test_sprint232_compatibility.py",
+      "exit_code": 0,
+      "receipt": "build/sprint232-day10-evidence/compatibility.log",
+      "result": "8 groups; 18 frozen CLI/evidence cases and 11 imported signatures"
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p 'test_report_index*.py'",
+      "exit_code": 0,
+      "receipt": "build/sprint232-day10-evidence/module-tests.log",
+      "result": "22 groups passed"
+    },
+    {
+      "command": "build/sprint231-day10-workflow-venv/bin/python scripts/check_ci_suite_catalog.py --output build/sprint232-day10-evidence/execution-contract.json",
+      "exit_code": 0,
+      "receipt": "build/sprint232-day10-evidence/execution-contract.log",
+      "result": "73 required static routes; no hosted acceptance"
+    },
+    {
+      "command": "build/sprint231-day10-workflow-venv/bin/python tests/test_ci_suite_catalog.py -v",
+      "exit_code": 0,
+      "receipt": "build/sprint232-day10-evidence/catalog-tests.log",
+      "result": "20 groups passed"
+    },
+    {
+      "command": "build/sprint231-day10-workflow-venv/bin/python tests/test_api_docs_workflow_reader.py",
+      "exit_code": 0,
+      "receipt": "build/sprint232-day10-evidence/test_api_docs_workflow_reader.log",
+      "result": "20 groups passed"
+    },
+    {
+      "command": "build/sprint231-day10-workflow-venv/bin/python tests/test_api_docs_workflow_policy_inputs.py",
+      "exit_code": 0,
+      "receipt": "build/sprint232-day10-evidence/test_api_docs_workflow_policy_inputs.log",
+      "result": "8 groups passed"
+    },
+    {
+      "command": "build/sprint231-day10-workflow-venv/bin/python tests/test_api_docs_workflow_policy.py",
+      "exit_code": 0,
+      "receipt": "build/sprint232-day10-evidence/test_api_docs_workflow_policy.log",
+      "result": "50 groups passed"
+    },
+    {
+      "command": "build/sprint231-day10-workflow-venv/bin/python tests/test_api_docs_workflow_differential.py",
+      "exit_code": 0,
+      "receipt": "build/sprint232-day10-evidence/test_api_docs_workflow_differential.log",
+      "result": "6 groups passed"
+    },
+    {
+      "command": "build/sprint231-day10-workflow-venv/bin/python tests/test_api_docs_local_only_guard.py",
+      "exit_code": 0,
+      "receipt": "build/sprint232-day10-evidence/test_api_docs_local_only_guard.log",
+      "result": "fixture runner passed"
+    },
+    {
+      "command": "build/sprint231-day10-workflow-venv/bin/python tests/test_api_docs_workflow_mutations.py",
+      "exit_code": 0,
+      "receipt": "build/sprint232-day10-evidence/test_api_docs_workflow_mutations.log",
+      "result": "4 groups passed"
+    },
+    {
+      "command": "API_DOCS_PYTHON=build/sprint231-day10-workflow-venv/bin/python bash scripts/check_api_docs_local_only.sh",
+      "exit_code": 0,
+      "receipt": "build/sprint232-day10-evidence/local-only.log",
+      "result": "shell guard passed"
+    },
+    {
+      "command": "python3 tests/test_installed_idx_route_harness.py",
+      "exit_code": 0,
+      "receipt": "build/sprint232-day10-evidence/unix-harness.log",
+      "result": "8 groups passed"
+    },
+    {
+      "command": "python3 tests/test_windows_idx_route_harness.py",
+      "exit_code": 0,
+      "receipt": "build/sprint232-day10-evidence/windows-harness.log",
+      "result": "9 groups passed; simulated Windows diagnostics only"
+    },
+    {
+      "command": {
+        "command": [
+          "python3",
+          "tests/test_installed_idx_route.py",
+          "--work-root",
+          "/private/tmp/s232-day10-installed-712bd68983",
+          "--evidence-dir",
+          "build/sprint232-day10-evidence/installed-route"
+        ],
+        "work_root": "/private/tmp/s232-day10-installed-712bd68983",
+        "scope": "native local Make/CMake packages, both widths; no hosted or Windows claim"
+      },
+      "exit_code": 0,
+      "receipt": "build/sprint232-day10-evidence/installed-route.log",
+      "result": "native macOS Make/CMake, 32/64: 4 cells, 6 consumers, 26 package-negative checks"
+    },
+    {
+      "command": "PATH=/private/tmp/pr256-pwsh-7.7.1:$PATH POWERSHELL_TELEMETRY_OPTOUT=1 POWERSHELL_UPDATECHECK=Off make windows-powershell-guard",
+      "exit_code": 0,
+      "receipt": "build/sprint232-day10-evidence/powershell-guard.log",
+      "result": "ownership/mutation guard and 12 portable PowerShell snippets passed"
+    },
+    {
+      "command": "python3 tests/test_selected_comparison_workflow.py",
+      "exit_code": 0,
+      "receipt": "build/sprint232-day10-evidence/selected-workflow.log",
+      "result": "guard passed"
+    },
+    {
+      "command": "python3 scripts/validate_external_baseline_evidence.py --schema tests/corpus/schemas/external_baseline_evidence_v1.json --self-test",
+      "exit_code": 0,
+      "receipt": "build/sprint232-day10-evidence/external-self-test-final.log",
+      "result": "self-test passed"
+    },
+    {
+      "command": "python3 tests/test_validate_external_baseline_evidence.py",
+      "exit_code": 0,
+      "receipt": "build/sprint232-day10-evidence/external-tests.log",
+      "result": "67 groups passed"
+    },
+    {
+      "command": "python3 tests/test_run_cholmod_pilot.py",
+      "exit_code": 0,
+      "receipt": "build/sprint232-day10-evidence/pilot-tests.log",
+      "result": "19 groups passed"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "receipt": "build/sprint232-day10-evidence/whitespace.log",
+      "result": "passed"
+    }
+  ],
+  "preservation": {
+    "Day9_raw_receipts_unchanged": 36,
+    "selected_C_header_normalizer_inputs_unchanged": 23,
+    "frozen_fixture_inputs_unchanged": 3,
+    "C_or_header_changed_today": false,
+    "frozen_goldens_recaptured": false,
+    "historical_receipts_merged": false
+  },
+  "C_quality": {
+    "full_format_lint_test_rerun": false,
+    "reason": "No C/header changed on Day 10. Day5 full C checks remain historical; fresh installed-package collection compiles unchanged library/consumers."
+  },
+  "source_file_sha256": {
+    ".github/workflows/ci.yml": "d598b2f90a134d47bb7ebaadf2d0f36ec5575cfd8c62d1056352c576a59bf3db",
+    ".github/workflows/macos-ci.yml": "ba962924f168e9bae0c94c498aa1f9646ed88b9fc4e0aee6cae158884dea67b5",
+    ".github/workflows/sprint225-baseline.yml": "504a38eabca1b4263c18e5b3c87ca3fdfa74c05148b0690c51125ba45d34ede0",
+    ".github/workflows/sprint225-timing.yml": "6696c07c186d7469d9c29634f94f61a65aef18d2eadc1234dd942b1553fbb73f",
+    ".github/workflows/windows-ci.yml": "44128b37ca83e846adca15be50fcb0eed36b136d633bec716766b20ae28477a0",
+    "CMakeLists.txt": "4ff665010df12ae8f324283112b9f1af63ec691005e8a9f7ffe65a882e674905",
+    "INSTALL.md": "113364b15a3e5470e19998a1eef0beb2c7ddd7a0c5a8f02bd1489eeb6940c512",
+    "Makefile": "3ba2cff4e44d6023171cd1509ff42597182a4d0c80cb92469186dadde930ebae",
+    "build-metadata/CI_SUITE_CATALOG.md": "becdb709d26e95ca4fb977db8624e45657adbc73831ab86ba86cdd2be8cd9e44",
+    "build-metadata/ci_suite_completeness.json": "399eafb76a0179b7468d800064349349914d904d0a11804af9ccaa99050217ca",
+    "build-metadata/ci_suite_scope.json": "ae8967db3114374cd2b5b1c1d1105db34d4f76c513f226c59f66c7303851a4f3",
+    "build-metadata/ci_suites.json": "6ba881aae5eeecbe14ab1014f6699e770a6bb2b5f0fed6e362a6fadc03e04fe9",
+    "build-metadata/ci_suites.schema.json": "acfa6a68cd95b2bfcbbc5b29c86b79271a5d91f881d839f0623dec4cde8461f1",
+    "docs/planning/EPIC_21/SPRINT_231/artifacts/day11-audit-hosted-receipts.py": "f2857d8a778e5a03503453440ec58d02d424f88b8a5927fb7d32ae5b866af0ca",
+    "docs/planning/EPIC_21/SPRINT_231/artifacts/day12-audit-windows-receipts.py": "648a6917d95de505e9428dd183a32199cbc1837d41bd645473d657156e72ea49",
+    "docs/planning/EPIC_21/SPRINT_232/WORKING_NOTES.md": "6ce32aac7895dcb1db0fdf21314ce07284950a45838391dfdbfab0d1e7fd2862",
+    "docs/planning/EPIC_21/SPRINT_232/artifacts/day10-adversarial-contracts.md": "ef37ca1a3d25a8ed0f5e707be7960b9fb7bb2796a78fdb60603cbe5b7a28240d",
+    "docs/planning/EPIC_21/SPRINT_232/artifacts/day5-normalizer-module-map.json": "472555230220f82f87f31c14695f0b57bc57ed764a6c439dbbb3b0507ff6604c",
+    "docs/planning/EPIC_21/SPRINT_232/artifacts/day6-parser-compatibility.json": "9b4458c4aacf1b0ce83ca2d55a586fb71c5fa1849c4e63589558c09c4a52fd5c",
+    "docs/planning/EPIC_21/SPRINT_232/artifacts/day7-module-ownership.json": "cc73e53803c1eda6e231078eae0a4c44cb5769cb56b7c49498131d1c0299fefc",
+    "requirements-api-docs.txt": "0969da99a0bc2a1b71ed50584560f4588a37567ac63af3ddbaf3c4617ca5621a",
+    "scripts/api_docs_workflow_policy.py": "d9b8e852bc4bb6bd7d564ce59b170702b6973a34bf5eb3f6f10370575ae4d6c0",
+    "scripts/api_docs_workflow_policy_inputs.py": "1061905641097d9b3d1c17898f7463f78fea3fb8f4b06049004a1caadc2b9882",
+    "scripts/api_docs_workflow_reader.py": "9c2dc6171080aab13205769e8f38e2d3fee944db9c79e44b960ba711738eae78",
+    "scripts/check_ci_suite_catalog.py": "8f9af486a4618787169eaf9160a24d5941b535cf52c23c0a65d2ea8a29bad78e",
+    "scripts/check_ctest_discovery.py": "de54793908e7ea3f069cfe6da9135e37f997e2ff249627938665a6c6d2e1d23f",
+    "scripts/ci_suite_execution.py": "1e972756699845dfe7b5bdbfbd94f370a5a26ead9e780bd9fbf1d86234484908",
+    "scripts/normalize_report_index.py": "408425eb121aef5be2473ee6de6fcaa4b0bc91fa4c9846884199035e7b170531",
+    "scripts/report_index_cli.py": "7324407b344ef2f05dc30f90e07c1888393cdbcf08f95fc127f4a68e1ec612a5",
+    "scripts/report_index_contract.py": "2e7838e3b63722d81ac25b586b13cb6e4cc985b245a2bbf6672dac61f9b73c30",
+    "scripts/report_index_corpus.py": "0d5d15a9072ace2b163d4303937f4e0833c94bf9c55472bbcf8b4d8f8c3831c2",
+    "scripts/report_index_freshness.py": "2a3e0b348b0b26ce8ea6d2ea8aff050d3b2e37ecd7e2dbb2285aa6200fca32c1",
+    "scripts/report_index_generated.py": "0bcafa77f41102cbf9e11ffe973dc64ff5342f8d78f5a653e7a965e3965971c9",
+    "scripts/report_index_hosted.py": "c794e27c87ffc6f7a3516e72163c73bb73c5c1a5d8d6ba0cade5c0c693fec91d",
+    "scripts/report_index_inputs.py": "49943c84b26810f6e44b27afaf42493a33c0a8f1b0387656e7f781cfd88b89b0",
+    "scripts/report_index_render.py": "a10d468cadb8aaef5decc12fdd1f074783bffea9794a56163d03fa467c75a393",
+    "scripts/report_index_row_model.py": "934be9682ec2674a1ede175a6f243c2d41ed04591cc14b841d9d47574c538496",
+    "scripts/report_index_rows.py": "4c49676485746a17b986ef3a9b9283410bf031019a05210c6069cf67adcf990a",
+    "scripts/report_index_selection.py": "1d50bd7d796c86bec2db23ac1b1923fc90e031a30f44ea6f93bcab76f6622c60",
+    "scripts/validate_windows_powershell.py": "51d2520a66fe6cb17b202d93f017d87f5b25475b818c98464482346e17ebd224",
+    "src/sparse_cg_internal.c": "2571c0948c742655f33f388998c4cb6ae80a29b7b60de519663c934c8e8745a1",
+    "src/sparse_iterative.c": "6b872af8953b5106db5d7d1044059e4490132f3e494531f95b8c5b8c9cf3278c",
+    "src/sparse_iterative_internal.h": "7e6380d54695613f6864fdad6421459de3cf291bfad6135fd8cbc0a9d4522675",
+    "tests/fixtures/sprint232_adversarial/missing-archive-diagnostics.json": "ca1af517f614934d2f7135230d34d639d1ed0f0372e14541c620b3e17385aa50",
+    "tests/fixtures/sprint232_parser/README.md": "260047d229a9c844363df6d7d9f8620a566f957b7b68b5284f43c069b73a8f9d",
+    "tests/fixtures/sprint232_parser/cases.json": "efa9d25ccebc470b6bd7c0e6a495b64c2794a839ef16f1c5fb2a8c78ebbb7c65",
+    "tests/fixtures/sprint232_parser/manifest.json": "9da78c366b741d56dac0f545cee9da375ff1daef9588a45c77ba97910e09bf2b",
+    "tests/test_api_docs_workflow_differential.py": "cd885eda17eea02b7017349600f6d0fc3ef85ffc30bb3f696e9cf7a5f063f668",
+    "tests/test_api_docs_workflow_policy_inputs.py": "938aa91319cf6108ee6d48da7420f5fea032f0f571e71041a0ec30e24054f844",
+    "tests/test_api_docs_workflow_reader.py": "63175495351aa92ccabbbd82fc2afa4b63cf0e43a734fd1dd971d7f2262a74ad",
+    "tests/test_cg_contract.c": "e68ded903f2a6dd964b49cda21db3a0f31ed5b21a33d24227d90466cc9aed955",
+    "tests/test_cg_contract_gate_registration.py": "302ec34bf29a6ab9d390f6ceb4b7de5853e6729c3c7ea5b3e0f66938833a7089",
+    "tests/test_cg_contract_helpers.h": "ae040854749aa2923c142fe770c9275f36f9b10cd41a8f73f3b22c0f04103c8b",
+    "tests/test_cg_frozen_invariants.h": "8f8a917abeeefbfbb534496ea935c4438851e031fd4a08a11c43ecf88db03fa3",
+    "tests/test_cg_handle_helpers.h": "f3cf041cbc370444a3cbdfe1e1cfd0e27ca837415c8c9fb2666dd312eac2f3d7",
+    "tests/test_cg_scale_mf_helpers.h": "b283b9cd8593b1c3b74a3297e8511f285c690fddf157397b9574e82750a54102",
+    "tests/test_ci_suite_catalog.py": "4401351a4a5ba324f080c1741d649fa1318fbe29eb32ca71298204074b9590ba",
+    "tests/test_ctest_discovery.py": "3fd7048ea17d0902ea6073d8b4eb708fc8835040cdb28a600d2297f1cebfe12d",
+    "tests/test_installed_idx_route.py": "7040d9bcec2a8b559012cfd00be1e9ebdfa38ea887cf9dfd92a5a224630b85da",
+    "tests/test_installed_idx_route_harness.py": "b79d994f9e5d6571489c0109ca5d83c0ddc809a66852450adb551cd5b8627b38",
+    "tests/test_iterative.c": "1bcbfe9791198b54e5477da7e89ac6ff65e4b1b15ad09b664d7871c4746c1346",
+    "tests/test_iterative_handle_helpers.h": "5bcf55d0bce3798b510fab52b59313d86610a71234e3dd2abcab720e6adf5e9e",
+    "tests/test_iterative_shared_helpers.h": "0acdb27fecfbe0c50f04ae2cd9bb09b691d07c2889a87b1efd94c335cd0b657f",
+    "tests/test_minres_contract_gate_registration.py": "954df96ae707018bb04688da5ea1b505cd4e37fe34f0d81196fbe025d33dcfbe",
+    "tests/test_report_index_cli.py": "6f7a367ca3a99b4340f567941f398aa22dc9d89f187baf23cf75385efc1e82a0",
+    "tests/test_report_index_inputs.py": "95c31c526eca5d242363481ee9f01cb420ca62a9ae5bd1fd1808dac2db72bccc",
+    "tests/test_report_index_modules.py": "03627cfba181f6354523e9cacb453691ca684097308fc3ee035523cb299f3c07",
+    "tests/test_sprint232_adversarial.py": "c1619425a8384fb38a4b341037e755d058b91674def8598e272649ac4ac006df",
+    "tests/test_sprint232_compatibility.py": "7a15f41783c130f8d75662cb52b1e85ce3096e093f0c27db1c07ff06724cc5de",
+    "tests/test_validate_windows_powershell.py": "08e5968d84c3a95a5deff9b615d40d4bd30e2b25994c6221948333b4212251a6",
+    "tests/test_windows_idx_route.py": "4b08c380106f87aaf67dc41fa7bb3d100c61bf34f757ce16c96ab11f173b6082",
+    "tests/test_windows_idx_route_harness.py": "9dc89e64efe289982be5edec166f942d34ba1be51c673a3543c56c02937429fa"
+  },
+  "receipts": {
+    "build/sprint232-day10-evidence/adversarial-final-v2.json": {
+      "sha256": "a03342a8aa8242e50a90852c3fc757194e9540639a81c0cadb12986b4590607a",
+      "bytes": 18372
+    },
+    "build/sprint232-day10-evidence/adversarial-final-v2.log": {
+      "sha256": "068d25956d0e102af2734f78386ee44662e660ff36176af782d38ae887be500c",
+      "bytes": 1001
+    },
+    "build/sprint232-day10-evidence/adversarial-final.json": {
+      "sha256": "a03342a8aa8242e50a90852c3fc757194e9540639a81c0cadb12986b4590607a",
+      "bytes": 18372
+    },
+    "build/sprint232-day10-evidence/adversarial-final.log": {
+      "sha256": "0fd4ec9283e43abe06173e092c89f6ea575e3cc79246ed97afd7718b1b607fd3",
+      "bytes": 1001
+    },
+    "build/sprint232-day10-evidence/adversarial-initial.json": {
+      "sha256": "d209bd5cccdf586fce0ce3187d96d14ad38d191d16fa9d743f9e5cd1f12185c4",
+      "bytes": 17009
+    },
+    "build/sprint232-day10-evidence/adversarial-initial.log": {
+      "sha256": "f5c3853572314bc34c849f9412390848a1b82a28257f50fc6031646fabd931be",
+      "bytes": 3995
+    },
+    "build/sprint232-day10-evidence/catalog-tests.log": {
+      "sha256": "fad26da26f69daedb4112a2d299a14866af41dfc98a2232978b77398df580aa0",
+      "bytes": 3063
+    },
+    "build/sprint232-day10-evidence/compatibility.log": {
+      "sha256": "f461b5322509aca688a6fc4fd61e1a635db92e68f88177424c0e1eaf2d1dbbd7",
+      "bytes": 106
+    },
+    "build/sprint232-day10-evidence/execution-contract.json": {
+      "sha256": "f4010fff7b92e9118244631965d6efc13ce47c1e3b3613fe79bf88e4ec9a2a5e",
+      "bytes": 10977
+    },
+    "build/sprint232-day10-evidence/execution-contract.log": {
+      "sha256": "38b20805c01849be29e39fc841697573003f57465148bff177afb2826f99aade",
+      "bytes": 98
+    },
+    "build/sprint232-day10-evidence/external-self-test-final.log": {
+      "sha256": "7680e332bed63946c1d00374bfea7b4816ea197ab1d734d38bdf0c574658dac3",
+      "bytes": 46
+    },
+    "build/sprint232-day10-evidence/external-self-test.log": {
+      "sha256": "7680e332bed63946c1d00374bfea7b4816ea197ab1d734d38bdf0c574658dac3",
+      "bytes": 46
+    },
+    "build/sprint232-day10-evidence/external-tests.log": {
+      "sha256": "ef1acd2b68fed77e7b676ce3795638dd40d2a67ffa1db4966e47d88791b1c310",
+      "bytes": 167
+    },
+    "build/sprint232-day10-evidence/inherited-diagnostic-reproduction.json": {
+      "sha256": "90895651a09a76c140c6d57e4d91db907399c8ccd886d2333212a0aedda19cb5",
+      "bytes": 450
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/cmake-final-run.log": {
+      "sha256": "205b623f630ab6d8f2d56bb47c98b8ecc25061756536e8ac2329f8f4b5c18e9b",
+      "bytes": 309
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/cmake-run.log": {
+      "sha256": "205b623f630ab6d8f2d56bb47c98b8ecc25061756536e8ac2329f8f4b5c18e9b",
+      "bytes": 309
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/commands.log": {
+      "sha256": "091787293cdb77fa02dd142e148689577aba62560aab2e21dce4a91efe7f618f",
+      "bytes": 25041
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/consumer/CMakeCache.txt": {
+      "sha256": "ca2422e000fecc615796d11d8cb8fb40a773b4b3b6baff93ababf6b63e34b2d6",
+      "bytes": 13940
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/consumer/CMakeFiles/installed_route.dir/link.txt": {
+      "sha256": "5190bf416bbed122a0992326308dec1b832a3dd681c809536cc89b9ac86aad7c",
+      "bytes": 232
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/consumer/compile_commands.json": {
+      "sha256": "e5f13363f6a54a84f1c128896e44c6bfc1235f33d9b8933b9b910200afa6dc05",
+      "bytes": 476
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/cross-package.log": {
+      "sha256": "610f1325ec61904bdcfdb8219ae27913aa8e636572e1067d8f3c789ad4f3c7b1",
+      "bytes": 1779
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/discovery.log": {
+      "sha256": "9635afea11e5bfe473b86d48690a30d803f3c95ae12391adb19555cbbc5d4447",
+      "bytes": 508
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/installed-files.json": {
+      "sha256": "e0b6b52120c64a244d5d09d10387556cc167faff68da661f655abafc82a9ae72",
+      "bytes": 2609
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeCache.txt": {
+      "sha256": "4c6c3e9107489ca4bda7bb35fa1f0d6a1a975a8a198d48e5e222d16427103792",
+      "bytes": 17333
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/bench_add.dir/link.txt": {
+      "sha256": "11e868918da368a01314f6ad7fc759790ef6d34fad1217c8068ff7031eada361",
+      "bytes": 171
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/bench_amd_qg.dir/link.txt": {
+      "sha256": "b8184c25eaa6bb0f1d78b166a576fbf49afb93ff0cf3828a594235febabbb294",
+      "bytes": 180
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/bench_bicgstab.dir/link.txt": {
+      "sha256": "48fad53614d3fe63dbc9dc56c95b8867e6036133be216b22d7eb660d07201bc8",
+      "bytes": 186
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/bench_chol_csc.dir/link.txt": {
+      "sha256": "9e509ddd97e744625a5030344c22be999ba3819e482dc18545359cdc3577d16a",
+      "bytes": 186
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/bench_colamd.dir/link.txt": {
+      "sha256": "b965d3c8165e84cd2e99d68884482e32e2c0f676b9dbb53e7bfe0297505141c6",
+      "bytes": 180
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/bench_convergence.dir/link.txt": {
+      "sha256": "2381ffa399a84004637605c2c3e6d7920f5d6ba20bc3e78bb299843ad4de935e",
+      "bytes": 195
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/bench_eigs.dir/link.txt": {
+      "sha256": "3a9be6b33b6f0e07bb28cefef1214379c262539734452951d14ac8fbf11528c2",
+      "bytes": 174
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/bench_eigs_reuse.dir/link.txt": {
+      "sha256": "25a079e76c1cb738be344a76fd77e0109c82890a18e22501051cd484eef0cca3",
+      "bytes": 192
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/bench_fillin.dir/link.txt": {
+      "sha256": "84f565b38b5f9ec490f78822b8a6162ece69e0bea36c0a38821b86ddab155fa5",
+      "bytes": 180
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/bench_iterative_reuse.dir/link.txt": {
+      "sha256": "1f78fea359c4bc6089efcba79ee46612b47fc671ed1c87dba794f90a05109081",
+      "bytes": 207
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/bench_ldlt_csc.dir/link.txt": {
+      "sha256": "22b97efc61478d4813793108bad8040aca0bfeb422e091ca248b810b2a25c6f2",
+      "bytes": 186
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/bench_main.dir/link.txt": {
+      "sha256": "1b0de1f9b50242ebe55d40fac998ecadc600bf16d08fe224178ce61a650e2772",
+      "bytes": 174
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/bench_matmul.dir/link.txt": {
+      "sha256": "2922278fbe9a5021d4c63bf9c3dd845626443fa47421a871a33d7cff6204be98",
+      "bytes": 180
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/bench_refactor.dir/link.txt": {
+      "sha256": "5e3eeb91aadf4452f0892d6e5c65ce0bf3ee80b09f9d8c0ebf1a0d084ae7d54c",
+      "bytes": 186
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/bench_refactor_csc.dir/link.txt": {
+      "sha256": "19b03fc52ef460bca8eaea16d77aaa6a09cbe4631f7f5179a95e558b7fd86dd7",
+      "bytes": 198
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/bench_reorder.dir/link.txt": {
+      "sha256": "f9bd3ebb8ece663256b82eaa2bc2774aca2ea8949e1d90c8356cc758f2d97378",
+      "bytes": 183
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/bench_scaling.dir/link.txt": {
+      "sha256": "8ae8a7685831eca42bfa3f5e0307e28d9daa01364af7540d4aa9dc9781339241",
+      "bytes": 183
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/bench_svd.dir/link.txt": {
+      "sha256": "7cdc4a95d9cc51076b389ba463f0ce76539a3260d5c4ee2c2249ce623b084a0a",
+      "bytes": 171
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/bench_svd_lowrank_memory.dir/link.txt": {
+      "sha256": "ae710c82e539a87b05842f68f93329e62e397f58220aa59916fdcf3d32fbc820",
+      "bytes": 216
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/example_analysis.dir/link.txt": {
+      "sha256": "d02064d784c7513cba2f039a16ce28e4de784b5c7730c65eebf7cae16c8602a2",
+      "bytes": 190
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/example_basic_solve.dir/link.txt": {
+      "sha256": "a981c203520d3bb8274b047aa6fac8f09b1c4223bc3738359124ddceca5163d4",
+      "bytes": 199
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/example_colamd.dir/link.txt": {
+      "sha256": "5685c2d615cc3ffa1fa05d0906a5fdf591b1cb8a78ff0db078bd7d17857d76d3",
+      "bytes": 184
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/example_compressed_input.dir/link.txt": {
+      "sha256": "7e66c6d25d28f3f2533131f931a753bc272f2f1bdc97c4a74fc2e6a968856f06",
+      "bytes": 214
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/example_condition.dir/link.txt": {
+      "sha256": "03a6f65e19d1d5be6ecbea372a9e0e8616b248453316273c794dd74785c99769",
+      "bytes": 193
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/example_eigs.dir/link.txt": {
+      "sha256": "73e622ccb1966a059f2d078e30a024c150a66db155af9ca182fe90c1384ba314",
+      "bytes": 178
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/example_ic_minres.dir/link.txt": {
+      "sha256": "4b1ca61487edec64ae24aaa080bab767d2d7114c8e9ca16f10b05d95e7ebbdaa",
+      "bytes": 193
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/example_iterative.dir/link.txt": {
+      "sha256": "93030fa8b6e50f268859aa2315d835b7f2404d8c7ed1fda44dc05cfd8ae90cda",
+      "bytes": 193
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/example_ldlt.dir/link.txt": {
+      "sha256": "e709c4799cce087d2921663edfd93e80a78acecf2a973ffaccb40d8942ea7f9d",
+      "bytes": 178
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/example_least_squares.dir/link.txt": {
+      "sha256": "0b8d110c009ed8a72cfd2ca65b073bea1328de6a2aae54317d23710fd66b38fd",
+      "bytes": 205
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/example_matrix_free.dir/link.txt": {
+      "sha256": "c802226241d83cfc67df73f28881659b77d716d3c703232c581a1e0b2e5fb84d",
+      "bytes": 199
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/example_matrix_market.dir/link.txt": {
+      "sha256": "0c2ffe51f7f2c8dfd05db94ad2115edf0ed89b514d27a3a553d907abc1d0fdb3",
+      "bytes": 205
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/example_minnorm.dir/link.txt": {
+      "sha256": "dda433b4ac625ff8d97ff96d17eb2b360f063e42b1c25d79f42e327077b97b28",
+      "bytes": 187
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/example_svd_lowrank.dir/link.txt": {
+      "sha256": "6d8c84487c6310b96786ce750630ea7196deb095dbbbc9d55b0db54f0ce792cf",
+      "bytes": 199
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/sparse_lu_ortho.dir/link.txt": {
+      "sha256": "014179bc5a8e7498bc596046fdb46f19cfc727e535dd19393fef816ca9cfd53d",
+      "bytes": 2960
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_bicgstab.dir/link.txt": {
+      "sha256": "a628a7da828edfcc7aaa3ba0092cf8ce964e779c618d8c2d15b1fb858b76aa5e",
+      "bytes": 178
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_bicgstab_block.dir/link.txt": {
+      "sha256": "dac13beae669f732c6edeabb48fada879a43030460fa2c2b5ab8ff4e1718f1ab",
+      "bytes": 196
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_bidiag.dir/link.txt": {
+      "sha256": "af5164ca4fa70d4f0edc00c6c4535709646ade05f97f0cce642079f15d532ac7",
+      "bytes": 172
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_block_solvers.dir/link.txt": {
+      "sha256": "e85d7bb8e2e79d9a804a6a55e4c82a20fa2488cc77a61665c24d829ddb9ac51b",
+      "bytes": 193
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_cg_contract.dir/link.txt": {
+      "sha256": "ac43fa5802089f462f581c7c1c99bf6f18f94b40bcf1df2281fc985dd598551e",
+      "bytes": 187
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_chol_csc.dir/link.txt": {
+      "sha256": "73e3583a7a625f7bfbdb8e55871803ca78b594750205ba5a5c531b3fabf6651a",
+      "bytes": 178
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_chol_csc_supernodal.dir/link.txt": {
+      "sha256": "d6bba74f77bb29f5a490ab1f65ce5829f163e80d62590adacf07f032edad1df1",
+      "bytes": 211
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_cholesky.dir/link.txt": {
+      "sha256": "3074b9208c19f9fe342970351cbb6a1742795d49207cf0d8e644425c8397478c",
+      "bytes": 178
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_cholmod_pilot_csc.dir/link.txt": {
+      "sha256": "cbcc678a3fab5795bb69a3d5cbd1b18671fa4629c5dbbb62395fa6d74cca44fb",
+      "bytes": 205
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_colamd.dir/link.txt": {
+      "sha256": "a7cbee07d9927865a83e8818d2fc1e93a2e382235979bb6a6d1c34c7143b1cc4",
+      "bytes": 172
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_cross_solver_oracle.dir/link.txt": {
+      "sha256": "3a03a5615a04f589f45096b7bd6a41928617e344f8412ecc2ec0fab00bfecb8b",
+      "bytes": 211
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_csr.dir/link.txt": {
+      "sha256": "19d147e4526c338be4d9b4682b9aaa8d345342570615f01131eab8e3a98fb4db",
+      "bytes": 163
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_dense.dir/link.txt": {
+      "sha256": "87023912198abf3883ec3b4242e792bbd3221858ddf3d83cfdb06bebbb96cfeb",
+      "bytes": 169
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_direct_csc_dispatch.dir/link.txt": {
+      "sha256": "aa9b201d2632e265908ba43c6831aeb8b3dea6c12122886ed9cdeb43e150586b",
+      "bytes": 211
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_direct_csc_regression.dir/link.txt": {
+      "sha256": "8a4b947dcccfcf8b4c33a1845837365d92ecb26f0a211ef89a4924fb38a34d16",
+      "bytes": 217
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_edge_cases.dir/link.txt": {
+      "sha256": "9808bd464415db18a65a495d4e8bca0c23168c2d21a193df457f9740a2edfb1b",
+      "bytes": 184
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_eigs.dir/link.txt": {
+      "sha256": "da186c8c7446fc7061838b205cb0c7aab1312d30c857374fe853456c256008da",
+      "bytes": 166
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_eigs_lobpcg.dir/link.txt": {
+      "sha256": "c6c5f73b4583b1bfcb0123e57e37f893b11ee632bfb2b4712e284e5b266fb35c",
+      "bytes": 187
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_eigs_thick_restart.dir/link.txt": {
+      "sha256": "403520fbfa5bfe266b539a894ed043b0b32926e2004feb90cf44b595a89deca0",
+      "bytes": 208
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_etree.dir/link.txt": {
+      "sha256": "731b7e2b428735cbf8f9bdefbe997e0aceb3327943205f522218e367eb5b404c",
+      "bytes": 169
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_framework_optin.dir/link.txt": {
+      "sha256": "5319f4cdf796dbb27d467f1cb8284751e76ae4fda55e00cdf449f09cf5866d7d",
+      "bytes": 199
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_fuzz.dir/link.txt": {
+      "sha256": "af3cf840bdf2e3974d2d50555eff6db39e91dbbfc3ea24f6ef23363bb654a0cb",
+      "bytes": 166
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_graph.dir/link.txt": {
+      "sha256": "e1be62e6f009908606c98658558e391ada1207f97d4b901b3d9e4fc07a24a275",
+      "bytes": 169
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_graph_fm_buckets.dir/link.txt": {
+      "sha256": "3025d66f8106b4aa16a3a3bbdb76fcf8c31580254ff66e200e86c9e26e02afb4",
+      "bytes": 202
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_ic.dir/link.txt": {
+      "sha256": "ab3a6d74a75e85c7801abe742726d16acdb10b66c4962337624f47277ac71996",
+      "bytes": 160
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_idx_width.dir/link.txt": {
+      "sha256": "e0a7b0b2e55c4de703d180b4aadfe541b7459b4d4a2ad5a6b432d112ad52aead",
+      "bytes": 181
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_idx_width_functional.dir/link.txt": {
+      "sha256": "4cdb50246db22ab213ba3d3c456c8ccd79fb69c9fa43e845bf3037551446efd7",
+      "bytes": 214
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_ilu.dir/link.txt": {
+      "sha256": "a388db5e33649f4e0e95e3515467064e017a5e85c250c2ebaebc17d7da51cb58",
+      "bytes": 163
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_integration.dir/link.txt": {
+      "sha256": "85c24b0f89e1e56b46645ecb5826113490cd0ebff9916696ce60eb0c784e5511",
+      "bytes": 187
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_iterative.dir/link.txt": {
+      "sha256": "dc27c4870444687cede3200fd32d932677980e9e479dd5b6983f713cd9f16887",
+      "bytes": 181
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_known_matrices.dir/link.txt": {
+      "sha256": "085ee2c5afbe68d07f19e5eb98e1ed418f98cb095850159cb7d5494ba5c9aa1c",
+      "bytes": 196
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_ldlt.dir/link.txt": {
+      "sha256": "a25a765c639a8fc8df37dafde9296dd7cb9e198d456de37149ce1c56b772bcc8",
+      "bytes": 166
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_ldlt_backend_dispatch.dir/link.txt": {
+      "sha256": "9b57814f2e996a4c38f815fcb58d12936fcb34a3dda1f49565c487d54564b83e",
+      "bytes": 217
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_ldlt_csc.dir/link.txt": {
+      "sha256": "26fa1d6c1f09a5ca2d47945068b56ad9b3a2ce9be955773f9f3b1480f5706244",
+      "bytes": 178
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_lu_csr.dir/link.txt": {
+      "sha256": "3549e06df8231354ded740bbc129a3ec8f08987ff73aab51e8e672ec6615fbe6",
+      "bytes": 172
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_matmul.dir/link.txt": {
+      "sha256": "2313771f0049b18b1f4c6f6bf89165f8450d3c6d47da756bfe39bffe9889c1a2",
+      "bytes": 172
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_minres.dir/link.txt": {
+      "sha256": "c3b0568f7c53afd0f5b482b08a9b7d92b97ba31554363542ced762d7d3213f60",
+      "bytes": 172
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_omp.dir/link.txt": {
+      "sha256": "7aad523a77e09a3c8d2ca7771eeb714f92f2db16c0a9a005eef1e6a4e9a87dc4",
+      "bytes": 163
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_qr.dir/link.txt": {
+      "sha256": "498ddc78c6e71499591d7feaf6237d0bff7512315ca39dc6b156d0e4b58cd060",
+      "bytes": 160
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_qr_corpus.dir/link.txt": {
+      "sha256": "904ab4885090ba2c6fae1591687fdcd52a0c6f60a52f1ba4b7454cfc40076b22",
+      "bytes": 181
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_qr_solve.dir/link.txt": {
+      "sha256": "16b9b7fd7e9ae9b75e2127ce35c2a2096beab2d66170a83a420073ce5b43bdce",
+      "bytes": 178
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_reorder.dir/link.txt": {
+      "sha256": "f1cc8ae20adc080a90e4b768c61e691a5bba4aa54641b35a778b386d0387d075",
+      "bytes": 175
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_reorder_amd_qg.dir/link.txt": {
+      "sha256": "baa5313419d0b258f2ddc3391b143d6beb0b560e09e6602cfa1a66f19f63a3cd",
+      "bytes": 196
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_reorder_nd.dir/link.txt": {
+      "sha256": "c99abc374963fff569a763be71096a860c2457b5c9320c2dd66bfec44b233459",
+      "bytes": 184
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_sparse_arith.dir/link.txt": {
+      "sha256": "9e6b8f3a0c5e3d7cb273bba65b54db475a20765631791e1bcc152f0ede977bff",
+      "bytes": 190
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_sparse_io.dir/link.txt": {
+      "sha256": "993f29ab7a86aac4e853865108e0aab8d2b9bbc23443dd4b3938dea356b224b2",
+      "bytes": 181
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_sparse_lu.dir/link.txt": {
+      "sha256": "fdb91c175467a0d8b1dd610e67faaa2f757650404993b8b14711a78eb1091a45",
+      "bytes": 181
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_sparse_matrix.dir/link.txt": {
+      "sha256": "3c985e1d08eda7b8ef8f7ba81a3bc60c02e4f0245a378e053d2a9c786d8b596a",
+      "bytes": 193
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_sparse_vector.dir/link.txt": {
+      "sha256": "30b624fde69d67140603216e342c635f8d4108b6a8cb3149658e21030f5ac907",
+      "bytes": 193
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_sprint10_integration.dir/link.txt": {
+      "sha256": "8f0e1fbdbde18dc5c68cb4cdbfbcc2b2e5196be89c4e42fcc8584bcccf5b7546",
+      "bytes": 214
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_sprint11_integration.dir/link.txt": {
+      "sha256": "e5c4033e0bb3007e9ef7a7fcc26d212962fccc1d6a09c82d2d63604079ed1a7b",
+      "bytes": 214
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_sprint12_integration.dir/link.txt": {
+      "sha256": "0c9eb329cb2af7c0fdf4d8eeb2514e0486ec86b2bdb6d927cc0503bb591ccf85",
+      "bytes": 214
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_sprint13_integration.dir/link.txt": {
+      "sha256": "da8fbc0604b4ff954269c056696c40af35eeb0915cb92a00b16f2319e135ec62",
+      "bytes": 214
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_sprint29_integration.dir/link.txt": {
+      "sha256": "79fe7a6684798d61373b28f2dc9b8287834a4c23f828e223a4b57b9d6349a5b7",
+      "bytes": 214
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_sprint4_integration.dir/link.txt": {
+      "sha256": "a7100cf393ea3d3c37dc64ee233b6db81a2fd1077000cc7b058ce38ec321e552",
+      "bytes": 211
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_sprint5_integration.dir/link.txt": {
+      "sha256": "896a2fdce48c33a7a392649410b8c5735657fe027be4a31596d5bd8c3880ee7c",
+      "bytes": 211
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_sprint6_integration.dir/link.txt": {
+      "sha256": "4bde425ac7399e93555949cbac790570e178c8871089641919a8538cd50efbd7",
+      "bytes": 211
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_sprint8_integration.dir/link.txt": {
+      "sha256": "f418f87f6314ac7c4e37d22cb17105c1ab29e9936f2ff375e3edb300b72b8836",
+      "bytes": 211
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_stagnation.dir/link.txt": {
+      "sha256": "686b971a252f3956234e1a2f8b0bfbffda03e9a4c1a5e4c10e360ef04483db6a",
+      "bytes": 184
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_suitesparse.dir/link.txt": {
+      "sha256": "35f0724467ed2b06d3dd78f1e2b47876b7ded5b6707ec40983c1fd131fdcef39",
+      "bytes": 187
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_svd.dir/link.txt": {
+      "sha256": "043c3631201a4b3719b5ec18ec3e45e28461aff48a31c67f1bef338e65423b24",
+      "bytes": 163
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_svd_partial_corpus.dir/link.txt": {
+      "sha256": "b3817fda398139302c3a2dc7ca5c8c9e34bb04917da913f0ccf9f108a4f52e23",
+      "bytes": 208
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/library/CMakeFiles/test_threads.dir/link.txt": {
+      "sha256": "74064fa910a98029a4bde4eb7ab780bf909b9043825eb85d8095dfdff303e0f6",
+      "bytes": 175
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/missing-config-consumer/CMakeCache.txt": {
+      "sha256": "2c07f64ba413c252dd47a90b082c5a40e2413335d248265d5ad2567c0b47c279",
+      "bytes": 13960
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/opposite-consumer/CMakeCache.txt": {
+      "sha256": "a78bada96e046e47f374b1511ac85123b5e36cbac08e24c1f760865ea42ace75",
+      "bytes": 13967
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/opposite-consumer/CMakeFiles/installed_route.dir/link.txt": {
+      "sha256": "f00234baea7549a1db3acf3613d0e06b008530749f2040b2afbfb4cd7f5cea57",
+      "bytes": 240
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/package-negatives.log": {
+      "sha256": "8d5f08227352c0ca438a8ff4e4652cdd738845b5a187f8f77606d9ffda54e26c",
+      "bytes": 4669
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/package-recovery.log": {
+      "sha256": "119364956d86964ade473cf92a829b5591549d6adcf42f3c5f1418c787834314",
+      "bytes": 294
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/pkg-link.log": {
+      "sha256": "1d59775a60f6c367fa8cb518317e9e46f968481b8263c817a99b36d8e353d561",
+      "bytes": 23223
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/pkgconfig-run.log": {
+      "sha256": "119364956d86964ade473cf92a829b5591549d6adcf42f3c5f1418c787834314",
+      "bytes": 294
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/rebound-32.log": {
+      "sha256": "205b623f630ab6d8f2d56bb47c98b8ecc25061756536e8ac2329f8f4b5c18e9b",
+      "bytes": 309
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/rebound-64.log": {
+      "sha256": "67f7be8972f90dba1e7fe9652a530e4935122d5ec9c0f42b9ddea43cdd176ed4",
+      "bytes": 309
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-32/rejection-controls.log": {
+      "sha256": "5b82e8ef1a7278002661554db17e2fe4f2424f4337df5c88997b18a29d18c65e",
+      "bytes": 683
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/cmake-final-run.log": {
+      "sha256": "fff995c871b703a38bd67769d836a483972140a694e0334c19bed4db033b0cf9",
+      "bytes": 309
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/cmake-run.log": {
+      "sha256": "fff995c871b703a38bd67769d836a483972140a694e0334c19bed4db033b0cf9",
+      "bytes": 309
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/commands.log": {
+      "sha256": "f65833320f0ea86b53b8de8263457eb1127dd2f606fb638b524d171ef935c9b4",
+      "bytes": 25041
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/consumer/CMakeCache.txt": {
+      "sha256": "637da3a49ded4092d8e66ff9a89dacb6cd46fcda937469144b1a4b4e45bd220b",
+      "bytes": 13940
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/consumer/CMakeFiles/installed_route.dir/link.txt": {
+      "sha256": "3d1d4cedf10ff4e9bbad8067609db023c4dbb6884aba00006ec64c7193fcc22a",
+      "bytes": 232
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/consumer/compile_commands.json": {
+      "sha256": "bfde75adc30c5375f73f392dca7f9da79dfb9bf44af086a0d94f8bfad54a556f",
+      "bytes": 476
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/cross-package.log": {
+      "sha256": "78d3b44f4c24b7be50e71db6c5f16ba3d721dd565b326fef886ab02237745131",
+      "bytes": 1779
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/discovery.log": {
+      "sha256": "83c801218050043b75b601a2217d62a9c241f7fccc6282ed1a1208a5b4ac9480",
+      "bytes": 508
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/installed-files.json": {
+      "sha256": "81b8952504dc898c45006ac03a301f45251f36d27da7246a163a4a78dde3f1c1",
+      "bytes": 2609
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeCache.txt": {
+      "sha256": "fc805caa9080ea23b121446317c757508ff67323fcf648da20ff4f3964e9c9be",
+      "bytes": 17333
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/bench_add.dir/link.txt": {
+      "sha256": "11e868918da368a01314f6ad7fc759790ef6d34fad1217c8068ff7031eada361",
+      "bytes": 171
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/bench_amd_qg.dir/link.txt": {
+      "sha256": "b8184c25eaa6bb0f1d78b166a576fbf49afb93ff0cf3828a594235febabbb294",
+      "bytes": 180
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/bench_bicgstab.dir/link.txt": {
+      "sha256": "48fad53614d3fe63dbc9dc56c95b8867e6036133be216b22d7eb660d07201bc8",
+      "bytes": 186
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/bench_chol_csc.dir/link.txt": {
+      "sha256": "9e509ddd97e744625a5030344c22be999ba3819e482dc18545359cdc3577d16a",
+      "bytes": 186
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/bench_colamd.dir/link.txt": {
+      "sha256": "b965d3c8165e84cd2e99d68884482e32e2c0f676b9dbb53e7bfe0297505141c6",
+      "bytes": 180
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/bench_convergence.dir/link.txt": {
+      "sha256": "2381ffa399a84004637605c2c3e6d7920f5d6ba20bc3e78bb299843ad4de935e",
+      "bytes": 195
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/bench_eigs.dir/link.txt": {
+      "sha256": "3a9be6b33b6f0e07bb28cefef1214379c262539734452951d14ac8fbf11528c2",
+      "bytes": 174
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/bench_eigs_reuse.dir/link.txt": {
+      "sha256": "25a079e76c1cb738be344a76fd77e0109c82890a18e22501051cd484eef0cca3",
+      "bytes": 192
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/bench_fillin.dir/link.txt": {
+      "sha256": "84f565b38b5f9ec490f78822b8a6162ece69e0bea36c0a38821b86ddab155fa5",
+      "bytes": 180
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/bench_iterative_reuse.dir/link.txt": {
+      "sha256": "1f78fea359c4bc6089efcba79ee46612b47fc671ed1c87dba794f90a05109081",
+      "bytes": 207
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/bench_ldlt_csc.dir/link.txt": {
+      "sha256": "22b97efc61478d4813793108bad8040aca0bfeb422e091ca248b810b2a25c6f2",
+      "bytes": 186
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/bench_main.dir/link.txt": {
+      "sha256": "1b0de1f9b50242ebe55d40fac998ecadc600bf16d08fe224178ce61a650e2772",
+      "bytes": 174
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/bench_matmul.dir/link.txt": {
+      "sha256": "2922278fbe9a5021d4c63bf9c3dd845626443fa47421a871a33d7cff6204be98",
+      "bytes": 180
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/bench_refactor.dir/link.txt": {
+      "sha256": "5e3eeb91aadf4452f0892d6e5c65ce0bf3ee80b09f9d8c0ebf1a0d084ae7d54c",
+      "bytes": 186
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/bench_refactor_csc.dir/link.txt": {
+      "sha256": "19b03fc52ef460bca8eaea16d77aaa6a09cbe4631f7f5179a95e558b7fd86dd7",
+      "bytes": 198
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/bench_reorder.dir/link.txt": {
+      "sha256": "f9bd3ebb8ece663256b82eaa2bc2774aca2ea8949e1d90c8356cc758f2d97378",
+      "bytes": 183
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/bench_scaling.dir/link.txt": {
+      "sha256": "8ae8a7685831eca42bfa3f5e0307e28d9daa01364af7540d4aa9dc9781339241",
+      "bytes": 183
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/bench_svd.dir/link.txt": {
+      "sha256": "7cdc4a95d9cc51076b389ba463f0ce76539a3260d5c4ee2c2249ce623b084a0a",
+      "bytes": 171
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/bench_svd_lowrank_memory.dir/link.txt": {
+      "sha256": "ae710c82e539a87b05842f68f93329e62e397f58220aa59916fdcf3d32fbc820",
+      "bytes": 216
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/example_analysis.dir/link.txt": {
+      "sha256": "d02064d784c7513cba2f039a16ce28e4de784b5c7730c65eebf7cae16c8602a2",
+      "bytes": 190
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/example_basic_solve.dir/link.txt": {
+      "sha256": "a981c203520d3bb8274b047aa6fac8f09b1c4223bc3738359124ddceca5163d4",
+      "bytes": 199
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/example_colamd.dir/link.txt": {
+      "sha256": "5685c2d615cc3ffa1fa05d0906a5fdf591b1cb8a78ff0db078bd7d17857d76d3",
+      "bytes": 184
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/example_compressed_input.dir/link.txt": {
+      "sha256": "7e66c6d25d28f3f2533131f931a753bc272f2f1bdc97c4a74fc2e6a968856f06",
+      "bytes": 214
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/example_condition.dir/link.txt": {
+      "sha256": "03a6f65e19d1d5be6ecbea372a9e0e8616b248453316273c794dd74785c99769",
+      "bytes": 193
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/example_eigs.dir/link.txt": {
+      "sha256": "73e622ccb1966a059f2d078e30a024c150a66db155af9ca182fe90c1384ba314",
+      "bytes": 178
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/example_ic_minres.dir/link.txt": {
+      "sha256": "4b1ca61487edec64ae24aaa080bab767d2d7114c8e9ca16f10b05d95e7ebbdaa",
+      "bytes": 193
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/example_iterative.dir/link.txt": {
+      "sha256": "93030fa8b6e50f268859aa2315d835b7f2404d8c7ed1fda44dc05cfd8ae90cda",
+      "bytes": 193
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/example_ldlt.dir/link.txt": {
+      "sha256": "e709c4799cce087d2921663edfd93e80a78acecf2a973ffaccb40d8942ea7f9d",
+      "bytes": 178
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/example_least_squares.dir/link.txt": {
+      "sha256": "0b8d110c009ed8a72cfd2ca65b073bea1328de6a2aae54317d23710fd66b38fd",
+      "bytes": 205
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/example_matrix_free.dir/link.txt": {
+      "sha256": "c802226241d83cfc67df73f28881659b77d716d3c703232c581a1e0b2e5fb84d",
+      "bytes": 199
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/example_matrix_market.dir/link.txt": {
+      "sha256": "0c2ffe51f7f2c8dfd05db94ad2115edf0ed89b514d27a3a553d907abc1d0fdb3",
+      "bytes": 205
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/example_minnorm.dir/link.txt": {
+      "sha256": "dda433b4ac625ff8d97ff96d17eb2b360f063e42b1c25d79f42e327077b97b28",
+      "bytes": 187
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/example_svd_lowrank.dir/link.txt": {
+      "sha256": "6d8c84487c6310b96786ce750630ea7196deb095dbbbc9d55b0db54f0ce792cf",
+      "bytes": 199
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/sparse_lu_ortho.dir/link.txt": {
+      "sha256": "014179bc5a8e7498bc596046fdb46f19cfc727e535dd19393fef816ca9cfd53d",
+      "bytes": 2960
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_bicgstab.dir/link.txt": {
+      "sha256": "a628a7da828edfcc7aaa3ba0092cf8ce964e779c618d8c2d15b1fb858b76aa5e",
+      "bytes": 178
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_bicgstab_block.dir/link.txt": {
+      "sha256": "dac13beae669f732c6edeabb48fada879a43030460fa2c2b5ab8ff4e1718f1ab",
+      "bytes": 196
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_bidiag.dir/link.txt": {
+      "sha256": "af5164ca4fa70d4f0edc00c6c4535709646ade05f97f0cce642079f15d532ac7",
+      "bytes": 172
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_block_solvers.dir/link.txt": {
+      "sha256": "e85d7bb8e2e79d9a804a6a55e4c82a20fa2488cc77a61665c24d829ddb9ac51b",
+      "bytes": 193
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_cg_contract.dir/link.txt": {
+      "sha256": "ac43fa5802089f462f581c7c1c99bf6f18f94b40bcf1df2281fc985dd598551e",
+      "bytes": 187
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_chol_csc.dir/link.txt": {
+      "sha256": "73e3583a7a625f7bfbdb8e55871803ca78b594750205ba5a5c531b3fabf6651a",
+      "bytes": 178
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_chol_csc_supernodal.dir/link.txt": {
+      "sha256": "d6bba74f77bb29f5a490ab1f65ce5829f163e80d62590adacf07f032edad1df1",
+      "bytes": 211
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_cholesky.dir/link.txt": {
+      "sha256": "3074b9208c19f9fe342970351cbb6a1742795d49207cf0d8e644425c8397478c",
+      "bytes": 178
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_cholmod_pilot_csc.dir/link.txt": {
+      "sha256": "cbcc678a3fab5795bb69a3d5cbd1b18671fa4629c5dbbb62395fa6d74cca44fb",
+      "bytes": 205
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_colamd.dir/link.txt": {
+      "sha256": "a7cbee07d9927865a83e8818d2fc1e93a2e382235979bb6a6d1c34c7143b1cc4",
+      "bytes": 172
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_cross_solver_oracle.dir/link.txt": {
+      "sha256": "3a03a5615a04f589f45096b7bd6a41928617e344f8412ecc2ec0fab00bfecb8b",
+      "bytes": 211
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_csr.dir/link.txt": {
+      "sha256": "19d147e4526c338be4d9b4682b9aaa8d345342570615f01131eab8e3a98fb4db",
+      "bytes": 163
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_dense.dir/link.txt": {
+      "sha256": "87023912198abf3883ec3b4242e792bbd3221858ddf3d83cfdb06bebbb96cfeb",
+      "bytes": 169
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_direct_csc_dispatch.dir/link.txt": {
+      "sha256": "aa9b201d2632e265908ba43c6831aeb8b3dea6c12122886ed9cdeb43e150586b",
+      "bytes": 211
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_direct_csc_regression.dir/link.txt": {
+      "sha256": "8a4b947dcccfcf8b4c33a1845837365d92ecb26f0a211ef89a4924fb38a34d16",
+      "bytes": 217
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_edge_cases.dir/link.txt": {
+      "sha256": "9808bd464415db18a65a495d4e8bca0c23168c2d21a193df457f9740a2edfb1b",
+      "bytes": 184
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_eigs.dir/link.txt": {
+      "sha256": "da186c8c7446fc7061838b205cb0c7aab1312d30c857374fe853456c256008da",
+      "bytes": 166
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_eigs_lobpcg.dir/link.txt": {
+      "sha256": "c6c5f73b4583b1bfcb0123e57e37f893b11ee632bfb2b4712e284e5b266fb35c",
+      "bytes": 187
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_eigs_thick_restart.dir/link.txt": {
+      "sha256": "403520fbfa5bfe266b539a894ed043b0b32926e2004feb90cf44b595a89deca0",
+      "bytes": 208
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_etree.dir/link.txt": {
+      "sha256": "731b7e2b428735cbf8f9bdefbe997e0aceb3327943205f522218e367eb5b404c",
+      "bytes": 169
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_framework_optin.dir/link.txt": {
+      "sha256": "5319f4cdf796dbb27d467f1cb8284751e76ae4fda55e00cdf449f09cf5866d7d",
+      "bytes": 199
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_fuzz.dir/link.txt": {
+      "sha256": "af3cf840bdf2e3974d2d50555eff6db39e91dbbfc3ea24f6ef23363bb654a0cb",
+      "bytes": 166
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_graph.dir/link.txt": {
+      "sha256": "e1be62e6f009908606c98658558e391ada1207f97d4b901b3d9e4fc07a24a275",
+      "bytes": 169
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_graph_fm_buckets.dir/link.txt": {
+      "sha256": "3025d66f8106b4aa16a3a3bbdb76fcf8c31580254ff66e200e86c9e26e02afb4",
+      "bytes": 202
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_ic.dir/link.txt": {
+      "sha256": "ab3a6d74a75e85c7801abe742726d16acdb10b66c4962337624f47277ac71996",
+      "bytes": 160
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_idx_width.dir/link.txt": {
+      "sha256": "e0a7b0b2e55c4de703d180b4aadfe541b7459b4d4a2ad5a6b432d112ad52aead",
+      "bytes": 181
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_idx_width_functional.dir/link.txt": {
+      "sha256": "4cdb50246db22ab213ba3d3c456c8ccd79fb69c9fa43e845bf3037551446efd7",
+      "bytes": 214
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_ilu.dir/link.txt": {
+      "sha256": "a388db5e33649f4e0e95e3515467064e017a5e85c250c2ebaebc17d7da51cb58",
+      "bytes": 163
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_integration.dir/link.txt": {
+      "sha256": "85c24b0f89e1e56b46645ecb5826113490cd0ebff9916696ce60eb0c784e5511",
+      "bytes": 187
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_iterative.dir/link.txt": {
+      "sha256": "dc27c4870444687cede3200fd32d932677980e9e479dd5b6983f713cd9f16887",
+      "bytes": 181
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_known_matrices.dir/link.txt": {
+      "sha256": "085ee2c5afbe68d07f19e5eb98e1ed418f98cb095850159cb7d5494ba5c9aa1c",
+      "bytes": 196
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_ldlt.dir/link.txt": {
+      "sha256": "a25a765c639a8fc8df37dafde9296dd7cb9e198d456de37149ce1c56b772bcc8",
+      "bytes": 166
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_ldlt_backend_dispatch.dir/link.txt": {
+      "sha256": "9b57814f2e996a4c38f815fcb58d12936fcb34a3dda1f49565c487d54564b83e",
+      "bytes": 217
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_ldlt_csc.dir/link.txt": {
+      "sha256": "26fa1d6c1f09a5ca2d47945068b56ad9b3a2ce9be955773f9f3b1480f5706244",
+      "bytes": 178
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_lu_csr.dir/link.txt": {
+      "sha256": "3549e06df8231354ded740bbc129a3ec8f08987ff73aab51e8e672ec6615fbe6",
+      "bytes": 172
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_matmul.dir/link.txt": {
+      "sha256": "2313771f0049b18b1f4c6f6bf89165f8450d3c6d47da756bfe39bffe9889c1a2",
+      "bytes": 172
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_minres.dir/link.txt": {
+      "sha256": "c3b0568f7c53afd0f5b482b08a9b7d92b97ba31554363542ced762d7d3213f60",
+      "bytes": 172
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_omp.dir/link.txt": {
+      "sha256": "7aad523a77e09a3c8d2ca7771eeb714f92f2db16c0a9a005eef1e6a4e9a87dc4",
+      "bytes": 163
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_qr.dir/link.txt": {
+      "sha256": "498ddc78c6e71499591d7feaf6237d0bff7512315ca39dc6b156d0e4b58cd060",
+      "bytes": 160
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_qr_corpus.dir/link.txt": {
+      "sha256": "904ab4885090ba2c6fae1591687fdcd52a0c6f60a52f1ba4b7454cfc40076b22",
+      "bytes": 181
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_qr_solve.dir/link.txt": {
+      "sha256": "16b9b7fd7e9ae9b75e2127ce35c2a2096beab2d66170a83a420073ce5b43bdce",
+      "bytes": 178
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_reorder.dir/link.txt": {
+      "sha256": "f1cc8ae20adc080a90e4b768c61e691a5bba4aa54641b35a778b386d0387d075",
+      "bytes": 175
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_reorder_amd_qg.dir/link.txt": {
+      "sha256": "baa5313419d0b258f2ddc3391b143d6beb0b560e09e6602cfa1a66f19f63a3cd",
+      "bytes": 196
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_reorder_nd.dir/link.txt": {
+      "sha256": "c99abc374963fff569a763be71096a860c2457b5c9320c2dd66bfec44b233459",
+      "bytes": 184
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_sparse_arith.dir/link.txt": {
+      "sha256": "9e6b8f3a0c5e3d7cb273bba65b54db475a20765631791e1bcc152f0ede977bff",
+      "bytes": 190
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_sparse_io.dir/link.txt": {
+      "sha256": "993f29ab7a86aac4e853865108e0aab8d2b9bbc23443dd4b3938dea356b224b2",
+      "bytes": 181
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_sparse_lu.dir/link.txt": {
+      "sha256": "fdb91c175467a0d8b1dd610e67faaa2f757650404993b8b14711a78eb1091a45",
+      "bytes": 181
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_sparse_matrix.dir/link.txt": {
+      "sha256": "3c985e1d08eda7b8ef8f7ba81a3bc60c02e4f0245a378e053d2a9c786d8b596a",
+      "bytes": 193
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_sparse_vector.dir/link.txt": {
+      "sha256": "30b624fde69d67140603216e342c635f8d4108b6a8cb3149658e21030f5ac907",
+      "bytes": 193
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_sprint10_integration.dir/link.txt": {
+      "sha256": "8f0e1fbdbde18dc5c68cb4cdbfbcc2b2e5196be89c4e42fcc8584bcccf5b7546",
+      "bytes": 214
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_sprint11_integration.dir/link.txt": {
+      "sha256": "e5c4033e0bb3007e9ef7a7fcc26d212962fccc1d6a09c82d2d63604079ed1a7b",
+      "bytes": 214
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_sprint12_integration.dir/link.txt": {
+      "sha256": "0c9eb329cb2af7c0fdf4d8eeb2514e0486ec86b2bdb6d927cc0503bb591ccf85",
+      "bytes": 214
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_sprint13_integration.dir/link.txt": {
+      "sha256": "da8fbc0604b4ff954269c056696c40af35eeb0915cb92a00b16f2319e135ec62",
+      "bytes": 214
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_sprint29_integration.dir/link.txt": {
+      "sha256": "79fe7a6684798d61373b28f2dc9b8287834a4c23f828e223a4b57b9d6349a5b7",
+      "bytes": 214
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_sprint4_integration.dir/link.txt": {
+      "sha256": "a7100cf393ea3d3c37dc64ee233b6db81a2fd1077000cc7b058ce38ec321e552",
+      "bytes": 211
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_sprint5_integration.dir/link.txt": {
+      "sha256": "896a2fdce48c33a7a392649410b8c5735657fe027be4a31596d5bd8c3880ee7c",
+      "bytes": 211
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_sprint6_integration.dir/link.txt": {
+      "sha256": "4bde425ac7399e93555949cbac790570e178c8871089641919a8538cd50efbd7",
+      "bytes": 211
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_sprint8_integration.dir/link.txt": {
+      "sha256": "f418f87f6314ac7c4e37d22cb17105c1ab29e9936f2ff375e3edb300b72b8836",
+      "bytes": 211
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_stagnation.dir/link.txt": {
+      "sha256": "686b971a252f3956234e1a2f8b0bfbffda03e9a4c1a5e4c10e360ef04483db6a",
+      "bytes": 184
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_suitesparse.dir/link.txt": {
+      "sha256": "35f0724467ed2b06d3dd78f1e2b47876b7ded5b6707ec40983c1fd131fdcef39",
+      "bytes": 187
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_svd.dir/link.txt": {
+      "sha256": "043c3631201a4b3719b5ec18ec3e45e28461aff48a31c67f1bef338e65423b24",
+      "bytes": 163
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_svd_partial_corpus.dir/link.txt": {
+      "sha256": "b3817fda398139302c3a2dc7ca5c8c9e34bb04917da913f0ccf9f108a4f52e23",
+      "bytes": 208
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/library/CMakeFiles/test_threads.dir/link.txt": {
+      "sha256": "74064fa910a98029a4bde4eb7ab780bf909b9043825eb85d8095dfdff303e0f6",
+      "bytes": 175
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/missing-config-consumer/CMakeCache.txt": {
+      "sha256": "64fe5d1ddf1ad0b68733b7a4667abce88a9426c690f2bac948f2acd1d6593d8d",
+      "bytes": 13960
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/opposite-consumer/CMakeCache.txt": {
+      "sha256": "5cfebe63bafa6e13805f0276495c33cd82356c0f6bfecb7e1ec5a7ec223b703c",
+      "bytes": 13967
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/opposite-consumer/CMakeFiles/installed_route.dir/link.txt": {
+      "sha256": "b101dd45cbb0d62b54d851476c03a9319ed20e84f7a369881d3b770c6bb49b77",
+      "bytes": 240
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/package-negatives.log": {
+      "sha256": "e7929d53164eb18ab84e447074a0c5152a37acbb12090d62deca7002e183d3b4",
+      "bytes": 4669
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/package-recovery.log": {
+      "sha256": "2c13cc1a15c76e9ef2536c5deaed18ca01297c88439b63117c954bcfa6133455",
+      "bytes": 294
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/pkg-link.log": {
+      "sha256": "c5f6c8e3a17ddda70ebd647c643e80e78f3add3acfbbd606056f1d34bcef6b60",
+      "bytes": 23223
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/pkgconfig-run.log": {
+      "sha256": "2c13cc1a15c76e9ef2536c5deaed18ca01297c88439b63117c954bcfa6133455",
+      "bytes": 294
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/rebound-32.log": {
+      "sha256": "5f4031097c33a275002b5349c5f4aa080057a37a110735fa6deed1c4d44ee9e6",
+      "bytes": 309
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/rebound-64.log": {
+      "sha256": "fff995c871b703a38bd67769d836a483972140a694e0334c19bed4db033b0cf9",
+      "bytes": 309
+    },
+    "build/sprint232-day10-evidence/installed-route/cmake-64/rejection-controls.log": {
+      "sha256": "ff0e276caf91a6a789e68f07a84737b7181ed3e750e73366207a5c4924539440",
+      "bytes": 683
+    },
+    "build/sprint232-day10-evidence/installed-route/evidence.json": {
+      "sha256": "1c439644cdfe6f3e714000f088db9764307430fc80eac846c67f102de18680d8",
+      "bytes": 20363
+    },
+    "build/sprint232-day10-evidence/installed-route/make-32/commands.log": {
+      "sha256": "21c0daa26ae195d58364fce87c9977d05a3801ce219dc566cd27da9605532949",
+      "bytes": 23332
+    },
+    "build/sprint232-day10-evidence/installed-route/make-32/cross-package.log": {
+      "sha256": "c402e82c14275c35e0487f6cb85ca18dcd437329dd826e1e13fda1913381c84a",
+      "bytes": 543
+    },
+    "build/sprint232-day10-evidence/installed-route/make-32/discovery.log": {
+      "sha256": "3b2f03bed7f36a5a74224f85e111183337d6a9e8a0f4be1d529e5c3f772f80d8",
+      "bytes": 504
+    },
+    "build/sprint232-day10-evidence/installed-route/make-32/installed-files.json": {
+      "sha256": "4ebc55fe9acae02aa9e151adcfd125c0182365dcc4d0f0622aa08326a3760a27",
+      "bytes": 2156
+    },
+    "build/sprint232-day10-evidence/installed-route/make-32/package-negatives.log": {
+      "sha256": "27bc52ede01133d4cba19f5a7dff910b7aee2ccef40d39b17c94c2b78f87ceee",
+      "bytes": 2015
+    },
+    "build/sprint232-day10-evidence/installed-route/make-32/package-recovery.log": {
+      "sha256": "bba2b6ae264530bc5d903f01ac7abf38cd8840b4d113ffbe3f641adc60e3a725",
+      "bytes": 293
+    },
+    "build/sprint232-day10-evidence/installed-route/make-32/pkg-link.log": {
+      "sha256": "e1854f3d4c1a0a4dc6bb0472d7a9ebfc0093c923ed4e66b204d49881207558a9",
+      "bytes": 23070
+    },
+    "build/sprint232-day10-evidence/installed-route/make-32/pkgconfig-run.log": {
+      "sha256": "bba2b6ae264530bc5d903f01ac7abf38cd8840b4d113ffbe3f641adc60e3a725",
+      "bytes": 293
+    },
+    "build/sprint232-day10-evidence/installed-route/make-32/rejection-controls.log": {
+      "sha256": "1aa29803282006140bb19ad6f782b468b12205044e346c59d6e89c3efc3c6f68",
+      "bytes": 634
+    },
+    "build/sprint232-day10-evidence/installed-route/make-64/commands.log": {
+      "sha256": "bc781269c6e161deae40c92f5a13609e6f371b1fc720f2f3de92eac7d2e5bde8",
+      "bytes": 23332
+    },
+    "build/sprint232-day10-evidence/installed-route/make-64/cross-package.log": {
+      "sha256": "7b16bab76f49be71ae631bc550c8c691e604020ffd151ef025ef16e23bd1c5be",
+      "bytes": 543
+    },
+    "build/sprint232-day10-evidence/installed-route/make-64/discovery.log": {
+      "sha256": "2d422dea154350f49136e678651665cbcf4e6a1ab0a133eb4e14f5759a089f87",
+      "bytes": 504
+    },
+    "build/sprint232-day10-evidence/installed-route/make-64/installed-files.json": {
+      "sha256": "9928279e1075ae84c412550bffee559d77c98d72d4cfdf6e61b8128570ad152b",
+      "bytes": 2156
+    },
+    "build/sprint232-day10-evidence/installed-route/make-64/package-negatives.log": {
+      "sha256": "3fa5c7a276cd33be2243dd2069d678a93190a2c89af5b28330bfc5529a6af98b",
+      "bytes": 2015
+    },
+    "build/sprint232-day10-evidence/installed-route/make-64/package-recovery.log": {
+      "sha256": "307e977b3ca457dd2c1fcf8b0fc72d1c96a37d938dae444044e295cf5eabcd41",
+      "bytes": 293
+    },
+    "build/sprint232-day10-evidence/installed-route/make-64/pkg-link.log": {
+      "sha256": "f56459082f31b5682f7572e9d6bf54387b0998a05f06c97ffd993a89b1b43ca9",
+      "bytes": 23070
+    },
+    "build/sprint232-day10-evidence/installed-route/make-64/pkgconfig-run.log": {
+      "sha256": "307e977b3ca457dd2c1fcf8b0fc72d1c96a37d938dae444044e295cf5eabcd41",
+      "bytes": 293
+    },
+    "build/sprint232-day10-evidence/installed-route/make-64/rejection-controls.log": {
+      "sha256": "db7437fabd0ef25502c913578b2e84fac294c595049910fcd655f41a2da97e97",
+      "bytes": 634
+    },
+    "build/sprint232-day10-evidence/installed-route/source/CMakeLists.txt": {
+      "sha256": "9fb1a7073550aa4d5dfd426920791bea32ffb240a7b67710ee57ca76b762977a",
+      "bytes": 1395
+    },
+    "build/sprint232-day10-evidence/installed-route/source/README.md": {
+      "sha256": "b454981d61d7d3d3e26bbac72707fb9a7fb2441583fece451e1aaa821103940f",
+      "bytes": 6028
+    },
+    "build/sprint232-day10-evidence/installed-route/source/input.mtx": {
+      "sha256": "4cd5f831d6973cd4914a0cde8ec87ad2a6d9b847b2894021c3f470859e05569a",
+      "bytes": 198
+    },
+    "build/sprint232-day10-evidence/installed-route/source/main.c": {
+      "sha256": "b45503deae83b9600d6597fcc63c821433b050a6eacdb475c83af74aa9ca09d4",
+      "bytes": 4853
+    },
+    "build/sprint232-day10-evidence/installed-route/tool-identity.log": {
+      "sha256": "1f60623568b9d49ed2e418acee8013adf6072130121cdc2b72d37497df6fd7c0",
+      "bytes": 599
+    },
+    "build/sprint232-day10-evidence/installed-route-command.json": {
+      "sha256": "8d34b918f556fcd58b7584386d77aa6dee797867ca849fd88d1fab21de7bb83b",
+      "bytes": 376
+    },
+    "build/sprint232-day10-evidence/installed-route.log": {
+      "sha256": "9c43bf159a113b62ac65df6f510ab8484a40b6ce63906b542d6ef246a21163ae",
+      "bytes": 230
+    },
+    "build/sprint232-day10-evidence/local-only.log": {
+      "sha256": "1fef19156ed54caab1d5f788bd4c629f210495e87d2593a55a1ec4388e8a6f8c",
+      "bytes": 1224
+    },
+    "build/sprint232-day10-evidence/module-tests.log": {
+      "sha256": "88052b0b29d3a8121d6bbe3280baa6130650c45ca1b873180ef41a52125e9995",
+      "bytes": 121
+    },
+    "build/sprint232-day10-evidence/pilot-tests.log": {
+      "sha256": "4d9def99ce6391c31180c7edba5ae70836b7e834462d72bdb0b876d0820509a0",
+      "bytes": 118
+    },
+    "build/sprint232-day10-evidence/powershell-guard.log": {
+      "sha256": "ac99fbad6ebb523c951b1e8eeb973d4eb5f2b58339bbbb89d276939876ca71df",
+      "bytes": 27316
+    },
+    "build/sprint232-day10-evidence/report-reuse-control.json": {
+      "sha256": "63ed17174dc7ecf4e9ceca7f5b90abd288213c3cd47020608ef47e2fa3f8505d",
+      "bytes": 273
+    },
+    "build/sprint232-day10-evidence/selected-workflow.log": {
+      "sha256": "8bd9fff5f442314b420d4cb3f932bf5909bfc01b310c00216c031e4bf067084e",
+      "bytes": 38
+    },
+    "build/sprint232-day10-evidence/test_api_docs_local_only_guard.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build/sprint232-day10-evidence/test_api_docs_workflow_differential.log": {
+      "sha256": "9448c83edba23e72be628d9ef8e3d86d4a49c3644714a2ba082d1950ce192561",
+      "bytes": 244
+    },
+    "build/sprint232-day10-evidence/test_api_docs_workflow_mutations.log": {
+      "sha256": "9093b23941b7d73eb025caa64bd0996403f9725f9929bc775e6d389b8278060d",
+      "bytes": 103
+    },
+    "build/sprint232-day10-evidence/test_api_docs_workflow_policy.log": {
+      "sha256": "2363793641b69822a212ca625a9381a3f163eb72df60964cfdcafcd83f7eb9d5",
+      "bytes": 149
+    },
+    "build/sprint232-day10-evidence/test_api_docs_workflow_policy_inputs.log": {
+      "sha256": "f95f27324f58e690f5be14563cf01216eb07e96ab29a0e62778722e96111031e",
+      "bytes": 106
+    },
+    "build/sprint232-day10-evidence/test_api_docs_workflow_reader.log": {
+      "sha256": "95d7be3b071fc8c2e01fded02bb826badff49c70924bc17d0bd81c3d95b1a420",
+      "bytes": 119
+    },
+    "build/sprint232-day10-evidence/unix-harness.log": {
+      "sha256": "3e5da844f1824a82652941f99635e09a97f05c3845d2eabc98f1abf1df76a2c6",
+      "bytes": 106
+    },
+    "build/sprint232-day10-evidence/whitespace.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build/sprint232-day10-evidence/windows-harness.log": {
+      "sha256": "570d599a5bf31553f62a5eae4078c485e5567ad3b107e842c681daf3dda6af4a",
+      "bytes": 107
+    }
+  },
+  "limits": [
+    "Native package collection is macOS/Apple Clang; no native Linux or MSVC execution inferred",
+    "Windows diagnostic and receipt controls are Python fixtures; PowerShell checks are portable parsing",
+    "Static execution definitions are not exact final-source hosted execution or branch protection approval",
+    "Historical audits/goldens stay unchanged; no external, performance, numerical or release evidence promotion",
+    "Earlier passing development runs are retained separately; initial imported TestCase duplication corrected before final six-group report",
+    "R21-06/10 remains open; Days11\u201314 pending"
+  ]
+}

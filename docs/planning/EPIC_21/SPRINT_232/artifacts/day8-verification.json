@@ -1,0 +1,440 @@
+{
+  "date": "2026-12-19",
+  "branch": "sprint-232",
+  "base_commit": "4a726b9d093982cf4e470f3507fe21ec1f2e74f7",
+  "status": "Day 8 complete locally",
+  "source_state": "Uncommitted working-tree hashes; no published candidate or new hosted acceptance",
+  "catalog": {
+    "schema": "build-metadata/ci_suites.schema.json",
+    "scope": "build-metadata/ci_suite_scope.json",
+    "registry": "build-metadata/ci_suites.json",
+    "completeness_specification": "build-metadata/ci_suite_completeness.json",
+    "workflows": 5,
+    "job_definitions": 31,
+    "suite_owners": 26,
+    "observed_candidate_routes": 53,
+    "planned_routes": [
+      "test_api_docs_coverage:ci:build-and-test:default:Validate structured API docs workflow reader",
+      "test_api_docs_routing:ci:build-and-test:default:Validate structured API docs workflow reader",
+      "test_bench_canonical_freshness:ci:build-and-test:default:Validate structured API docs workflow reader",
+      "test_ci_suite_catalog:ci:build-and-test:default:Validate structured API docs workflow reader",
+      "test_external_baseline_claim_docs:ci:build-and-test:default:Validate structured API docs workflow reader",
+      "test_normalize_report_index:ci:build-and-test:default:Validate structured API docs workflow reader",
+      "test_report_index_cli:ci:build-and-test:default:Validate structured API docs workflow reader",
+      "test_report_index_inputs:ci:build-and-test:default:Validate structured API docs workflow reader",
+      "test_report_index_modules:ci:build-and-test:default:Validate structured API docs workflow reader",
+      "test_sprint232_compatibility:ci:build-and-test:default:Validate structured API docs workflow reader"
+    ],
+    "acceptance_uses_aggregate_count": false,
+    "effective_execution_verified": false,
+    "workflow_callers_added_on_day8": false,
+    "Day9_obligations": [
+      "effective matrix and conditions",
+      "executable job/step ownership",
+      "interpreter/dependency/history validation",
+      "Make/CMake runtime indirection",
+      "missing/inert/disabled route mutations and legitimate platform subsets"
+    ]
+  },
+  "retained_compatibility": {
+    "historical_inputs_sha256": {
+      "build/sprint232-day7-evidence/source-index.tsv": "c4fee305ab4236e725a2e3de329116d2e6806e71702d06aa346a18f45e0742e1",
+      "build/bench-reports/canonical/bench_chol_csc.csv": "5f9333cf0528b59f9fb10af43589c2a327e7184a34c219246348451a3b62c810",
+      "build/bench-reports/canonical/bench_eigs_reuse.csv": "c114b2671774af73e7f7477945b867208cc24748a63fa62270ed29c8bdcd8945",
+      "build/bench-reports/canonical/bench_iterative_reuse.csv": "fde6c2bd1086723c750c5b97f55f1df98d409141f6a48c4ab68085e65e4aad79",
+      "build/bench-reports/canonical/bench_refactor_csc.csv": "b952ba13df353506709c4d566fd511524f19d477aaeed8bf8b0d108522b3636a",
+      "build/bench-reports/canonical/index.tsv": "57e1710b4390a0284c8aa8dd4507f5f60a4d3644fd8b44b5e89e8c93b5b6a4e3",
+      "build/bench-reports/canonical/manifest.txt": "01658637c2a38e582835792df4c8b681ae096376236ad1fd78ac6d8d24243ff1"
+    },
+    "all_original_inputs_unchanged": true,
+    "retained_source_rows": 114,
+    "retained_source_roundtrip_exact": true,
+    "reference_source_sha256": "8d24ef11d4612284b5bfec268979f8202c5928aa9163f1bdeaa7d88f0c105422",
+    "reference_matches_Day5_source_receipt": true,
+    "cases": [
+      {
+        "case": "real-source",
+        "match": true,
+        "rows": 114,
+        "columns": 22,
+        "output_sha256": "c4fee305ab4236e725a2e3de329116d2e6806e71702d06aa346a18f45e0742e1",
+        "comparison": "exact status/stderr/TSV bytes; only invocation-owned output path normalized in stdout",
+        "status_interpretation": "normalization compatibility only; no new freshness promotion"
+      },
+      {
+        "case": "retained-canonical",
+        "match": true,
+        "rows": 5,
+        "columns": 22,
+        "output_sha256": "597a210d78fb09fa4b2f3be9d867ccfd13dc34ad4c1ac55434b0ea123c1d7827",
+        "comparison": "exact status/stderr/TSV bytes; only invocation-owned output path normalized in stdout",
+        "status_interpretation": "normalization compatibility only; no new freshness promotion"
+      }
+    ],
+    "copy_root": "build/sprint232-day8-evidence/copied-inputs",
+    "independent_import_contracts": "existing frozen 11-name signature and 18-case CLI suite run separately; Day7 actual owner identities retained",
+    "scope": "local retained data, not a hosted freshness or performance acceptance"
+  },
+  "checks": [
+    {
+      "command": "build/sprint231-day10-workflow-venv/bin/python tests/test_api_docs_workflow_reader.py",
+      "exit_code": 0,
+      "result": "20 passed"
+    },
+    {
+      "command": "build/sprint231-day10-workflow-venv/bin/python tests/test_api_docs_workflow_policy_inputs.py",
+      "exit_code": 0,
+      "result": "8 passed"
+    },
+    {
+      "command": "build/sprint231-day10-workflow-venv/bin/python tests/test_api_docs_workflow_policy.py",
+      "exit_code": 0,
+      "result": "50 passed"
+    },
+    {
+      "command": "build/sprint231-day10-workflow-venv/bin/python tests/test_api_docs_workflow_differential.py",
+      "exit_code": 0,
+      "result": "6 passed"
+    },
+    {
+      "command": "build/sprint231-day10-workflow-venv/bin/python tests/test_api_docs_local_only_guard.py",
+      "exit_code": 0,
+      "result": "passed"
+    },
+    {
+      "command": "build/sprint231-day10-workflow-venv/bin/python tests/test_api_docs_workflow_mutations.py",
+      "exit_code": 0,
+      "result": "4 passed"
+    },
+    {
+      "command": "build/sprint231-day10-workflow-venv/bin/python tests/test_sprint232_compatibility.py",
+      "exit_code": 0,
+      "result": "8 groups / 18 frozen CLI cases / 11 imported signatures passed"
+    },
+    {
+      "command": "build/sprint231-day10-workflow-venv/bin/python tests/test_ci_suite_catalog.py",
+      "exit_code": 0,
+      "result": "5 membership-control groups passed"
+    },
+    {
+      "command": "python3 tests/test_validate_external_baseline_evidence.py",
+      "exit_code": 0,
+      "result": "67 passed"
+    },
+    {
+      "command": "python3 tests/test_run_cholmod_pilot.py",
+      "exit_code": 0,
+      "result": "19 passed"
+    },
+    {
+      "command": "python3 tests/test_external_baseline_claim_docs.py",
+      "exit_code": 0,
+      "result": "5 groups passed after historical INSTALL wording repair"
+    },
+    {
+      "command": "python3 tests/test_api_docs_coverage.py",
+      "exit_code": 0,
+      "result": "passed"
+    },
+    {
+      "command": "python3 tests/test_api_docs_routing.py",
+      "exit_code": 0,
+      "result": "passed"
+    },
+    {
+      "command": "python3 tests/test_cg_contract_gate_registration.py",
+      "exit_code": 0,
+      "result": "passed"
+    },
+    {
+      "command": "python3 tests/test_ctest_discovery.py",
+      "exit_code": 0,
+      "result": "6 passed"
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p 'test_report_index*.py'",
+      "exit_code": 0,
+      "result": "22 passed"
+    },
+    {
+      "command": "python3 scripts/validate_external_baseline_evidence.py --schema tests/corpus/schemas/external_baseline_evidence_v1.json --self-test",
+      "exit_code": 0,
+      "result": "passed"
+    },
+    {
+      "command": "API_DOCS_PYTHON=build/sprint231-day10-workflow-venv/bin/python bash scripts/check_api_docs_local_only.sh",
+      "exit_code": 0,
+      "result": "passed"
+    },
+    {
+      "command": "build/sprint231-day10-workflow-venv/bin/python scripts/check_ci_suite_catalog.py --output build/sprint232-day8-evidence/catalog-preflight.json",
+      "exit_code": 0,
+      "result": "membership passed; execution unverified; ten planned routes"
+    },
+    {
+      "command": "python3 build/sprint232-day8-evidence/check-retained-compatibility.py",
+      "exit_code": 0,
+      "result": "two old/current CLI comparisons and retained roundtrip passed; seven originals unchanged"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "result": "passed"
+    }
+  ],
+  "resolved_inherited_failure": {
+    "test": "tests/test_external_baseline_claim_docs.py",
+    "cause": "INSTALL described the historical Sprint 215 pilot as stopped before solver execution; frozen guard requires the explicit blocked-before-either-solver boundary",
+    "fix": "Equivalent dated wording restored; current Sprint 222 local execution/blocked acceptance row remains unchanged",
+    "policy_guard_weakened": false,
+    "raw_failure": "build/sprint232-day8-evidence/inherited-install-boundary-failure.log"
+  },
+  "historical_preservation": {
+    "all_Day7_source_fixture_hashes_unchanged": 44,
+    "all_Day7_raw_receipts_unchanged": 19,
+    "retained_original_files_unchanged": 7,
+    "new_receipts_merged_into_old_bundles": false,
+    "frozen_goldens_recaptured": false
+  },
+  "C_quality": {
+    "C_or_header_changed_today": false,
+    "workflow_changed_today": false,
+    "C_quality_rerun": false,
+    "reason": "Python/catalog/documentation work only; Day 5 C quality/sanitizer acceptance remains historical"
+  },
+  "source_file_sha256": {
+    ".github/workflows/ci.yml": "23082195f981e5a00fad1187d0d04bacdf5d25773614a74f5155a6b0c7a735e3",
+    ".github/workflows/macos-ci.yml": "91ea20b3d1d10dcda0ac0b3e3ab84917217d180bb10da9acfa9207d4321ec89d",
+    ".github/workflows/sprint225-baseline.yml": "504a38eabca1b4263c18e5b3c87ca3fdfa74c05148b0690c51125ba45d34ede0",
+    ".github/workflows/sprint225-timing.yml": "6696c07c186d7469d9c29634f94f61a65aef18d2eadc1234dd942b1553fbb73f",
+    ".github/workflows/windows-ci.yml": "cce1856d5750ef6105d1f09c2ca1d8e2fa9af3a1aab74c24efaec44ffc7bd0a3",
+    "CMakeLists.txt": "4ff665010df12ae8f324283112b9f1af63ec691005e8a9f7ffe65a882e674905",
+    "INSTALL.md": "113364b15a3e5470e19998a1eef0beb2c7ddd7a0c5a8f02bd1489eeb6940c512",
+    "Makefile": "3ba2cff4e44d6023171cd1509ff42597182a4d0c80cb92469186dadde930ebae",
+    "build-metadata/CI_SUITE_CATALOG.md": "73d293542be10ce53f0619b87023e8bab2bff330939e48fe5c0ff2b57bf71109",
+    "build-metadata/ci_suite_completeness.json": "c16f8dae6deed97dfb4c8aa85229c23ae0d284bcab73894d2486e85f8aeb8491",
+    "build-metadata/ci_suite_scope.json": "5be90986e8c4f46306bd07a90284923b31621da138ded534fed1c5d149561eca",
+    "build-metadata/ci_suites.json": "eb49cecae70481c89f550fae4a1dea0c59656ad4f503db8cdbb443a705960ae9",
+    "build-metadata/ci_suites.schema.json": "f67bc05c3eb471c6e84299134832a279fa718e8a3105e91851330ec7c1d8a440",
+    "docs/planning/EPIC_21/SPRINT_232/artifacts/day5-normalizer-module-map.json": "472555230220f82f87f31c14695f0b57bc57ed764a6c439dbbb3b0507ff6604c",
+    "docs/planning/EPIC_21/SPRINT_232/artifacts/day6-parser-compatibility.json": "9b4458c4aacf1b0ce83ca2d55a586fb71c5fa1849c4e63589558c09c4a52fd5c",
+    "docs/planning/EPIC_21/SPRINT_232/artifacts/day7-module-ownership.json": "cc73e53803c1eda6e231078eae0a4c44cb5769cb56b7c49498131d1c0299fefc",
+    "scripts/check_ci_suite_catalog.py": "c1fb5bc94569a773c64b86ac7cdf69b4c8fe81781ca46f8236aa6e4a007c8293",
+    "scripts/check_ctest_discovery.py": "16e16ccd37cac8cf1e615b36bb57312e58b510555ec0f133f7294c79565af369",
+    "scripts/normalize_report_index.py": "408425eb121aef5be2473ee6de6fcaa4b0bc91fa4c9846884199035e7b170531",
+    "scripts/report_index_cli.py": "7324407b344ef2f05dc30f90e07c1888393cdbcf08f95fc127f4a68e1ec612a5",
+    "scripts/report_index_contract.py": "2e7838e3b63722d81ac25b586b13cb6e4cc985b245a2bbf6672dac61f9b73c30",
+    "scripts/report_index_corpus.py": "0d5d15a9072ace2b163d4303937f4e0833c94bf9c55472bbcf8b4d8f8c3831c2",
+    "scripts/report_index_freshness.py": "2a3e0b348b0b26ce8ea6d2ea8aff050d3b2e37ecd7e2dbb2285aa6200fca32c1",
+    "scripts/report_index_generated.py": "0bcafa77f41102cbf9e11ffe973dc64ff5342f8d78f5a653e7a965e3965971c9",
+    "scripts/report_index_hosted.py": "c794e27c87ffc6f7a3516e72163c73bb73c5c1a5d8d6ba0cade5c0c693fec91d",
+    "scripts/report_index_inputs.py": "49943c84b26810f6e44b27afaf42493a33c0a8f1b0387656e7f781cfd88b89b0",
+    "scripts/report_index_render.py": "a10d468cadb8aaef5decc12fdd1f074783bffea9794a56163d03fa467c75a393",
+    "scripts/report_index_row_model.py": "934be9682ec2674a1ede175a6f243c2d41ed04591cc14b841d9d47574c538496",
+    "scripts/report_index_rows.py": "4c49676485746a17b986ef3a9b9283410bf031019a05210c6069cf67adcf990a",
+    "scripts/report_index_selection.py": "1d50bd7d796c86bec2db23ac1b1923fc90e031a30f44ea6f93bcab76f6622c60",
+    "scripts/validate_windows_powershell.py": "51d2520a66fe6cb17b202d93f017d87f5b25475b818c98464482346e17ebd224",
+    "src/sparse_cg_internal.c": "2571c0948c742655f33f388998c4cb6ae80a29b7b60de519663c934c8e8745a1",
+    "src/sparse_iterative.c": "6b872af8953b5106db5d7d1044059e4490132f3e494531f95b8c5b8c9cf3278c",
+    "src/sparse_iterative_internal.h": "7e6380d54695613f6864fdad6421459de3cf291bfad6135fd8cbc0a9d4522675",
+    "tests/fixtures/sprint232_parser/README.md": "260047d229a9c844363df6d7d9f8620a566f957b7b68b5284f43c069b73a8f9d",
+    "tests/fixtures/sprint232_parser/cases.json": "efa9d25ccebc470b6bd7c0e6a495b64c2794a839ef16f1c5fb2a8c78ebbb7c65",
+    "tests/fixtures/sprint232_parser/manifest.json": "9da78c366b741d56dac0f545cee9da375ff1daef9588a45c77ba97910e09bf2b",
+    "tests/test_cg_contract.c": "e68ded903f2a6dd964b49cda21db3a0f31ed5b21a33d24227d90466cc9aed955",
+    "tests/test_cg_contract_gate_registration.py": "a89d1dcb3d1f7332b08d1fda3a65ae9600feebcba3750e360e452a7cd4849df0",
+    "tests/test_cg_contract_helpers.h": "ae040854749aa2923c142fe770c9275f36f9b10cd41a8f73f3b22c0f04103c8b",
+    "tests/test_cg_frozen_invariants.h": "8f8a917abeeefbfbb534496ea935c4438851e031fd4a08a11c43ecf88db03fa3",
+    "tests/test_cg_handle_helpers.h": "f3cf041cbc370444a3cbdfe1e1cfd0e27ca837415c8c9fb2666dd312eac2f3d7",
+    "tests/test_cg_scale_mf_helpers.h": "b283b9cd8593b1c3b74a3297e8511f285c690fddf157397b9574e82750a54102",
+    "tests/test_ci_suite_catalog.py": "cebf91c55544be4ccc0bb72c0259a1a4b6d01bfd798310e3ee7211ce4b4ab9c8",
+    "tests/test_ctest_discovery.py": "9889f50486cf7daea856acf3e18c118f17035a0575e51d341f4920f6f077083d",
+    "tests/test_iterative.c": "1bcbfe9791198b54e5477da7e89ac6ff65e4b1b15ad09b664d7871c4746c1346",
+    "tests/test_iterative_handle_helpers.h": "5bcf55d0bce3798b510fab52b59313d86610a71234e3dd2abcab720e6adf5e9e",
+    "tests/test_iterative_shared_helpers.h": "0acdb27fecfbe0c50f04ae2cd9bb09b691d07c2889a87b1efd94c335cd0b657f",
+    "tests/test_minres_contract_gate_registration.py": "b2c25b913ebb579a6a7bc2387764abae094f347d36ba768ba1b925d308b2c476",
+    "tests/test_report_index_cli.py": "6f7a367ca3a99b4340f567941f398aa22dc9d89f187baf23cf75385efc1e82a0",
+    "tests/test_report_index_inputs.py": "95c31c526eca5d242363481ee9f01cb420ca62a9ae5bd1fd1808dac2db72bccc",
+    "tests/test_report_index_modules.py": "03627cfba181f6354523e9cacb453691ca684097308fc3ee035523cb299f3c07",
+    "tests/test_sprint232_compatibility.py": "7a15f41783c130f8d75662cb52b1e85ce3096e093f0c27db1c07ff06724cc5de",
+    "tests/test_validate_windows_powershell.py": "08e5968d84c3a95a5deff9b615d40d4bd30e2b25994c6221948333b4212251a6"
+  },
+  "receipts": {
+    "build/sprint232-day8-evidence/api-coverage-tests.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build/sprint232-day8-evidence/api-routing-tests.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build/sprint232-day8-evidence/catalog-preflight.json": {
+      "sha256": "d5b61a07aed29296ebad14053e9453bf33833d65422815ecf94c70d0231d2ea4",
+      "bytes": 3695
+    },
+    "build/sprint232-day8-evidence/catalog-preflight.log": {
+      "sha256": "faab29aec6c76096b0f4d62a3e3e2623cf9b811cc43b30dea545cb4bdfdc2e4a",
+      "bytes": 92
+    },
+    "build/sprint232-day8-evidence/catalog-tests.log": {
+      "sha256": "fbf8efd9626306d6911e8535855dd70c0b59db322e7f8925de9b45ee795616d2",
+      "bytes": 103
+    },
+    "build/sprint232-day8-evidence/cg-registration.log": {
+      "sha256": "7dd074b28e0b30996001bde7f4fd4f138297e6eddda7ab6c332eb0ea53b2c531",
+      "bytes": 38
+    },
+    "build/sprint232-day8-evidence/check-retained-compatibility.py": {
+      "sha256": "5b14d4e89b177e2f4e9dfaf64877b5d0a22b769eb804e657b04a6fd7365ba11c",
+      "bytes": 3822
+    },
+    "build/sprint232-day8-evidence/cholmod-pilot-tests.log": {
+      "sha256": "96a6b7f11edfcd0584103da06244aa909841cb8bc0254f486cc205bfdeb9db06",
+      "bytes": 118
+    },
+    "build/sprint232-day8-evidence/compatibility.log": {
+      "sha256": "7170bd95a5a90acf0ca10b3d6557d0382681911982dfae4b032d9aa8fdce418a",
+      "bytes": 106
+    },
+    "build/sprint232-day8-evidence/copied-inputs/build/bench-reports/canonical/bench_chol_csc.csv": {
+      "sha256": "5f9333cf0528b59f9fb10af43589c2a327e7184a34c219246348451a3b62c810",
+      "bytes": 443
+    },
+    "build/sprint232-day8-evidence/copied-inputs/build/bench-reports/canonical/bench_eigs_reuse.csv": {
+      "sha256": "c114b2671774af73e7f7477945b867208cc24748a63fa62270ed29c8bdcd8945",
+      "bytes": 825
+    },
+    "build/sprint232-day8-evidence/copied-inputs/build/bench-reports/canonical/bench_iterative_reuse.csv": {
+      "sha256": "fde6c2bd1086723c750c5b97f55f1df98d409141f6a48c4ab68085e65e4aad79",
+      "bytes": 604
+    },
+    "build/sprint232-day8-evidence/copied-inputs/build/bench-reports/canonical/bench_refactor_csc.csv": {
+      "sha256": "b952ba13df353506709c4d566fd511524f19d477aaeed8bf8b0d108522b3636a",
+      "bytes": 351
+    },
+    "build/sprint232-day8-evidence/copied-inputs/build/bench-reports/canonical/index.tsv": {
+      "sha256": "57e1710b4390a0284c8aa8dd4507f5f60a4d3644fd8b44b5e89e8c93b5b6a4e3",
+      "bytes": 2645
+    },
+    "build/sprint232-day8-evidence/copied-inputs/build/bench-reports/canonical/manifest.txt": {
+      "sha256": "01658637c2a38e582835792df4c8b681ae096376236ad1fd78ac6d8d24243ff1",
+      "bytes": 2069
+    },
+    "build/sprint232-day8-evidence/copied-inputs/source-index.tsv": {
+      "sha256": "c4fee305ab4236e725a2e3de329116d2e6806e71702d06aa346a18f45e0742e1",
+      "bytes": 104971
+    },
+    "build/sprint232-day8-evidence/ctest-discovery-tests.log": {
+      "sha256": "b95b5805bef96b568b1b2424b637003cd6f306e6312d682e4f2e4e23f635b26a",
+      "bytes": 104
+    },
+    "build/sprint232-day8-evidence/environment.json": {
+      "sha256": "bd50c915b9ccc66cc6e9e91f1d94e19ac7d099e7960c23c4b57fbb5ef706c01c",
+      "bytes": 279
+    },
+    "build/sprint232-day8-evidence/external-claim-doc-tests.log": {
+      "sha256": "85788e05aff7e91dcd46c8383d5c04ec077e7a74f300ef8015e97d913e00aa69",
+      "bytes": 103
+    },
+    "build/sprint232-day8-evidence/external-self-test.log": {
+      "sha256": "7680e332bed63946c1d00374bfea7b4816ea197ab1d734d38bdf0c574658dac3",
+      "bytes": 46
+    },
+    "build/sprint232-day8-evidence/external-tests.log": {
+      "sha256": "919223209293db56caa0df92adfb83cedde736be95d5c4ac54ec1a1db7f7028e",
+      "bytes": 167
+    },
+    "build/sprint232-day8-evidence/finalize-receipt.py": {
+      "sha256": "526bdda2de092198d0c7b342ff5dddcc2ca2a95072070981770de99de37a937a",
+      "bytes": 7315
+    },
+    "build/sprint232-day8-evidence/inherited-install-boundary-failure.log": {
+      "sha256": "c3506168eee8ad031380cddf5fb9ed4b33ea90f81c157e9dcfb02cc171a111d6",
+      "bytes": 61381
+    },
+    "build/sprint232-day8-evidence/local-only.log": {
+      "sha256": "1fef19156ed54caab1d5f788bd4c629f210495e87d2593a55a1ec4388e8a6f8c",
+      "bytes": 1224
+    },
+    "build/sprint232-day8-evidence/normalizer-module-tests.log": {
+      "sha256": "f6f906740e75762e7c1d80e0411fc3b62108a1f5c9d80839988a4c8fcb96ae0e",
+      "bytes": 121
+    },
+    "build/sprint232-day8-evidence/real-source-current.log": {
+      "sha256": "76d02d7ac492866d7915eb6b2a8ce8384464a17b7a3887455ffd50bb32cc4578",
+      "bytes": 144
+    },
+    "build/sprint232-day8-evidence/real-source-current.tsv": {
+      "sha256": "c4fee305ab4236e725a2e3de329116d2e6806e71702d06aa346a18f45e0742e1",
+      "bytes": 104971
+    },
+    "build/sprint232-day8-evidence/real-source-reference.log": {
+      "sha256": "470595e9b7141bb83141719e990f895414d0989639f18c81e31b62c9d97a25c8",
+      "bytes": 146
+    },
+    "build/sprint232-day8-evidence/real-source-reference.tsv": {
+      "sha256": "c4fee305ab4236e725a2e3de329116d2e6806e71702d06aa346a18f45e0742e1",
+      "bytes": 104971
+    },
+    "build/sprint232-day8-evidence/retained-canonical-current.log": {
+      "sha256": "8fb89fd12ff4dac13e86496b3aa7025428fe7f3b05074b03b2b2a52af601a712",
+      "bytes": 149
+    },
+    "build/sprint232-day8-evidence/retained-canonical-current.tsv": {
+      "sha256": "597a210d78fb09fa4b2f3be9d867ccfd13dc34ad4c1ac55434b0ea123c1d7827",
+      "bytes": 6598
+    },
+    "build/sprint232-day8-evidence/retained-canonical-reference.log": {
+      "sha256": "b4e013d7a6ab611267718545654da8eabd048bdeba5c07fb31f626f2f4720bca",
+      "bytes": 151
+    },
+    "build/sprint232-day8-evidence/retained-canonical-reference.tsv": {
+      "sha256": "597a210d78fb09fa4b2f3be9d867ccfd13dc34ad4c1ac55434b0ea123c1d7827",
+      "bytes": 6598
+    },
+    "build/sprint232-day8-evidence/retained-compatibility.json": {
+      "sha256": "7354ddae3b780ceeeccd49fac690d9b19ac91341dec77e9081d178a5d3a87f72",
+      "bytes": 2273
+    },
+    "build/sprint232-day8-evidence/retained-compatibility.log": {
+      "sha256": "1f4d7f2319e17c72cf3f6a50de72996f0692f67579b8a56fbb9f099153fb84b3",
+      "bytes": 116
+    },
+    "build/sprint232-day8-evidence/retained-roundtrip.tsv": {
+      "sha256": "c4fee305ab4236e725a2e3de329116d2e6806e71702d06aa346a18f45e0742e1",
+      "bytes": 104971
+    },
+    "build/sprint232-day8-evidence/test_api_docs_local_only_guard.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build/sprint232-day8-evidence/test_api_docs_workflow_differential.log": {
+      "sha256": "3d3c83c944ffe711679f39a64822f61e25f2e5528238b7343d32744d5290a9dd",
+      "bytes": 244
+    },
+    "build/sprint232-day8-evidence/test_api_docs_workflow_mutations.log": {
+      "sha256": "c9d5ad738df163db420ecc2a7d5cb56076eb304c2bdac83b20f980cfc8a113c0",
+      "bytes": 103
+    },
+    "build/sprint232-day8-evidence/test_api_docs_workflow_policy.log": {
+      "sha256": "3c6f1f1de22f4fa974214d4b9a291db1f46a312094fdd929e8027ce3efada012",
+      "bytes": 149
+    },
+    "build/sprint232-day8-evidence/test_api_docs_workflow_policy_inputs.log": {
+      "sha256": "b26919b2eadca61efda43d566512a2448001309ad83ebf0555784f14309cc019",
+      "bytes": 106
+    },
+    "build/sprint232-day8-evidence/test_api_docs_workflow_reader.log": {
+      "sha256": "8f8319b2869de9bfd926af0e15fab667a099afa579c0fc02cce54d77a04b56e4",
+      "bytes": 119
+    }
+  },
+  "limits": [
+    "Local macOS execution only; no native Linux/MSVC or exact-head hosted result",
+    "Day 8 catalog shape/membership success is not effective CI execution coverage",
+    "Discovery is bounded by the separately reviewed affected-family scope; scope changes require review",
+    "Scalar-text matrix snapshot is not matrix/condition evaluation",
+    "New planned callers and semantic enforcement remain Day 9",
+    "No external comparison collected or promoted; no performance or release claim",
+    "R21-06/10 remains open"
+  ]
+}

@@ -3,14 +3,55 @@
 
 from __future__ import annotations
 
+import importlib.util
+import os
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = REPO_ROOT / "scripts" / "check_ldlt_csc_helper_guard.sh"
 BEHAVIOR_SCRIPT = REPO_ROOT / "tests" / "test_ldlt_csc_native_parity_behavior.py"
+
+
+def test_behavior_uses_configured_owner_instead_of_successful_default() -> None:
+    spec = importlib.util.spec_from_file_location("ldlt_behavior_isolation", BEHAVIOR_SCRIPT)
+    behavior = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(behavior)
+    output = "\n".join(f"[PASS] {name}" for name in behavior.SELECTED_TESTS)
+    output += "\n" + "\n".join(f"{key}: {value}" for key, value in behavior.BASELINE_SUMMARY.items())
+    output += "\nALL TESTS PASSED\n"
+    with tempfile.TemporaryDirectory(prefix="ldlt-owner-isolation-") as temp:
+        root = Path(temp)
+        (root / "Makefile").write_text("# Existing fixture executables need no recipe.\n")
+
+        def write_binary(path: Path, text: str, status: int) -> None:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(f"#!{sys.executable}\nprint({text!r})\nraise SystemExit({status})\n")
+            path.chmod(0o755)
+
+        write_binary(root / "build/test_ldlt_csc", output, 0)
+        clean = {"MAKEFLAGS": "", "MFLAGS": "", "MAKEOVERRIDES": ""}
+        with patch.object(behavior, "REPO_ROOT", root), patch.dict(os.environ, clean):
+            # Preserve the default invocation, then reject each failing selected
+            # owner even though an unrelated successful default still exists.
+            with patch.dict(os.environ, {"BUILDDIR": "build"}):
+                behavior.main()
+            for build_dir in (Path("selected"), root / "absolute-selected"):
+                binary = root / build_dir / "test_ldlt_csc"
+                write_binary(binary, "selected owner failed", 7)
+                with patch.dict(os.environ, {"BUILDDIR": str(build_dir)}):
+                    try:
+                        behavior.main()
+                    except AssertionError as error:
+                        assert "selected owner failed" in str(error), str(error)
+                    else:
+                        raise AssertionError("successful default masked failing selected owner")
+                    write_binary(binary, output, 0)
+                    behavior.main()
 
 HELPERS = [
     "test_ldlt_csc_fixtures.h",
@@ -1141,6 +1182,7 @@ def test_native_helper_bare_library_source_registration_fails_clearly() -> None:
 
 
 if __name__ == "__main__":
+    test_behavior_uses_configured_owner_instead_of_successful_default()
     test_current_tree_passes_guard()
     test_fixture_passes_guard()
     test_missing_native_helper_include_fails_clearly()

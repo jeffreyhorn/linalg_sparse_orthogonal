@@ -1,0 +1,19 @@
+key	value
+target	cholesky-spd-tridiag-5
+fixture_key	cholesky_spd_tridiag_5
+platform	windows-amd64
+compiler	cmake-probe:Visual Studio 17 2022:Release
+configuration	stage=sprint183_day8_comparison_logic;baseline_status=integrated_and_compared;support_tier=hosted_selected
+baseline_name	source-controlled-dense-cholesky-reference
+baseline_type	external-process-source-controlled-helper
+baseline_version	chol_external_dense_reference.py
+baseline_helper_path	tests/chol_external_dense_reference.py
+baseline_python_executable	python3
+baseline_python_version	synthetic
+baseline_command	synthetic baseline
+project_version	synthetic
+project_probe_command	synthetic project
+source_commit	@CURRENT_HEAD@
+source_branch	sprint-159
+worktree_state	clean
+generated_at_utc	2026-08-16T00:00:00Z

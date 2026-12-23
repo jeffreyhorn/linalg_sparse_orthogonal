@@ -9,7 +9,7 @@ import argparse
 import hashlib
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import platform
 import re
 import shutil
@@ -83,8 +83,21 @@ def inventory(prefix):
 
 
 def missing_archive_diagnostic(output):
-    return "sparse_lu_ortho.lib" in output and any(
-        marker in output for marker in ("LNK1104", "LNK1181", "does not exist"))
+    output = "\n".join(line for line in output.splitlines()
+                       if not re.match(r"^(?:\$\s|>\s|\+\s|echo\s)", line.strip(), re.I))
+    imported = re.search(r"The imported target[^\r\n]+references the file\s+['\"]([^'\"]+)['\"]"
+                         r"\s+but this file does not exist", output, re.I)
+    if imported and PureWindowsPath(imported[1]).name.casefold() == "sparse_lu_ortho.lib":
+        return True
+    for line in output.splitlines():
+        text = line.strip()
+        match = re.search(r"\bLNK(?:1104|1181):\s*cannot open (?:input )?file\s+(['\"])([^'\"]+)\1", text, re.I)
+        if match and PureWindowsPath(match[2]).name.casefold() == "sparse_lu_ortho.lib":
+            return True
+        match = re.fullmatch(r"(?:CMake Error:\s*)?(.+?)\s+does not exist\.?", text, re.I)
+        if match and PureWindowsPath(match[1].strip("'\"")).name.casefold() == "sparse_lu_ortho.lib":
+            return True
+    return False
 
 
 def require_complete(records, checks):

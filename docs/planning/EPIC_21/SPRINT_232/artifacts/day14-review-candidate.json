@@ -1,0 +1,627 @@
+{
+  "candidate_id": "s232-sha256:138f11ec9d6b22574b713b8a1f773b2a6fdaffa7d32f00dcd3f454eec8681835",
+  "kind": "Review follow-up Git-visible source delta; not hosted execution acceptance",
+  "scope": "Same pinned base and exclusions as the preserved Day14 manifest. Review fixes and current maintainer instructions are included; closure narratives and Day14 artifact envelopes are excluded. Ignored raw evidence is bound separately.",
+  "historical_manifest": "day14-candidate.json",
+  "historical_manifest_sha256": "57dd0227c3c2ce2da90a0fc405fb06933b6aa1e44035096cc1417cae8e14a42b",
+  "qualification_record": "day14-review-qualification.json",
+  "payload": {
+    "version": 1,
+    "base_commit": "4a726b9d093982cf4e470f3507fe21ec1f2e74f7",
+    "base_tree": "891045dca1f219abb8f3e9cfe2723ffff87426c5",
+    "exclusions": {
+      "exact": [
+        "docs/planning/EPIC_21/SPRINT_232/PLAN.md",
+        "docs/planning/EPIC_21/SPRINT_232/WORKING_NOTES.md",
+        "docs/planning/EPIC_21/SPRINT_232/RETROSPECTIVE.md"
+      ],
+      "prefixes": [
+        "docs/planning/EPIC_21/SPRINT_232/artifacts/day14-"
+      ]
+    },
+    "files": {
+      ".github/workflows/ci.yml": {
+        "sha256": "49b0372cc1e0993803fc04ad09992c8c5edb1effbf16eead3c3c7fb0cf6e8cbf",
+        "bytes": 35426,
+        "mode": "100644"
+      },
+      ".github/workflows/macos-ci.yml": {
+        "sha256": "fcdc19e4c8f0968a2c03627cb1f485980a31089a484a171ff970543e21a6d5a2",
+        "bytes": 27756,
+        "mode": "100644"
+      },
+      ".github/workflows/windows-ci.yml": {
+        "sha256": "76edf38b968a165e92c49537f5d94f8b045645e4cd4aee0c50f2720971afa5de",
+        "bytes": 29409,
+        "mode": "100644"
+      },
+      "CMakeLists.txt": {
+        "sha256": "5506db85cbcbcae709ed53e7909a212e437136eb6759bb64012d0783f5d993ba",
+        "bytes": 23103,
+        "mode": "100644"
+      },
+      "INSTALL.md": {
+        "sha256": "113364b15a3e5470e19998a1eef0beb2c7ddd7a0c5a8f02bd1489eeb6940c512",
+        "bytes": 38452,
+        "mode": "100644"
+      },
+      "Makefile": {
+        "sha256": "aca9794c802e82f8675ecabd329d80df1f2aee604810aa3a95007bdb03738299",
+        "bytes": 58225,
+        "mode": "100644"
+      },
+      "build-metadata/CI_SUITE_CATALOG.md": {
+        "sha256": "65413d2706f845f566f91a14afb116f464dd931da45b858280d6155378e7d962",
+        "bytes": 12320,
+        "mode": "100644"
+      },
+      "build-metadata/ci_suite_completeness.json": {
+        "sha256": "390f45e0ef60bf89e92b4c46f0223f44cc61e3806e5d1625138c3b5c36d0e8d6",
+        "bytes": 4514,
+        "mode": "100644"
+      },
+      "build-metadata/ci_suite_scope.json": {
+        "sha256": "ae8967db3114374cd2b5b1c1d1105db34d4f76c513f226c59f66c7303851a4f3",
+        "bytes": 1122,
+        "mode": "100644"
+      },
+      "build-metadata/ci_suites.json": {
+        "sha256": "506791f71b1b540b80a554aa658fbe1229209ad2d632c909f77c9a4768bbb14f",
+        "bytes": 125723,
+        "mode": "100644"
+      },
+      "build-metadata/ci_suites.schema.json": {
+        "sha256": "acfa6a68cd95b2bfcbbc5b29c86b79271a5d91f881d839f0623dec4cde8461f1",
+        "bytes": 8022,
+        "mode": "100644"
+      },
+      "build-metadata/library_sources.txt": {
+        "sha256": "09c03d0373530f96398eee1d507ba44c0e6916767df2226354fee139a8529688",
+        "bytes": 1413,
+        "mode": "100644"
+      },
+      "docs/maintainer_guide.md": {
+        "sha256": "fb71dcab5c0bdca4b215e17e62ce3705e52e7d47ef989670256102ce312d9ac3",
+        "bytes": 144327,
+        "mode": "100644"
+      },
+      "docs/planning/EPIC_21/SPRINT_232/artifacts/day1-baseline-results.json": {
+        "sha256": "387bb9c59c709654533f77edb77dc6327cb6aa70ea96a73447f9eb836df91951",
+        "bytes": 48580,
+        "mode": "100644"
+      },
+      "docs/planning/EPIC_21/SPRINT_232/artifacts/day1-owner-and-ci-inventory.json": {
+        "sha256": "ce3afacef4ba3ddf4db00f0698a57833e60decd10c2c63363d5cbca6dd133919",
+        "bytes": 146228,
+        "mode": "100644"
+      },
+      "docs/planning/EPIC_21/SPRINT_232/artifacts/day1-ownership-and-compatibility-inventory.md": {
+        "sha256": "bced1cbcb760cbbb3106d9e427811bac6ba3daf97a91f17347d9dac54cdb6b6b",
+        "bytes": 22802,
+        "mode": "100644"
+      },
+      "docs/planning/EPIC_21/SPRINT_232/artifacts/day10-adversarial-contracts.md": {
+        "sha256": "ef37ca1a3d25a8ed0f5e707be7960b9fb7bb2796a78fdb60603cbe5b7a28240d",
+        "bytes": 6423,
+        "mode": "100644"
+      },
+      "docs/planning/EPIC_21/SPRINT_232/artifacts/day10-verification.json": {
+        "sha256": "f841c56abfc04ad5b04bf8136139a46861e70ffd7a4bbc47a252fc8bc032bb7b",
+        "bytes": 78478,
+        "mode": "100644"
+      },
+      "docs/planning/EPIC_21/SPRINT_232/artifacts/day11-linux-ci-wiring.md": {
+        "sha256": "e439ab5236ee1f6ebceff48f767e08dc0af6cae1e771a2f92ba2b9cbb55772f5",
+        "bytes": 6266,
+        "mode": "100644"
+      },
+      "docs/planning/EPIC_21/SPRINT_232/artifacts/day11-verification.json": {
+        "sha256": "50cafe117475caae63ee8deae6e3c11e7b89c556a7e70f920b512fa17a037c9d",
+        "bytes": 46982,
+        "mode": "100644"
+      },
+      "docs/planning/EPIC_21/SPRINT_232/artifacts/day12-portable-ci-ownership.md": {
+        "sha256": "3e28682c953602d133804e60eade557e181436aa9f0f119cf70affe8491abb20",
+        "bytes": 6059,
+        "mode": "100644"
+      },
+      "docs/planning/EPIC_21/SPRINT_232/artifacts/day12-verification.json": {
+        "sha256": "8db6467e75d7fea1dd4c72f866ad646595f9d8801027b6f54d70e739c9cce656",
+        "bytes": 69929,
+        "mode": "100644"
+      },
+      "docs/planning/EPIC_21/SPRINT_232/artifacts/day13-audit-ownership.py": {
+        "sha256": "590d266dd2e8a4bc5f121d013b8e513717eebb6849baefbd8be49129e97de71c",
+        "bytes": 5546,
+        "mode": "100644"
+      },
+      "docs/planning/EPIC_21/SPRINT_232/artifacts/day13-discrepancy-ledger.json": {
+        "sha256": "c5c02049bf42dcd0e048ea7d18b832176d06b69d4899f9ad9c78eb4d2b828e00",
+        "bytes": 3275,
+        "mode": "100644"
+      },
+      "docs/planning/EPIC_21/SPRINT_232/artifacts/day13-integrated-quality.md": {
+        "sha256": "e857edf8db2aa5e59cde33c8d5a2510d0a03f8c1cb05f04ff0009a7bac435064",
+        "bytes": 8468,
+        "mode": "100644"
+      },
+      "docs/planning/EPIC_21/SPRINT_232/artifacts/day13-verification.json": {
+        "sha256": "9fff7260f4c9410336c35c0594bf45a6fbba70a739916065ce9d30f18276c89a",
+        "bytes": 160708,
+        "mode": "100644"
+      },
+      "docs/planning/EPIC_21/SPRINT_232/artifacts/day2-c-and-test-migration-map.json": {
+        "sha256": "f10339d78b8a956d193490afc86db2e5871a693c92e1a83a5f49e772cc03b32c",
+        "bytes": 68713,
+        "mode": "100644"
+      },
+      "docs/planning/EPIC_21/SPRINT_232/artifacts/day2-compatibility-freeze.md": {
+        "sha256": "d0ea05c0cef001411ebf6fcdcdb858a1212ce4e0e029e9ca6c507205ccfa786f",
+        "bytes": 12617,
+        "mode": "100644"
+      },
+      "docs/planning/EPIC_21/SPRINT_232/artifacts/day2-public-layout-observations.json": {
+        "sha256": "af8ca17cd76aa1dddf6eeebec3938a025c6a221a9a65465020ac86b715a24130",
+        "bytes": 6592,
+        "mode": "100644"
+      },
+      "docs/planning/EPIC_21/SPRINT_232/artifacts/day2-verification.json": {
+        "sha256": "46a9876f45331f60350933b874d6d110c3d071c19d4ea4dd83cc6a5008f55796",
+        "bytes": 5339,
+        "mode": "100644"
+      },
+      "docs/planning/EPIC_21/SPRINT_232/artifacts/day3-c-implementation-extraction.md": {
+        "sha256": "ef546b78ecac8d1c9b1b4a394a693449e33ce4b3dd4b247ffaf77396dd7920fd",
+        "bytes": 7006,
+        "mode": "100644"
+      },
+      "docs/planning/EPIC_21/SPRINT_232/artifacts/day3-verification.json": {
+        "sha256": "ce802425839a6ef3cdc17a31ce7e1e2da1a91de1bd7a4b16af95b89311bfda22",
+        "bytes": 13346,
+        "mode": "100644"
+      },
+      "docs/planning/EPIC_21/SPRINT_232/artifacts/day4-focused-cg-test-ownership.md": {
+        "sha256": "67bd31f1974e262ed3cee386c03b442aa6df9b5d1f7eb3223534d47abdeed0e7",
+        "bytes": 9176,
+        "mode": "100644"
+      },
+      "docs/planning/EPIC_21/SPRINT_232/artifacts/day4-test-ownership-map.json": {
+        "sha256": "6e9bdd8144a73a4d0ac21a3a071ca13af4fcbe969345c5c2332c30a4c7495379",
+        "bytes": 24213,
+        "mode": "100644"
+      },
+      "docs/planning/EPIC_21/SPRINT_232/artifacts/day4-verification.json": {
+        "sha256": "309e9298d7bfa4f75e76429df6c97abd74c93da0fc236d9f0db67c5ee742d19a",
+        "bytes": 12126,
+        "mode": "100644"
+      },
+      "docs/planning/EPIC_21/SPRINT_232/artifacts/day5-c-closure-and-tool-boundary.md": {
+        "sha256": "9dbb08042eba8a4a71e0160a9d9266b02f3dd597daf56018983da76fd33c70b2",
+        "bytes": 11122,
+        "mode": "100644"
+      },
+      "docs/planning/EPIC_21/SPRINT_232/artifacts/day5-normalizer-module-map.json": {
+        "sha256": "472555230220f82f87f31c14695f0b57bc57ed764a6c439dbbb3b0507ff6604c",
+        "bytes": 33372,
+        "mode": "100644"
+      },
+      "docs/planning/EPIC_21/SPRINT_232/artifacts/day5-verification.json": {
+        "sha256": "206c4b45fdc9e8c8492db05a9719704a4871fddaae5c554672488477e027b8e9",
+        "bytes": 13500,
+        "mode": "100644"
+      },
+      "docs/planning/EPIC_21/SPRINT_232/artifacts/day6-input-parser-extraction.md": {
+        "sha256": "4f6074a67473f263408ca4d421bda0578c8fa41fbb993e64a46fd9e870bdc4a2",
+        "bytes": 7750,
+        "mode": "100644"
+      },
+      "docs/planning/EPIC_21/SPRINT_232/artifacts/day6-parser-compatibility.json": {
+        "sha256": "9b4458c4aacf1b0ce83ca2d55a586fb71c5fa1849c4e63589558c09c4a52fd5c",
+        "bytes": 14013,
+        "mode": "100644"
+      },
+      "docs/planning/EPIC_21/SPRINT_232/artifacts/day6-verification.json": {
+        "sha256": "6241bd81a00241fcae963817608d39e4c01e3f41a446f3eba6bc7142a3a0bcf8",
+        "bytes": 10311,
+        "mode": "100644"
+      },
+      "docs/planning/EPIC_21/SPRINT_232/artifacts/day7-module-ownership.json": {
+        "sha256": "cc73e53803c1eda6e231078eae0a4c44cb5769cb56b7c49498131d1c0299fefc",
+        "bytes": 20820,
+        "mode": "100644"
+      },
+      "docs/planning/EPIC_21/SPRINT_232/artifacts/day7-validation-and-rendering-extraction.md": {
+        "sha256": "8c0b21fe9d76af7f1f6917bbe6551af7d5e32f2bb8557d6a755628deccda300d",
+        "bytes": 8771,
+        "mode": "100644"
+      },
+      "docs/planning/EPIC_21/SPRINT_232/artifacts/day7-verification.json": {
+        "sha256": "593e52acc3239a55bcf4e7ab36edcb94e2b91c529a566ab611277c4db6a11b5d",
+        "bytes": 13261,
+        "mode": "100644"
+      },
+      "docs/planning/EPIC_21/SPRINT_232/artifacts/day8-tool-closure-and-ci-inventory.md": {
+        "sha256": "5c78995f3b3e8119d19700282626ead50106863b5f58e6039caa2c8380030b33",
+        "bytes": 6614,
+        "mode": "100644"
+      },
+      "docs/planning/EPIC_21/SPRINT_232/artifacts/day8-verification.json": {
+        "sha256": "af70e9e0bb5cba6dcbdfc021ade7fb39cc8ce24b4419bc46056f5e503f27f774",
+        "bytes": 23224,
+        "mode": "100644"
+      },
+      "docs/planning/EPIC_21/SPRINT_232/artifacts/day9-ci-execution-contract.md": {
+        "sha256": "a6c9666fc83fc5ed684f5d2804ab3c5ffb865d9746aaf88aed5ddf8fb5f30f38",
+        "bytes": 7961,
+        "mode": "100644"
+      },
+      "docs/planning/EPIC_21/SPRINT_232/artifacts/day9-verification.json": {
+        "sha256": "db131717eb92eb75477c8fe1d6188c06956e4fb4418790d21099ee59497b2a5f",
+        "bytes": 20734,
+        "mode": "100644"
+      },
+      "scripts/check_ci_suite_catalog.py": {
+        "sha256": "8f9af486a4618787169eaf9160a24d5941b535cf52c23c0a65d2ea8a29bad78e",
+        "bytes": 8700,
+        "mode": "100644"
+      },
+      "scripts/check_ctest_discovery.py": {
+        "sha256": "de54793908e7ea3f069cfe6da9135e37f997e2ff249627938665a6c6d2e1d23f",
+        "bytes": 4259,
+        "mode": "100644"
+      },
+      "scripts/check_sprint232_compatibility.py": {
+        "sha256": "9066c4da3eb1da1a536c6fdda531ba1ca57202fea8709c33b7c2ebc6592b945b",
+        "bytes": 7383,
+        "mode": "100644"
+      },
+      "scripts/ci_suite_execution.py": {
+        "sha256": "b50fa3b6977298cd50ca9383a930785ab0f487c4173affbd33c406a8de4f902c",
+        "bytes": 34209,
+        "mode": "100644"
+      },
+      "scripts/ci_suite_linux.py": {
+        "sha256": "b1c3e9e539ff90591ef6b45e269260bb9c443e660ae91ac62aac53d9bb0810ec",
+        "bytes": 8738,
+        "mode": "100644"
+      },
+      "scripts/ci_suite_portable.py": {
+        "sha256": "592105268ac0a8ec220e9ef8fbb8f2fce40b013436f97bc3d89d668a42977e4c",
+        "bytes": 5307,
+        "mode": "100644"
+      },
+      "scripts/normalize_report_index.py": {
+        "sha256": "408425eb121aef5be2473ee6de6fcaa4b0bc91fa4c9846884199035e7b170531",
+        "bytes": 12825,
+        "mode": "100755"
+      },
+      "scripts/report_index_cli.py": {
+        "sha256": "7324407b344ef2f05dc30f90e07c1888393cdbcf08f95fc127f4a68e1ec612a5",
+        "bytes": 738,
+        "mode": "100644"
+      },
+      "scripts/report_index_contract.py": {
+        "sha256": "2e7838e3b63722d81ac25b586b13cb6e4cc985b245a2bbf6672dac61f9b73c30",
+        "bytes": 6089,
+        "mode": "100644"
+      },
+      "scripts/report_index_corpus.py": {
+        "sha256": "0d5d15a9072ace2b163d4303937f4e0833c94bf9c55472bbcf8b4d8f8c3831c2",
+        "bytes": 6550,
+        "mode": "100644"
+      },
+      "scripts/report_index_freshness.py": {
+        "sha256": "2a3e0b348b0b26ce8ea6d2ea8aff050d3b2e37ecd7e2dbb2285aa6200fca32c1",
+        "bytes": 21514,
+        "mode": "100644"
+      },
+      "scripts/report_index_generated.py": {
+        "sha256": "0bcafa77f41102cbf9e11ffe973dc64ff5342f8d78f5a653e7a965e3965971c9",
+        "bytes": 26773,
+        "mode": "100644"
+      },
+      "scripts/report_index_hosted.py": {
+        "sha256": "c794e27c87ffc6f7a3516e72163c73bb73c5c1a5d8d6ba0cade5c0c693fec91d",
+        "bytes": 11981,
+        "mode": "100644"
+      },
+      "scripts/report_index_inputs.py": {
+        "sha256": "49943c84b26810f6e44b27afaf42493a33c0a8f1b0387656e7f781cfd88b89b0",
+        "bytes": 5004,
+        "mode": "100644"
+      },
+      "scripts/report_index_render.py": {
+        "sha256": "a10d468cadb8aaef5decc12fdd1f074783bffea9794a56163d03fa467c75a393",
+        "bytes": 1167,
+        "mode": "100644"
+      },
+      "scripts/report_index_row_model.py": {
+        "sha256": "934be9682ec2674a1ede175a6f243c2d41ed04591cc14b841d9d47574c538496",
+        "bytes": 5359,
+        "mode": "100644"
+      },
+      "scripts/report_index_rows.py": {
+        "sha256": "4c49676485746a17b986ef3a9b9283410bf031019a05210c6069cf67adcf990a",
+        "bytes": 7291,
+        "mode": "100644"
+      },
+      "scripts/report_index_selection.py": {
+        "sha256": "1d50bd7d796c86bec2db23ac1b1923fc90e031a30f44ea6f93bcab76f6622c60",
+        "bytes": 8046,
+        "mode": "100644"
+      },
+      "scripts/validate_windows_powershell.py": {
+        "sha256": "51d2520a66fe6cb17b202d93f017d87f5b25475b818c98464482346e17ebd224",
+        "bytes": 45141,
+        "mode": "100755"
+      },
+      "src/sparse_cg_internal.c": {
+        "sha256": "2571c0948c742655f33f388998c4cb6ae80a29b7b60de519663c934c8e8745a1",
+        "bytes": 15939,
+        "mode": "100644"
+      },
+      "src/sparse_iterative.c": {
+        "sha256": "6b872af8953b5106db5d7d1044059e4490132f3e494531f95b8c5b8c9cf3278c",
+        "bytes": 43386,
+        "mode": "100644"
+      },
+      "src/sparse_iterative_internal.h": {
+        "sha256": "7e6380d54695613f6864fdad6421459de3cf291bfad6135fd8cbc0a9d4522675",
+        "bytes": 5735,
+        "mode": "100644"
+      },
+      "tests/fixtures/sprint232_adversarial/missing-archive-diagnostics.json": {
+        "sha256": "ca1af517f614934d2f7135230d34d639d1ed0f0372e14541c620b3e17385aa50",
+        "bytes": 3162,
+        "mode": "100644"
+      },
+      "tests/fixtures/sprint232_compatibility/README.md": {
+        "sha256": "0733d7457bd19bd065645b0feec10d26d93ac2f0a82533d271e60ec1f0535cf9",
+        "bytes": 2066,
+        "mode": "100644"
+      },
+      "tests/fixtures/sprint232_compatibility/cases.json": {
+        "sha256": "cb585fa16890453ff243ed8339f057f8ff68498b2db23065d0b4fc27eb1f3392",
+        "bytes": 4200,
+        "mode": "100644"
+      },
+      "tests/fixtures/sprint232_compatibility/cg-invariants.json": {
+        "sha256": "b4cabbc7e23c1133939c58cb66926e6912f1e08b6d3c7e945961444cf92caea1",
+        "bytes": 3142,
+        "mode": "100644"
+      },
+      "tests/fixtures/sprint232_compatibility/goldens/observations.json": {
+        "sha256": "755149b0520c91b4c614937f81e13ca1d7ecc758aad1a2898549b7a82cd2292c",
+        "bytes": 112302,
+        "mode": "100644"
+      },
+      "tests/fixtures/sprint232_compatibility/imports.json": {
+        "sha256": "dc20556042265cdf72b0e71e00b6e5d893a6df75e2965746c5df1bfee4361e99",
+        "bytes": 1117,
+        "mode": "100644"
+      },
+      "tests/fixtures/sprint232_compatibility/inputs/blocked.json": {
+        "sha256": "83be59869e35c64582f84bcb5fd19a9a8c7ea7f61f56f57f4499f45859807599",
+        "bytes": 4708,
+        "mode": "100644"
+      },
+      "tests/fixtures/sprint232_compatibility/inputs/direct.yml": {
+        "sha256": "58688f70d18e5685d8e9f8fab5e31885f3fc20ae059ba2d4756304871d69fad4",
+        "bytes": 112,
+        "mode": "100644"
+      },
+      "tests/fixtures/sprint232_compatibility/inputs/external-mismatch.json": {
+        "sha256": "e9aca53ea7da95a2eb85c200cd6e43362c9581db9c634672b1d4c2c004571cf3",
+        "bytes": 4698,
+        "mode": "100644"
+      },
+      "tests/fixtures/sprint232_compatibility/inputs/external-missing.json": {
+        "sha256": "cd02978c9b01c757057130c61a3dae9ffddf982e0fa661660a4c36543614b341",
+        "bytes": 4666,
+        "mode": "100644"
+      },
+      "tests/fixtures/sprint232_compatibility/inputs/hosted/comparison/cholesky_spd_tridiag_5/baseline_observations.tsv": {
+        "sha256": "f715e097d4a7f79d30df65c8384e6d00608fac29b81cf3727a6ba9c672ba6c30",
+        "bytes": 59,
+        "mode": "100644"
+      },
+      "tests/fixtures/sprint232_compatibility/inputs/hosted/comparison/cholesky_spd_tridiag_5/dependency_status.tsv": {
+        "sha256": "d208a215dc22e06b5150fc3d9da12201605bb708eb395efa0976108e09ef13a8",
+        "bytes": 55,
+        "mode": "100644"
+      },
+      "tests/fixtures/sprint232_compatibility/inputs/hosted/comparison/cholesky_spd_tridiag_5/manifest.tsv": {
+        "sha256": "cccc69f2f2edbb42a57d2ef1c8037778a62c1ac40715c1ea80f95738ee6a08d8",
+        "bytes": 777,
+        "mode": "100644"
+      },
+      "tests/fixtures/sprint232_compatibility/inputs/hosted/comparison/cholesky_spd_tridiag_5/project_observations.tsv": {
+        "sha256": "d0ce6651ad7bad01f6f8a29c2977d956a6b921e518448fd85569bb43bb833811",
+        "bytes": 58,
+        "mode": "100644"
+      },
+      "tests/fixtures/sprint232_compatibility/inputs/hosted/comparison/cholesky_spd_tridiag_5/study.tsv": {
+        "sha256": "d7d44f9c6f6f0d807a2f1582aac626b17d3a8cafda408052dd8d843d8574621f",
+        "bytes": 8020,
+        "mode": "100644"
+      },
+      "tests/fixtures/sprint232_compatibility/inputs/hosted/comparison/cholesky_spd_tridiag_5/summary.md": {
+        "sha256": "97304a9fe679ddc8cd520791dd32461f1fc39411b7de042f9e35143f5ad16a48",
+        "bytes": 974,
+        "mode": "100644"
+      },
+      "tests/fixtures/sprint232_compatibility/inputs/malformed.yml": {
+        "sha256": "c8eed2bdb1074f06b9ac14eef05b24579a49739d48da9578ae6b1b08c4b9edb8",
+        "bytes": 104,
+        "mode": "100644"
+      },
+      "tests/fixtures/sprint232_compatibility/inputs/malformed/manifests/report_families.tsv": {
+        "sha256": "9ce370bd6c34d9bbeeaa5cdf203426b74099d7c4d494f71341891e078efbb14d",
+        "bytes": 24,
+        "mode": "100644"
+      },
+      "tests/fixtures/sprint232_compatibility/inputs/planned.json": {
+        "sha256": "2752ddbf07ff70810e97c3324b49f7818ce4556a43d6e34afe006d69a66bcb85",
+        "bytes": 4698,
+        "mode": "100644"
+      },
+      "tests/fixtures/sprint232_compatibility/inputs/publisher.yml": {
+        "sha256": "066bbc202b8aad1f9d4055b49636edaed377914ab83e64b18770ae0a8082664e",
+        "bytes": 139,
+        "mode": "100644"
+      },
+      "tests/fixtures/sprint232_compatibility/inputs/safe.yml": {
+        "sha256": "d8aad126db60a7b657d1b782a976698698a366ca15efd969ae8472c5b11b84a9",
+        "bytes": 77,
+        "mode": "100644"
+      },
+      "tests/fixtures/sprint232_compatibility/manifest.json": {
+        "sha256": "e80901c3ff6c03aeb1667537302305d10c4c7522b7bfc2abdfb49c303b405719",
+        "bytes": 4842,
+        "mode": "100644"
+      },
+      "tests/fixtures/sprint232_parser/README.md": {
+        "sha256": "260047d229a9c844363df6d7d9f8620a566f957b7b68b5284f43c069b73a8f9d",
+        "bytes": 945,
+        "mode": "100644"
+      },
+      "tests/fixtures/sprint232_parser/cases.json": {
+        "sha256": "efa9d25ccebc470b6bd7c0e6a495b64c2794a839ef16f1c5fb2a8c78ebbb7c65",
+        "bytes": 4217,
+        "mode": "100644"
+      },
+      "tests/fixtures/sprint232_parser/manifest.json": {
+        "sha256": "9da78c366b741d56dac0f545cee9da375ff1daef9588a45c77ba97910e09bf2b",
+        "bytes": 243,
+        "mode": "100644"
+      },
+      "tests/test_api_docs_workflow_differential.py": {
+        "sha256": "cd885eda17eea02b7017349600f6d0fc3ef85ffc30bb3f696e9cf7a5f063f668",
+        "bytes": 6075,
+        "mode": "100644"
+      },
+      "tests/test_api_docs_workflow_policy_inputs.py": {
+        "sha256": "938aa91319cf6108ee6d48da7420f5fea032f0f571e71041a0ec30e24054f844",
+        "bytes": 9525,
+        "mode": "100644"
+      },
+      "tests/test_api_docs_workflow_reader.py": {
+        "sha256": "63175495351aa92ccabbbd82fc2afa4b63cf0e43a734fd1dd971d7f2262a74ad",
+        "bytes": 18476,
+        "mode": "100644"
+      },
+      "tests/test_cg_contract.c": {
+        "sha256": "e68ded903f2a6dd964b49cda21db3a0f31ed5b21a33d24227d90466cc9aed955",
+        "bytes": 43323,
+        "mode": "100644"
+      },
+      "tests/test_cg_contract_gate_registration.py": {
+        "sha256": "81e7c1e2b57b5f427d8fa32b6479d53fb109ef8cf3d7092454d78ac7db961438",
+        "bytes": 4962,
+        "mode": "100644"
+      },
+      "tests/test_cg_frozen_invariants.h": {
+        "sha256": "8f8a917abeeefbfbb534496ea935c4438851e031fd4a08a11c43ecf88db03fa3",
+        "bytes": 8359,
+        "mode": "100644"
+      },
+      "tests/test_cg_handle_helpers.h": {
+        "sha256": "f3cf041cbc370444a3cbdfe1e1cfd0e27ca837415c8c9fb2666dd312eac2f3d7",
+        "bytes": 25173,
+        "mode": "100644"
+      },
+      "tests/test_ci_suite_catalog.py": {
+        "sha256": "080e68a38ff85c9fe10b80a10e01256088120df306d0695b351257b349c9a85f",
+        "bytes": 48087,
+        "mode": "100644"
+      },
+      "tests/test_ctest_discovery.py": {
+        "sha256": "3fd7048ea17d0902ea6073d8b4eb708fc8835040cdb28a600d2297f1cebfe12d",
+        "bytes": 3061,
+        "mode": "100644"
+      },
+      "tests/test_installed_idx_route.py": {
+        "sha256": "7040d9bcec2a8b559012cfd00be1e9ebdfa38ea887cf9dfd92a5a224630b85da",
+        "bytes": 23180,
+        "mode": "100644"
+      },
+      "tests/test_iterative.c": {
+        "sha256": "1bcbfe9791198b54e5477da7e89ac6ff65e4b1b15ad09b664d7871c4746c1346",
+        "bytes": 57368,
+        "mode": "100644"
+      },
+      "tests/test_iterative_handle_helpers.h": {
+        "sha256": "5bcf55d0bce3798b510fab52b59313d86610a71234e3dd2abcab720e6adf5e9e",
+        "bytes": 17716,
+        "mode": "100644"
+      },
+      "tests/test_iterative_shared_helpers.h": {
+        "sha256": "0acdb27fecfbe0c50f04ae2cd9bb09b691d07c2889a87b1efd94c335cd0b657f",
+        "bytes": 3613,
+        "mode": "100644"
+      },
+      "tests/test_ldlt_csc_helper_guard.py": {
+        "sha256": "a1acc237c00a3fb8f340ea8032c4dc0c450564ca468e5de7a3391b0edfa76df7",
+        "bytes": 46094,
+        "mode": "100644"
+      },
+      "tests/test_ldlt_csc_native_parity_behavior.py": {
+        "sha256": "1a27b44530687daf3efa1182f7a6fe50ceb053285521cd3919713e25291fb34d",
+        "bytes": 3585,
+        "mode": "100644"
+      },
+      "tests/test_minres_contract_gate_registration.py": {
+        "sha256": "954df96ae707018bb04688da5ea1b505cd4e37fe34f0d81196fbe025d33dcfbe",
+        "bytes": 5003,
+        "mode": "100644"
+      },
+      "tests/test_report_index_cli.py": {
+        "sha256": "6f7a367ca3a99b4340f567941f398aa22dc9d89f187baf23cf75385efc1e82a0",
+        "bytes": 3772,
+        "mode": "100644"
+      },
+      "tests/test_report_index_inputs.py": {
+        "sha256": "95c31c526eca5d242363481ee9f01cb420ca62a9ae5bd1fd1808dac2db72bccc",
+        "bytes": 9200,
+        "mode": "100644"
+      },
+      "tests/test_report_index_modules.py": {
+        "sha256": "03627cfba181f6354523e9cacb453691ca684097308fc3ee035523cb299f3c07",
+        "bytes": 8849,
+        "mode": "100644"
+      },
+      "tests/test_sprint232_adversarial.py": {
+        "sha256": "c1619425a8384fb38a4b341037e755d058b91674def8598e272649ac4ac006df",
+        "bytes": 14767,
+        "mode": "100644"
+      },
+      "tests/test_sprint232_compatibility.py": {
+        "sha256": "7a15f41783c130f8d75662cb52b1e85ce3096e093f0c27db1c07ff06724cc5de",
+        "bytes": 7951,
+        "mode": "100644"
+      },
+      "tests/test_validate_windows_powershell.py": {
+        "sha256": "08e5968d84c3a95a5deff9b615d40d4bd30e2b25994c6221948333b4212251a6",
+        "bytes": 45005,
+        "mode": "100644"
+      },
+      "tests/test_windows_idx_route.py": {
+        "sha256": "b6096bb2af3a875c11f9a6431af6348f29e50bf25c49b954b3ddfc5cbf5fe793",
+        "bytes": 16143,
+        "mode": "100644"
+      },
+      "tests/test_windows_idx_route_harness.py": {
+        "sha256": "47aaf66ce06b53499a6bd3a6272ff8ebd781b65b96301e798e35e44ec78f04af",
+        "bytes": 9685,
+        "mode": "100644"
+      }
+    },
+    "deleted_paths": []
+  },
+  "previous_review_snapshot": {
+    "commit": "5677a4d60b3ed35872d4542e5ed43334c38cae47",
+    "candidate_id": "s232-sha256:b3feac75cf28c7f9201ed0465c0afda2525b514b7780b51bc561eb1658e8c779",
+    "manifest_path": "docs/planning/EPIC_21/SPRINT_232/artifacts/day14-review-candidate.json",
+    "note": "Prior manifest and qualification remain available in this immutable Git snapshot."
+  }
+}

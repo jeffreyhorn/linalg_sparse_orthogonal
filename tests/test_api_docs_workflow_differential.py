@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from api_docs_workflow_reader import read_workflows  # noqa: E402
+from check_ci_suite_catalog import declared_routes
 from run_api_docs_workflow_differential import (  # noqa: E402
     MIXED_VARIANTS, _baseline_files, _classify, _edge_stage_matches,
     _run_legacy, _unexpected_count, load_oracle, run,
@@ -65,7 +66,8 @@ class DifferentialHarnessTests(unittest.TestCase):
                     f"{workflow.path.name}:{job.key} needs frozen baseline history",
                 )
         self.assertEqual(
-            {("ci.yml", "build-and-test"), ("macos-ci.yml", "build-and-test")},
+            {(Path(route["workflow"]).name, route["job_id"])
+             for route in declared_routes("tests/test_api_docs_workflow_differential.py")},
             checked_jobs,
         )
 

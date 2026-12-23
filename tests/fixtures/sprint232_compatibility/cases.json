@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "source_sha": "4a726b9d093982cf4e470f3507fe21ec1f2e74f7",
+  "cases": [
+    {
+      "id": "normalizer-real-source",
+      "tool": "normalizer",
+      "args": [
+        "--no-generated",
+        "--output",
+        "{OUTPUT}"
+      ],
+      "tsv": true
+    },
+    {
+      "id": "normalizer-real-check",
+      "tool": "normalizer",
+      "args": [
+        "--no-generated",
+        "--check"
+      ]
+    },
+    {
+      "id": "normalizer-invalid-options",
+      "tool": "normalizer",
+      "args": [
+        "--selected-target",
+        "cholesky-spd-tridiag-5"
+      ]
+    },
+    {
+      "id": "normalizer-unknown-family",
+      "tool": "normalizer",
+      "args": [
+        "--family",
+        "s232-missing-family",
+        "--check"
+      ]
+    },
+    {
+      "id": "normalizer-malformed-tsv",
+      "tool": "normalizer",
+      "args": [
+        "--corpus-root",
+        "{FIXTURES}/inputs/malformed",
+        "--check"
+      ]
+    },
+    {
+      "id": "normalizer-missing-required",
+      "tool": "normalizer",
+      "args": [
+        "--build-root",
+        "{BUILD}",
+        "--family",
+        "oracle",
+        "--no-generated",
+        "--require-generated",
+        "oracle",
+        "--check-freshness"
+      ]
+    },
+    {
+      "id": "normalizer-deferred-contract",
+      "tool": "normalizer",
+      "args": [
+        "--build-root",
+        "{BUILD}",
+        "--family",
+        "runtime_backend",
+        "--check-freshness"
+      ]
+    },
+    {
+      "id": "hosted-valid",
+      "tool": "normalizer",
+      "args": [
+        "--build-root",
+        "{BUILD}",
+        "--family",
+        "comparison",
+        "--require-generated",
+        "comparison",
+        "--check-freshness",
+        "--selected-target",
+        "cholesky-spd-tridiag-5",
+        "--require-hosted-selected"
+      ],
+      "build_fixture": "inputs/hosted",
+      "mutations": []
+    },
+    {
+      "id": "hosted-stale",
+      "tool": "normalizer",
+      "args": [
+        "--build-root",
+        "{BUILD}",
+        "--family",
+        "comparison",
+        "--require-generated",
+        "comparison",
+        "--check-freshness",
+        "--selected-target",
+        "cholesky-spd-tridiag-5",
+        "--require-hosted-selected"
+      ],
+      "build_fixture": "inputs/hosted",
+      "mutations": [
+        {
+          "files": [
+            "comparison/cholesky_spd_tridiag_5/study.tsv",
+            "comparison/cholesky_spd_tridiag_5/manifest.tsv",
+            "comparison/cholesky_spd_tridiag_5/summary.md"
+          ],
+          "old": "@CURRENT_HEAD@",
+          "new": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ]
+    },
+    {
+      "id": "hosted-contradictory",
+      "tool": "normalizer",
+      "args": [
+        "--build-root",
+        "{BUILD}",
+        "--family",
+        "comparison",
+        "--require-generated",
+        "comparison",
+        "--check-freshness",
+        "--selected-target",
+        "cholesky-spd-tridiag-5",
+        "--require-hosted-selected"
+      ],
+      "build_fixture": "inputs/hosted",
+      "mutations": [
+        {
+          "files": [
+            "comparison/cholesky_spd_tridiag_5/summary.md"
+          ],
+          "old": "- Source commit: `@CURRENT_HEAD@`",
+          "new": "- Source commit: `bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb`"
+        }
+      ]
+    },
+    {
+      "id": "policy-safe",
+      "tool": "policy",
+      "workflow": "inputs/safe.yml"
+    },
+    {
+      "id": "policy-direct",
+      "tool": "policy",
+      "workflow": "inputs/direct.yml"
+    },
+    {
+      "id": "policy-publisher",
+      "tool": "policy",
+      "workflow": "inputs/publisher.yml"
+    },
+    {
+      "id": "policy-malformed",
+      "tool": "policy",
+      "workflow": "inputs/malformed.yml"
+    },
+    {
+      "id": "planned",
+      "tool": "external",
+      "input": "inputs/planned.json"
+    },
+    {
+      "id": "blocked",
+      "tool": "external",
+      "input": "inputs/blocked.json"
+    },
+    {
+      "id": "external-mismatch",
+      "tool": "external",
+      "input": "inputs/external-mismatch.json"
+    },
+    {
+      "id": "external-missing",
+      "tool": "external",
+      "input": "inputs/external-missing.json"
+    }
+  ]
+}

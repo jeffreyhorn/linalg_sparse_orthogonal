@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "workflow_globs": [
+    ".github/workflows/*.yml",
+    ".github/workflows/*.yaml"
+  ],
+  "suite_globs": [
+    "tests/test_cg*.c",
+    "tests/test_cg*.py",
+    "tests/test_iterative.c",
+    "tests/test_block_solvers.c",
+    "tests/test_threads.c",
+    "tests/test_ctest_discovery.py",
+    "tests/test_normalize_report_index.py",
+    "tests/test_report_index*.py",
+    "tests/test_sprint232*.py",
+    "tests/test_bench_canonical_freshness.py",
+    "tests/test_selected_comparison_workflow.py",
+    "tests/test_api_docs*.py",
+    "tests/test_validate_external_baseline_evidence.py",
+    "tests/test_run_cholmod_pilot.py",
+    "tests/test_external_baseline_claim_docs.py",
+    "scripts/check_api_docs_local_only.sh",
+    "tests/test_ci_suite*.py",
+    "tests/test_minres_contract_gate_registration.py",
+    "tests/test_installed_idx_route_harness.py",
+    "tests/test_windows_idx_route_harness.py"
+  ],
+  "scope_boundary": "Affected C/normalizer/API-doc/external-evidence and inventory owners; not all project tests. Discovery rules are separate from declarations and require boundary review to change."
+}
